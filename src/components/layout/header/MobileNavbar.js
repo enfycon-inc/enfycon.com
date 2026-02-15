@@ -53,14 +53,6 @@ const MobileNavbar = () => {
 												className="mega-menu-service-single"
 												href={item?.path ? item?.path : "/"}
 											>
-												{" "}
-												<span className="mega-menu-service-icon">
-													<i
-														className={
-															item?.icon ? item?.icon : "tji-service-1"
-														}
-													></i>
-												</span>{" "}
 												<span className="mega-menu-service-title">
 													{item?.name
 														? item?.name
@@ -87,14 +79,6 @@ const MobileNavbar = () => {
 												className="mega-menu-service-single"
 												href={item?.path ? item?.path : "/"}
 											>
-												{" "}
-												<span className="mega-menu-service-icon">
-													<i
-														className={
-															item?.icon ? item?.icon : "tji-industry"
-														}
-													></i>
-												</span>{" "}
 												<span className="mega-menu-service-title">
 													{item?.name
 														? item?.name
@@ -121,14 +105,6 @@ const MobileNavbar = () => {
 												className="mega-menu-service-single"
 												href={item?.path ? item?.path : "/"}
 											>
-												{" "}
-												<span className="mega-menu-service-icon">
-													<i
-														className={
-															item?.icon ? item?.icon : "fa-regular fa-comments"
-														}
-													></i>
-												</span>{" "}
 												<span className="mega-menu-service-title">
 													{item?.name}
 												</span>{" "}
@@ -153,14 +129,6 @@ const MobileNavbar = () => {
 												className="mega-menu-service-single"
 												href={item?.path ? item?.path : "/"}
 											>
-												{" "}
-												<span className="mega-menu-service-icon">
-													<i
-														className={
-															item?.icon ? item?.icon : "fa-light fa-users"
-														}
-													></i>
-												</span>{" "}
 												<span className="mega-menu-service-title">
 													{item?.name}
 												</span>{" "}

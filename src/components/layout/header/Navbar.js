@@ -66,11 +66,6 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 																	className={`mega-menu-service-single ${item?.isActive ? "active" : ""}`}
 																	onClick={(e) => handleScroll(e, item?.path)}
 																>
-																	<span className="mega-menu-service-icon">
-																		<i
-																			className={item?.icon ? item?.icon : "tji-service-1"}
-																		></i>
-																	</span>
 																	<span className="mega-menu-service-title">
 																		{item?.name}
 																	</span>
@@ -117,11 +112,6 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 																	href={item?.path ? item?.path : "/"}
 																	className="mega-menu-service-single"
 																>
-																	<span className="mega-menu-service-icon">
-																		<i
-																			className={item?.icon ? item?.icon : "tji-service-1"}
-																		></i>
-																	</span>
 																	<span className="mega-menu-service-title">
 																		{item?.name}
 																	</span>
@@ -163,13 +153,6 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 															href={item?.path ? item?.path : "/"}
 															className="mega-menu-service-single"
 														>
-															<span className="mega-menu-service-icon">
-																<i
-																	className={
-																		item?.icon ? item?.icon : "tji-industry"
-																	}
-																></i>
-															</span>
 															<span className="mega-menu-service-title">
 																{item?.name
 																	? item?.name
@@ -212,13 +195,6 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 															className="mega-menu-service-single"
 															style={{ borderBottom: idx < productsNav?.submenu?.length - 1 ? "1px solid var(--tj-color-border-1)" : "none" }}
 														>
-															<span className="mega-menu-service-icon">
-																<i
-																	className={
-																		item?.icon ? item?.icon : "tji-industry"
-																	}
-																></i>
-															</span>
 															<span className="mega-menu-service-title">
 																{item?.name
 																	? item?.name
@@ -262,11 +238,6 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 															className="mega-menu-service-single"
 															style={{ borderBottom: idx < companyNav?.submenu?.length - 1 ? "1px solid var(--tj-color-border-1)" : "none" }}
 														>
-															<span className="mega-menu-service-icon">
-																<i
-																	className={item?.icon ? item?.icon : "tji-service-1"}
-																></i>
-															</span>
 															<span className="mega-menu-service-title">
 																{item?.name}
 															</span>
