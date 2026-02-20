@@ -410,7 +410,7 @@ export const industriesData = [
         id: "finance",
         title: "Finance",
         desc: "Transforming financial services with enfycon's intelligent automation, risk management solutions, and next-generation payment systems for the digital economy.",
-        image: "/images/industries/finance.jpg",
+        image: "/images/industries/finance/main-hero 1.jpg",
         metaTitle: "Financial Services Technology & Fintech Solutions | enfycon",
         metaDescription: "Accelerate financial performance with enfycon. Our solutions include algorithmic trading, risk management analysis, and next-gen payment systems.",
         overviewTitle: "Accelerating Financial Performance",
@@ -418,7 +418,7 @@ export const industriesData = [
             "In the fast-paced world of financial services, data is the new currency. Investment firms, insurance companies, and capital markets are inundated with information that, if properly harnessed, can unlock unprecedented value. However, the challenge lies in processing this volume of data with speed and accuracy while maintaining strict adherence to regulatory standards. The future of finance belongs to those who can turn raw numbers into actionable intelligence instantly.",
             "We specialize in creating high-performance financial ecosystems that optimize every asset class and interaction. Our solutions range from algorithmic trading platforms that execute millisecond-decisions to predictive risk models that shelter portfolios from market volatility. By integrating enfycon's advanced analytics and machine learning into the core of your operations, we enable you to anticipate market shifts, customize financial products for every unique client, and drive sustainable growth in a complex global economy."
         ],
-        icon: "fa-regular fa-chart-pie",
+        icon: "fa-regular fa-money-bill-trend-up",
         challenges: [
             {
                 title: "Market Volatility",
@@ -557,13 +557,13 @@ export const industriesData = [
         workingModule: {
             title: "Financial Operations & Risk",
             desc: "Streamlining financial workflows while mitigating risks through enfycon's advanced predictive modeling and automated compliance checks, ensuring stability and growth. We help you build a resilient operational framework that can withstand market volatility.",
-            image: "/images/industries/finance.jpg"
+            image: "/images/industries/finance/main-hero.png"
         },
         solutions: [
             {
                 title: "Automated Reporting",
                 desc: "Generating complex financial reports in real-time to satisfy regulatory requirements and internal audits. Our systems ensure accuracy and transparency, reducing the administrative burden on your finance team.",
-                image: "/images/industries/finance.jpg",
+                image: "/images/industries/banking/banking-regtech-solutions.jpg",
                 color: "#7462e1"
             },
             {
@@ -575,7 +575,7 @@ export const industriesData = [
             {
                 title: "Fraud Detection",
                 desc: "Real-time identification of suspicious activities to protect assets and maintain customer trust. Our advanced detection engines adapt to new threats instantly, safeguarding your institution.",
-                image: "/images/industries/finance.jpg",
+                image: "/images/industries/finance/fraud-detection.png",
                 color: "#ff6b00"
             }
         ],
