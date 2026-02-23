@@ -1289,7 +1289,7 @@ export const industriesData = [
         workingModule: {
             title: "Supply Chain Resilience",
             desc: "Building robust supply networks that can withstand disruptions and adapt to changing global demands through data-driven strategies and real-time logistics management.",
-            image: "/images/industries/supply-chain.jpg"
+            image: "/images/industries/supply-chain2.jpg"
         },
         solutions: [
             {
@@ -1301,13 +1301,13 @@ export const industriesData = [
             {
                 title: "Inventory Optimization",
                 desc: "Balancing stock levels automatically to free up working capital and prevent stockouts.",
-                image: "/images/industries/supply-chain.jpg",
+                image: "/images/industries/supply-chain1.jpg",
                 color: "#009688"
             },
             {
                 title: "Asset Tracking",
                 desc: "Real-time location monitoring of vehicles and cargo for complete transparency.",
-                image: "/images/industries/logistic.jpg",
+                image: "/images/industries/logistic-1.png",
                 color: "#03A9F4"
             }
         ],
