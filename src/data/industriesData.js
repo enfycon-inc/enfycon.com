@@ -737,25 +737,25 @@ export const industriesData = [
         workingModule: {
             title: "Patient Care & Operations",
             desc: "Optimizing hospital operations and patient care pipelines with integrated data solutions and enfycon's AI-driven insights to improve outcomes and resource utilization. We connect the dots between administrative efficiency and clinical excellence.",
-            image: "/images/industries/health-care.jpg"
+            image: "/images/industries/healthcare/health-care4.png"
         },
         solutions: [
             {
                 title: "Telemedicine Platforms",
                 desc: "Secure virtual consultation tools enabling remote care delivery and expanding patient access to specialists. Facilitate high-quality video visits with integrated health data sharing.",
-                image: "/images/industries/health-care.jpg",
+                image: "/images/industries/healthcare/health-care3.png",
                 color: "#00dcd3"
             },
             {
                 title: "Diagnostic AI",
                 desc: "Faster and more accurate analysis of medical imaging to assist radiologists in early detection of conditions. Our tools act as a reliable second pair of eyes, reducing diagnostic errors.",
-                image: "/images/industries/healthcare-2.jpg",
+                image: "/images/industries/healthcare/health-care1.jpg",
                 color: "#4CAF50"
             },
             {
                 title: "Unified Patient Records",
                 desc: "Secure electronic health records systems that provide a comprehensive, longitudinal view of patient history. Access critical data instantly to make informed treatment decisions.",
-                image: "/images/industries/healthcare-1.jpg",
+                image: "/images/industries/healthcare/health-care2.png",
                 color: "#2196F3"
             }
         ],
