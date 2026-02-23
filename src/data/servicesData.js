@@ -1448,4 +1448,169 @@ export const serviceCategories = [
             },
         ],
     },
+    {
+        id: "digital-marketing",
+        name: "Digital Marketing",
+        title: "Digital Marketing Services",
+        metaTitle: "Digital Marketing Services & Growth Solutions | enfycon",
+        metaDescription: "Leverage Enfycon’s Digital Marketing Services to build high-impact, measurable, and scalable growth engines.",
+        desc: "Leverage Enfycon’s Digital Marketing Services to build high-impact, measurable, and scalable growth engines. We design and execute performance-focused digital strategies that attract the right audience, convert intent into action, and turn customers into long-term brand advocates.",
+        services: [
+            {
+                id: "digital-marketing-services",
+                title: "Digital Marketing Services",
+                metaTitle: "Data-Driven Digital Marketing Services | enfycon",
+                metaDescription: "enfycon's Digital Marketing services are built for organizations that want predictable growth, not guesswork. Architect full-funnel digital ecosystems.",
+                keywords: ["Digital Marketing", "Performance Marketing", "SEO", "Content Marketing", "Marketing Automation", "Growth Intelligence"],
+                desc: "Data-Driven Digital Marketing Solutions That Scale Growth, Not Just Traffic",
+                catchyTitle: "Growth Engineered, Not Advertised",
+                overview: "enfycon's Digital Marketing services are built for organizations that want predictable growth, not guesswork. We don’t chase clicks—we architect full-funnel digital ecosystems where every channel, campaign, and message works together. Whether you’re launching a new product, scaling demand generation, or optimizing an existing funnel, our team blends strategy, creativity, data, and automation to deliver results that compound over time.",
+                challenges: [
+                    { title: "Low-Quality Leads & Poor Conversions", desc: "High traffic means nothing if it doesn’t convert. We fix funnel leaks and focus on intent-driven acquisition.", icon: "fa-regular fa-filter-list" },
+                    { title: "Rising Ad Costs & Falling ROI", desc: "We redesign campaigns for efficiency—better targeting, smarter creatives, and continuous optimization.", icon: "fa-regular fa-arrow-trend-down" },
+                    { title: "Fragmented Marketing Efforts", desc: "Disconnected tools and channels create noise. We unify marketing into a single growth system.", icon: "fa-regular fa-puzzle-piece" },
+                    { title: "Lack of Visibility & Attribution", desc: "If you can’t measure it, you can’t scale it. We bring clarity through analytics and attribution.", icon: "fa-regular fa-eye-slash" },
+                    { title: "Inconsistent Brand Messaging", desc: "We align messaging across channels to build trust, consistency, and recall.", icon: "fa-regular fa-comment-dots" }
+                ],
+                keyBenefits: [
+                    {
+                        title: "Performance Marketing (Paid Media)",
+                        icon: "fa-regular fa-bullseye-pointer",
+                        items: [
+                            "Google Ads, Bing Ads, Meta, LinkedIn & programmatic",
+                            "Conversion-focused campaign architecture",
+                            "ROAS-driven optimization",
+                            "Funnel-based ad strategy, not isolated ads"
+                        ]
+                    },
+                    {
+                        title: "Search Engine Optimization (SEO)",
+                        icon: "fa-regular fa-magnifying-glass-chart",
+                        items: [
+                            "Technical SEO & site architecture",
+                            "Keyword intent mapping",
+                            "Content-led organic growth",
+                            "Authority building & performance tracking"
+                        ]
+                    },
+                    {
+                        title: "Content & Brand Marketing",
+                        icon: "fa-regular fa-pen-nib",
+                        items: [
+                            "High-intent blogs & landing pages",
+                            "Thought leadership content",
+                            "Conversion-optimized copywriting",
+                            "SEO + storytelling alignment"
+                        ]
+                    },
+                    {
+                        title: "Marketing Automation & CRM",
+                        icon: "fa-regular fa-robot",
+                        items: [
+                            "Lead scoring & nurturing workflows",
+                            "Email & lifecycle automation",
+                            "CRM integration & pipeline visibility",
+                            "Behavior-based personalization"
+                        ]
+                    },
+                    {
+                        title: "Analytics & Growth Intelligence",
+                        icon: "fa-regular fa-chart-line",
+                        items: [
+                            "Funnel analytics & attribution modeling",
+                            "Conversion rate optimization (CRO)",
+                            "Marketing performance dashboards",
+                            "Data-backed decision making"
+                        ]
+                    },
+                    {
+                        title: "Full-Funnel Growth",
+                        icon: "fa-regular fa-filter-list",
+                        items: [
+                            "From awareness to conversion to retention",
+                            "Journey-based marketing strategies",
+                            "Customer-centric execution"
+                        ]
+                    },
+                    {
+                        title: "Higher ROI, Lower Waste",
+                        icon: "fa-regular fa-chart-pie",
+                        items: [
+                            "Precision targeting",
+                            "Continuous optimization",
+                            "Data-backed decisions"
+                        ]
+                    },
+                    {
+                        title: "Scalable Marketing Systems",
+                        icon: "fa-regular fa-layer-group",
+                        items: [
+                            "Automation-first architecture",
+                            "Campaigns that grow with demand",
+                            "Repeatable success frameworks"
+                        ]
+                    },
+                    {
+                        title: "Faster Go-to-Market",
+                        icon: "fa-regular fa-rocket",
+                        items: [
+                            "Rapid campaign deployment",
+                            "Agile experimentation",
+                            "Short feedback loops"
+                        ]
+                    },
+                    {
+                        title: "Measurable Business Impact",
+                        icon: "fa-regular fa-chart-mixed",
+                        items: [
+                            "Revenue-aligned KPIs",
+                            "Transparent reporting",
+                            "Performance accountability"
+                        ]
+                    }
+                ],
+                whyUsItems: [
+                    {
+                        title: "Strategy Before Spend",
+                        desc: "We don’t run ads without understanding your business, audience, and growth goals.",
+                        icon: "fa-regular fa-chess-knight"
+                    },
+                    {
+                        title: "Performance-First Mindset",
+                        desc: "Every campaign is designed to deliver measurable outcomes, not impressions.",
+                        icon: "fa-regular fa-chart-mixed"
+                    },
+                    {
+                        title: "Deep Funnel Expertise",
+                        desc: "We specialize in lead generation, nurturing, and conversion—not just traffic.",
+                        icon: "fa-regular fa-filter"
+                    },
+                    {
+                        title: "Seamless Tech Integration",
+                        desc: "We integrate marketing tools with CRMs, analytics platforms, and automation systems.",
+                        icon: "fa-regular fa-plug"
+                    },
+                    {
+                        title: "Data-Driven Execution",
+                        desc: "Decisions backed by insights, testing, and continuous optimization.",
+                        icon: "fa-regular fa-database"
+                    },
+                    {
+                        title: "Human + Automation Balance",
+                        desc: "Smart automation powered by human strategy and creative thinking.",
+                        icon: "fa-regular fa-users-gear"
+                    }
+                ],
+                faqs: [
+                    { question: "What makes enfycon’s digital marketing different?", answer: "We build systems, not campaigns—focused on long-term growth and ROI." },
+                    { question: "Do you work with B2B and B2C businesses?", answer: "Yes. Our strategies are tailored to industry, audience behavior, and buying cycles." },
+                    { question: "How do you measure success?", answer: "Through revenue-aligned KPIs: conversions, pipeline growth, CAC, and LTV." },
+                    { question: "Can you integrate with our existing CRM and tools?", answer: "Absolutely. We specialize in seamless integrations and workflow alignment." },
+                    { question: "How soon can we see results?", answer: "Paid campaigns show early traction in weeks; SEO and content compound over time." }
+                ],
+                img4: "/images/service/digital-marketing.jpeg",
+                iconName: "tji-marketing",
+            }
+        ]
+    }
 ];

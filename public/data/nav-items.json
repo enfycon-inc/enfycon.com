@@ -199,6 +199,19 @@
 						"path": "/services/cybersecurity-services/grc-consulting"
 					}
 				]
+			},
+			{
+				"id": 5,
+				"name": "Digital Marketing",
+				"path": "/services/digital-marketing",
+				"items": [
+					{
+						"id": 14,
+						"name": "Digital Marketing Services",
+						"icon": "fa-light fa-bullseye-arrow",
+						"path": "/services/digital-marketing/digital-marketing-services"
+					}
+				]
 			}
 		]
 	},

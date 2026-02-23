@@ -24,6 +24,7 @@ const TEMPLATE_MAP = {
     'it-professional-staffing': StaffingServiceTemplate,
     'cybersecurity-services': CyberSecurityServiceTemplate,
     'data-analytics': ModernServiceTemplate,
+    'digital-marketing': ModernServiceTemplate,
     // Add more mappings here as needed
 };
 
