@@ -1109,25 +1109,25 @@ export const industriesData = [
         workingModule: {
             title: "Legal Ops & Compliance",
             desc: "Modernizing legal practice with automated document review, case management, and research efficiency to reduce overhead and improve accuracy. We empower legal teams to do more with less.",
-            image: "/images/industries/legal.jpg"
+            image: "/images/industries/legal/legal-4.png"
         },
         solutions: [
             {
                 title: "Contract Automation",
                 desc: "Draft and review contracts instantly with AI that highlights risks and suggests preferred clauses. Standardize your contracting process to ensure consistency and speed.",
-                image: "/images/industries/legal.jpg",
+                image: "/images/industries/legal/legal-1.png",
                 color: "#3F51B5"
             },
             {
                 title: "Case Management",
                 desc: "Centralized platforms for all case data, deadlines, and client communications. Keep your entire team aligned and ensure no critical date is ever missed.",
-                image: "/images/industries/legal.jpg",
+                image: "/images/industries/legal/legal-2.png",
                 color: "#FFC107"
             },
             {
                 title: "E-Discovery Tools",
                 desc: "AI-powered discovery to rapidly sift through terabytes of data to find relevant litigation evidence. Find the 'smoking gun' faster and at a fraction of the cost of manual review.",
-                image: "/images/industries/legal.jpg",
+                image: "/images/industries/legal/legal-3.jpg",
                 color: "#607D8B"
             }
         ],
