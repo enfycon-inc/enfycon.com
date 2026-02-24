@@ -8,6 +8,9 @@
 		"id": 2,
 		"name": "About us",
 		"path": "/about",
+		"overview": "Learn more about our journey, our leaders, our values, and what drives enfycon forward in the digital age.",
+		"ctaText": "Discover Our Story",
+		"ctaLink": "/about",
 		"submenu": [
 			{
 				"id": 1,
@@ -93,6 +96,9 @@
 		"id": 3,
 		"name": "Services",
 		"path": "/services",
+		"overview": "From AI enablement to IT professional staffing, discover how enfycon accelerates your business with cutting-edge enterprise services.",
+		"ctaText": "Explore All Services",
+		"ctaLink": "/services",
 		"submenu": [
 			{
 				"id": 1,
@@ -231,6 +237,9 @@
 		"id": 4,
 		"name": "Industries",
 		"path": "/industries",
+		"overview": "Creating bespoke digital solutions tailored to the unique regulatory, competitive, and operational needs of specialized global industries.",
+		"ctaText": "View All Industries",
+		"ctaLink": "/industries",
 		"submenu": [
 			{
 				"id": 1,
@@ -292,6 +301,9 @@
 		"id": 5,
 		"name": "Products",
 		"path": "/products",
+		"overview": "Explore our suite of AI-native products designed specifically to optimize operations, automate workflows, and deliver intelligent insights.",
+		"ctaText": "Discover Our Products",
+		"ctaLink": "/products",
 		"submenu": [
 			{
 				"id": 1,
@@ -335,6 +347,9 @@
 		"id": 6,
 		"name": "Company",
 		"path": "#",
+		"overview": "Join a culture of continuous innovation and learning. Read about our corporate social responsibilities, careers, and foundational principles.",
+		"ctaText": "Learn About Our Culture",
+		"ctaLink": "/our-culture",
 		"submenu": [
 			{
 				"id": 2,
