@@ -1685,5 +1685,5 @@ export const industriesData = [
             buttonText: "Contact Us",
             buttonLink: "/contact-us"
         }
-    },
+    }
 ];

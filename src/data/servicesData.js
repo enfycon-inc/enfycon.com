@@ -1450,166 +1450,224 @@ export const serviceCategories = [
     },
     {
         id: "digital-marketing",
-        name: "Digital Marketing",
+        name: "Digital Marketing Services",
         title: "Digital Marketing Services",
         metaTitle: "Digital Marketing Services & Growth Solutions | enfycon",
         metaDescription: "Leverage Enfycon’s Digital Marketing Services to build high-impact, measurable, and scalable growth engines.",
         desc: "Leverage Enfycon’s Digital Marketing Services to build high-impact, measurable, and scalable growth engines. We design and execute performance-focused digital strategies that attract the right audience, convert intent into action, and turn customers into long-term brand advocates.",
         services: [
             {
-                id: "digital-marketing-services",
-                title: "Digital Marketing Services",
-                metaTitle: "Data-Driven Digital Marketing Services | enfycon",
-                metaDescription: "enfycon's Digital Marketing services are built for organizations that want predictable growth, not guesswork. Architect full-funnel digital ecosystems.",
-                keywords: ["Digital Marketing", "Performance Marketing", "SEO", "Content Marketing", "Marketing Automation", "Growth Intelligence"],
-                desc: "Data-Driven Digital Marketing Solutions That Scale Growth, Not Just Traffic",
-                catchyTitle: "Growth Engineered, Not Advertised",
-                overview: "enfycon's Digital Marketing services are built for organizations that want predictable growth, not guesswork. We don’t chase clicks—we architect full-funnel digital ecosystems where every channel, campaign, and message works together. Whether you’re launching a new product, scaling demand generation, or optimizing an existing funnel, our team blends strategy, creativity, data, and automation to deliver results that compound over time.",
+                id: "social-media-marketing",
+                title: "Social Media Marketing",
+                metaTitle: "Engaging Social Media Marketing | enfycon",
+                metaDescription: "Amplify your brand voice and foster community engagement with enfycon's data-driven social media marketing, targeted ad campaigns, and content strategies.",
+                keywords: ["Social Media Marketing", "Brand Awareness", "Community Engagement", "Social Ads", "Influencer Marketing"],
+                desc: "Amplify your brand voice and foster community engagement with data-driven social media marketing, targeted ad campaigns, and robust content strategies.",
+                catchyTitle: "Building Communities that Convert",
+                overview: "In today's interconnected landscape, your audience isn't just looking for products—they are seeking connection. Social media is the frontline of customer engagement, where brand perception is actively shaped. enfycon's Social Media Marketing service goes beyond mere posting. We architect comprehensive social ecosystems that foster genuine community building, amplify your core message, and drive targeted, measurable conversions across platforms like Meta, LinkedIn, X, and TikTok.",
                 challenges: [
-                    { title: "Low-Quality Leads & Poor Conversions", desc: "High traffic means nothing if it doesn’t convert. We fix funnel leaks and focus on intent-driven acquisition.", icon: "fa-regular fa-filter-list" },
-                    { title: "Rising Ad Costs & Falling ROI", desc: "We redesign campaigns for efficiency—better targeting, smarter creatives, and continuous optimization.", icon: "fa-regular fa-arrow-trend-down" },
-                    { title: "Fragmented Marketing Efforts", desc: "Disconnected tools and channels create noise. We unify marketing into a single growth system.", icon: "fa-regular fa-puzzle-piece" },
-                    { title: "Lack of Visibility & Attribution", desc: "If you can’t measure it, you can’t scale it. We bring clarity through analytics and attribution.", icon: "fa-regular fa-eye-slash" },
-                    { title: "Inconsistent Brand Messaging", desc: "We align messaging across channels to build trust, consistency, and recall.", icon: "fa-regular fa-comment-dots" }
+                    { title: "Standing Out in a Crowded Market", desc: "Differentiating your brand amidst constant social noise and algorithmic changes requires deep expertise.", icon: "fa-regular fa-users-slash" },
+                    { title: "Inconsistent Content Creation", desc: "Maintaining a steady stream of high-quality, engaging, and platform-specific content is resource-intensive.", icon: "fa-regular fa-calendar-xmark" },
+                    { title: "Proving Social Media ROI", desc: "Quantifying the effectiveness of social efforts and proving their direct value to revenue generation remains a major hurdle.", icon: "fa-regular fa-chart-line-down" }
                 ],
                 keyBenefits: [
                     {
-                        title: "Performance Marketing (Paid Media)",
-                        icon: "fa-regular fa-bullseye-pointer",
+                        title: "Brand Awareness & Global Reach",
+                        icon: "fa-regular fa-bullhorn",
                         items: [
-                            "Google Ads, Bing Ads, Meta, LinkedIn & programmatic",
-                            "Conversion-focused campaign architecture",
-                            "ROAS-driven optimization",
-                            "Funnel-based ad strategy, not isolated ads"
+                            "Expand your digital footprint rapidly",
+                            "Reach precise, untapped demographics",
+                            "Maintain a consistent cross-platform voice"
                         ]
                     },
                     {
-                        title: "Search Engine Optimization (SEO)",
-                        icon: "fa-regular fa-magnifying-glass-chart",
+                        title: "Community Growth & Brand Loyalty",
+                        icon: "fa-regular fa-heart",
                         items: [
-                            "Technical SEO & site architecture",
-                            "Keyword intent mapping",
-                            "Content-led organic growth",
-                            "Authority building & performance tracking"
+                            "Foster meaningful, daily interactions",
+                            "Turn casual followers into vocal advocates",
+                            "Gather real-time customer feedback"
                         ]
                     },
                     {
-                        title: "Content & Brand Marketing",
-                        icon: "fa-regular fa-pen-nib",
+                        title: "Targeted Audience Insights",
+                        icon: "fa-regular fa-chart-network",
                         items: [
-                            "High-intent blogs & landing pages",
-                            "Thought leadership content",
-                            "Conversion-optimized copywriting",
-                            "SEO + storytelling alignment"
+                            "Utilize deep social listening tools",
+                            "Understand evolving audience sentiment",
+                            "Data-informed content strategies"
                         ]
                     },
                     {
-                        title: "Marketing Automation & CRM",
-                        icon: "fa-regular fa-robot",
+                        title: "Actionable Social Selling",
+                        icon: "fa-regular fa-cart-shopping",
                         items: [
-                            "Lead scoring & nurturing workflows",
-                            "Email & lifecycle automation",
-                            "CRM integration & pipeline visibility",
-                            "Behavior-based personalization"
-                        ]
-                    },
-                    {
-                        title: "Analytics & Growth Intelligence",
-                        icon: "fa-regular fa-chart-line",
-                        items: [
-                            "Funnel analytics & attribution modeling",
-                            "Conversion rate optimization (CRO)",
-                            "Marketing performance dashboards",
-                            "Data-backed decision making"
-                        ]
-                    },
-                    {
-                        title: "Full-Funnel Growth",
-                        icon: "fa-regular fa-filter-list",
-                        items: [
-                            "From awareness to conversion to retention",
-                            "Journey-based marketing strategies",
-                            "Customer-centric execution"
-                        ]
-                    },
-                    {
-                        title: "Higher ROI, Lower Waste",
-                        icon: "fa-regular fa-chart-pie",
-                        items: [
-                            "Precision targeting",
-                            "Continuous optimization",
-                            "Data-backed decisions"
-                        ]
-                    },
-                    {
-                        title: "Scalable Marketing Systems",
-                        icon: "fa-regular fa-layer-group",
-                        items: [
-                            "Automation-first architecture",
-                            "Campaigns that grow with demand",
-                            "Repeatable success frameworks"
-                        ]
-                    },
-                    {
-                        title: "Faster Go-to-Market",
-                        icon: "fa-regular fa-rocket",
-                        items: [
-                            "Rapid campaign deployment",
-                            "Agile experimentation",
-                            "Short feedback loops"
-                        ]
-                    },
-                    {
-                        title: "Measurable Business Impact",
-                        icon: "fa-regular fa-chart-mixed",
-                        items: [
-                            "Revenue-aligned KPIs",
-                            "Transparent reporting",
-                            "Performance accountability"
+                            "Drive traffic directly to product pages",
+                            "Integrate native social commerce features",
+                            "Execute high-intent lead generation campaigns"
                         ]
                     }
                 ],
                 whyUsItems: [
-                    {
-                        title: "Strategy Before Spend",
-                        desc: "We don’t run ads without understanding your business, audience, and growth goals.",
-                        icon: "fa-regular fa-chess-knight"
-                    },
-                    {
-                        title: "Performance-First Mindset",
-                        desc: "Every campaign is designed to deliver measurable outcomes, not impressions.",
-                        icon: "fa-regular fa-chart-mixed"
-                    },
-                    {
-                        title: "Deep Funnel Expertise",
-                        desc: "We specialize in lead generation, nurturing, and conversion—not just traffic.",
-                        icon: "fa-regular fa-filter"
-                    },
-                    {
-                        title: "Seamless Tech Integration",
-                        desc: "We integrate marketing tools with CRMs, analytics platforms, and automation systems.",
-                        icon: "fa-regular fa-plug"
-                    },
-                    {
-                        title: "Data-Driven Execution",
-                        desc: "Decisions backed by insights, testing, and continuous optimization.",
-                        icon: "fa-regular fa-database"
-                    },
-                    {
-                        title: "Human + Automation Balance",
-                        desc: "Smart automation powered by human strategy and creative thinking.",
-                        icon: "fa-regular fa-users-gear"
-                    }
+                    { title: "Strategic Content Development", desc: "We create shareable, platform-native content that deeply resonates with your target demographic.", icon: "fa-regular fa-pen-nib" },
+                    { title: "Active Community Management", desc: "We don't just post; we actively monitor, respond, and engage to build real relationships.", icon: "fa-regular fa-comments" },
+                    { title: "Multi-Platform Mastery", desc: "Expertise across B2B (LinkedIn) and B2C (Meta, TikTok) channels to perfectly match your audience.", icon: "fa-regular fa-layer-group" },
+                    { title: "Integrated Paid & Organic", desc: "We seamlessly blend organic community building with targeted social advertising for maximum impact.", icon: "fa-regular fa-bullseye-pointer" },
+                    { title: "Trend Adaptability", desc: "Our agile team adapts quickly to algorithm changes and leverages the latest viral formats.", icon: "fa-regular fa-bolt" },
+                    { title: "Clear Attribution Reporting", desc: "We track the customer journey from social touchpoint to final conversion—filtering out vanity metrics.", icon: "fa-regular fa-chart-waterfall" }
                 ],
                 faqs: [
-                    { question: "What makes enfycon’s digital marketing different?", answer: "We build systems, not campaigns—focused on long-term growth and ROI." },
-                    { question: "Do you work with B2B and B2C businesses?", answer: "Yes. Our strategies are tailored to industry, audience behavior, and buying cycles." },
-                    { question: "How do you measure success?", answer: "Through revenue-aligned KPIs: conversions, pipeline growth, CAC, and LTV." },
-                    { question: "Can you integrate with our existing CRM and tools?", answer: "Absolutely. We specialize in seamless integrations and workflow alignment." },
-                    { question: "How soon can we see results?", answer: "Paid campaigns show early traction in weeks; SEO and content compound over time." }
+                    { question: "Which social media platforms should my business be on?", answer: "We select platforms based on your target demographic. B2B clients thrive on LinkedIn, while B2C performs well on Instagram, TikTok, or Facebook." },
+                    { question: "How often should we be posting?", answer: "Quality trumps quantity. We develop a posting cadence that maximizes algorithmic reach without overwhelming your audience, tailored to each specific platform." },
+                    { question: "Do you respond to comments and messages?", answer: "Yes, our community management services include active engagement, handling inquiries, and fostering a positive brand sentiment in the comments." },
+                    { question: "How is Social Media Marketing different from Performance Marketing?", answer: "While Social Media Marketing includes organic community building and brand awareness, Performance Marketing is laser-focused on deploying paid media budget for direct acquisitions." },
+                    { question: "Can you help with influencer partnerships?", answer: "Absolutely. We identify, vet, and manage relationships with key influencers who align with your brand values and reach your specific audience." },
+                    { question: "How do you measure success on social media?", answer: "While we track engagement metrics (likes, shares, comments), our primary focus is on how social media drives tangible business outcomes like website traffic, lead generation, and sales." }
                 ],
-                img4: "/images/service/digital-marketing.jpeg",
-                iconName: "tji-marketing",
+                img4: "/images/service/social-media-marketing.jpg",
+                iconName: "tji-bullhorn",
+            },
+            {
+                id: "performance-marketing",
+                title: "Performance Marketing",
+                metaTitle: "Performance Marketing & Paid Media Services | enfycon",
+                metaDescription: "Accelerate your growth with enfycon's performance marketing services. We specialize in data-driven paid search, social media advertising, and conversion rate.",
+                keywords: ["Performance Marketing", "Paid Advertising", "SEM", "PPC", "Social Media Ads"],
+                desc: "Maximize ROI and accelerate growth with data-driven performance marketing, targeted paid advertising, and real-time campaign optimization.",
+                catchyTitle: "Accelerate Growth with Precision Targeting",
+                overview: "In the digital landscape, visibility alone is not enough; businesses need measurable impact and return on investment. Traditional advertising casts a wide net, hoping to catch a few interested prospects, while modern performance marketing is precision-engineered to engage the right audience at the perfect moment in their purchasing journey. enfycon’s Performance Marketing solutions combine advanced analytics with strategic creative execution to turn advertising into a predictable engine of growth.",
+                challenges: [
+                    { title: "Wasted Spend from Broad Targeting", desc: "Targeting too broadly leads to inefficient ad spend and poor conversion rates from irrelevant clicks.", icon: "fa-regular fa-money-bill-wave" },
+                    { title: "Subpar Ad Creative & Messaging", desc: "Generic ad copy and visuals fail to capture attention, resulting in high CPLs and low click-through rates.", icon: "fa-regular fa-image-slash" },
+                    { title: "Complex Attribution & Data Fragmentation", desc: "Accurately tracking conversions across multiple touchpoints and platforms makes optimizing budgets difficult.", icon: "fa-regular fa-chart-scatter" }
+                ],
+                keyBenefits: [
+                    {
+                        title: "Measurable ROI & ROAS",
+                        icon: "fa-regular fa-bullseye-pointer",
+                        items: [
+                            "Pay specifically for actual clicks, leads, or sales",
+                            "Clear accountability for every marketing dollar",
+                            "Track progress instantly via detailed dashboards"
+                        ]
+                    },
+                    {
+                        title: "Cost Efficiency & Budget Optimization",
+                        icon: "fa-regular fa-piggy-bank",
+                        items: [
+                            "Minimize wasted ad spend through precise targeting",
+                            "Lower Customer Acquisition Costs (CAC) continuously",
+                            "Redirect budget into high-performing campaigns dynamically"
+                        ]
+                    },
+                    {
+                        title: "Enhanced Targeting Precision",
+                        icon: "fa-regular fa-crosshairs",
+                        items: [
+                            "Segment audiences by demographics, intent, and behavior",
+                            "Reach users exactly when they demonstrate purchase intent",
+                            "Execute hyper-local or global targeting per campaign"
+                        ]
+                    },
+                    {
+                        title: "Unmatched Scalability",
+                        icon: "fa-regular fa-arrow-up-right-dots",
+                        items: [
+                            "Scale budgets instantly when CPAs are profitable",
+                            "Effortlessly adjust to seasonal demand spikes",
+                            "Expand targeting to entirely new markets safely"
+                        ]
+                    }
+                ],
+                whyUsItems: [
+                    { title: "Advanced Bidding Strategies", desc: "We leverage AI and machine learning to optimize bids for maximum CPA/ROAS in real-time auctions.", icon: "fa-regular fa-gavel" },
+                    { title: "High-Converting Creatives", desc: "Data-backed ad copy and creative design refined through continuous A/B multivariate testing.", icon: "fa-regular fa-palette" },
+                    { title: "Cross-Channel Integration", desc: "Unified ad strategy across Search and Social platforms to ensure synchronous messaging touchpoints.", icon: "fa-regular fa-diagram-project" },
+                    { title: "Dynamic Retargeting", desc: "We re-engage abandoned cart users through sequential narrative sequences.", icon: "fa-regular fa-rotate-left" },
+                    { title: "Data-Driven Execution", desc: "Bidding and creative decisions backed by deep insights, avoiding emotional guesswork entirely.", icon: "fa-regular fa-database" },
+                    { title: "Agile Optimization", desc: "Campaign adjustments happen in real-time, matching market movements swiftly.", icon: "fa-regular fa-sliders" }
+                ],
+                faqs: [
+                    { question: "Which platforms do you run ads on?", answer: "We run campaigns on Google Ads, Bing Ads, Meta (Facebook/Instagram), LinkedIn, TikTok, and programmatic display networks." },
+                    { question: "How long until I see results from paid ads?", answer: "Unlike SEO, paid ads can drive traffic and conversions almost immediately once campaigns are launched and optimized." },
+                    { question: "Do you provide transparent reporting?", answer: "Yes, we provide real-time dashboards and comprehensive monthly reports detailing ad spend, CPA, and total ROI." },
+                    { question: "How do you manage and optimize ad budgets?", answer: "We use a combination of automated bid strategies, data insights, and continuous A/B testing to ensure your budget goes towards the most profitable campaigns." },
+                    { question: "Can you help with landing page design and optimization?", answer: "Absolutely. We can consult on conversion rate optimization (CRO) or build dedicated, high-converting landing pages for your campaigns." },
+                    { question: "What is the difference between Performance Marketing and Brand Marketing?", answer: "Brand marketing focuses on awareness and perception, while Performance Marketing is heavily data-driven, aiming for measurable, direct-response actions like sales or leads." }
+                ],
+                img4: "/images/service/performance-marketing.jpg",
+                iconName: "tji-bullseye",
+            },
+            {
+                id: "seo-organic",
+                title: "SEO & Content Strategy",
+                metaTitle: "Enterprise SEO & Content Marketing | enfycon",
+                metaDescription: "Dominate search engine rankings with enfycon's SEO services. We deliver technical site optimization, content strategy, and authoritative organic growth.",
+                keywords: ["SEO", "Content Strategy", "Organic Growth", "Technical SEO", "Link Building"],
+                desc: "Build sustainable, long-term organic traffic streams with technical SEO excellence, authoritative content creation, and strategic link building.",
+                catchyTitle: "Sustainable Organic Dominance",
+                overview: "Search Engine Optimization (SEO) is about owning your digital real estate. In an era where consumers do extensive online research before making purchasing decisions, appearing at the top of search results is the ultimate sign of authority and trust. enfycon’s SEO & Content Strategy service builds sustainable organic growth engines through rigorous technical audits, data-backed content architectures, and authoritative link building.",
+                challenges: [
+                    { title: "Keeping Up with Algorithm Updates", desc: "Search engine algorithms constantly evolve, requiring continuous adaptation and deep white-hat expertise.", icon: "fa-regular fa-wave-pulse" },
+                    { title: "Technical Site Roadblocks", desc: "Poor site architecture, slow loading times, and crawl errors silently destroy organic ranking potential.", icon: "fa-regular fa-server-slash" },
+                    { title: "Creating High-Ranking E-E-A-T Content", desc: "Producing content that meets strict Experience, Expertise, Authoritativeness, and Trustworthiness guidelines at scale.", icon: "fa-regular fa-pen-ruler" }
+                ],
+                keyBenefits: [
+                    {
+                        title: "Long-Term Traffic Stability",
+                        icon: "fa-regular fa-chart-line-up",
+                        items: [
+                            "Establish evergreen sources of organic visibility",
+                            "Compound ROI over months and years without continuous spend",
+                            "Rankings persist independently of ad budgets"
+                        ]
+                    },
+                    {
+                        title: "Enhanced Credibility & Authority",
+                        icon: "fa-regular fa-shield-check",
+                        items: [
+                            "Top rankings instantly signal implicit trust to users",
+                            "Become a recognized, authoritative voice in your precise niche",
+                            "Establish your brand as an educational resource"
+                        ]
+                    },
+                    {
+                        title: "High Intent Audience Capture",
+                        icon: "fa-regular fa-magnet",
+                        items: [
+                            "Capture users actively searching for solutions right now",
+                            "Increase lead quality and final conversion rates significantly",
+                            "Answer complex, specific long-tail user queries"
+                        ]
+                    },
+                    {
+                        title: "Sustainable Cost-Effectiveness",
+                        icon: "fa-regular fa-coins",
+                        items: [
+                            "Lower your blended acquisition costs dramatically",
+                            "Generate 3x as many leads as traditional outbound marketing",
+                            "Build a protective competitive moat against new digital entrants"
+                        ]
+                    }
+                ],
+                whyUsItems: [
+                    { title: "White-Hat Technical Excellence", desc: "We focus on clean, scalable site architectures, error-free crawlability, and lightning-fast load times.", icon: "fa-regular fa-server" },
+                    { title: "E-E-A-T Content Strategies", desc: "Our content is crafted to demonstrate deep Experience, Expertise, Authoritativeness, and Trustworthiness.", icon: "fa-regular fa-pen-nib" },
+                    { title: "Strategic Keyword Mapping", desc: "Our intent analysis goes beyond simple volume, looking at competitive gaps and long-tail query optimization.", icon: "fa-regular fa-map-location-dot" },
+                    { title: "High-Value Link Acquisition", desc: "We utilize sustainable Digital PR and targeted outreach to earn respected, contextual backlinks.", icon: "fa-regular fa-link" },
+                    { title: "Adaptability to AI Search Trends", desc: "We stay securely ahead of Generative Engine Optimization (GEO) and AI search landscape developments.", icon: "fa-regular fa-robot" },
+                    { title: "Transparent Analytics & Tracking", desc: "Monthly reporting strictly focused on impactful rankings, organic traffic, and closed pipeline conversions.", icon: "fa-regular fa-chart-bar" }
+                ],
+                faqs: [
+                    { question: "How long does it take for SEO to work?", answer: "SEO is a long-term strategy. While technical fixes can yield quick wins, significant ranking and traffic improvements typically take 3-6 months." },
+                    { question: "What is Technical SEO?", answer: "Technical SEO refers to website and server optimizations that help search engine spiders crawl and index your site more effectively." },
+                    { question: "Do you handle content creation?", answer: "Yes, our team of expert copywriters and content strategists create high-quality, SEO-optimized content tailored to your target audience." },
+                    { question: "How do you measure SEO success and ROI?", answer: "We track organic traffic growth, keyword ranking improvements, and most importantly, the number of qualified leads and conversions generated from organic search." },
+                    { question: "Do you build backlinks as part of your SEO strategy?", answer: "Yes, we utilize white-hat digital PR and targeted outreach to earn high-quality, authoritative backlinks from respected domains in your industry." },
+                    { question: "How does AI search (like Google SGE) impact your SEO strategy?", answer: "We adapt by focusing on Experience, Expertise, Authoritativeness, and Trustworthiness (E-E-A-T) and answering complex user queries that AI engines prioritize." }
+                ],
+                img4: "/images/service/seo-marketing.jpg",
+                iconName: "tji-magnifying-glass",
             }
         ]
     }

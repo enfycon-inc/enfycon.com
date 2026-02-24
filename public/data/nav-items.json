@@ -202,14 +202,26 @@
 			},
 			{
 				"id": 5,
-				"name": "Digital Marketing",
+				"name": "Digital Marketing Services",
 				"path": "/services/digital-marketing",
 				"items": [
 					{
 						"id": 14,
-						"name": "Digital Marketing Services",
+						"name": "Social Media Marketing",
+						"icon": "fa-light fa-share-nodes",
+						"path": "/services/digital-marketing/social-media-marketing"
+					},
+					{
+						"id": 15,
+						"name": "Performance Marketing",
 						"icon": "fa-light fa-bullseye-arrow",
-						"path": "/services/digital-marketing/digital-marketing-services"
+						"path": "/services/digital-marketing/performance-marketing"
+					},
+					{
+						"id": 16,
+						"name": "SEO & Content Strategy",
+						"icon": "fa-light fa-magnifying-glass",
+						"path": "/services/digital-marketing/seo-organic"
 					}
 				]
 			}
