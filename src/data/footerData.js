@@ -13,6 +13,7 @@ export const footerData = {
         { label: "IT Professional Staffing", link: "/services/it-professional-staffing" },
         { label: "Data & Analytics", link: "/services/data-analytics" },
         { label: "Cybersecurity Services", link: "/services/cybersecurity-services" },
+        { label: "Digital Marketing Services", link: "/services/digital-marketing" },
     ],
     company: [
         { label: "About Us", link: "/about" },
