@@ -50,7 +50,7 @@ export default async function ServiceCategoryPage({ params }) {
                 <div id="smooth-content">
                     <main>
                         <HeaderSpace />
-                        <HeroInner title={pageTitle} text={pageText} />
+                        <HeroInner title={pageTitle} text={pageText} image={category ? (category.img || category.img4) : undefined} />
                         <ServicesCategorized activeCategoryId={id} />
                         <Contact2 />
                     </main>

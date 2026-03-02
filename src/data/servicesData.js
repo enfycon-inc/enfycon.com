@@ -7,6 +7,8 @@ export const serviceCategories = [
         metaTitle: "Enterprise AI Solutions & Agentic AI Services | enfycon",
         metaDescription: "Transform your business with enfycon's Custom AI Services. We specialize in AI Agents (Agentic AI), Machine Learning capability, and AI-First Platform Engineering.",
         desc: "Transform your business with cutting-edge AI solutions. We harness machine learning and emerging technologies to build intelligent systems that automate processes, enhance decision-making, and drive innovation.",
+        img: "/images/service/custom-ai-services-banner.png",
+        img4: "/images/service/custom-ai-services-banner.png",
         services: [
             {
                 id: "ai-agentic-solutions",
@@ -299,6 +301,8 @@ export const serviceCategories = [
         metaTitle: "IT Professional Staffing & Tech Recruitment | enfycon",
         metaDescription: "Hire top-tier IT talent with enfycon's staffing solutions. We provide US Technology Hiring, Domestic Staffing, and Offshore Dedicated Teams for your digital needs.",
         desc: "Connect with top-tier IT talent to power your digital transformation. Our staffing solutions provide skilled professionals across all technology domains, ensuring you have the expertise to drive innovation.",
+        img: "/images/service/it-staffing-banner.png",
+        img4: "/images/service/it-staffing-banner.png",
         services: [
             {
                 id: "us-it-staffing",
@@ -591,6 +595,8 @@ export const serviceCategories = [
         metaTitle: "Data Analytics, BI & Cloud Modernization Services | enfycon",
         metaDescription: "Unlock actionable insights with enfycon's Data & Analytics services. Experts in Enterprise Modernization, Advanced Analytics (BI), and Data Engineering pipelines.",
         desc: "Unlock the power of your data with advanced analytics solutions. We transform raw data into actionable insights through data engineering, predictive modeling, and visualizations that drive better business decisions.",
+        img: "/images/service/data-analytics-banner.png",
+        img4: "/images/service/data-analytics-banner.png",
         services: [
             {
                 id: "enterprise-modernization",
@@ -881,6 +887,8 @@ export const serviceCategories = [
         name: "Cybersecurity Services",
         title: "Cybersecurity Services",
         desc: "Protect your digital assets with enfycon's enterprise-grade security solutions. Our cybersecurity experts implement robust defense strategies, threat detection systems, and compliance frameworks to safeguard your business from threats.",
+        img: "/images/service/cybersecurity-banner.png",
+        img4: "/images/service/cybersecurity-banner.png",
         services: [
             {
                 id: "security-assessment",
@@ -1455,6 +1463,8 @@ export const serviceCategories = [
         metaTitle: "Digital Marketing Services & Growth Solutions | enfycon",
         metaDescription: "Leverage Enfycon’s Digital Marketing Services to build high-impact, measurable, and scalable growth engines.",
         desc: "Leverage Enfycon’s Digital Marketing Services to build high-impact, measurable, and scalable growth engines. We design and execute performance-focused digital strategies that attract the right audience, convert intent into action, and turn customers into long-term brand advocates.",
+        img: "/images/service/digital-marketing-banner.png",
+        img4: "/images/service/digital-marketing-banner.png",
         services: [
             {
                 id: "social-media-marketing",
@@ -1671,4 +1681,4 @@ export const serviceCategories = [
             }
         ]
     }
-];
+]
