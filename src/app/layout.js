@@ -45,10 +45,22 @@ import { LoadingProvider } from "@/components/shared/others/LoadingProvider";
 import CookieConsent from "@/components/shared/CookieConsent";
 import FloatingSocialShare from "@/components/shared/others/FloatingSocialShare";
 
+import Script from "next/script";
+
 export default function RootLayout({ children }) {
 	return (
 		<html lang="en" data-scroll-behavior="smooth" dir="ltr">
 			<body className={`${bodyFont.variable} ${headingFont.variable}`} suppressHydrationWarning>
+				<Script src="https://www.googletagmanager.com/gtag/js?id=G-PQDYP5GKH0" strategy="afterInteractive" />
+				<Script id="google-analytics" strategy="afterInteractive">
+					{`
+						window.dataLayer = window.dataLayer || [];
+						function gtag(){dataLayer.push(arguments);}
+						gtag('js', new Date());
+
+						gtag('config', 'G-PQDYP5GKH0');
+					`}
+				</Script>
 				<LoadingProvider>
 					{children}
 					<FloatingSocialShare />
