@@ -51,6 +51,14 @@ export default function RootLayout({ children }) {
 	return (
 		<html lang="en" data-scroll-behavior="smooth" dir="ltr">
 			<body className={`${bodyFont.variable} ${headingFont.variable}`} suppressHydrationWarning>
+				<noscript>
+					<iframe
+						src="https://www.googletagmanager.com/ns.html?id=GTM-KCP2VGSK"
+						height="0"
+						width="0"
+						style={{ display: "none", visibility: "hidden" }}
+					></iframe>
+				</noscript>
 				<Script src="https://www.googletagmanager.com/gtag/js?id=G-PQDYP5GKH0" strategy="afterInteractive" />
 				<Script id="google-analytics" strategy="afterInteractive">
 					{`
