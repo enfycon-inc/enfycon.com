@@ -176,16 +176,16 @@ export default function CareerPage() {
                                     <button
                                         onClick={() => scrollToId('open-positions')}
                                         style={{
-                                            background: `linear-gradient(135deg, ${C.blue}, ${C.indigo})`,
+                                            background: `linear-gradient(135deg, #0a112f, #162768)`,
                                             color: C.white,
                                             fontWeight: 700, fontSize: 15,
                                             padding: '14px 36px', borderRadius: 999,
                                             border: 'none', cursor: 'pointer',
-                                            boxShadow: '0 8px 28px rgba(59,130,246,0.35)',
+                                            boxShadow: '0 8px 28px rgba(10, 17, 47, 0.35)',
                                             transition: 'transform 0.2s, box-shadow 0.2s'
                                         }}
-                                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 14px 36px rgba(59,130,246,0.5)'; }}
-                                        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(59,130,246,0.35)'; }}
+                                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 14px 36px rgba(10, 17, 47, 0.5)'; }}
+                                        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 28px rgba(10, 17, 47, 0.35)'; }}
                                     >
                                         View Open Positions ↓
                                     </button>
@@ -466,12 +466,12 @@ export default function CareerPage() {
                                                 <button
                                                     onClick={(e) => { e.stopPropagation(); router.push(`/career/${job.id}`); }}
                                                     style={{
-                                                        background: `linear-gradient(135deg, ${C.blue}, ${C.indigo})`,
+                                                        background: `linear-gradient(135deg, #0a112f, #162768)`,
                                                         color: C.white, fontWeight: 700, fontSize: 13,
                                                         padding: '10px 20px', borderRadius: 10,
                                                         border: 'none', cursor: 'pointer',
                                                         whiteSpace: 'nowrap',
-                                                        boxShadow: '0 4px 16px rgba(59,130,246,0.35)'
+                                                        boxShadow: '0 4px 16px rgba(10, 17, 47, 0.35)'
                                                     }}
                                                 >
                                                     Apply Now →

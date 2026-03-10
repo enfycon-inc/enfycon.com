@@ -251,7 +251,7 @@ export default function JobDetailPage() {
                                                             gap: '6px',
                                                             whiteSpace: 'nowrap'
                                                         }}>
-                                                             <span style={{ fontSize: 16 }}>🇮🇳</span> +91
+                                                             <Image unoptimized src="https://flagcdn.com/w20/in.png" alt="IN" width={20} height={14} style={{ borderRadius: 2, objectFit: 'cover' }} /> +91
                                                         </span>
                                                         <input 
                                                             type="tel" 
