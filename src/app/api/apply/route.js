@@ -19,7 +19,7 @@ export async function POST(request) {
     // Build attachments array
     const attachments = [];
 
-    if (resumeFile && resumeFile.size > 0) {
+    if (resumeFile && resumeFile.size > 0 && resumeFile.name && resumeFile.name !== "undefined") {
       const resumeBytes = await resumeFile.arrayBuffer();
       const resumeBase64 = Buffer.from(resumeBytes).toString("base64");
       attachments.push({
@@ -30,7 +30,7 @@ export async function POST(request) {
       });
     }
 
-    if (photoFile && photoFile.size > 0) {
+    if (photoFile && photoFile.size > 0 && photoFile.name && photoFile.name !== "undefined") {
       const photoBytes = await photoFile.arrayBuffer();
       const photoBase64 = Buffer.from(photoBytes).toString("base64");
       attachments.push({

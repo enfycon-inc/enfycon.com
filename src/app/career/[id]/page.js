@@ -36,7 +36,7 @@ export default function JobDetailPage() {
                     <h2 style={{ fontSize: 24, fontWeight: 700, color: '#111827', marginBottom: 10 }}>Position Not Found</h2>
                     <p style={{ color: '#6b7280', marginBottom: 24 }}>This job listing may no longer be available.</p>
                     <button onClick={() => router.push('/career')} style={{
-                        background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+                        background: 'linear-gradient(135deg, #0a112f, #162768)',
                         color: '#fff', fontWeight: 700, padding: '12px 28px',
                         borderRadius: 12, border: 'none', cursor: 'pointer', fontSize: 15
                     }}>← Back to Careers</button>
@@ -50,6 +50,11 @@ export default function JobDetailPage() {
         setFormStatus('submitting');
         const form = e.target;
         const formData = new FormData(form);
+        const phone = formData.get('phone');
+        if (phone && !phone.startsWith('+91')) {
+            formData.set('phone', '+91 ' + phone);
+        }
+
         try {
             const response = await fetch('/api/apply', {
                 method: 'POST',
@@ -71,6 +76,13 @@ export default function JobDetailPage() {
 
     return (
         <div style={{ backgroundColor: '#f8fafc', minHeight: '100vh', fontFamily: 'Inter, system-ui, -apple-system, sans-serif' }}>
+            <style>{`
+                .job-form-input::placeholder {
+                    color: #9ca3af;
+                    font-weight: 400;
+                    opacity: 1;
+                }
+            `}</style>
             <BackToTop />
             <Header />
             <div id="smooth-wrapper">
@@ -177,26 +189,34 @@ export default function JobDetailPage() {
 
                                 </div>
 
-                                {/* RIGHT — Application Form */}
                                 <div style={{
                                     background: '#fff', borderRadius: 20,
                                     border: '1px solid #e5e7eb',
                                     boxShadow: '0 8px 40px rgba(0,0,0,0.07)',
                                     padding: '36px'
                                 }}>
-                                    <h3 style={{ fontSize: 20, fontWeight: 700, color: '#111827', marginBottom: 4, marginTop: 0 }}>Apply for this Position</h3>
-                                    <p style={{ fontSize: 14, color: '#6b7280', marginBottom: 28 }}>Fill in your details below. We'll be in touch soon.</p>
+                                    {formStatus !== 'success' && (
+                                        <>
+                                            <h3 style={{ fontSize: 20, fontWeight: 700, color: '#111827', marginBottom: 4, marginTop: 0 }}>Apply for this Position</h3>
+                                            <p style={{ fontSize: 14, color: '#6b7280', marginBottom: 28 }}>Fill in your details below. We'll be in touch soon.</p>
+                                        </>
+                                    )}
 
                                     {formStatus === 'success' ? (
                                         <div style={{ textAlign: 'center', padding: '36px 0' }}>
-                                            <div style={{ width: 64, height: 64, borderRadius: '50%', background: '#dcfce7', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', fontSize: 28 }}>✓</div>
+                                            <div style={{ 
+                                                width: 64, height: 64, borderRadius: '50%', 
+                                                background: 'linear-gradient(135deg, #0a112f, #162768)', 
+                                                color: '#fff',
+                                                display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', fontSize: 28 
+                                            }}>✓</div>
                                             <h3 style={{ fontSize: 20, fontWeight: 700, color: '#111827', marginBottom: 8 }}>Application Submitted!</h3>
                                             <p style={{ color: '#6b7280', fontSize: 14, marginBottom: 20 }}>
                                                 Thank you! We'll review your <strong>{job.title}</strong> application soon.
                                             </p>
                                             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
                                                 <button onClick={() => setFormStatus('')} style={{ background: '#f3f4f6', color: '#374151', fontWeight: 600, padding: '10px 24px', borderRadius: 999, border: 'none', cursor: 'pointer', fontSize: 14 }}>Submit Another</button>
-                                                <button onClick={() => router.push('/career')} style={{ background: 'linear-gradient(135deg, #4f46e5, #7c3aed)', color: '#fff', fontWeight: 700, padding: '10px 24px', borderRadius: 999, border: 'none', cursor: 'pointer', fontSize: 14 }}>View All Jobs</button>
+                                                <button onClick={() => router.push('/career')} style={{ background: 'linear-gradient(135deg, #0a112f, #162768)', color: '#fff', fontWeight: 700, padding: '10px 24px', borderRadius: 999, border: 'none', cursor: 'pointer', fontSize: 14 }}>View All Jobs</button>
                                             </div>
                                         </div>
                                     ) : (
@@ -205,17 +225,47 @@ export default function JobDetailPage() {
 
                                             <div style={{ marginBottom: 16 }}>
                                                 <label style={lbl}>Full Name <span style={{ color: '#ef4444' }}>*</span></label>
-                                                <input type="text" name="name" required placeholder="Jane Doe" style={inp} />
+                                                <input type="text" name="name" required placeholder="Enter your full name" className="job-form-input" style={inp} />
                                             </div>
 
-                                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 16 }}>
+                                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14, marginBottom: 16 }}>
                                                 <div>
                                                     <label style={lbl}>Email <span style={{ color: '#ef4444' }}>*</span></label>
-                                                    <input type="email" name="email" required placeholder="jane@example.com" style={inp} />
+                                                    <input type="email" name="email" required placeholder="Enter your email address" className="job-form-input" style={inp} />
                                                 </div>
                                                 <div>
                                                     <label style={lbl}>Phone <span style={{ color: '#ef4444' }}>*</span></label>
-                                                    <input type="tel" name="phone" required placeholder="+91 98765 43210" style={inp} />
+                                                    <div style={{ display: 'flex', alignItems: 'stretch', height: 44 }}>
+                                                        <span style={{ 
+                                                            padding: '0 12px', 
+                                                            border: '1.5px solid #e5e7eb', 
+                                                            borderRight: 'none', 
+                                                            borderRadius: '10px 0 0 10px', 
+                                                            background: '#f3f4f6', 
+                                                            color: '#6b7280', 
+                                                            fontSize: 14, 
+                                                            fontWeight: 600,
+                                                            boxSizing: 'border-box',
+                                                            display: 'flex',
+                                                            alignItems: 'center',
+                                                            gap: '6px',
+                                                            whiteSpace: 'nowrap'
+                                                        }}>
+                                                             <span style={{ fontSize: 16 }}>🇮🇳</span> +91
+                                                        </span>
+                                                        <input 
+                                                            type="tel" 
+                                                            name="phone" 
+                                                            required 
+                                                            placeholder="10-digit mobile number" 
+                                                            pattern="\d{10}"
+                                                            maxLength="10" 
+                                                            title="Please enter exactly 10 digits" 
+                                                            onInput={(e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); }}
+                                                            className="job-form-input"
+                                                            style={{...inp, height: '100%', padding: '0 13px', borderRadius: '0 10px 10px 0', border: '1.5px solid #e5e7eb', borderLeft: '1.5px solid #e5e7eb'}} 
+                                                        />
+                                                    </div>
                                                 </div>
                                             </div>
 
@@ -242,6 +292,7 @@ export default function JobDetailPage() {
                                             <div style={{ marginBottom: 24 }}>
                                                 <label style={lbl}>Message / Cover Letter</label>
                                                 <textarea name="message" rows={4} placeholder="Tell us about yourself or share your portfolio link…"
+                                                    className="job-form-input"
                                                     style={{ ...inp, resize: 'vertical', lineHeight: 1.55 }} />
                                             </div>
 
@@ -254,11 +305,11 @@ export default function JobDetailPage() {
                                             <button type="submit" disabled={formStatus === 'submitting'}
                                                 style={{
                                                     width: '100%',
-                                                    background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+                                                    background: 'linear-gradient(135deg, #0a112f, #162768)',
                                                     color: '#fff', fontWeight: 700, fontSize: 15,
                                                     padding: '14px 24px', borderRadius: 12,
                                                     border: 'none', cursor: formStatus === 'submitting' ? 'not-allowed' : 'pointer',
-                                                    boxShadow: '0 4px 20px rgba(79,70,229,0.35)',
+                                                    boxShadow: '0 4px 20px rgba(10, 17, 47, 0.35)',
                                                     opacity: formStatus === 'submitting' ? 0.75 : 1
                                                 }}>
                                                 {formStatus === 'submitting' ? '⏳ Submitting…' : 'Submit Application'}
