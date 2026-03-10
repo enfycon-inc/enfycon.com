@@ -36,6 +36,38 @@ export default function CareerPage() {
 
     return (
         <div style={{ backgroundColor: '#f8fafc', minHeight: '100vh', fontFamily: 'Inter, system-ui, -apple-system, sans-serif' }}>
+            <style jsx>{`
+                .hero-grid { grid-template-columns: 1fr 1fr !important; }
+                .job-card { flex-direction: row !important; }
+                .job-card-img { width: 200px !important; min-height: 140px !important; }
+                .job-card-btn-container { padding: 20px 20px 20px 0 !important; }
+                .hero-text-content { align-items: flex-start; }
+                
+                @media (max-width: 991px) {
+                    .hero-grid {
+                        grid-template-columns: 1fr !important;
+                        text-align: center;
+                    }
+                    .hero-text-content {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                    }
+                }
+                @media (max-width: 768px) {
+                    .job-card {
+                        flex-direction: column !important;
+                    }
+                    .job-card-img {
+                        width: 100% !important;
+                        height: 200px !important;
+                    }
+                    .job-card-btn-container {
+                        padding: 0 24px 24px 24px !important;
+                        justify-content: flex-start !important;
+                    }
+                }
+            `}</style>
             <BackToTop />
             <Header />
             <div id="smooth-wrapper">
@@ -71,14 +103,14 @@ export default function CareerPage() {
                                 filter: 'blur(100px)', bottom: '0', left: '5%', pointerEvents: 'none'
                             }} />
 
-                            <div style={{
+                            <div className="hero-grid" style={{
                                 position: 'relative', zIndex: 1,
                                 maxWidth: 1200, margin: '0 auto', width: '100%',
-                                display: 'grid', gridTemplateColumns: '1fr 1fr',
+                                display: 'grid',
                                 gap: 60, alignItems: 'center'
                             }}>
                                 {/* LEFT — Text */}
-                                <div>
+                                <div className="hero-text-content">
                                     {/* Badge */}
                                     <div style={{
                                         display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -115,7 +147,7 @@ export default function CareerPage() {
                                         Build the Future with enfycon
                                     </p>
                                     <p style={{ fontSize: 15, color: C.textMuted, marginBottom: 36, lineHeight: 1.75, maxWidth: 440 }}>
-                                        Join our growing team at Enfycon. We are looking for passionate professionals across US IT staffing, recruitment, business development, AI, engineering, and design to power our next phase of growth.
+                                        Join our growing team at enfycon. We are looking for passionate professionals across US IT staffing, recruitment, business development, AI, engineering, and design to power our next phase of growth.
                                     </p>
 
                                     {/* Stats row */}
@@ -212,7 +244,7 @@ export default function CareerPage() {
                                 </div>
 
                                 {/* Flow steps */}
-                                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 0, overflowX: 'auto', paddingBottom: 8 }}>
+                                <div style={{ display: 'flex', alignItems: 'stretch', gap: 0, overflowX: 'auto', paddingBottom: 8 }}>
                                     {[
                                         {
                                             step: '01',
@@ -255,16 +287,20 @@ export default function CareerPage() {
                                             bg: 'rgba(74,222,128,0.08)'
                                         }
                                     ].map((s, idx, arr) => (
-                                        <div key={s.step} style={{ display: 'flex', alignItems: 'flex-start', flex: 1, minWidth: 160 }}>
+                                        <div key={s.step} style={{ display: 'flex', alignItems: 'stretch', flex: 1, minWidth: 180 }}>
                                             {/* Step card */}
                                             <div
                                                 style={{
                                                     flex: 1,
+                                                    height: '100%',
                                                     background: '#fff',
                                                     border: `2px solid ${s.color}22`,
                                                     borderRadius: 20,
                                                     padding: '24px 18px',
                                                     textAlign: 'center',
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    alignItems: 'center',
                                                     transition: 'transform 0.25s, box-shadow 0.25s',
                                                     cursor: 'default'
                                                 }}
@@ -339,11 +375,13 @@ export default function CareerPage() {
                                     {OPEN_POSITIONS.map((job) => (
                                         <div
                                             key={job.id}
+                                            className="job-card"
                                             style={{
                                                 background: '#fff', borderRadius: 16,
                                                 border: '1px solid #e5e7eb',
                                                 overflow: 'hidden', display: 'flex',
-                                                flexDirection: 'row', alignItems: 'stretch',
+                                                alignItems: 'stretch',
+                                                height: 160,
                                                 boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
                                                 transition: 'all 0.22s',
                                                 cursor: 'pointer'
@@ -353,7 +391,7 @@ export default function CareerPage() {
                                             onClick={() => router.push(`/career/${job.id}`)}
                                         >
                                             {/* Image */}
-                                            <div style={{ width: 200, flexShrink: 0, position: 'relative', minHeight: 140 }}>
+                                            <div className="job-card-img" style={{ width: 200, height: '100%', flexShrink: 0, position: 'relative', overflow: 'hidden' }}>
                                                 <Image
                                                     src={job.image}
                                                     alt={job.title}
@@ -370,16 +408,25 @@ export default function CareerPage() {
                                                     <span style={{ background: '#ede9fe', color: '#5b21b6', fontSize: 12, fontWeight: 700, padding: '2px 10px', borderRadius: 999 }}>{job.type}</span>
                                                     <span style={{ background: '#f0fdf4', color: '#15803d', fontSize: 12, fontWeight: 700, padding: '2px 10px', borderRadius: 999 }}>🌍 {job.location}</span>
                                                 </div>
-                                                <p style={{ fontSize: 13, color: '#6b7280', marginBottom: 10, lineHeight: 1.55 }}>{job.desc}</p>
-                                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                                                    {job.skills.map(s => (
-                                                        <span key={s} style={{ background: '#f3f4f6', color: '#374151', fontSize: 12, fontWeight: 600, padding: '3px 10px', borderRadius: 999, border: '1px solid #e5e7eb' }}>{s}</span>
+                                                <p style={{
+                                                    fontSize: 13, color: '#6b7280', marginBottom: 8, lineHeight: 1.55,
+                                                    display: '-webkit-box',
+                                                    WebkitLineClamp: 2,
+                                                    WebkitBoxOrient: 'vertical',
+                                                    overflow: 'hidden'
+                                                }}>{job.desc}</p>
+                                                <div style={{ display: 'flex', flexWrap: 'nowrap', gap: 6, overflow: 'hidden', alignItems: 'center' }}>
+                                                    {job.skills.slice(0, 3).map(s => (
+                                                        <span key={s} style={{ background: '#f3f4f6', color: '#374151', fontSize: 12, fontWeight: 600, padding: '3px 10px', borderRadius: 999, border: '1px solid #e5e7eb', whiteSpace: 'nowrap', flexShrink: 0 }}>{s}</span>
                                                     ))}
+                                                    {job.skills.length > 3 && (
+                                                        <span style={{ background: '#ede9fe', color: '#5b21b6', fontSize: 12, fontWeight: 700, padding: '3px 10px', borderRadius: 999, whiteSpace: 'nowrap', flexShrink: 0 }}>+{job.skills.length - 3} more</span>
+                                                    )}
                                                 </div>
                                             </div>
 
                                             {/* Apply button */}
-                                            <div style={{ display: 'flex', alignItems: 'center', padding: '20px 20px 20px 0', flexShrink: 0 }}>
+                                            <div className="job-card-btn-container" style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
                                                 <button
                                                     onClick={(e) => { e.stopPropagation(); router.push(`/career/${job.id}`); }}
                                                     style={{

@@ -49,23 +49,21 @@ const MobileNavbar = () => {
 							>
 								{serviceNav?.submenu?.length
 									? serviceNav?.submenu?.map((item, idx) => (
-										<li key={idx}>
-											<Link
-												className="mega-menu-service-single"
-												href={item?.path ? item?.path : "/"}
-											>
-												<span className="mega-menu-service-title">
-													{item?.name
-														? item?.name
-														: "Business process optimization"}
-												</span>{" "}
-												<span className="mega-menu-service-nav">
-													<i className="tji-arrow-right-long"></i>
-													<i className="tji-arrow-right-long"></i>
-												</span>
-											</Link>
-										</li>
-									))
+											<li key={idx}>
+												<Link
+													className="mega-menu-service-single"
+													href={item?.path ? item?.path : "/"}
+												>
+													<span className="mega-menu-service-title">
+														{item?.name ? item?.name : "Business process optimization"}
+													</span>{" "}
+													<span className="mega-menu-service-nav">
+														<i className="tji-arrow-right-long"></i>
+														<i className="tji-arrow-right-long"></i>
+													</span>
+												</Link>
+											</li>
+										))
 									: ""}
 							</MobileMenuItem>
 							<MobileMenuItem
@@ -75,23 +73,21 @@ const MobileNavbar = () => {
 							>
 								{industriesNav?.submenu?.length
 									? industriesNav?.submenu?.map((item, idx) => (
-										<li key={idx}>
-											<Link
-												className="mega-menu-service-single"
-												href={item?.path ? item?.path : "/"}
-											>
-												<span className="mega-menu-service-title">
-													{item?.name
-														? item?.name
-														: "Industry"}
-												</span>{" "}
-												<span className="mega-menu-service-nav">
-													<i className="tji-arrow-right-long"></i>
-													<i className="tji-arrow-right-long"></i>
-												</span>
-											</Link>
-										</li>
-									))
+											<li key={idx}>
+												<Link
+													className="mega-menu-service-single"
+													href={item?.path ? item?.path : "/"}
+												>
+													<span className="mega-menu-service-title">
+														{item?.name ? item?.name : "Industry"}
+													</span>{" "}
+													<span className="mega-menu-service-nav">
+														<i className="tji-arrow-right-long"></i>
+														<i className="tji-arrow-right-long"></i>
+													</span>
+												</Link>
+											</li>
+										))
 									: ""}
 							</MobileMenuItem>
 							<MobileMenuItem
@@ -101,21 +97,21 @@ const MobileNavbar = () => {
 							>
 								{productsNav?.submenu?.length
 									? productsNav?.submenu?.map((item, idx) => (
-										<li key={idx}>
-											<Link
-												className="mega-menu-service-single"
-												href={item?.path ? item?.path : "/"}
-											>
-												<span className="mega-menu-service-title">
-													{item?.name}
-												</span>{" "}
-												<span className="mega-menu-service-nav">
-													<i className="tji-arrow-right-long"></i>
-													<i className="tji-arrow-right-long"></i>
-												</span>
-											</Link>
-										</li>
-									))
+											<li key={idx}>
+												<Link
+													className="mega-menu-service-single"
+													href={item?.path ? item?.path : "/"}
+												>
+													<span className="mega-menu-service-title">
+														{item?.name}
+													</span>{" "}
+													<span className="mega-menu-service-nav">
+														<i className="tji-arrow-right-long"></i>
+														<i className="tji-arrow-right-long"></i>
+													</span>
+												</Link>
+											</li>
+										))
 									: ""}
 							</MobileMenuItem>
 							<MobileMenuItem
@@ -125,23 +121,28 @@ const MobileNavbar = () => {
 							>
 								{companyNav?.submenu?.length
 									? companyNav?.submenu?.map((item, idx) => (
-										<li key={idx}>
-											<Link
-												className="mega-menu-service-single"
-												href={item?.path ? item?.path : "/"}
-											>
-												<span className="mega-menu-service-title">
-													{item?.name}
-												</span>{" "}
-												<span className="mega-menu-service-nav">
-													<i className="tji-arrow-right-long"></i>
-													<i className="tji-arrow-right-long"></i>
-												</span>
-											</Link>
-										</li>
-									))
+											<li key={idx}>
+												<Link
+													className="mega-menu-service-single"
+													href={item?.path ? item?.path : "/"}
+												>
+													<span className="mega-menu-service-title">
+														{item?.name}
+													</span>{" "}
+													<span className="mega-menu-service-nav">
+														<i className="tji-arrow-right-long"></i>
+														<i className="tji-arrow-right-long"></i>
+													</span>
+												</Link>
+											</li>
+										))
 									: ""}
 							</MobileMenuItem>
+							<li>
+								<Link href={careerNav?.path ? careerNav?.path : "/career"}>
+									{careerNav?.name ? careerNav?.name : "Career"}
+								</Link>
+							</li>
 							<li>
 								<Link href={blogsNav?.path ? blogsNav?.path : "#"}>
 									{blogsNav?.name}
@@ -162,4 +163,3 @@ const MobileNavbar = () => {
 };
 
 export default MobileNavbar;
-

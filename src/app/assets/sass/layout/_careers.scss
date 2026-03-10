@@ -7,6 +7,9 @@
 	background-color: var(--tj-color-common-white);
 	border-radius: 12px;
 	@include transition(all 0.3s ease-in-out 0s);
+	@media #{$sm, $xs} {
+		padding: 20px;
+	}
 	&-icon {
 		width: 88px;
 		height: 88px;
@@ -18,6 +21,11 @@
 		background-color: var(--tj-color-theme-bg-2);
 		border-radius: 50%;
 		@include transition(all 0.3s ease-in-out 0s);
+		@media #{$sm, $xs} {
+			width: 65px;
+			height: 65px;
+			font-size: 30px;
+		}
 		i {
 			@include transition(all 0.3s ease-in-out 0s);
 			color: var(--tj-color-theme-primary);
@@ -52,6 +60,9 @@
 		@media #{$md} {
 			font-size: 19px;
 		}
+		@media #{$sm, $xs} {
+			font-size: 18px;
+		}
 	}
 	&-salary {
 		margin-top: 15px;
@@ -59,6 +70,10 @@
 		font-weight: 600;
 		font-size: 20px;
 		color: var(--tj-color-common-black-3);
+		@media #{$sm, $xs} {
+			font-size: 18px;
+			margin-top: 10px;
+		}
 		span {
 			color: var(--tj-color-text-body);
 			@include transition(all 0.3s ease-in-out 0s);
@@ -71,6 +86,10 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 10px;
+		@media #{$sm, $xs} {
+			margin-top: 30px;
+			gap: 15px;
+		}
 		.location {
 			@include transition(all 0.3s ease-in-out 0s);
 			i {
@@ -279,6 +298,10 @@
 		flex-wrap: wrap;
 		gap: 30px;
 		border-radius: 8px;
+		@media #{$sm, $xs} {
+			padding: 20px;
+			gap: 20px;
+		}
 		&-icon {
 			width: 130px;
 			height: 130px;
