@@ -63,7 +63,7 @@ export const OPEN_POSITIONS = [
         image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
         qualification: "Bachelor's Degree in Business / Marketing / IT; MBA preferred",
         shift: 'Full Time',
-        experience: '3–6 Years in US Staffing Sales',
+        experience: '2–5 Years in US Staffing Sales',
         responsibilities: [
             "Identify and acquire new clients in the US staffing market",
             "Build relationships with prime vendors and implementation partners",
@@ -91,7 +91,7 @@ export const OPEN_POSITIONS = [
         image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
         qualification: "Bachelor's Degree / MBA preferred",
         shift: 'Flexible / US Overlap Hours',
-        experience: '3+ years in US Staffing or Client Management',
+        experience: '2+ Years in US Staffing or Client Management',
         responsibilities: [
             "Manage day-to-day relationships with US-based staffing and enterprise clients",
             "Gather and analyze open job requirements from clients and prioritize delivery",

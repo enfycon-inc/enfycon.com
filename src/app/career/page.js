@@ -42,7 +42,8 @@ export default function CareerPage() {
                 .job-card-img { width: 200px !important; min-height: 140px !important; }
                 .job-card-btn-container { padding: 20px 20px 20px 0 !important; }
                 .hero-text-content { align-items: flex-start; }
-                
+                .job-card-desktop { height: 200px; }
+
                 @media (max-width: 991px) {
                     .hero-grid {
                         grid-template-columns: 1fr !important;
@@ -55,12 +56,17 @@ export default function CareerPage() {
                     }
                 }
                 @media (max-width: 768px) {
+                    .hero-section {
+                        min-height: 60vh !important;
+                        padding: 80px 20px 60px !important;
+                    }
                     .job-card {
                         flex-direction: column !important;
+                        height: auto !important;
                     }
                     .job-card-img {
                         width: 100% !important;
-                        height: 200px !important;
+                        height: 180px !important;
                     }
                     .job-card-btn-container {
                         padding: 0 24px 24px 24px !important;
@@ -84,7 +90,7 @@ export default function CareerPage() {
                             position: 'relative',
                             overflow: 'hidden',
                             padding: '100px 48px 80px'
-                        }}>
+                        }} className="hero-section">
                             {/* Dot grid overlay */}
                             <div style={{
                                 position: 'absolute', inset: 0,
@@ -367,7 +373,7 @@ export default function CareerPage() {
                                         Find Your Next Role
                                     </h2>
                                     <p style={{ fontSize: 16, color: '#6b7280', maxWidth: 480, margin: '0 auto' }}>
-                                        We're hiring across US IT recruitment, business development, and staffing sales — as well as engineering, design, and AI. Click a role to view full details and apply.
+                                        We're hiring across US IT Recruitment, Business Development, and Staffing Sales — as well as Engineering, Design, and AI. Click a role to view full details and apply.
                                     </p>
                                 </div>
 
@@ -381,7 +387,7 @@ export default function CareerPage() {
                                                 border: '1px solid #e5e7eb',
                                                 overflow: 'hidden', display: 'flex',
                                                 alignItems: 'stretch',
-                                                height: 160,
+                                                minHeight: 200,
                                                 boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
                                                 transition: 'all 0.22s',
                                                 cursor: 'pointer'
@@ -415,12 +421,42 @@ export default function CareerPage() {
                                                     WebkitBoxOrient: 'vertical',
                                                     overflow: 'hidden'
                                                 }}>{job.desc}</p>
+                                                {/* Qualification + Experience row */}
+                                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 8, alignItems: 'center' }}>
+                                                    {job.experience && (
+                                                        <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#374151', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                                                            <span>⏱</span>{job.experience}
+                                                        </span>
+                                                    )}
+                                                    {job.qualification && (
+                                                        <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#374151', fontWeight: 600, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', maxWidth: 320 }}>
+                                                            <span style={{ flexShrink: 0 }}>🎓</span>
+                                                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{job.qualification}</span>
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                {/* Skill tags */}
                                                 <div style={{ display: 'flex', flexWrap: 'nowrap', gap: 6, overflow: 'hidden', alignItems: 'center' }}>
                                                     {job.skills.slice(0, 3).map(s => (
-                                                        <span key={s} style={{ background: '#f3f4f6', color: '#374151', fontSize: 12, fontWeight: 600, padding: '3px 10px', borderRadius: 999, border: '1px solid #e5e7eb', whiteSpace: 'nowrap', flexShrink: 0 }}>{s}</span>
+                                                        <span key={s} style={{
+                                                            background: 'linear-gradient(135deg, #eff6ff, #eef2ff)',
+                                                            color: '#3730a3',
+                                                            fontSize: 11, fontWeight: 700,
+                                                            padding: '4px 12px', borderRadius: 999,
+                                                            border: '1px solid #c7d2fe',
+                                                            whiteSpace: 'nowrap', flexShrink: 0,
+                                                            letterSpacing: '0.01em'
+                                                        }}>{s}</span>
                                                     ))}
                                                     {job.skills.length > 3 && (
-                                                        <span style={{ background: '#ede9fe', color: '#5b21b6', fontSize: 12, fontWeight: 700, padding: '3px 10px', borderRadius: 999, whiteSpace: 'nowrap', flexShrink: 0 }}>+{job.skills.length - 3} more</span>
+                                                        <span style={{
+                                                            background: 'linear-gradient(135deg, #fdf4ff, #ede9fe)',
+                                                            color: '#7c3aed',
+                                                            fontSize: 11, fontWeight: 700,
+                                                            padding: '4px 12px', borderRadius: 999,
+                                                            border: '1px solid #ddd6fe',
+                                                            whiteSpace: 'nowrap', flexShrink: 0
+                                                        }}>+{job.skills.length - 3} more</span>
                                                     )}
                                                 </div>
                                             </div>
