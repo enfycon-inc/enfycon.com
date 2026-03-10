@@ -410,7 +410,7 @@ export default function CareerPage() {
                                             {/* Content */}
                                             <div style={{ flex: 1, padding: '20px 24px', display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0 }}>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 6 }}>
-                                                    <h3 style={{ fontSize: 16, fontWeight: 700, color: '#111827', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 260 }}>{job.title}</h3>
+                                                    <h3 style={{ fontSize: 16, fontWeight: 700, color: '#111827', margin: 0 }}>{job.title}</h3>
                                                     <span style={{ background: '#ede9fe', color: '#5b21b6', fontSize: 12, fontWeight: 700, padding: '2px 10px', borderRadius: 999 }}>{job.type}</span>
                                                     <span style={{ background: '#f0fdf4', color: '#15803d', fontSize: 12, fontWeight: 700, padding: '2px 10px', borderRadius: 999 }}>🌍 {job.location}</span>
                                                 </div>
@@ -429,14 +429,14 @@ export default function CareerPage() {
                                                         </span>
                                                     )}
                                                     {job.qualification && (
-                                                        <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#374151', fontWeight: 600, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', maxWidth: 320 }}>
-                                                            <span style={{ flexShrink: 0 }}>🎓</span>
-                                                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{job.qualification}</span>
+                                                        <span style={{ display: 'flex', alignItems: 'flex-start', gap: 4, fontSize: 12, color: '#374151', fontWeight: 600 }}>
+                                                            <span style={{ flexShrink: 0, marginTop: 1 }}>🎓</span>
+                                                            <span style={{ lineHeight: 1.4 }}>{job.qualification}</span>
                                                         </span>
                                                     )}
                                                 </div>
                                                 {/* Skill tags */}
-                                                <div style={{ display: 'flex', flexWrap: 'nowrap', gap: 6, overflow: 'hidden', alignItems: 'center' }}>
+                                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
                                                     {job.skills.slice(0, 3).map(s => (
                                                         <span key={s} style={{
                                                             background: 'linear-gradient(135deg, #eff6ff, #eef2ff)',
