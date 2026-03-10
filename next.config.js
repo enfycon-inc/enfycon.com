@@ -12,6 +12,10 @@ const nextConfig = {
 				protocol: "https",
 				hostname: "secure.gravatar.com",
 			},
+			{
+				protocol: "https",
+				hostname: "images.unsplash.com",
+			},
 		],
 	},
 	compiler: {

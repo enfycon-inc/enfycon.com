@@ -35,7 +35,7 @@ function getGraphClient() {
     return graphClient;
 }
 
-export async function sendMail({ subject, content, toRecipients }) {
+export async function sendMail({ subject, content, toRecipients, attachments = [] }) {
     const client = getGraphClient();
     const userId = process.env.AZURE_USER_ID;
 
@@ -60,6 +60,7 @@ export async function sendMail({ subject, content, toRecipients }) {
                 address: email,
             },
         })),
+        ...(attachments.length > 0 && { attachments }),
     };
 
     await client.api(`/users/${userId}/sendMail`).post({

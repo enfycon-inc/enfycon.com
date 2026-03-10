@@ -367,6 +367,11 @@
 	},
 	{
 		"id": 7,
+		"name": "Career",
+		"path": "/career"
+	},
+	{
+		"id": 8,
 		"name": "Contact Us",
 		"path": "/contact-us"
 	},

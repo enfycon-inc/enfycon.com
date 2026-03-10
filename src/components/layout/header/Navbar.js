@@ -18,6 +18,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 	const industriesNav = makeActiveLink(navItems[3]);
 	const productsNav = makeActiveLink(navItems[4]);
 	const companyNav = makeActiveLink(navItems[5]);
+	const careerNav = makeActiveLink(navItems[6]);
 	const blogsNav = makeActiveLink(navItems[7]);
 
 	const handleScroll = (e, href) => {
@@ -207,6 +208,13 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 								</div>
 							</li>
 						</ul>
+					</li>
+
+					{/* Career */}
+					<li className={`${careerNav?.isActive ? "current-menu-ancestor" : ""}`}>
+						<Link href={careerNav?.path ? careerNav?.path : "#"}>
+							{careerNav?.name}
+						</Link>
 					</li>
 
 					{/* Blogs */}

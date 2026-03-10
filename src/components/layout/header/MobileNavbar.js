@@ -12,8 +12,9 @@ const MobileNavbar = () => {
 	const industriesNav = navItems[3];
 	const productsNav = navItems[4];
 	const companyNav = navItems[5];
-	const contactNav = navItems[6];
-	const blogsNav = navItems[7];
+	const careerNav = navItems[6];
+	const contactNav = navItems[7];
+	const blogsNav = navItems[8];
 	return (
 		<div className="hamburger_menu">
 			<div className="mobile_menu mean-container">
@@ -161,3 +162,4 @@ const MobileNavbar = () => {
 };
 
 export default MobileNavbar;
+
