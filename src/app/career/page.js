@@ -386,7 +386,7 @@ export default function CareerPage() {
                                                 background: '#fff', borderRadius: 16,
                                                 border: '1px solid #e5e7eb',
                                                 overflow: 'hidden', display: 'flex',
-                                                alignItems: 'stretch',
+                                                alignItems: 'center', /* Changed from stretch to center */
                                                 minHeight: 200,
                                                 boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
                                                 transition: 'all 0.22s',
@@ -397,13 +397,13 @@ export default function CareerPage() {
                                             onClick={() => router.push(`/career/${job.id}`)}
                                         >
                                             {/* Image */}
-                                            <div className="job-card-img" style={{ width: 200, height: '100%', flexShrink: 0, position: 'relative', overflow: 'hidden' }}>
+                                            <div className="job-card-img" style={{ width: 240, height: 200, flexShrink: 0, position: 'relative', overflow: 'hidden' }}>
                                                 <Image
                                                     src={job.image}
                                                     alt={job.title}
-                                                    width={400}
-                                                    height={200}
-                                                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                                                    width={500}
+                                                    height={360}
+                                                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
                                                 />
                                             </div>
 
