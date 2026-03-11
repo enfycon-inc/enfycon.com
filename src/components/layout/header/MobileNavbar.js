@@ -141,19 +141,25 @@ const MobileNavbar = () => {
 							<li>
 								<Link href={careerNav?.path ? careerNav?.path : "/career"}>
 									{careerNav?.name ? careerNav?.name : "Career"}
+									<span style={{ 
+										backgroundColor: '#ef4444', 
+										color: '#fff', 
+										fontSize: '10px', 
+										fontWeight: '700', 
+										padding: '4px 8px', 
+										borderRadius: '999px',
+										lineHeight: '1',
+										letterSpacing: '0.02em',
+										boxShadow: '0 2px 4px rgba(239, 68, 68, 0.3)',
+										marginLeft: '6px',
+										verticalAlign: 'text-top',
+										position: 'relative',
+										top: '-6px',
+										whiteSpace: 'nowrap'
+									}}>Ongoing Hiring</span>
 								</Link>
 							</li>
-							<li>
-								<Link href={blogsNav?.path ? blogsNav?.path : "#"}>
-									{blogsNav?.name}
-								</Link>
-							</li>
-							<li className="mean-last">
-								<Link href={contactNav?.path ? contactNav?.path : "#"}>
-									{" "}
-									{contactNav?.name ? contactNav?.name : "Contact"}
-								</Link>
-							</li>
+
 						</ul>
 					</nav>
 				</div>

@@ -214,15 +214,26 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					<li className={`${careerNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={careerNav?.path ? careerNav?.path : "#"}>
 							{careerNav?.name}
+							<span style={{ 
+								backgroundColor: '#ef4444', 
+								color: '#fff', 
+								fontSize: '10px', 
+								fontWeight: '700', 
+								padding: '4px 8px', 
+								borderRadius: '999px',
+								lineHeight: '1',
+								letterSpacing: '0.02em',
+								boxShadow: '0 2px 4px rgba(239, 68, 68, 0.3)',
+								marginLeft: '6px',
+								verticalAlign: 'text-top',
+								position: 'relative',
+								top: '-6px',
+								whiteSpace: 'nowrap'
+							}}>Ongoing Hiring</span>
 						</Link>
 					</li>
 
-					{/* Blogs */}
-					<li className={`${blogsNav?.isActive ? "current-menu-ancestor" : ""}`}>
-						<Link href={blogsNav?.path ? blogsNav?.path : "#"}>
-							{blogsNav?.name}
-						</Link>
-					</li>
+
 				</ul>
 			</nav>
 		</div>
