@@ -386,15 +386,15 @@ const GCCLandingContent = () => {
                                     <div className="col-lg-6">
                                         <div className="advantage-visual h-100">
                                             <Image
-                                                src="/images/locations/hyderabad.jpg"
+                                                src="/images/gcc/gcc2.jpg"
                                                 alt="India GCC advantage"
                                                 fill
                                                 style={{ objectFit: "cover" }}
                                             />
-                                            <div className="visual-badge">
+                                            {/* <div className="visual-badge">
                                                 <i className="fa-regular fa-globe-asia"></i>
                                                 <span>India Advantage</span>
-                                            </div>
+                                            </div> */}
                                         </div>
                                     </div>
                                 </div>
