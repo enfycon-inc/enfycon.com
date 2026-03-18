@@ -1,22 +1,61 @@
+import { ScrollSmoother } from "@/libs/gsap.config";
+
 const smoothScrollToTop = () => {
-  var links = document.querySelectorAll('a[href^="#"]');
-  if (!links.length) {
-    return;
-  }
-  links.forEach(function (link) {
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
+  const handleHashClick = (event) => {
+    if (event.defaultPrevented) return;
 
-      var targetId = this.getAttribute("href").substring(1);
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
 
-      var targetElement = document.getElementById(targetId);
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: "smooth" });
+    const href = link.getAttribute("href");
+    if (!href || href === "#") return;
+
+    event.preventDefault();
+
+    const targetId = href.slice(1);
+    const targetElement = document.getElementById(targetId);
+    const smoother = ScrollSmoother.get();
+
+    if (targetElement) {
+      if (smoother) {
+        smoother.scrollTo(targetElement, true, "top 100");
       } else {
-        window.scroll({ top: 0, left: 0, behavior: "smooth" });
+        targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-    });
-  });
+      return;
+    }
+
+    if (smoother) {
+      smoother.scrollTo(0, true);
+    } else {
+      window.scroll({ top: 0, left: 0, behavior: "smooth" });
+    }
+  };
+
+  document.addEventListener("click", handleHashClick);
+
+  const handleInitialHash = () => {
+    const hash = window.location.hash;
+    if (!hash || hash === "#") return;
+
+    const targetElement = document.querySelector(hash);
+    if (!targetElement) return;
+
+    const smoother = ScrollSmoother.get();
+    if (smoother) {
+      smoother.scrollTo(targetElement, false, "top 100");
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+      return;
+    }
+
+    targetElement.scrollIntoView({ behavior: "auto", block: "start" });
+  };
+
+  setTimeout(handleInitialHash, 0);
+
+  return () => {
+    document.removeEventListener("click", handleHashClick);
+  };
 };
 
 export default smoothScrollToTop;

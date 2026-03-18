@@ -29,10 +29,11 @@ const ClientWrapper = () => {
 		import("wow.js").then(({ default: WOW }) => {
 			new WOW().init();
 		});
-		smoothScrollToTop();
+		const cleanupHashScroll = smoothScrollToTop();
 		const cleanup = tjMagicCursorAnimation();
 		return () => {
 			if (cleanup) cleanup();
+			if (cleanupHashScroll) cleanupHashScroll();
 		};
 	}, []);
 	useGSAP((context, contextSafe) => {
