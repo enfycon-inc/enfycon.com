@@ -730,12 +730,24 @@ START: Industry Details New Sections CSS
 }
 
 .gcc-india-advantage {
-    .advantage-content {
-        background: var(--tj-color-common-white);
+    .advantage-unified-card {
+        border-radius: 22px;
+        padding: 24px 22px;
         border: 1px solid var(--tj-color-border-1);
-        border-radius: 18px;
-        padding: 30px 26px;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        background: linear-gradient(155deg, var(--tj-color-common-white) 0%, #edf5ff 100%);
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+
+        @media #{$sm, $xs} {
+            padding: 18px 14px;
+        }
+    }
+
+    .advantage-content {
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        padding: 8px 10px;
+        box-shadow: none;
     }
 
     .advantage-title {
@@ -786,8 +798,8 @@ START: Industry Details New Sections CSS
         position: relative;
         overflow: hidden;
         min-height: 320px;
-        border-radius: 18px;
-        border: 1px solid var(--tj-color-border-1);
+        border-radius: 16px;
+        border: 0;
 
         &::after {
             content: "";
@@ -1582,7 +1594,7 @@ END: Industry Section CSS
         }
     }
 
-    .gcc-india-advantage .advantage-content,
+    .gcc-india-advantage .advantage-unified-card,
     .gcc-staffing-focus .staffing-content {
         border-radius: 18px;
         border: 1px solid rgba(37, 99, 235, 0.2);
@@ -1590,6 +1602,12 @@ END: Industry Section CSS
     }
 
     .gcc-india-advantage .advantage-content {
+        box-shadow: none;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .gcc-india-advantage .advantage-unified-card {
         background: linear-gradient(150deg, #ffffff 0%, #edf5ff 100%);
     }
 
@@ -1601,8 +1619,8 @@ END: Industry Section CSS
     }
 
     .gcc-india-advantage .advantage-visual {
-        border-radius: 18px;
-        box-shadow: 0 16px 34px rgba(15, 23, 42, 0.14);
+        border-radius: 16px;
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
     }
 
     .gcc-staffing-focus {

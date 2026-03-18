@@ -290,7 +290,7 @@ const GCCLandingContent = () => {
                         title: "Ready-to-Move GCC Space",
                         desc: "We currently offer a 60,000 sq. ft. premium office environment designed specifically for GCC standards.",
                         points: featuredOpportunityPoints,
-                        image: "/images/service/offshore-dedicated-teams.png",
+                        image: "/images/gcc/gcc.jpg",
                     }}
                 />
 
@@ -368,31 +368,33 @@ const GCCLandingContent = () => {
                         </div>
 
                         <div className="gcc-india-advantage mt-5">
-                            <div className="row g-4 align-items-stretch">
-                                <div className="col-lg-6">
-                                    <div className="advantage-content h-100">
-                                        <h4 className="advantage-title">Why Build Your GCC in India</h4>
-                                        <ul className="advantage-list">
-                                            {indiaAdvantagePoints.map((point) => (
-                                                <li key={point}>
-                                                    <i className="tji-check"></i>
-                                                    <span>{point}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
+                            <div className="advantage-unified-card">
+                                <div className="row g-4 align-items-stretch">
+                                    <div className="col-lg-6">
+                                        <div className="advantage-content h-100">
+                                            <h4 className="advantage-title">Why Build Your GCC in India</h4>
+                                            <ul className="advantage-list">
+                                                {indiaAdvantagePoints.map((point) => (
+                                                    <li key={point}>
+                                                        <i className="tji-check"></i>
+                                                        <span>{point}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="col-lg-6">
-                                    <div className="advantage-visual h-100">
-                                        <Image
-                                            src="/images/locations/hyderabad.jpg"
-                                            alt="India GCC advantage"
-                                            fill
-                                            style={{ objectFit: "cover" }}
-                                        />
-                                        <div className="visual-badge">
-                                            <i className="fa-regular fa-globe-asia"></i>
-                                            <span>India Advantage</span>
+                                    <div className="col-lg-6">
+                                        <div className="advantage-visual h-100">
+                                            <Image
+                                                src="/images/locations/hyderabad.jpg"
+                                                alt="India GCC advantage"
+                                                fill
+                                                style={{ objectFit: "cover" }}
+                                            />
+                                            <div className="visual-badge">
+                                                <i className="fa-regular fa-globe-asia"></i>
+                                                <span>India Advantage</span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
