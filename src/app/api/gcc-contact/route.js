@@ -4,8 +4,6 @@ import { sanitizeContactForm } from "@/libs/security";
 
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const GCC_AUTO_REPLY_SUBJECT = "GCC Setup in Odisha (Bhubaneswar) – enfycon India";
-const GCC_SENDER_ALIAS_FALLBACK = "gcc@enfycon.com";
-const GCC_MAILBOX_OWNER_FALLBACK = "info@enfycon.com";
 
 const verifyTurnstile = async ({ token, ip }) => {
     const secret = process.env.TURNSTILE_SECRET_KEY;
@@ -150,22 +148,16 @@ export async function POST(request) {
             return NextResponse.json({ success: false, error: turnstileError }, { status: 400 });
         }
 
-        const senderMailbox =
-            process.env.AZURE_GCC_SENDER_EMAIL ||
-            process.env.AZURE_GCC_USER_ID ||
-            GCC_SENDER_ALIAS_FALLBACK;
-        const graphMailboxUserId =
-            process.env.AZURE_GCC_MAILBOX_OWNER ||
-            process.env.AZURE_USER_ID ||
-            GCC_MAILBOX_OWNER_FALLBACK;
-        const gccMailbox =
-            process.env.AZURE_GCC_RECEIVER_EMAIL ||
-            process.env.AZURE_GCC_USER_ID ||
-            senderMailbox;
+        const primaryAdminEmail = process.env.AZURE_USER_ID;
+        const senderMailbox = process.env.AZURE_GCC_SENDER_EMAIL || primaryAdminEmail;
+        const receiverMailbox = process.env.AZURE_GCC_RECEIVER_EMAIL || senderMailbox;
+        const graphMailboxUserId = senderMailbox; // Force using the alias as the account identifier
+        
         requestContext = {
             senderMailbox,
             graphMailboxUserId,
-            gccMailbox,
+            receiverMailbox,
+            primaryAdminEmail,
             ip: ip || null,
             email,
             subject,
@@ -174,13 +166,23 @@ export async function POST(request) {
         if (!process.env.AZURE_CLIENT_ID || !process.env.AZURE_CLIENT_SECRET || !process.env.AZURE_TENANT_ID) {
             console.log("\x1b[33m%s\x1b[0m", "--- GCC Contact Demo Mode ---");
             console.log("Data received:", { firstName, lastName, email, mobile, subject, message });
-            console.log("To enable real emails, set AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, and envs like AZURE_GCC_SENDER_EMAIL / AZURE_GCC_MAILBOX_OWNER.");
+            console.log("To enable real emails, set AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, AZURE_GCC_SENDER_EMAIL, and AZURE_GCC_MAILBOX_OWNER.");
             console.log("\x1b[33m%s\x1b[0m", "------------------------------");
 
             return NextResponse.json({
                 success: true,
                 message: "Form submitted (DEMO MODE). To receive real emails, please configure Azure credentials."
             });
+        }
+
+        if (!senderMailbox || !graphMailboxUserId) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    error: "GCC email sender is not configured. Set AZURE_GCC_SENDER_EMAIL and AZURE_GCC_MAILBOX_OWNER.",
+                },
+                { status: 500 }
+            );
         }
 
         const plainSubject = subject || "GCC Setup";
@@ -248,10 +250,10 @@ export async function POST(request) {
         await sendMail({
             subject: `New GCC Inquiry: ${plainSubject}`,
             content: buildEmailShell(adminBody, "New GCC Inquiry"),
-            toRecipients: [gccMailbox],
-            fromAddress: senderMailbox,
-            mailboxUserId: graphMailboxUserId,
+            toRecipients: [receiverMailbox],
             fromName: "enfycon GCC",
+            mailboxUserId: graphMailboxUserId,
+            fromAddress: senderMailbox,
         });
 
         let autoReplyFailed = false;
@@ -262,9 +264,9 @@ export async function POST(request) {
                 subject: GCC_AUTO_REPLY_SUBJECT,
                 content: buildEmailShell(userBody, GCC_AUTO_REPLY_SUBJECT),
                 toRecipients: [email],
-                fromAddress: senderMailbox,
-                mailboxUserId: graphMailboxUserId,
                 fromName: "enfycon GCC",
+                mailboxUserId: graphMailboxUserId,
+                fromAddress: senderMailbox,
             });
         } catch (autoReplyError) {
             autoReplyFailed = true;
@@ -298,5 +300,3 @@ export async function POST(request) {
         );
     }
 }
-
-
