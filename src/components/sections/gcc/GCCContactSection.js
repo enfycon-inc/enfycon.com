@@ -21,7 +21,8 @@ const GCCContactSection = () => {
         setIsSubmitting(true);
 
         try {
-            const formData = new FormData(event.currentTarget);
+            const form = event.currentTarget;
+            const formData = new FormData(form);
             const turnstileToken = formData.get("cf-turnstile-response");
 
             if (!turnstileSiteKey) {
@@ -64,7 +65,7 @@ const GCCContactSection = () => {
                     text: result.message,
                     confirmButtonColor: "var(--tj-color-theme-primary)",
                 });
-                event.currentTarget.reset();
+                form.reset();
                 setPhone("");
                 setFormattedPhone("");
                 setEmail("");
