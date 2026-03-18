@@ -11,10 +11,11 @@ const MobileNavbar = () => {
 	const serviceNav = navItems[2];
 	const industriesNav = navItems[3];
 	const productsNav = navItems[4];
-	const companyNav = navItems[5];
-	const careerNav = navItems[6];
-	const contactNav = navItems[7];
-	const blogsNav = navItems[8];
+	const gccNav = navItems[5];
+	const companyNav = navItems[6];
+	const careerNav = navItems[7];
+	const contactNav = navItems[8];
+	const blogsNav = navItems[9];
 	return (
 		<div className="hamburger_menu">
 			<div className="mobile_menu mean-container">
@@ -114,6 +115,11 @@ const MobileNavbar = () => {
 										))
 									: ""}
 							</MobileMenuItem>
+							<li>
+								<Link href={gccNav?.path ? gccNav?.path : "#"}>
+									{gccNav?.name}
+								</Link>
+							</li>
 							<MobileMenuItem
 								text={companyNav?.name}
 								url={companyNav?.path ? companyNav?.path : "#"}
