@@ -20,6 +20,15 @@ const verifyTurnstile = async ({ token, ip }) => {
         return "Missing Turnstile token.";
     }
 
+    if (secret.startsWith("6L")) {
+        const message = "TURNSTILE_SECRET_KEY appears to be a reCAPTCHA secret. Use your Cloudflare Turnstile secret key.";
+        if (process.env.NODE_ENV !== "production") {
+            return message;
+        }
+        console.warn(message);
+        return "Turnstile verification failed.";
+    }
+
     const body = new URLSearchParams({
         secret,
         response: token,
@@ -40,7 +49,15 @@ const verifyTurnstile = async ({ token, ip }) => {
     const verification = await verifyResponse.json();
 
     if (!verification.success) {
+        const errorCodes = Array.isArray(verification["error-codes"])
+            ? verification["error-codes"].join(", ")
+            : "unknown_error";
         console.warn("Turnstile verification failed:", verification);
+
+        if (process.env.NODE_ENV !== "production") {
+            return `Turnstile verification failed (${errorCodes}).`;
+        }
+
         return "Turnstile verification failed.";
     }
 
