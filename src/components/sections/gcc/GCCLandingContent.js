@@ -1,15 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import Script from "next/script";
 import Image from "next/image";
 import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import IconFeatureGrid from "@/components/shared/sections/IconFeatureGrid";
 import IndustrySplitSection from "@/components/shared/sections/IndustrySplitSection";
-import EmailAutocomplete from "@/components/shared/form/EmailAutocomplete";
+import GCCContactSection from "@/components/sections/gcc/GCCContactSection";
 
 const overviewParagraphs = [
-    "enfycon inc enables global organizations to establish and scale their Global Capability Centers (GCCs) in Bhubaneswar with speed, control, and cost efficiency.",
+    "enfycon enables global organizations to establish and scale their Global Capability Centers (GCCs) in Bhubaneswar with speed, control, and cost efficiency.",
     "We act as a strategic facility and operations partner, helping multinational companies build offshore capabilities without the complexity of setting up and managing infrastructure independently.",
     "Our focus is simple: You focus on business outcomes. We handle everything else.",
 ];
@@ -22,39 +20,39 @@ const trustCredibilityPoints = [
 
 const gccRunSupportBlocks = [
     {
-        title: "Infrastructure",
+        title: "Fully Managed GCC Infrastructure",
         icon: "fa-regular fa-building",
         points: [
-            "Ready office",
-            "Secure IT setup",
-            "Plug-and-play workstations",
+            "Ready-to-use office spaces (including our 6,000 sq. ft. flagship facility)",
+            "Enterprise-grade IT infrastructure and secure environments",
+            "Scalable seating capacity and business continuity setup",
         ],
     },
     {
-        title: "Hiring & Team Buildout",
+        title: "Build-Operate-Support Model",
         icon: "fa-regular fa-user-group",
         points: [
-            "Recruiters & coordinators",
-            "Operations staff",
-            "Fast onboarding",
+            "Rapid GCC setup within weeks",
+            "Operational support and governance",
+            "Transition flexibility (operate independently or continue managed)",
         ],
     },
     {
-        title: "Operations Support",
+        title: "Talent Enablement Support",
         icon: "fa-regular fa-chart-mixed",
         points: [
-            "HR & payroll",
-            "Compliance",
-            "Performance tracking",
+            "Assistance with hiring and onboarding",
+            "Workforce management support",
+            "Seamless integration with your global teams",
         ],
     },
     {
-        title: "Engagement Models",
+        title: "Compliance & Administration",
         icon: "fa-regular fa-sliders-up",
         points: [
-            "Dedicated",
-            "Managed",
-            "Hybrid",
+            "Local compliance and regulatory support",
+            "Payroll and HR operations (as required)",
+            "Comprehensive vendor and facility management",
         ],
     },
 ];
@@ -248,98 +246,9 @@ const approachSteps = [
     "5. Ongoing Support & Scale",
 ];
 
-const initialLeadForm = {
-    name: "",
-    companyName: "",
-    workEmail: "",
-    phone: "",
-    requirement: "New GCC Setup",
-};
-
 const GCCLandingContent = () => {
-    const [leadForm, setLeadForm] = useState(initialLeadForm);
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [submitState, setSubmitState] = useState({ type: "", message: "" });
-    const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-
-    const handleChange = (event) => {
-        const { name, value } = event.target;
-        setLeadForm((prev) => ({ ...prev, [name]: value }));
-    };
-
-    const handleSubmit = async (event) => {
-        event.preventDefault();
-        setIsSubmitting(true);
-        setSubmitState({ type: "", message: "" });
-
-        try {
-            const formData = new FormData(event.currentTarget);
-            const turnstileToken = formData.get("cf-turnstile-response");
-
-            if (turnstileSiteKey && !turnstileToken) {
-                throw new Error("Please complete the verification challenge.");
-            }
-
-            const nameParts = leadForm.name.trim().split(/\s+/).filter(Boolean);
-            const firstName = nameParts[0] || leadForm.name.trim();
-            const lastName = nameParts.slice(1).join(" ") || leadForm.companyName || "-";
-            const subject = `GCC Inquiry - ${leadForm.requirement}`;
-            const message = [
-                `Company: ${leadForm.companyName}`,
-                `Requirement: ${leadForm.requirement}`,
-                `Phone: ${leadForm.phone}`,
-                "Source: Global Capability Center page",
-            ].join("\n");
-
-            const payload = {
-                firstName,
-                lastName,
-                email: leadForm.workEmail,
-                mobile: leadForm.phone,
-                subject,
-                message,
-                turnstileToken,
-            };
-
-            const response = await fetch("/api/contact", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(payload),
-            });
-
-            const result = await response.json();
-            if (!response.ok || !result.success) {
-                throw new Error(result.error || "Unable to submit your request. Please try again.");
-            }
-
-            setLeadForm(initialLeadForm);
-            event.currentTarget.reset();
-            setSubmitState({
-                type: "success",
-                message: "Thank you. We have received your GCC inquiry.",
-            });
-        } catch (error) {
-            setSubmitState({
-                type: "error",
-                message: error.message || "Something went wrong. Please try again.",
-            });
-        } finally {
-            setIsSubmitting(false);
-        }
-    };
-
     return (
         <main>
-            {turnstileSiteKey ? (
-                <Script
-                    id="turnstile-script-gcc"
-                    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-                    strategy="afterInteractive"
-                />
-            ) : null}
-
             <FullScreenHero
                 title="Build Your Global Capability Center in India - Fast and Scalable"
                 text="Launch offshore teams in 2-4 weeks with fully managed infrastructure, hiring, and operations support."
@@ -379,12 +288,22 @@ const GCCLandingContent = () => {
 
                 <div className="gcc-needs-section py-5 wow fadeInUp" data-wow-delay=".3s">
                     <div className="container">
-                        <h3 className="section-title mb-3">Everything You Need to Run Your GCC</h3>
-                        <p className="gcc-needs-copy mb-4">Choose the model that best fits your GCC journey.</p>
+                        <div className="gcc-needs-head mb-4">
+                            <span className="needs-kicker">
+                                <i className="tji-box"></i> What We Do
+                            </span>
+                           
+                            <p className="gcc-needs-copy mb-0">
+                                We provide end-to-end support for organizations looking to build or expand their GCC operations in India through four core pillars:
+                            </p>
+                        </div>
                         <div className="row g-4">
                             {gccRunSupportBlocks.map((item, idx) => (
                                 <div className="col-lg-6" key={item.title}>
                                     <div className={`gcc-needs-card gcc-needs-card-${idx + 1} h-100`}>
+                                        <div className="card-top">
+                                            <span className="card-count">{String(idx + 1).padStart(2, "0")}</span>
+                                        </div>
                                         <h5 className="title">{item.title}</h5>
                                         <ul className="gcc-needs-list mt-3">
                                             {item.points.map((point) => (
@@ -399,12 +318,27 @@ const GCCLandingContent = () => {
                             ))}
                         </div>
 
-                        <div className="gcc-process-flow mt-5">
+                    </div>
+                </div>
+
+                <div className="gcc-how-section py-5 wow fadeInUp" data-wow-delay=".3s">
+                    <div className="container">
+                        <div className="gcc-how-head text-center mb-4">
+                            <span className="sub-title">
+                                <i className="tji-box"></i> How It Works
+                            </span>
+                            <h3 className="sec-title mt-3 mb-2">Built for Speed, Designed for Scale</h3>
+                            <p className="how-intro mb-0">
+                                A transparent 4-step rollout model that gets your GCC operational quickly with clear milestones.
+                            </p>
+                        </div>
+
+                        <div className="gcc-process-flow">
                             <div className="sec-heading text-center mb-4">
-                                <span className="sub-title">
-                                    <i className="tji-box"></i> How It Works
-                                </span>
                                 <h4 className="gcc-process-heading mt-3">Simple 4-Step Setup Process</h4>
+                                <p className="gcc-process-copy mb-0">
+                                    Each phase is structured to reduce setup friction and accelerate business-ready execution.
+                                </p>
                             </div>
 
                             <div className="gcc-process-track">
@@ -512,9 +446,9 @@ const GCCLandingContent = () => {
                     <div className="container">
                         <div className="who-innovation-head text-center mb-5">
                             <span className="sub-title">
-                                <i className="tji-box"></i> Segment Focus
+                                <i className="tji-box"></i> Who We Work With
                             </span>
-                            <h3>Who We Work With</h3>
+                           
                         </div>
                         <div className="row g-4">
                             {whoWeWorkWithCards.map((card, idx) => (
@@ -587,131 +521,7 @@ const GCCLandingContent = () => {
                     </div>
                 </div>
 
-                <div className="container section-gap-bottom mt-5">
-                    <div className="industry-cta-box wow fadeInUp" data-wow-delay=".3s">
-                        <h3 className="title text-primary">Partner With Us</h3>
-                        <p className="desc">
-                            enfycon is more than a facility provider.
-                            We are your execution partner in building a strong, scalable,
-                            and efficient Global Capability Center in Bhubaneswar.
-                        </p>
-                    </div>
-
-                    <div className="row g-4 mt-3" id="gcc-contact">
-                        <div className="col-lg-5">
-                            <div className="industry-cta-box h-100 text-start">
-                                <h3 className="title text-primary mb-3">Contact Us</h3>
-                                <p className="mb-4">Let's discuss how we can help you set up or scale your GCC.</p>
-                                <ul className="industry-edge-list">
-                                    <li>
-                                        <i className="tji-check"></i>
-                                        <span>Email: <a href="mailto:info@enfycon.com">info@enfycon.com</a></span>
-                                    </li>
-                                    <li>
-                                        <i className="tji-check"></i>
-                                        <span>Bhubaneswar Office: N4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015, India.</span>
-                                    </li>
-                                   
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div className="col-lg-7">
-                            <div className="contact-form" style={{ marginInlineEnd: 0 }}>
-                                <h4 className="title">GCC Inquiry Form</h4>
-                                <form onSubmit={handleSubmit}>
-                                    <div className="row">
-                                        <div className="col-md-6">
-                                            <div className="form-input">
-                                                <input
-                                                    type="text"
-                                                    name="name"
-                                                    placeholder="Name *"
-                                                    required
-                                                    value={leadForm.name}
-                                                    onChange={handleChange}
-                                                />
-                                            </div>
-                                        </div>
-                                        <div className="col-md-6">
-                                            <div className="form-input">
-                                                <input
-                                                    type="text"
-                                                    name="companyName"
-                                                    placeholder="Company Name *"
-                                                    required
-                                                    value={leadForm.companyName}
-                                                    onChange={handleChange}
-                                                />
-                                            </div>
-                                        </div>
-                                        <div className="col-md-6">
-                                            <div className="form-input">
-                                                <EmailAutocomplete
-                                                    name="workEmail"
-                                                    placeholder="Work Email *"
-                                                    required={true}
-                                                    value={leadForm.workEmail}
-                                                    onChange={handleChange}
-                                                />
-                                            </div>
-                                        </div>
-                                        <div className="col-md-6">
-                                            <div className="form-input">
-                                                <input
-                                                    type="tel"
-                                                    name="phone"
-                                                    placeholder="Phone *"
-                                                    required
-                                                    value={leadForm.phone}
-                                                    onChange={handleChange}
-                                                />
-                                            </div>
-                                        </div>
-                                        <div className="col-12">
-                                            <div className="form-input">
-                                                <select
-                                                    name="requirement"
-                                                    required
-                                                    value={leadForm.requirement}
-                                                    onChange={handleChange}
-                                                >
-                                                    <option value="New GCC Setup">Requirement: New GCC Setup</option>
-                                                    <option value="Scale Existing GCC">Requirement: Scale Existing GCC</option>
-                                                    <option value="Facility & Operations Support">Requirement: Facility & Operations Support</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        {turnstileSiteKey ? (
-                                            <div className="col-12 mb-3">
-                                                <div
-                                                    className="cf-turnstile"
-                                                    data-sitekey={turnstileSiteKey}
-                                                    data-theme="light"
-                                                ></div>
-                                            </div>
-                                        ) : null}
-                                        <div className="col-12">
-                                            <button type="submit" className="tj-primary-btn" disabled={isSubmitting}>
-                                                <span className="btn-text">
-                                                    <span>{isSubmitting ? "Submitting..." : "Submit Inquiry"}</span>
-                                                </span>
-                                                <span className="btn-icon">
-                                                    <i className="tji-arrow-right-long"></i>
-                                                </span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </form>
-                                {submitState.message ? (
-                                    <p className={`mt-3 mb-0 ${submitState.type === "success" ? "text-success" : "text-danger"}`}>
-                                        {submitState.message}
-                                    </p>
-                                ) : null}
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <GCCContactSection />
             </section>
         </main>
     );
