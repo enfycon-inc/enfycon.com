@@ -7,8 +7,8 @@ import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import { constructMetadata } from "@/libs/seo";
 
 export const metadata = constructMetadata({
-    title: "Global Capability Center (GCC) in India | Enfycon",
-    description: "Build and scale your GCC in India in 2-4 weeks with Enfycon's managed infrastructure, hiring, and operations support.",
+    title: "Global Capability Center (GCC) in India | enfycon",
+    description: "Build and scale your GCC in India in 2-4 weeks with enfycon's managed infrastructure, hiring, and operations support.",
     image: "/images/culture/enfycon.jpg",
 });
 

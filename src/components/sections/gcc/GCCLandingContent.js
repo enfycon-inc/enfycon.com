@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import Script from "next/script";
+import Image from "next/image";
 import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import IconFeatureGrid from "@/components/shared/sections/IconFeatureGrid";
 import IndustrySplitSection from "@/components/shared/sections/IndustrySplitSection";
-import ImageFeatureGrid from "@/components/shared/sections/ImageFeatureGrid";
 import EmailAutocomplete from "@/components/shared/form/EmailAutocomplete";
 
 const overviewParagraphs = [
-    "Enfycon India Private Limited enables global organizations to establish and scale their Global Capability Centers (GCCs) in India with speed, control, and cost efficiency.",
+    "enfycon India Private Limited enables global organizations to establish and scale their Global Capability Centers (GCCs) in India with speed, control, and cost efficiency.",
     "We act as a strategic facility and operations partner, helping multinational companies build offshore capabilities without the complexity of setting up and managing infrastructure independently.",
     "Our focus is simple: You focus on business outcomes. We handle everything else.",
 ];
@@ -20,44 +20,69 @@ const trustCredibilityPoints = [
     "Fast Setup | Scalable Teams | Full Compliance",
 ];
 
-const whatWeDo = [
+const gccRunSupportBlocks = [
     {
-        title: "1. Fully Managed GCC Infrastructure",
+        title: "Infrastructure",
         icon: "fa-regular fa-building",
         points: [
-            "Ready-to-use office spaces",
-            "IT infrastructure and secure environments",
-            "Scalable seating capacity",
-            "Business continuity setup",
+            "Ready office",
+            "Secure IT setup",
+            "Plug-and-play workstations",
         ],
     },
     {
-        title: "2. Build-Operate-Support Model",
-        icon: "fa-regular fa-gears",
+        title: "Hiring & Team Buildout",
+        icon: "fa-regular fa-user-group",
         points: [
-            "Rapid GCC setup within weeks",
-            "Operational support and governance",
-            "Transition flexibility (operate independently or continue managed)",
+            "Recruiters & coordinators",
+            "Operations staff",
+            "Fast onboarding",
         ],
     },
     {
-        title: "3. Talent Enablement Support",
-        icon: "fa-regular fa-users",
+        title: "Operations Support",
+        icon: "fa-regular fa-chart-mixed",
         points: [
-            "Assistance with hiring and onboarding",
-            "Workforce management support",
-            "Integration with your global teams",
+            "HR & payroll",
+            "Compliance",
+            "Performance tracking",
         ],
     },
     {
-        title: "4. Compliance & Administration",
-        icon: "fa-regular fa-shield-check",
+        title: "Engagement Models",
+        icon: "fa-regular fa-sliders-up",
         points: [
-            "Local compliance and regulatory support",
-            "Payroll and HR operations (if required)",
-            "Vendor and facility management",
+            "Dedicated",
+            "Managed",
+            "Hybrid",
         ],
     },
+];
+
+const setupProcessSteps = [
+    {
+        title: "Discovery Call",
+        icon: "fa-regular fa-comments",
+    },
+    {
+        title: "GCC Setup Plan",
+        icon: "fa-regular fa-diagram-project",
+    },
+    {
+        title: "Launch in 2-4 Weeks",
+        icon: "fa-regular fa-rocket",
+    },
+    {
+        title: "Scale & Optimize",
+        icon: "fa-regular fa-chart-line-up",
+    },
+];
+
+const indiaAdvantagePoints = [
+    "Large talent pool",
+    "Cost advantage",
+    "English proficiency",
+    "Proven global delivery",
 ];
 
 const whyEnfycon = [
@@ -123,27 +148,6 @@ const capabilities = [
         title: "Program Governance & Reporting",
         desc: "Structured reporting cadence with delivery governance for clarity, control, and accountability.",
         icon: "fa-regular fa-chart-mixed",
-    },
-];
-
-const engagementModels = [
-    {
-        title: "Dedicated GCC Setup",
-        desc: "Fully customized for your organization.",
-        image: "/images/service/offshore-dedicated-teams.png",
-        color: "#5755d9",
-    },
-    {
-        title: "Shared Facility Model",
-        desc: "Cost-effective, plug-and-play setup.",
-        image: "/images/service/cybersecurity-banner.png",
-        color: "#0ea5e9",
-    },
-    {
-        title: "Hybrid Model",
-        desc: "Blend of managed services and client control.",
-        image: "/images/service/data-engineering.jpg",
-        color: "#22c55e",
     },
 ];
 
@@ -347,39 +351,90 @@ const GCCLandingContent = () => {
                     }}
                 />
 
-                <div className="bg-gray-1 py-5 wow fadeInUp" data-wow-delay=".3s">
+                <div className="gcc-needs-section py-5 wow fadeInUp" data-wow-delay=".3s">
                     <div className="container">
-                        <h3 className="section-title text-primary mb-3">What We Do</h3>
-                        <p className="mb-4">
-                            We provide end-to-end support for organizations looking to build or expand their GCC operations in India.
-                        </p>
+                        <h3 className="section-title mb-3">Everything You Need to Run Your GCC</h3>
+                        <p className="gcc-needs-copy mb-4">Choose the model that best fits your GCC journey.</p>
                         <div className="row g-4">
-                            {whatWeDo.map((item) => (
+                            {gccRunSupportBlocks.map((item, idx) => (
                                 <div className="col-lg-6" key={item.title}>
-                                    <div className="gradient-border-card h-100">
-                                        <div className="icon">
+                                    <div className={`gcc-needs-card gcc-needs-card-${idx + 1} h-100`}>
+                                        <h5 className="title">{item.title}</h5>
+                                        <ul className="gcc-needs-list mt-3">
+                                            {item.points.map((point) => (
+                                                <li key={point}>{point}</li>
+                                            ))}
+                                        </ul>
+                                        <span className="card-watermark" aria-hidden="true">
                                             <i className={item.icon}></i>
-                                        </div>
-                                        <div className="content">
-                                            <h5 className="title">{item.title}</h5>
-                                            <ul className="industry-edge-list mt-3">
-                                                {item.points.map((point) => (
-                                                    <li key={point}>
-                                                        <i className="tji-check"></i>
-                                                        <span>{point}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
+                                        </span>
                                     </div>
                                 </div>
                             ))}
+                        </div>
+
+                        <div className="gcc-process-flow mt-5">
+                            <div className="sec-heading text-center mb-4">
+                                <span className="sub-title">
+                                    <i className="tji-box"></i> How It Works
+                                </span>
+                                <h4 className="gcc-process-heading mt-3">Simple 4-Step Setup Process</h4>
+                            </div>
+
+                            <div className="gcc-process-track">
+                                {setupProcessSteps.map((step, idx) => (
+                                    <div className="gcc-process-step" key={step.title}>
+                                        <span className="step-index">{String(idx + 1).padStart(2, "0")}</span>
+                                        <div className="step-icon">
+                                            <i className={step.icon}></i>
+                                        </div>
+                                        <h5 className="step-title">{step.title}</h5>
+                                        {idx < setupProcessSteps.length - 1 ? (
+                                            <span className="step-connector" aria-hidden="true">
+                                                <i className="tji-arrow-right-long"></i>
+                                            </span>
+                                        ) : null}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="gcc-india-advantage mt-5">
+                            <div className="row g-4 align-items-stretch">
+                                <div className="col-lg-6">
+                                    <div className="advantage-content h-100">
+                                        <h4 className="advantage-title">Why Build Your GCC in India</h4>
+                                        <ul className="advantage-list">
+                                            {indiaAdvantagePoints.map((point) => (
+                                                <li key={point}>
+                                                    <i className="tji-check"></i>
+                                                    <span>{point}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div className="col-lg-6">
+                                    <div className="advantage-visual h-100">
+                                        <Image
+                                            src="/images/locations/hyderabad.jpg"
+                                            alt="India GCC advantage"
+                                            fill
+                                            style={{ objectFit: "cover" }}
+                                        />
+                                        <div className="visual-badge">
+                                            <i className="fa-regular fa-globe-asia"></i>
+                                            <span>India Advantage</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <IconFeatureGrid
-                    title="Why Enfycon"
+                    title="Why enfycon"
                     items={whyEnfycon}
                     sectionClass="gcc-why-section py-5"
                     cardClass="gradient-border-card"
@@ -425,12 +480,6 @@ const GCCLandingContent = () => {
                     sectionClass="gcc-capabilities-section py-5"
                 />
 
-                <ImageFeatureGrid
-                    title="Engagement Models"
-                    items={engagementModels}
-                    sectionClass="bg-gray-1 py-5"
-                />
-
                 <div className="bg-gray-1 py-5 wow fadeInUp" data-wow-delay=".3s">
                     <div className="container">
                         <div className="sec-heading text-center mb-5">
@@ -474,7 +523,7 @@ const GCCLandingContent = () => {
                     <div className="industry-cta-box wow fadeInUp" data-wow-delay=".3s">
                         <h3 className="title text-primary">Partner With Us</h3>
                         <p className="desc">
-                            Enfycon India Private Limited is more than a facility provider.
+                            enfycon India Private Limited is more than a facility provider.
                             We are your execution partner in building a strong, scalable,
                             and efficient Global Capability Center in India.
                         </p>
