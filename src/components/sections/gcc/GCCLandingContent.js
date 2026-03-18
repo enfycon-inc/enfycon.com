@@ -18,12 +18,18 @@ const trustCredibilityPoints = [
     "Fast Setup | Scalable Teams | Full Compliance",
 ];
 
+const featuredOpportunityPoints = [
+    "Plug-and-Play: Fully furnished and IT-enabled.",
+    "Scalable: Designed to accommodate growing teams.",
+    'Immediate Deployment: Reduce your "Time to Market" to zero.',
+];
+
 const gccRunSupportBlocks = [
     {
         title: "Fully Managed GCC Infrastructure",
         icon: "fa-regular fa-building",
         points: [
-            "Ready-to-use office spaces (including our 6,000 sq. ft. flagship facility)",
+            "Ready-to-use office spaces (including our 60,000 sq. ft. flagship facility)",
             "Enterprise-grade IT infrastructure and secure environments",
             "Scalable seating capacity and business continuity setup",
         ],
@@ -278,10 +284,12 @@ const GCCLandingContent = () => {
                 </div>
 
                 <IndustrySplitSection
-                    sectionClass="pb-5"
+                    sectionClass="pb-5 gcc-featured-split"
                     item={{
-                        title: "Strategic GCC Setup and Operations",
-                        desc: "We provide end-to-end support for organizations looking to build or expand GCC operations in India while maintaining business control, quality, and scalability.",
+                        kicker: "Featured Opportunity",
+                        title: "Ready-to-Move GCC Space",
+                        desc: "We currently offer a 60,000 sq. ft. premium office environment designed specifically for GCC standards.",
+                        points: featuredOpportunityPoints,
                         image: "/images/service/offshore-dedicated-teams.png",
                     }}
                 />
