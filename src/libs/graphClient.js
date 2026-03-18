@@ -41,13 +41,15 @@ export async function sendMail({
     toRecipients,
     attachments = [],
     fromAddress,
+    mailboxUserId,
     fromName = "enfycon Support",
 }) {
     const client = getGraphClient();
     const userId = process.env.AZURE_USER_ID;
     const senderAddress = fromAddress || userId;
+    const graphMailboxUserId = mailboxUserId || senderAddress;
 
-    if (!senderAddress) {
+    if (!senderAddress || !graphMailboxUserId) {
         throw new Error("Azure user ID is not configured.");
     }
 
@@ -71,7 +73,7 @@ export async function sendMail({
         ...(attachments.length > 0 && { attachments }),
     };
 
-    await client.api(`/users/${senderAddress}/sendMail`).post({
+    await client.api(`/users/${graphMailboxUserId}/sendMail`).post({
         message: message,
         saveToSentItems: true,
     });

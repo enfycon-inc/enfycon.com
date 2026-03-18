@@ -4,7 +4,8 @@ import { sanitizeContactForm } from "@/libs/security";
 
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const GCC_AUTO_REPLY_SUBJECT = "GCC Setup in Odisha (Bhubaneswar) – enfycon India";
-const GCC_SENDER_MAILBOX = "gcc@enfycon.com";
+const GCC_SENDER_ALIAS = "gcc@enfycon.com";
+const GCC_MAILBOX_OWNER_FALLBACK = "info@enfycon.com";
 
 const verifyTurnstile = async ({ token, ip }) => {
     const secret = process.env.TURNSTILE_SECRET_KEY;
@@ -24,11 +25,8 @@ const verifyTurnstile = async ({ token, ip }) => {
 
     if (secret.startsWith("6L")) {
         const message = "TURNSTILE_SECRET_KEY appears to be a reCAPTCHA secret. Use your Cloudflare Turnstile secret key.";
-        if (process.env.NODE_ENV !== "production") {
-            return message;
-        }
         console.warn(message);
-        return "Turnstile verification failed.";
+        return message;
     }
 
     const body = new URLSearchParams({
@@ -56,11 +54,7 @@ const verifyTurnstile = async ({ token, ip }) => {
             : "unknown_error";
         console.warn("Turnstile verification failed:", verification);
 
-        if (process.env.NODE_ENV !== "production") {
-            return `Turnstile verification failed (${errorCodes}).`;
-        }
-
-        return "Turnstile verification failed.";
+        return `Turnstile verification failed (${errorCodes}).`;
     }
 
     return null;
@@ -132,13 +126,14 @@ export async function POST(request) {
             return NextResponse.json({ success: false, error: turnstileError }, { status: 400 });
         }
 
-        const senderMailbox = GCC_SENDER_MAILBOX;
-        const gccMailbox = GCC_SENDER_MAILBOX;
+        const senderMailbox = GCC_SENDER_ALIAS;
+        const graphMailboxUserId = process.env.AZURE_USER_ID || GCC_MAILBOX_OWNER_FALLBACK;
+        const gccMailbox = GCC_SENDER_ALIAS;
 
         if (!process.env.AZURE_CLIENT_ID || !process.env.AZURE_CLIENT_SECRET || !process.env.AZURE_TENANT_ID) {
             console.log("\x1b[33m%s\x1b[0m", "--- GCC Contact Demo Mode ---");
             console.log("Data received:", { firstName, lastName, email, mobile, subject, message });
-            console.log("To enable real emails, set AZURE_TENANT_ID, AZURE_CLIENT_ID, and AZURE_CLIENT_SECRET with Graph access to send as gcc@enfycon.com.");
+            console.log("To enable real emails, set AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, and AZURE_USER_ID (mailbox owner, e.g. info@enfycon.com).");
             console.log("\x1b[33m%s\x1b[0m", "------------------------------");
 
             return NextResponse.json({
@@ -213,6 +208,7 @@ export async function POST(request) {
             content: buildEmailShell(adminBody, "New GCC Inquiry"),
             toRecipients: [gccMailbox],
             fromAddress: senderMailbox,
+            mailboxUserId: graphMailboxUserId,
             fromName: "enfycon GCC",
         });
 
@@ -224,6 +220,7 @@ export async function POST(request) {
                 content: buildEmailShell(userBody, GCC_AUTO_REPLY_SUBJECT),
                 toRecipients: [email],
                 fromAddress: senderMailbox,
+                mailboxUserId: graphMailboxUserId,
                 fromName: "enfycon GCC",
             });
         } catch (autoReplyError) {
