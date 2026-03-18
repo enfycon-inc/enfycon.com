@@ -4,7 +4,7 @@ import { sanitizeContactForm } from "@/libs/security";
 
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const GCC_AUTO_REPLY_SUBJECT = "GCC Setup in Odisha (Bhubaneswar) – enfycon India";
-const GCC_SENDER_ALIAS = "gcc@enfycon.com";
+const GCC_SENDER_ALIAS_FALLBACK = "gcc@enfycon.com";
 const GCC_MAILBOX_OWNER_FALLBACK = "info@enfycon.com";
 
 const verifyTurnstile = async ({ token, ip }) => {
@@ -150,9 +150,18 @@ export async function POST(request) {
             return NextResponse.json({ success: false, error: turnstileError }, { status: 400 });
         }
 
-        const senderMailbox = GCC_SENDER_ALIAS;
-        const graphMailboxUserId = process.env.AZURE_USER_ID || GCC_MAILBOX_OWNER_FALLBACK;
-        const gccMailbox = GCC_SENDER_ALIAS;
+        const senderMailbox =
+            process.env.AZURE_GCC_SENDER_EMAIL ||
+            process.env.AZURE_GCC_USER_ID ||
+            GCC_SENDER_ALIAS_FALLBACK;
+        const graphMailboxUserId =
+            process.env.AZURE_GCC_MAILBOX_OWNER ||
+            process.env.AZURE_USER_ID ||
+            GCC_MAILBOX_OWNER_FALLBACK;
+        const gccMailbox =
+            process.env.AZURE_GCC_RECEIVER_EMAIL ||
+            process.env.AZURE_GCC_USER_ID ||
+            senderMailbox;
         requestContext = {
             senderMailbox,
             graphMailboxUserId,
@@ -165,7 +174,7 @@ export async function POST(request) {
         if (!process.env.AZURE_CLIENT_ID || !process.env.AZURE_CLIENT_SECRET || !process.env.AZURE_TENANT_ID) {
             console.log("\x1b[33m%s\x1b[0m", "--- GCC Contact Demo Mode ---");
             console.log("Data received:", { firstName, lastName, email, mobile, subject, message });
-            console.log("To enable real emails, set AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, and AZURE_USER_ID (mailbox owner, e.g. info@enfycon.com).");
+            console.log("To enable real emails, set AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, and envs like AZURE_GCC_SENDER_EMAIL / AZURE_GCC_MAILBOX_OWNER.");
             console.log("\x1b[33m%s\x1b[0m", "------------------------------");
 
             return NextResponse.json({
@@ -289,7 +298,5 @@ export async function POST(request) {
         );
     }
 }
-
-
 
 

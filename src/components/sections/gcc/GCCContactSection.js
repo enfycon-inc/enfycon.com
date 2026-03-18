@@ -112,6 +112,8 @@ const GCCContactSection = () => {
                             <ul className="gcc-contact-points">
                                 <li>
                                     <i className="point-icon tji-envelop"></i>
+
+
                                     <span>Email: <Link href="mailto:info@enfycon.com">info@enfycon.com</Link></span>
                                 </li>
                                 <li>
