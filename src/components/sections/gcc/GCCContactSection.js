@@ -108,23 +108,23 @@ const GCCContactSection = () => {
                                             <span>Regional office:</span>
                                             <p>N4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015, India.</p>
                                             <Link href="tel:+916743513070">P: +91 674 351 3070</Link>
-                                            <Link href="mailto:info@enfycon.com">M: info@enfycon.com</Link>
+                                            <Link href="mailto:gcc@enfycon.com">M: gcc@enfycon.com</Link>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                            <div className="gcc-address-header mt-5 mb-4">
+                                <h4 className="text-white">Our Address</h4>
+                            </div>
                             <ul className="gcc-contact-points">
                                 <li>
                                     <i className="point-icon tji-envelop"></i>
-
-
-                                    <span>Email: <Link href="mailto:info@enfycon.com">info@enfycon.com</Link></span>
+                                    <span>Email: <Link href="mailto:gcc@enfycon.com">gcc@enfycon.com</Link></span>
                                 </li>
                                 <li>
                                     <i className="point-icon tji-location-3"></i>
                                     <span>Bhubaneswar Office: N4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015, India.</span>
                                 </li>
-                              
                             </ul>
                         </div>
                     </div>
@@ -132,9 +132,9 @@ const GCCContactSection = () => {
                     <div className="col-lg-7">
                         <div className="contact-form style-2 wow fadeInUp" data-wow-delay=".4s">
                             <div className="sec-heading">
-                                <span className="sub-title text-white">
+                                {/* <span className="sub-title text-white">
                                     <i className="tji-box"></i>GCC Contact
-                                </span>
+                                </span> */}
                                 <h2 className="sec-title title-anim">
                                     Start Your <span>GCC Journey.</span>
                                 </h2>
