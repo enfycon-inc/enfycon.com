@@ -97,8 +97,8 @@ const buildEmailShell = (content, title) => `
 </head>
 <body style="margin: 0; padding: 0; background-color: #f3f4f6; font-family: 'Segoe UI', Arial, sans-serif; color: #1f2937;">
     <div style="max-width: 700px; margin: 32px auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);">
-        <div style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); padding: 24px 32px;">
-            <img src="https://enfycon.com/images/logos/enfycon-white.png" alt="enfycon" style="height: 36px; width: auto;">
+        <div style="background-color: #0f172a; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); padding: 24px 32px;">
+            <img src="https://enfycon.com/images/logos/enfycon-white.png" alt="enfycon" style="height: 36px; width: auto; display: block;">
         </div>
         <div style="padding: 32px;">
             ${content}

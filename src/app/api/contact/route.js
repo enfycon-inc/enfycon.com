@@ -117,7 +117,7 @@ export async function POST(request) {
             <body style="margin: 0; padding: 0; background-color: #f3f4f6; font-family: 'Segoe UI', Arial, sans-serif; color: #1f2937;">
                 <div style="max-width: 600px; margin: 40px auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);">
                     <!-- Header -->
-                    <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 32px 0; text-align: center;">
+                    <div style="background-color: #0f172a; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 32px 0; text-align: center;">
                         <img src="https://enfycon.com/images/logos/enfycon-white.png" alt="enfycon" style="height: 40px; width: auto; display: block; margin: 0 auto;">
                     </div>
 

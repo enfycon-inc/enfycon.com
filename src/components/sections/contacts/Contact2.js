@@ -59,6 +59,8 @@ const Contact2 = () => {
 					title: "Message Sent!",
 					text: result.message,
 					confirmButtonColor: "var(--tj-color-theme-primary)",
+					heightAuto: false,
+					scrollbarPadding: false,
 				});
 				e.target.reset();
 				setPhone("");
@@ -74,6 +76,8 @@ const Contact2 = () => {
 				title: "Oops...",
 				text: error.message,
 				confirmButtonColor: "var(--tj-color-theme-primary)",
+				heightAuto: false,
+				scrollbarPadding: false,
 			});
 		} finally {
 			setIsSubmitting(false);

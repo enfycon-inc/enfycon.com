@@ -64,6 +64,8 @@ const GCCContactSection = () => {
                     title: "Message Sent!",
                     text: result.message,
                     confirmButtonColor: "var(--tj-color-theme-primary)",
+                    heightAuto: false,
+                    scrollbarPadding: false,
                 });
                 form.reset();
                 setPhone("");
@@ -73,12 +75,14 @@ const GCCContactSection = () => {
                 throw new Error(result.error || "Something went wrong");
             }
         } catch (error) {
-            Swal.fire({
-                icon: "error",
-                title: "Oops...",
-                text: error.message,
-                confirmButtonColor: "var(--tj-color-theme-primary)",
-            });
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: error.message,
+                    confirmButtonColor: "var(--tj-color-theme-primary)",
+                    heightAuto: false,
+                    scrollbarPadding: false,
+                });
         } finally {
             setIsSubmitting(false);
         }
