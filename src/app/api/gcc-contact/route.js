@@ -68,6 +68,27 @@ const escapeHtml = (value = "") =>
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
 
+const formatErrorForLogs = (error) => {
+    const response = error?.response || {};
+    const responseBody = response?.body || error?.body;
+    const parsedResponseBody =
+        typeof responseBody === "string" ? responseBody : JSON.stringify(responseBody || {});
+
+    return {
+        name: error?.name || null,
+        message: error?.message || null,
+        code: error?.code || response?.code || null,
+        statusCode: error?.statusCode || response?.statusCode || null,
+        requestId:
+            error?.requestId ||
+            responseBody?.error?.innerError?.["request-id"] ||
+            responseBody?.error?.innerError?.requestId ||
+            null,
+        responseBody: parsedResponseBody,
+        stack: error?.stack || null,
+    };
+};
+
 const buildEmailShell = (content, title) => `
 <!DOCTYPE html>
 <html>
@@ -95,6 +116,9 @@ const buildEmailShell = (content, title) => `
 `;
 
 export async function POST(request) {
+    let failedStep = "init";
+    let requestContext = {};
+
     try {
         const rawData = await request.json();
         const { isValid, cleanedData, errors } = sanitizeContactForm(rawData);
@@ -129,6 +153,14 @@ export async function POST(request) {
         const senderMailbox = GCC_SENDER_ALIAS;
         const graphMailboxUserId = process.env.AZURE_USER_ID || GCC_MAILBOX_OWNER_FALLBACK;
         const gccMailbox = GCC_SENDER_ALIAS;
+        requestContext = {
+            senderMailbox,
+            graphMailboxUserId,
+            gccMailbox,
+            ip: ip || null,
+            email,
+            subject,
+        };
 
         if (!process.env.AZURE_CLIENT_ID || !process.env.AZURE_CLIENT_SECRET || !process.env.AZURE_TENANT_ID) {
             console.log("\x1b[33m%s\x1b[0m", "--- GCC Contact Demo Mode ---");
@@ -203,6 +235,7 @@ export async function POST(request) {
             <p style="margin: 4px 0 0 0; color: #64748b;">enfycon</p>
         `;
 
+        failedStep = "send-admin-email";
         await sendMail({
             subject: `New GCC Inquiry: ${plainSubject}`,
             content: buildEmailShell(adminBody, "New GCC Inquiry"),
@@ -215,6 +248,7 @@ export async function POST(request) {
         let autoReplyFailed = false;
 
         try {
+            failedStep = "send-auto-reply";
             await sendMail({
                 subject: GCC_AUTO_REPLY_SUBJECT,
                 content: buildEmailShell(userBody, GCC_AUTO_REPLY_SUBJECT),
@@ -236,7 +270,13 @@ export async function POST(request) {
         });
     } catch (error) {
         const safeErrorMessage = error?.message || "Failed to send GCC inquiry email.";
-        console.error("Error sending GCC email:", safeErrorMessage);
+        const errorDetails = formatErrorForLogs(error);
+
+        console.error("GCC contact API error:", {
+            failedStep,
+            requestContext,
+            error: errorDetails,
+        });
 
         return NextResponse.json(
             {
@@ -249,3 +289,6 @@ export async function POST(request) {
         );
     }
 }
+
+
+
