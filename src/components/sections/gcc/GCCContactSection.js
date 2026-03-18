@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Script from "next/script";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import ButtonPrimary from "@/components/shared/buttons/ButtonPrimary";
 import EmailAutocomplete from "@/components/shared/form/EmailAutocomplete";
+import TurnstileWidget from "@/components/shared/form/TurnstileWidget";
 import Link from "next/link";
 import Swal from "sweetalert2";
 
@@ -85,14 +85,6 @@ const GCCContactSection = () => {
 
     return (
         <section id="gcc-contact" className="tj-contact-section section-gap contact-blue">
-            {turnstileSiteKey ? (
-                <Script
-                    id="turnstile-script-gcc-contact"
-                    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-                    strategy="afterInteractive"
-                />
-            ) : null}
-
             <div className="container">
                 <div className="row">
                     <div className="col-lg-5">
@@ -203,11 +195,7 @@ const GCCContactSection = () => {
 
                                     {turnstileSiteKey ? (
                                         <div className="col-sm-12">
-                                            <div
-                                                className="cf-turnstile"
-                                                data-sitekey={turnstileSiteKey}
-                                                data-theme="dark"
-                                            ></div>
+                                            <TurnstileWidget siteKey={turnstileSiteKey} theme="dark" />
                                         </div>
                                     ) : null}
 
