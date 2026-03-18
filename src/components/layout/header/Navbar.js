@@ -17,9 +17,11 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 	const serviceNav = makeActiveLink(navItems[2]);
 	const industriesNav = makeActiveLink(navItems[3]);
 	const productsNav = makeActiveLink(navItems[4]);
-	const companyNav = makeActiveLink(navItems[5]);
-	const careerNav = makeActiveLink(navItems[6]);
-	const blogsNav = makeActiveLink(navItems[7]);
+	const gccNav = makeActiveLink(navItems[5]);
+	const companyNav = makeActiveLink(navItems[6]);
+	const careerNav = makeActiveLink(navItems[7]);
+	const contactNav = makeActiveLink(navItems[8]);
+	const blogsNav = makeActiveLink(navItems[9]);
 
 	const handleScroll = (e, href) => {
 		e.preventDefault();
@@ -178,6 +180,13 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 								</div>
 							</li>
 						</ul>
+					</li>
+
+					{/* GCC Solution */}
+					<li className={`${gccNav?.isActive ? "current-menu-ancestor" : ""}`}>
+						<Link href={gccNav?.path ? gccNav?.path : "#"}>
+							{gccNav?.name}
+						</Link>
 					</li>
 
 					{/* Company */}

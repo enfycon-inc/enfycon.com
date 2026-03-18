@@ -345,6 +345,14 @@
 	},
 	{
 		"id": 6,
+		"name": "GCC Solution",
+		"path": "/gcc-solution",
+		"overview": "Build your Global Capability Center in India with fast setup, scalable teams, and full operational support.",
+		"ctaText": "Explore GCC Solution",
+		"ctaLink": "/gcc-solution"
+	},
+	{
+		"id": 7,
 		"name": "Company",
 		"path": "#",
 		"overview": "Join a culture of continuous innovation and learning. Read about our corporate social responsibilities, careers, and foundational principles.",
@@ -366,17 +374,17 @@
 		]
 	},
 	{
-		"id": 7,
+		"id": 8,
 		"name": "Career",
 		"path": "/career"
 	},
 	{
-		"id": 8,
+		"id": 9,
 		"name": "Contact Us",
 		"path": "/contact-us"
 	},
 	{
-		"id": 8,
+		"id": 10,
 		"name": "Blogs",
 		"path": "/blogs"
 	}
