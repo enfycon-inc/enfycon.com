@@ -47,7 +47,7 @@ const GCCContactSection = () => {
                 turnstileToken,
             };
 
-            const response = await fetch("/api/contact", {
+            const response = await fetch("/api/gcc-contact", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
