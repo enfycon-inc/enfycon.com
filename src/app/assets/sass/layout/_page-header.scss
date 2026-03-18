@@ -188,6 +188,26 @@ START: Breadcrumb CSS
 		}
 	}
 
+	.tj-industry-hero-trust-strip {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 100%;
+		z-index: 3;
+		padding: 16px 0;
+		background: rgba(255, 255, 255, 0.14);
+		backdrop-filter: blur(6px);
+		border-top: 1px solid rgba(255, 255, 255, 0.25);
+
+		.trust-item {
+			color: var(--tj-color-common-white);
+			font-size: 16px;
+			font-weight: var(--tj-fw-sbold);
+			text-align: center;
+			letter-spacing: 0.2px;
+		}
+	}
+
 	@media #{$lg} {
 		height: 70vh;
 		min-height: 600px;
@@ -216,6 +236,16 @@ START: Breadcrumb CSS
 		.tj-industry-hero-content {
 			.title {
 				font-size: 40px;
+			}
+		}
+
+		.tj-industry-hero-trust-strip {
+			position: static;
+			margin-top: 24px;
+			padding: 14px 0;
+
+			.trust-item {
+				font-size: 14px;
 			}
 		}
 	}

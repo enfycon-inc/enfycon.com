@@ -1,7 +1,7 @@
 import Link from "next/link";
 import React from "react";
 
-const FullScreenHero = ({ title, text, breadcrums = [], image, id }) => {
+const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaLink, trustPoints = [] }) => {
     return (
         <section id={id} className="tj-industry-hero">
             <div
@@ -49,12 +49,34 @@ const FullScreenHero = ({ title, text, breadcrums = [], image, id }) => {
                                 )}
                             </div>
                             <div className="tj-industry-hero-button">
-
+                                {ctaText && ctaLink ? (
+                                    <Link href={ctaLink} className="tj-primary-btn">
+                                        <span className="btn-text">
+                                            <span>{ctaText}</span>
+                                        </span>
+                                        <span className="btn-icon">
+                                            <i className="tji-arrow-right-long"></i>
+                                        </span>
+                                    </Link>
+                                ) : null}
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+            {trustPoints?.length ? (
+                <div className="tj-industry-hero-trust-strip">
+                    <div className="container">
+                        <div className="row g-3">
+                            {trustPoints.map((point) => (
+                                <div className="col-lg-4 col-md-6" key={point}>
+                                    <div className="trust-item">{point}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            ) : null}
         </section>
     );
 };
