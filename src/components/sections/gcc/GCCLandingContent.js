@@ -9,7 +9,7 @@ import IndustrySplitSection from "@/components/shared/sections/IndustrySplitSect
 import EmailAutocomplete from "@/components/shared/form/EmailAutocomplete";
 
 const overviewParagraphs = [
-    "enfycon India Private Limited enables global organizations to establish and scale their Global Capability Centers (GCCs) in India with speed, control, and cost efficiency.",
+    "enfycon inc enables global organizations to establish and scale their Global Capability Centers (GCCs) in Bhubaneswar with speed, control, and cost efficiency.",
     "We act as a strategic facility and operations partner, helping multinational companies build offshore capabilities without the complexity of setting up and managing infrastructure independently.",
     "Our focus is simple: You focus on business outcomes. We handle everything else.",
 ];
@@ -83,6 +83,32 @@ const indiaAdvantagePoints = [
     "Cost advantage",
     "English proficiency",
     "Proven global delivery",
+];
+
+const staffingCompaniesPoints = [
+    "Experience with US staffing workflows",
+    "VMS/MSP hiring support",
+    "Focus on submissions and closures",
+    "Teams aligned to US time zones",
+];
+
+const recruitmentPipelineStages = [
+    {
+        label: "Sourcing",
+        icon: "fa-regular fa-users",
+    },
+    {
+        label: "Screening",
+        icon: "fa-regular fa-user-check",
+    },
+    {
+        label: "Submissions",
+        icon: "fa-regular fa-paper-plane",
+    },
+    {
+        label: "Closures",
+        icon: "fa-regular fa-handshake",
+    },
 ];
 
 const whyEnfycon = [
@@ -324,16 +350,16 @@ const GCCLandingContent = () => {
                 trustPoints={trustCredibilityPoints}
             />
 
-            <section className="tj-service-area" id="gcc-details">
+            <section className="tj-service-area gcc-page" id="gcc-details">
                 <div className="container section-gap-top mb-0">
                     <div className="row">
                         <div className="col-lg-12">
                             <div className="post-details-wrapper py-5">
-                                <h3 className="section-title text-primary mb-4 text-3xl">About Us</h3>
+                                <h3 className="section-title text-primary mb-4">About Us</h3>
                                 <div className="blog-text">
                                     <div className="service-section wow fadeInUp" data-wow-delay=".3s">
                                         {overviewParagraphs.map((text, idx) => (
-                                            <p key={idx} className="mb-4 text-lg">{text}</p>
+                                            <p key={idx} className="mb-4">{text}</p>
                                         ))}
                                     </div>
                                 </div>
@@ -425,6 +451,48 @@ const GCCLandingContent = () => {
                                         <div className="visual-badge">
                                             <i className="fa-regular fa-globe-asia"></i>
                                             <span>India Advantage</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="gcc-staffing-focus mt-5">
+                            <div className="row g-4 align-items-stretch">
+                                <div className="col-lg-6">
+                                    <div className="staffing-content h-100">
+                                        <h4 className="staffing-title">Built for Staffing Companies</h4>
+                                        <ul className="staffing-list">
+                                            {staffingCompaniesPoints.map((point) => (
+                                                <li key={point}>
+                                                    <i className="tji-check"></i>
+                                                    <span>{point}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div className="col-lg-6">
+                                    <div className="staffing-visual h-100" aria-label="Recruitment lifecycle pipeline graphic">
+                                        <div className="pipeline-head">
+                                            <span className="pipeline-chip">Recruitment Lifecycle</span>
+                                        </div>
+                                        <div className="staffing-visual-track">
+                                            {recruitmentPipelineStages.map((stage, idx) => (
+                                                <div className="pipeline-stage-wrap" key={stage.label}>
+                                                    <div className="pipeline-stage">
+                                                        <span className="stage-icon">
+                                                            <i className={stage.icon}></i>
+                                                        </span>
+                                                        <span className="stage-label">{stage.label}</span>
+                                                    </div>
+                                                    {idx < recruitmentPipelineStages.length - 1 ? (
+                                                        <span className="pipeline-connector" aria-hidden="true">
+                                                            <i className="tji-arrow-right-long"></i>
+                                                        </span>
+                                                    ) : null}
+                                                </div>
+                                            ))}
                                         </div>
                                     </div>
                                 </div>
@@ -523,9 +591,9 @@ const GCCLandingContent = () => {
                     <div className="industry-cta-box wow fadeInUp" data-wow-delay=".3s">
                         <h3 className="title text-primary">Partner With Us</h3>
                         <p className="desc">
-                            enfycon India Private Limited is more than a facility provider.
+                            enfycon is more than a facility provider.
                             We are your execution partner in building a strong, scalable,
-                            and efficient Global Capability Center in India.
+                            and efficient Global Capability Center in Bhubaneswar.
                         </p>
                     </div>
 
@@ -543,10 +611,7 @@ const GCCLandingContent = () => {
                                         <i className="tji-check"></i>
                                         <span>Bhubaneswar Office: N4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015, India.</span>
                                     </li>
-                                    <li>
-                                        <i className="tji-check"></i>
-                                        <span>Hyderabad Office: Unit No. 308 & 309, Jains Sadguru Image's Capital Park, Madhapur, Hyderabad 500084, India.</span>
-                                    </li>
+                                   
                                 </ul>
                             </div>
                         </div>
