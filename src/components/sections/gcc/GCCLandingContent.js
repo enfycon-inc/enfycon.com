@@ -34,6 +34,10 @@ const GCCLandingContent = () => {
                 image="/images/culture/enfycon.jpg"
                 ctaText="Book a Free Consultation"
                 ctaLink="#gcc-contact"
+                cta2Text="Download Brochure"
+                cta2Link="/data/gcc-enfycon.pdf"
+                cta2Icon="fa-regular fa-download"
+                isGated={true}
                 trustPoints={trustCredibilityPoints}
             />
 

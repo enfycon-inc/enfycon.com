@@ -185,7 +185,7 @@ export async function POST(request) {
             );
         }
 
-        const plainSubject = subject || "GCC Setup";
+        const plainSubject = isBrochureLead ? "Brochure Download Lead" : (subject || "GCC Setup");
         const safeName = escapeHtml(`${firstName} ${lastName}`.trim() || firstName || "Client");
         const safeEmail = escapeHtml(email);
         const safePhone = escapeHtml(mobile || "-");
@@ -193,7 +193,7 @@ export async function POST(request) {
         const safeMessage = escapeHtml(message || "-").replace(/\n/g, "<br>");
 
         const adminBody = `
-            <h2 style="margin-top: 0; font-size: 22px; color: #0f172a;">New GCC Inquiry</h2>
+            <h2 style="margin-top: 0; font-size: 22px; color: #0f172a;">${isBrochureLead ? "New Brochure Download Lead" : "New GCC Inquiry"}</h2>
             <table style="width: 100%; border-collapse: collapse; margin-top: 18px;">
                 <tr>
                     <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #64748b; width: 140px;">Name</td>
