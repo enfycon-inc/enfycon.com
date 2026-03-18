@@ -201,7 +201,9 @@ export async function POST(request) {
                 We appreciate the opportunity to support your global expansion strategy.
             </p>
             <p style="margin: 20px 0 8px 0; color: #0f172a;">Sincerely,</p>
-            <p style="margin: 0; color: #0f172a;"><strong>Thank You : Programme Director - GCC (Global Capability Center) Operations</strong></p>
+            <p style="margin: 0; color: #0f172a;"><strong>Programme Director</strong></p>
+            <p style="margin: 4px 0 0 0; color: #0f172a;">GCC (Global Capability Center) Operations</p>
+            <p style="margin: 4px 0 0 0; color: #64748b;">enfycon</p>
         `;
 
         await Promise.all([
