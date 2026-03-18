@@ -118,6 +118,10 @@ const GCCContactSection = () => {
                             </div>
                             <ul className="gcc-contact-points">
                                 <li>
+                                    <i className="point-icon tji-phone"></i>
+                                    <span>Phone: <Link href="tel:+916743513070">+91 674 351 3070</Link></span>
+                                </li>
+                                <li>
                                     <i className="point-icon tji-envelop"></i>
                                     <span>Email: <Link href="mailto:gcc@enfycon.com">gcc@enfycon.com</Link></span>
                                 </li>
