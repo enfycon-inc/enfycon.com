@@ -131,12 +131,13 @@ export async function POST(request) {
             return NextResponse.json({ success: false, error: turnstileError }, { status: 400 });
         }
 
-        const gccMailbox = process.env.AZURE_GCC_USER_ID || "gcc@enfycon.com";
+        const senderMailbox = process.env.AZURE_USER_ID || process.env.AZURE_GCC_USER_ID;
+        const gccMailbox = process.env.AZURE_GCC_USER_ID || process.env.AZURE_USER_ID;
 
-        if (!process.env.AZURE_CLIENT_ID || !process.env.AZURE_CLIENT_SECRET || !process.env.AZURE_TENANT_ID) {
+        if (!process.env.AZURE_CLIENT_ID || !process.env.AZURE_CLIENT_SECRET || !process.env.AZURE_TENANT_ID || !senderMailbox || !gccMailbox) {
             console.log("\x1b[33m%s\x1b[0m", "--- GCC Contact Demo Mode ---");
             console.log("Data received:", { firstName, lastName, email, mobile, subject, message });
-            console.log("To enable real emails, please set Azure credentials in the .env file");
+            console.log("To enable real emails, set AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, and AZURE_USER_ID (optionally AZURE_GCC_USER_ID).");
             console.log("\x1b[33m%s\x1b[0m", "------------------------------");
 
             return NextResponse.json({
@@ -206,31 +207,46 @@ export async function POST(request) {
             <p style="margin: 4px 0 0 0; color: #64748b;">enfycon</p>
         `;
 
-        await Promise.all([
-            sendMail({
-                subject: `New GCC Inquiry: ${plainSubject}`,
-                content: buildEmailShell(adminBody, "New GCC Inquiry"),
-                toRecipients: [gccMailbox],
-                fromAddress: gccMailbox,
-                fromName: "enfycon GCC",
-            }),
-            sendMail({
+        await sendMail({
+            subject: `New GCC Inquiry: ${plainSubject}`,
+            content: buildEmailShell(adminBody, "New GCC Inquiry"),
+            toRecipients: [gccMailbox],
+            fromAddress: senderMailbox,
+            fromName: "enfycon GCC",
+        });
+
+        let autoReplyFailed = false;
+
+        try {
+            await sendMail({
                 subject: GCC_AUTO_REPLY_SUBJECT,
                 content: buildEmailShell(userBody, GCC_AUTO_REPLY_SUBJECT),
                 toRecipients: [email],
-                fromAddress: gccMailbox,
+                fromAddress: senderMailbox,
                 fromName: "enfycon GCC",
-            }),
-        ]);
+            });
+        } catch (autoReplyError) {
+            autoReplyFailed = true;
+            console.error("GCC auto-reply failed:", autoReplyError?.message || autoReplyError);
+        }
 
         return NextResponse.json({
             success: true,
-            message: "Thank you. Your GCC inquiry has been received.",
+            message: autoReplyFailed
+                ? "Thank you. Your GCC inquiry has been received. Our team will contact you shortly."
+                : "Thank you. Your GCC inquiry has been received.",
         });
     } catch (error) {
-        console.error("Error sending GCC email:", error);
+        const safeErrorMessage = error?.message || "Failed to send GCC inquiry email.";
+        console.error("Error sending GCC email:", safeErrorMessage);
+
         return NextResponse.json(
-            { success: false, error: "Failed to send GCC inquiry email." },
+            {
+                success: false,
+                error: process.env.NODE_ENV === "production"
+                    ? "Failed to send GCC inquiry email."
+                    : `Failed to send GCC inquiry email. ${safeErrorMessage}`,
+            },
             { status: 500 }
         );
     }

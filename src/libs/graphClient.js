@@ -73,6 +73,6 @@ export async function sendMail({
 
     await client.api(`/users/${senderAddress}/sendMail`).post({
         message: message,
-        saveToSentItems: "true",
+        saveToSentItems: true,
     });
 }
