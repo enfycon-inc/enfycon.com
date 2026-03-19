@@ -17,11 +17,9 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 	const serviceNav = makeActiveLink(navItems[2]);
 	const industriesNav = makeActiveLink(navItems[3]);
 	const productsNav = makeActiveLink(navItems[4]);
-	const gccNav = makeActiveLink(navItems[5]);
-	const companyNav = makeActiveLink(navItems[6]);
-	const careerNav = makeActiveLink(navItems[7]);
-	const contactNav = makeActiveLink(navItems[8]);
-	const blogsNav = makeActiveLink(navItems[9]);
+	const companyNav = makeActiveLink(navItems[5]);
+	const careerNav = makeActiveLink(navItems[6]);
+	const blogsNav = makeActiveLink(navItems[7]);
 
 	const handleScroll = (e, href) => {
 		e.preventDefault();
@@ -182,6 +180,13 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 						</ul>
 					</li>
 
+					{/* GCC Solutions */}
+					<li className={`${gccNav?.isActive ? "current-menu-ancestor" : ""}`}>
+						<Link href={gccNav?.path ? gccNav?.path : "#"}>
+							{gccNav?.name}
+						</Link>
+					</li>
+
 					{/* GCC Solution */}
 					<li className={`${gccNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={gccNav?.path ? gccNav?.path : "#"}>
@@ -223,12 +228,12 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					<li className={`${careerNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={careerNav?.path ? careerNav?.path : "#"}>
 							{careerNav?.name}
-							<span style={{ 
-								backgroundColor: '#ef4444', 
-								color: '#fff', 
-								fontSize: '10px', 
-								fontWeight: '700', 
-								padding: '4px 8px', 
+							<span style={{
+								backgroundColor: '#ef4444',
+								color: '#fff',
+								fontSize: '10px',
+								fontWeight: '700',
+								padding: '4px 8px',
 								borderRadius: '999px',
 								lineHeight: '1',
 								letterSpacing: '0.02em',

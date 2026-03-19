@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
-import Script from "next/script";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import ButtonPrimary from "@/components/shared/buttons/ButtonPrimary";
+import TurnstileWidget from "@/components/shared/form/TurnstileWidget";
 import Swal from "sweetalert2";
 
 const ContactFormCustom = () => {
@@ -53,6 +53,8 @@ const ContactFormCustom = () => {
                     title: "Message Sent!",
                     text: result.message,
                     confirmButtonColor: "var(--tj-color-theme-primary)",
+                    heightAuto: false,
+                    scrollbarPadding: false,
                 });
                 e.target.reset();
                 setPhone("");
@@ -65,6 +67,8 @@ const ContactFormCustom = () => {
                 title: "Oops...",
                 text: error.message,
                 confirmButtonColor: "var(--tj-color-theme-primary)",
+                heightAuto: false,
+                scrollbarPadding: false,
             });
         } finally {
             setIsSubmitting(false);
@@ -73,13 +77,6 @@ const ContactFormCustom = () => {
 
     return (
         <section className="tj-contact-form-section section-gap-bottom">
-            {turnstileSiteKey ? (
-                <Script
-                    id="turnstile-script"
-                    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-                    strategy="afterInteractive"
-                />
-            ) : null}
             <div className="container">
                 <div className="row justify-content-center">
                     <div className="col-lg-10">
@@ -159,11 +156,7 @@ const ContactFormCustom = () => {
                                     </div>
                                     {turnstileSiteKey ? (
                                         <div className="col-12 text-center mb-3">
-                                            <div
-                                                className="cf-turnstile"
-                                                data-sitekey={turnstileSiteKey}
-                                                data-theme="light"
-                                            ></div>
+                                            <TurnstileWidget siteKey={turnstileSiteKey} theme="light" />
                                         </div>
                                     ) : null}
                                     <div className="col-12 text-center">

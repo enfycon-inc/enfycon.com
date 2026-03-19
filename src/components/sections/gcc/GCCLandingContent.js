@@ -1,0 +1,81 @@
+"use client";
+
+import FullScreenHero from "@/components/sections/hero/FullScreenHero";
+import GCCContactSection from "@/components/sections/gcc/GCCContactSection";
+import GCCAboutSection from "@/components/sections/gcc/landing/GCCAboutSection";
+import GCCSupportPillarsSection from "@/components/sections/gcc/landing/GCCSupportPillarsSection";
+import GCCHowItWorksSection from "@/components/sections/gcc/landing/GCCHowItWorksSection";
+import GCCWhoWeWorkWithSection from "@/components/sections/gcc/landing/GCCWhoWeWorkWithSection";
+import GCCReadinessFrameworkSection from "@/components/sections/gcc/landing/GCCReadinessFrameworkSection";
+import IconFeatureGrid from "@/components/shared/sections/IconFeatureGrid";
+import {
+    overviewParagraphs,
+    trustCredibilityPoints,
+    featuredOpportunityPoints,
+    gccRunSupportBlocks,
+    setupProcessSteps,
+    indiaAdvantagePoints,
+    staffingCompaniesPoints,
+    recruitmentPipelineStages,
+    whyEnfycon,
+    capabilities,
+    whoWeWorkWithCards,
+    locationAdvantage,
+    approachSteps,
+} from "@/components/sections/gcc/landing/gccLandingData";
+
+const GCCLandingContent = () => {
+    return (
+        <main>
+            <FullScreenHero
+                title="Build Your Global Capability Center in India - Fast and Scalable"
+                text="Launch offshore teams in 2-4 weeks with fully managed infrastructure, hiring, and operations support."
+                breadcrums={[{ name: "GCC Solutions", path: "/global-capability-center" }]}
+                image="/images/culture/enfycon.jpg"
+                ctaText="Book a Free Consultation"
+                ctaLink="#gcc-contact"
+                trustPoints={trustCredibilityPoints}
+            />
+
+            <section className="tj-service-area gcc-page" id="gcc-details">
+                <GCCAboutSection
+                    overviewParagraphs={overviewParagraphs}
+                    featuredOpportunityPoints={featuredOpportunityPoints}
+                />
+
+                <GCCSupportPillarsSection gccRunSupportBlocks={gccRunSupportBlocks} />
+
+                <GCCHowItWorksSection
+                    setupProcessSteps={setupProcessSteps}
+                    indiaAdvantagePoints={indiaAdvantagePoints}
+                    staffingCompaniesPoints={staffingCompaniesPoints}
+                    recruitmentPipelineStages={recruitmentPipelineStages}
+                />
+
+                <IconFeatureGrid
+                    title="Why enfycon"
+                    items={whyEnfycon}
+                    sectionClass="gcc-why-section py-5"
+                    cardClass="gradient-border-card"
+                />
+
+                <GCCWhoWeWorkWithSection whoWeWorkWithCards={whoWeWorkWithCards} />
+
+                <IconFeatureGrid
+                    title="Our Capabilities"
+                    items={capabilities}
+                    sectionClass="gcc-capabilities-section py-5"
+                />
+
+                <GCCReadinessFrameworkSection
+                    locationAdvantage={locationAdvantage}
+                    approachSteps={approachSteps}
+                />
+
+                <GCCContactSection />
+            </section>
+        </main>
+    );
+};
+
+export default GCCLandingContent;

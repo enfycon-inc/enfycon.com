@@ -344,6 +344,11 @@
 		]
 	},
 	{
+		"id": 9,
+		"name": "GCC Solutions",
+		"path": "/global-capability-center"
+	},
+	{
 		"id": 6,
 		"name": "GCC Solution",
 		"path": "/gcc-solution",
