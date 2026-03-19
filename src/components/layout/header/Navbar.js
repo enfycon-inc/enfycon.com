@@ -17,16 +17,11 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 	const serviceNav = makeActiveLink(navItems[2]);
 	const industriesNav = makeActiveLink(navItems[3]);
 	const productsNav = makeActiveLink(navItems[4]);
-<<<<<<< HEAD
-	const companyNav = makeActiveLink(navItems[5]);
-	const careerNav = makeActiveLink(navItems[6]);
-	const blogsNav = makeActiveLink(navItems[7]);
-=======
 	const gccNav = makeActiveLink(navItems[5]);
-	const companyNav = makeActiveLink(navItems[6]);
-	const careerNav = makeActiveLink(navItems[7]);
-	const blogsNav = makeActiveLink(navItems[8]);
->>>>>>> origin/main
+	const gccSolutionNav = makeActiveLink(navItems[6]);
+	const companyNav = makeActiveLink(navItems[7]);
+	const careerNav = makeActiveLink(navItems[8]);
+	const blogsNav = makeActiveLink(navItems[10]);
 
 	const handleScroll = (e, href) => {
 		e.preventDefault();
@@ -188,7 +183,6 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* GCC Solutions */}
-<<<<<<< HEAD
 					<li className={`${gccNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={gccNav?.path ? gccNav?.path : "#"}>
 							{gccNav?.name}
@@ -196,13 +190,13 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* GCC Solution */}
-=======
->>>>>>> origin/main
-					<li className={`${gccNav?.isActive ? "current-menu-ancestor" : ""}`}>
-						<Link href={gccNav?.path ? gccNav?.path : "#"}>
-							{gccNav?.name}
-						</Link>
-					</li>
+					{gccSolutionNav && (
+						<li className={`${gccSolutionNav?.isActive ? "current-menu-ancestor" : ""}`}>
+							<Link href={gccSolutionNav?.path ? gccSolutionNav?.path : "#"}>
+								{gccSolutionNav?.name}
+							</Link>
+						</li>
+					)}
 
 					{/* Company */}
 					<li className={`has-dropdown ${companyNav?.isActive ? "current-menu-ancestor" : ""}`}>
@@ -257,6 +251,12 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 						</Link>
 					</li>
 
+					{/* Blogs */}
+					<li className={`${blogsNav?.isActive ? "current-menu-ancestor" : ""}`}>
+						<Link href={blogsNav?.path ? blogsNav?.path : "/blogs"}>
+							{blogsNav?.name ? blogsNav?.name : "Blogs"}
+						</Link>
+					</li>
 
 				</ul>
 			</nav>
