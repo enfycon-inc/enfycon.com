@@ -348,8 +348,9 @@
 		"name": "GCC Solutions",
 		"path": "/global-capability-center"
 	},
+
 	{
-		"id": 6,
+		"id": 7,
 		"name": "Company",
 		"path": "#",
 		"overview": "Join a culture of continuous innovation and learning. Read about our corporate social responsibilities, careers, and foundational principles.",
@@ -371,17 +372,17 @@
 		]
 	},
 	{
-		"id": 7,
+		"id": 8,
 		"name": "Career",
 		"path": "/career"
 	},
 	{
-		"id": 8,
+		"id": 9,
 		"name": "Contact Us",
 		"path": "/contact-us"
 	},
 	{
-		"id": 8,
+		"id": 10,
 		"name": "Blogs",
 		"path": "/blogs"
 	}
