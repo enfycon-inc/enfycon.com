@@ -242,10 +242,21 @@ export async function POST(request) {
             <p style="line-height: 1.75; color: #334155;">
                 We appreciate the opportunity to support your global expansion strategy.
             </p>
-            <p style="margin: 20px 0 8px 0; color: #0f172a;">Sincerely,</p>
-            <p style="margin: 0; color: #0f172a;"><strong>Programme Director</strong></p>
-            <p style="margin: 4px 0 0 0; color: #0f172a;">GCC (Global Capability Center) Operations</p>
-            <p style="margin: 4px 0 0 0; color: #64748b;">enfycon</p>
+            
+            <div style="margin-top: 32px; border-top: 1px solid #e2e8f0; padding-top: 24px;">
+                <p style="margin: 0 0 8px 0; color: #64748b; font-size: 14px;">Regards,</p>
+                <p style="margin: 0; color: #0f172a; font-size: 16px;"><strong>enfycon GCC Team</strong></p>
+                <p style="margin: 4px 0 16px 0; color: #1e3a8a; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;">ENFYCON INDIA | USA | UAE</p>
+
+                <div style="font-size: 13px; color: #64748b; line-height: 1.6;">
+                    <p style="margin: 0 0 4px 0;"><strong style="color: #475569;">A:</strong> N4/345, IRC Village, Bhubaneswar, Odisha 751015, India</p>
+                    <p style="margin: 0 0 4px 0;">
+                        <strong style="color: #475569;">W:</strong> <a href="https://www.enfycon.com" style="color: #1e3a8a; text-decoration: none;">www.enfycon.com</a> | 
+                        <strong style="color: #475569;">E:</strong> <a href="mailto:gcc@enfycon.com" style="color: #1e3a8a; text-decoration: none;">gcc@enfycon.com</a>
+                    </p>
+                    <p style="margin: 0;"><strong style="color: #475569;">P:</strong> +91 674 351 3070</p>
+                </div>
+            </div>
         `;
 
         failedStep = "send-admin-email";
