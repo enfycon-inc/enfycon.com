@@ -23,17 +23,22 @@ import {
     locationAdvantage,
     approachSteps,
 } from "@/components/sections/gcc/landing/gccLandingData";
+import GccHero from "@/components/gcc-solution/GccHero";
+import GccValueChain from "@/components/gcc-solution/GccValueChain";
 
 const GCCLandingContent = () => {
     return (
         <main>
-            <FullScreenHero
-                title="Build Your Global Capability Center in India - Fast and Scalable"
+                title="Build Your Global Capability Center in Odisha - Fast and Scalable"
                 text="Launch offshore teams in 2-4 weeks with fully managed infrastructure, hiring, and operations support."
                 breadcrums={[{ name: "GCC Solutions", path: "/global-capability-center" }]}
-                image="/images/culture/enfycon.jpg"
+                image="/images/gcc/enfycon-room-3.jpg"
                 ctaText="Book a Free Consultation"
                 ctaLink="#gcc-contact"
+                cta2Text="Download Brochure"
+                cta2Link="/data/gcc-enfycon.pdf"
+                cta2Icon="fa-regular fa-download"
+                isGated={true}
                 trustPoints={trustCredibilityPoints}
             />
 
@@ -66,11 +71,12 @@ const GCCLandingContent = () => {
                     items={capabilities}
                     sectionClass="gcc-capabilities-section py-5"
                 />
+                <GccValueChain/>
 
-                <GCCReadinessFrameworkSection
+                {/* <GCCReadinessFrameworkSection
                     locationAdvantage={locationAdvantage}
                     approachSteps={approachSteps}
-                />
+                /> */}
 
                 <GCCContactSection />
             </section>

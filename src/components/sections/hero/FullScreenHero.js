@@ -1,8 +1,9 @@
 import Link from "next/link";
 import React from "react";
 import { ScrollSmoother } from "@/libs/gsap.config";
+import Swal from "sweetalert2";
 
-const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaLink, trustPoints = [] }) => {
+const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaLink, cta2Text, cta2Link, cta2Icon, isGated, trustPoints = [] }) => {
     const isAnchorCta = ctaLink?.startsWith("#");
 
     const handleCtaClick = (event) => {
@@ -20,6 +21,106 @@ const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaL
             smoother.scrollTo(targetElement, true, "top 100");
         } else {
             targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    };
+    const handleGatedDownload = async (e) => {
+        if (!isGated) return;
+        e.preventDefault();
+
+        const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+        const { value: formValues } = await Swal.fire({
+            title: "Download GCC Brochure",
+            html:
+                '<div style="text-align: left;">' +
+                '<p style="font-size: 14px; color: #666; margin-bottom: 20px;">Please provide your details to download the brochure.</p>' +
+                '<input id="swal-name" class="swal2-input" placeholder="Full Name" style="width: 100%; margin: 10px 0;">' +
+                '<input id="swal-email" class="swal2-input" placeholder="Work Email" style="width: 100%; margin: 10px 0;">' +
+                '<input id="swal-phone" class="swal2-input" placeholder="Phone Number (e.g. +91 9876543210)" style="width: 100%; margin: 10px 0;">' +
+                '<div id="swal-turnstile" style="margin-top: 15px; display: flex; justify-content: center;"></div>' +
+                "</div>",
+            focusConfirm: false,
+            showCancelButton: true,
+            confirmButtonText: "Download Now",
+            confirmButtonColor: "var(--tj-color-theme-primary)",
+            didRender: () => {
+                if (window.turnstile && turnstileSiteKey) {
+                    window.turnstile.render("#swal-turnstile", {
+                        sitekey: turnstileSiteKey,
+                        theme: "light",
+                    });
+                }
+            },
+            preConfirm: () => {
+                const name = document.getElementById("swal-name").value;
+                const email = document.getElementById("swal-email").value;
+                const phone = document.getElementById("swal-phone").value;
+                const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value;
+
+                if (!name || !email || !phone) {
+                    Swal.showValidationMessage("Please enter name, email and phone number");
+                    return false;
+                }
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    Swal.showValidationMessage("Please enter a valid work email");
+                    return false;
+                }
+                // Basic phone validation (at least 10 digits, optional +)
+                const phoneRegex = /^\+?[\d\s-]{10,15}$/;
+                if (!phoneRegex.test(phone.replace(/\s/g, ""))) {
+                    Swal.showValidationMessage("Please enter a valid phone number (min 10 digits)");
+                    return false;
+                }
+                if (!turnstileToken) {
+                    Swal.showValidationMessage("Please complete the security verification");
+                    return false;
+                }
+                return { name, email, phone, turnstileToken };
+            },
+        });
+
+        if (formValues) {
+            try {
+                // Split name for API
+                const nameParts = formValues.name.trim().split(/\s+/);
+                const firstName = nameParts[0];
+                const lastName = nameParts.length > 1 ? nameParts.slice(1).join(" ") : "Download Lead";
+
+                // Submit lead to API
+                await fetch("/api/gcc-contact", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        firstName: firstName,
+                        lastName: lastName,
+                        email: formValues.email,
+                        mobile: formValues.phone,
+                        subject: "Brochure Download",
+                        message: `Lead captured from GCC Brochure Download button. Email: ${formValues.email}, Phone: ${formValues.phone}`,
+                        turnstileToken: formValues.turnstileToken,
+                    }),
+                });
+
+                // Trigger download
+                const link = document.createElement("a");
+                link.href = cta2Link;
+                link.download = cta2Link.split("/").pop();
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                Swal.fire({
+                    icon: "success",
+                    title: "Download Started",
+                    text: "Your brochure download has started successfully.",
+                    confirmButtonColor: "var(--tj-color-theme-primary)",
+                });
+            } catch (error) {
+                console.error("Lead submission failed:", error);
+                // Still allow download even if lead submission fails to not block user
+                window.location.href = cta2Link;
+            }
         }
     };
 
@@ -69,7 +170,7 @@ const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaL
                                     <p>{text}</p>
                                 )}
                             </div>
-                            <div className="tj-industry-hero-button">
+                            <div className="tj-industry-hero-button" style={{ display: "flex", gap: "15px", flexWrap: "wrap" }}>
                                 {ctaText && ctaLink ? (
                                     isAnchorCta ? (
                                         <button type="button" className="tj-primary-btn" onClick={handleCtaClick}>
@@ -90,6 +191,20 @@ const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaL
                                             </span>
                                         </Link>
                                     )
+                                ) : null}
+                                {cta2Text && cta2Link ? (
+                                    <button
+                                        onClick={isGated ? handleGatedDownload : undefined}
+                                        className="tj-primary-btn"
+                                        style={{ cursor: "pointer", border: "none" }}
+                                    >
+                                        <span className="btn-text">
+                                            <span>{cta2Text}</span>
+                                        </span>
+                                        <span className="btn-icon">
+                                            <i className={cta2Icon ? cta2Icon : "fa-regular fa-download"}></i>
+                                        </span>
+                                    </button>
                                 ) : null}
                             </div>
                         </div>

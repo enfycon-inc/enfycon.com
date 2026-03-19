@@ -20,7 +20,7 @@ const GccHero = () => {
         id="home"
         style={{
           minHeight: "95vh",
-          background: `linear-gradient(rgba(2, 8, 40, 0.7), rgba(2, 8, 40, 0.7)), url('/images/gcc/hero_premium.png')`,
+          background: `linear-gradient(rgba(2, 8, 40, 0.7), rgba(2, 8, 40, 0.7)), url('/images/gcc/enfycon-room-3.jpg')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           display: "flex",
@@ -53,7 +53,7 @@ const GccHero = () => {
                 <span style={{ color: Colors.blueLight }}>Strategic Global Scaling</span>
               </h1>
               <p>
-                enfycon enables global organizations to establish and scale their Global Capability Centers (GCCs) in India with speed, control, and cost efficiency. We act as your strategic facility and operations partner, helping you build offshore capabilities without the infrastructure complexity.
+                enfycon enables global organizations to establish and scale their Global Capability Centers (GCCs) in Odisha with speed, control, and cost efficiency. We act as your strategic facility and operations partner, helping you build offshore capabilities without the infrastructure complexity.
               </p>
               <div className="hero-actions">
                 <button onClick={() => scrollToSection("contact")} className="tj-btn-primary">

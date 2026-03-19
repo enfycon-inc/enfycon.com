@@ -9,7 +9,7 @@ import { constructMetadata } from "@/libs/seo";
 export const metadata = constructMetadata({
     title: "Global Capability Center (GCC) in India | enfycon",
     description: "Build and scale your GCC in India in 2-4 weeks with enfycon's managed infrastructure, hiring, and operations support.",
-    image: "/images/culture/enfycon.jpg",
+    image: "/images/gcc/enfycon.jpg",
 });
 
 export default function GCCPage() {
