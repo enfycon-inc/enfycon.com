@@ -148,6 +148,8 @@ export async function POST(request) {
             return NextResponse.json({ success: false, error: turnstileError }, { status: 400 });
         }
 
+        const isBrochureLead = rawData.subject === "Brochure Download";
+
         const primaryAdminEmail = process.env.AZURE_USER_ID;
         const senderMailbox = process.env.AZURE_GCC_SENDER_EMAIL || primaryAdminEmail;
         const receiverMailbox = process.env.AZURE_GCC_RECEIVER_EMAIL || senderMailbox;
@@ -260,6 +262,7 @@ export async function POST(request) {
 
         try {
             failedStep = "send-auto-reply";
+            console.log(`Attempting GCC auto-reply to: ${email}`);
             await sendMail({
                 subject: GCC_AUTO_REPLY_SUBJECT,
                 content: buildEmailShell(userBody, GCC_AUTO_REPLY_SUBJECT),
@@ -268,9 +271,10 @@ export async function POST(request) {
                 mailboxUserId: graphMailboxUserId,
                 fromAddress: senderMailbox,
             });
+            console.log(`GCC auto-reply successfully sent to: ${email}`);
         } catch (autoReplyError) {
             autoReplyFailed = true;
-            console.error("GCC auto-reply failed:", autoReplyError?.message || autoReplyError);
+            console.error(`GCC auto-reply failed for ${email}:`, autoReplyError?.message || autoReplyError);
         }
 
         return NextResponse.json({

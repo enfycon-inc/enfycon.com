@@ -115,8 +115,7 @@ const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaL
                     icon: "success",
                     title: "Download Started",
                     text: "Your brochure download has started successfully.",
-                    timer: 2000,
-                    showConfirmButton: false,
+                    confirmButtonColor: "var(--tj-color-theme-primary)",
                 });
             } catch (error) {
                 console.error("Lead submission failed:", error);
