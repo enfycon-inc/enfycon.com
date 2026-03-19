@@ -29,6 +29,7 @@ import GccValueChain from "@/components/gcc-solution/GccValueChain";
 const GCCLandingContent = () => {
     return (
         <main>
+            <FullScreenHero
                 title="Build Your Global Capability Center in Odisha - Fast and Scalable"
                 text="Launch offshore teams in 2-4 weeks with fully managed infrastructure, hiring, and operations support."
                 breadcrums={[{ name: "GCC Solutions", path: "/global-capability-center" }]}

@@ -43,7 +43,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 			<nav id="mobile-menu" className="mainmenu">
 				<ul>
 					{/* About Us */}
-					<li className={has-dropdown }>
+					<li className={`has-dropdown ${aboutNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={aboutNav?.path ? aboutNav?.path : "#"}>
 							{aboutNav?.name ? aboutNav?.name : "About us"}
 						</Link>
@@ -63,7 +63,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 												<h6 className="mega-menu-title">{section?.name}</h6>
 												<div className="mega-menu-list">
 													{section?.items?.length ? section?.items?.map((item, idx2) => (
-														<Link key={100 + idx2} href={item?.path ? item?.path : "/"} className={mega-menu-link } onClick={(e) => handleScroll(e, item?.path)}>
+														<Link key={100 + idx2} href={item?.path ? item?.path : "/"} className={`mega-menu-link ${item?.isActive ? "active" : ""}`} onClick={(e) => handleScroll(e, item?.path)}>
 															<span className="mega-menu-link-title">{item?.name}</span>
 															<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
 														</Link>
@@ -78,7 +78,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* Services */}
-					<li className={has-dropdown }>
+					<li className={`has-dropdown ${serviceNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={serviceNav?.path ? serviceNav?.path : "#"}>
 							{serviceNav?.name}
 						</Link>
@@ -96,7 +96,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 										{serviceNav?.submenu?.length ? serviceNav?.submenu?.map((category, idx) => (
 											<div
 												key={idx}
-												className={mega-menu-link interactive-cat-link }
+												className={`mega-menu-link interactive-cat-link ${activeServiceHover === idx ? "active" : ""}`}
 												onMouseEnter={() => setActiveServiceHover(idx)}
 												onClick={(e) => {
 													if (window.innerWidth <= 991) {
@@ -123,7 +123,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* Industries */}
-					<li className={has-dropdown }>
+					<li className={`has-dropdown ${industriesNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={industriesNav?.path ? industriesNav?.path : "#"}>
 							{industriesNav?.name}
 						</Link>
@@ -153,7 +153,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* Products */}
-					<li className={has-dropdown }>
+					<li className={`has-dropdown ${productsNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={productsNav?.path ? productsNav?.path : "#"}>
 							{productsNav?.name}
 						</Link>
@@ -183,7 +183,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* GCC Solutions */}
-					<li className={${gccNav?.isActive ? "current-menu-ancestor" : ""}}>
+					<li className={`${gccNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={gccNav?.path ? gccNav?.path : "#"}>
 							{gccNav?.name}
 						</Link>
@@ -191,7 +191,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 
 					{/* GCC Solution */}
 					{gccSolutionNav && (
-						<li className={${gccSolutionNav?.isActive ? "current-menu-ancestor" : ""}}>
+						<li className={`${gccSolutionNav?.isActive ? "current-menu-ancestor" : ""}`}>
 							<Link href={gccSolutionNav?.path ? gccSolutionNav?.path : "#"}>
 								{gccSolutionNav?.name}
 							</Link>
@@ -199,7 +199,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					)}
 
 					{/* Company */}
-					<li className={has-dropdown }>
+					<li className={`has-dropdown ${companyNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={companyNav?.path ? companyNav?.path : "#"}>
 							{companyNav?.name ? companyNav?.name : "Company"}
 						</Link>
@@ -229,7 +229,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* Career */}
-					<li className={${careerNav?.isActive ? "current-menu-ancestor" : ""}}>
+					<li className={`${careerNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={careerNav?.path ? careerNav?.path : "#"}>
 							{careerNav?.name}
 							<span style={{
@@ -252,7 +252,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* Blogs */}
-					<li className={${blogsNav?.isActive ? "current-menu-ancestor" : ""}}>
+					<li className={`${blogsNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={blogsNav?.path ? blogsNav?.path : "/blogs"}>
 							{blogsNav?.name ? blogsNav?.name : "Blogs"}
 						</Link>
