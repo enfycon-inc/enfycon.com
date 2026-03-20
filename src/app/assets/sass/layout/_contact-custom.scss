@@ -159,7 +159,8 @@
             padding: 0 !important;
             width: 300px !important;
             max-height: 350px !important;
-            background: #fff !important;
+            background: #1a1a1a !important;
+            /* DARK THEME FIX */
             z-index: 1000 !important;
             overflow-x: hidden !important;
 
@@ -167,26 +168,27 @@
                 padding: 15px !important;
                 position: sticky !important;
                 top: 0 !important;
-                background: #fff !important;
+                background: #1a1a1a !important;
+                /* DARK THEME FIX */
                 z-index: 11 !important;
-                border-bottom: 1px solid #f0f0f0 !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
                 margin-bottom: 0 !important;
 
                 .search-box {
                     width: 100% !important;
                     height: 40px !important;
                     padding: 8px 12px 8px 35px !important;
-                    border: 1px solid #eee !important;
+                    border: 1px solid rgba(255, 255, 255, 0.1) !important;
                     border-radius: 8px !important;
                     font-size: 14px !important;
                     outline: none !important;
-                    background: #fcfcfc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E") no-repeat 10px center !important;
-                    transition: all 0.3s ease !important;
+                    background: #262626 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E") no-repeat 10px center !important;
+                    color: #d46f6f !important;
 
                     &:focus {
                         border-color: var(--tj-color-theme-primary) !important;
-                        background-color: #fff !important;
-                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+                        background-color: #262626 !important;
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
                     }
                 }
 
@@ -201,19 +203,22 @@
                 transition: all 0.2s ease !important;
                 display: flex !important;
                 align-items: center !important;
-                border-bottom: 1px solid #f9f9f9 !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+                color: #fff !important;
 
                 &:last-child {
                     border-bottom: none !important;
                 }
 
                 &:hover {
-                    background-color: #f8fbff !important;
+                    background-color: #2d2d2d !important;
+                    /* LIGHT DARK HIGHLIGHT MATCHING THEME */
                 }
 
                 &.highlight {
-                    background-color: #f0f7ff !important;
-                    color: var(--tj-color-theme-primary) !important;
+                    background-color: #2d2d2d !important;
+                    /* LIGHT DARK HIGHLIGHT MATCHING THEME */
+                    color: #fff !important;
                     font-weight: 500 !important;
                 }
             }
@@ -224,11 +229,11 @@
             }
 
             .country-name {
-                color: #333 !important;
+                color: #fff !important;
             }
 
             .dial-code {
-                color: #777 !important;
+                color: rgba(255, 255, 255, 0.6) !important;
                 margin-left: auto !important;
                 font-weight: normal !important;
             }
@@ -384,12 +389,15 @@
                 }
 
                 &:hover {
-                    background-color: rgba(255, 255, 255, 0.05) !important;
+                    background-color: #2d2d2d !important;
+                    /* LIGHT DARK HIGHLIGHT MATCHING THEME */
+                    color: #fff !important;
                 }
 
                 &.highlight {
-                    background-color: var(--tj-color-theme-primary) !important;
-                    color: #fff !important;
+                    background-color: #2d2d2d !important;
+                    /* LIGHT DARK HIGHLIGHT MATCHING THEME */
+                    color: #8d4d4d !important;
                 }
             }
 
@@ -403,6 +411,11 @@
 
             .dial-code {
                 color: #999 !important;
+            }
+
+            &:hover .dial-code,
+            &.highlight .dial-code {
+                color: #e4b8b8 !important;
             }
         }
     }
@@ -466,3 +479,44 @@
         }
     }
 }
+/* ========================================================================== 
+   GLOBAL PHONE DROPDOWN OVERRIDES (FORCE DARK THEME) 
+   ========================================================================== */ 
+.react-tel-input .country-list { 
+    background-color: #1a1a1a !important; 
+    border: 1px solid rgba(255, 255, 255, 0.1) !important; 
+ 
+    .search { 
+        background-color: #1a1a1a !important; 
+        background: #1a1a1a !important; 
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important; 
+    } 
+ 
+    .search-box { 
+        background-color: #262626 !important; 
+        color: #fff !important; 
+        border: 1px solid rgba(255, 255, 255, 0.1) !important; 
+    } 
+ 
+    .country { 
+        color: #fff !important; 
+         
+        &:hover, &.highlight { 
+            background-color: #2d2d2d !important; 
+            color: #fff !important; 
+        } 
+ 
+        .country-name { 
+            color: inherit !important; 
+        } 
+ 
+        .dial-code { 
+            color: rgba(255, 255, 255, 0.6) !important; 
+        } 
+ 
+        &:hover .dial-code, &.highlight .dial-code { 
+            color: #fff !important; 
+        } 
+    } 
+} 
+

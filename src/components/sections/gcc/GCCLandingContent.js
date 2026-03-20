@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import GCCContactSection from "@/components/sections/gcc/GCCContactSection";
 import GCCAboutSection from "@/components/sections/gcc/landing/GCCAboutSection";
@@ -25,8 +26,11 @@ import {
 } from "@/components/sections/gcc/landing/gccLandingData";
 import GccHero from "@/components/gcc-solution/GccHero";
 import GccValueChain from "@/components/gcc-solution/GccValueChain";
+import GCCContactModal from "./GCCContactModal";
 
 const GCCLandingContent = () => {
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
     return (
         <main>
             <FullScreenHero
@@ -40,6 +44,8 @@ const GCCLandingContent = () => {
                 cta2Link="/data/gcc-enfycon.pdf"
                 cta2Icon="fa-regular fa-download"
                 isGated={true}
+                isConsultationModal={true}
+                onCtaClick={() => setIsModalOpen(true)}
                 trustPoints={trustCredibilityPoints}
             />
          
@@ -82,6 +88,7 @@ const GCCLandingContent = () => {
 
                 <GCCContactSection />
             </section>
+            <GCCContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
         </main>
     );
 };

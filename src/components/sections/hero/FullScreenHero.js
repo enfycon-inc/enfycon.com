@@ -3,24 +3,31 @@ import React from "react";
 import { ScrollSmoother } from "@/libs/gsap.config";
 import Swal from "sweetalert2";
 
-const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaLink, cta2Text, cta2Link, cta2Icon, isGated, trustPoints = [] }) => {
+const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaLink, cta2Text, cta2Link, cta2Icon, isGated, isConsultationModal, onCtaClick, trustPoints = [] }) => {
     const isAnchorCta = ctaLink?.startsWith("#");
 
-    const handleCtaClick = (event) => {
-        if (!isAnchorCta) return;
+    const handleConsultationClick = (e) => {
+        if (e) e.preventDefault();
+        if (onCtaClick) {
+            onCtaClick();
+        }
+    };
 
-        event.preventDefault();
-        event.stopPropagation();
-
-        const targetId = ctaLink.slice(1);
-        const targetElement = document.getElementById(targetId);
-        if (!targetElement) return;
-
-        const smoother = ScrollSmoother.get();
-        if (smoother) {
-            smoother.scrollTo(targetElement, true, "top 100");
-        } else {
-            targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
+    const handleCtaClick = (e) => {
+        if (isConsultationModal) {
+            handleConsultationClick(e);
+        } else if (isAnchorCta) {
+            e.preventDefault();
+            const targetId = ctaLink.slice(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                const smoother = ScrollSmoother.get();
+                if (smoother) {
+                    smoother.scrollTo(targetElement, true, "top 100");
+                } else {
+                    targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }
         }
     };
 
