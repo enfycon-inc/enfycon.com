@@ -50,7 +50,7 @@ export async function POST(request) {
   <style>
     body { font-family: Inter, Arial, sans-serif; background: #f8fafc; margin: 0; padding: 0; }
     .container { max-width: 600px; margin: 32px auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
-    .header { background: linear-gradient(135deg, #4f46e5, #7c3aed); padding: 32px 36px; }
+    .header { background: linear-gradient(135deg, #06091a, #0d1535); padding: 32px 36px; }
     .header h1 { color: #fff; margin: 0; font-size: 22px; font-weight: 800; }
     .header p { color: rgba(255,255,255,0.8); margin: 6px 0 0; font-size: 14px; }
     .body { padding: 32px 36px; }
@@ -60,7 +60,7 @@ export async function POST(request) {
     .divider { border: none; border-top: 1px solid #e5e7eb; margin: 24px 0; }
     .message-box { background: #f8fafc; border-radius: 10px; padding: 16px; font-size: 14px; color: #374151; line-height: 1.7; border: 1px solid #e5e7eb; }
     .badge { display: inline-block; background: #ede9fe; color: #4f46e5; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 20px; }
-    .footer { background: #f8fafc; padding: 16px 36px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #9ca3af; }
+    .footer { background: #f8fafc; padding: 16px 36px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #9ca3af; text-align: center; }
   </style>
 </head>
 <body>
@@ -113,34 +113,97 @@ export async function POST(request) {
 </body>
 </html>`;
 
-    // Parse admin recipients (same logic as contact route)
+    // Candidate Confirmation Email
+    const candidateHtmlBody = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: Inter, Arial, sans-serif; background: #f8fafc; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 32px auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .header { background: linear-gradient(135deg, #06091a, #0d1535); padding: 40px 36px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 24px; font-weight: 800; }
+    .body { padding: 32px 36px; color: #374151; line-height: 1.7; }
+    .body h2 { color: #111827; font-size: 18px; font-weight: 700; margin-top: 0; }
+    .footer { background: #f8fafc; padding: 24px 36px; border-top: 1px solid #e5e7eb; font-size: 13px; color: #6b7280; text-align: center; }
+    .button { display: inline-block; background: #0d1535; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Thank You for Applying!</h1>
+    </div>
+    <div class="body">
+      <h2>Hi ${name},</h2>
+      <p>We’ve successfully received your application for the <strong>${position}</strong> position at <strong>enfycon Inc</strong>.</p>
+      <p>Our talent acquisition team is currently reviewing your profile. If your skills and experience align with our requirements, we will reach out to you for the next steps.</p>
+      <p>In the meantime, feel free to explore more about our work and culture on our website.</p>
+      <a href="https://www.enfycon.com" class="button">Visit Our Website</a>
+      
+      <div style="margin-top: 40px; border-top: 1px solid #e5e7eb; padding-top: 20px; font-size: 14px; color: #1e293b; line-height: 1.6;">
+        <p style="margin: 0;">With Warm Regards,</p>
+        <p style="margin: 10px 0 0 0; font-weight: 700; color: #0d1535;">HR Department</p>
+        <p style="margin: 0;">enfycon Inc.</p>
+        <p style="margin: 0; color: #64748b;">USA | INDIA | UAE</p>
+        <p style="margin: 10px 0 0 0;"><span style="font-weight: 600;">A:</span> 3921 Long Prairie Road, building 5, Flower Mound, TX - 75028</p>
+        <p style="margin: 10px 0 0 0;">
+          <a href="mailto:ritu@enfycon.com" style="color: #4f46e5; text-decoration: none;">ritu@enfycon.com</a>
+          <span style="color: #cbd5e1; margin: 0 8px;">|</span>
+          <a href="https://www.enfycon.com" style="color: #4f46e5; text-decoration: none;">www.enfycon.com</a>
+        </p>
+      </div>
+      
+      <div style="margin-top: 20px; border-radius: 8px; overflow: hidden;">
+        <img src="https://enfycon.com/images/email/email-branding.jpeg" alt="Empowering Business with Technology" style="display: block; width: 100%; height: auto; max-width: 600px;">
+      </div>
+    </div>
+    <div class="footer">
+      &copy; ${new Date().getFullYear()} enfycon Inc. All rights reserved.<br/>
+      This is an automated notification. Please do not reply directly to this email.
+    </div>
+  </div>
+</body>
+</html>`;
+
+    // Parse admin recipients
     const getRecipients = () => {
-      const recipientsVar = process.env.ADMIN_EMAIL_RECIPIENTS;
-      const fallback = process.env.AZURE_USER_ID || "";
+      const recipientsVar = process.env.CAREER_EMAIL_RECIPIENTS;
+      const fallback = "info@enfycon.com";
       if (!recipientsVar) return [fallback];
 
-      let list = [];
-      try {
-        const parsed = JSON.parse(recipientsVar);
-        list = Array.isArray(parsed) ? parsed : [String(parsed)];
-      } catch {
-        list = [recipientsVar];
-      }
-
-      return list
-        .flatMap(item => String(item).split(","))
+      return recipientsVar
+        .split(",")
         .map(e => e.trim())
         .filter(e => e.length > 0 && e.includes("@"));
     };
 
     const recipients = getRecipients();
+    const fromEmail = "info@enfycon.com";
 
+    // 1. Send Application to Admins
     await sendMail({
       subject: `[Career Application] ${position} — ${name}`,
       content: htmlBody,
       toRecipients: recipients,
-      attachments,   // sendMail will forward these in the message
+      attachments,
+      fromAddress: fromEmail,
+      mailboxUserId: fromEmail,
+      fromName: "enfycon Careers"
     });
+
+    // 2. Send Confirmation to Candidate
+    if (email) {
+      await sendMail({
+        subject: `Application Received: ${position} - enfycon Inc`,
+        content: candidateHtmlBody,
+        toRecipients: [email],
+        fromAddress: fromEmail,
+        mailboxUserId: fromEmail,
+        fromName: "enfycon Careers"
+      });
+    }
 
     return NextResponse.json({ success: true }, { status: 200 });
 
