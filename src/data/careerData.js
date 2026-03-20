@@ -1,5 +1,42 @@
 export const OPEN_POSITIONS = [
     {
+        id: 'customer-relationship-manager',
+        title: 'Customer Relationship Manager (CRM)',
+        type: 'Full Time',
+        location: 'Bhubaneswar, Odisha',
+        desc: 'Female Candidates Only. We are looking for a dynamic and customer-focused Customer Relationship Manager to build and maintain strong client relationships. The ideal candidate should have a good understanding of the IT industry, excellent communication skills, and a presentable personality to effectively engage with clients and enhance business growth.',
+        skills: ['Female Candidates Only', 'IT Industry Knowledge', 'Communication', 'CRM Tools', 'Client Handling', 'Presentation'],
+        image: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+        qualification: 'B.Tech / MBA or any relevant degree',
+        shift: 'Night Shift',
+        experience: '3 to 10 Years',
+        responsibilities: [
+            "Develop and maintain strong relationships with existing and potential clients",
+            "Understand client requirements and coordinate with internal teams to deliver appropriate solutions",
+            "Act as the primary point of contact for client communication",
+            "Ensure high levels of customer satisfaction through regular follow-ups and support",
+            "Identify new business opportunities through client interactions",
+            "Handle client queries, concerns, and escalations in a professional manner",
+            "Prepare presentations, reports, and client proposals",
+            "Maintain accurate client records and database"
+        ],
+        candidateProfile: [
+            "Female Candidates Only",
+            "Good knowledge of the IT industry and services",
+            "Strong verbal and written communication skills in English",
+            "Basic computer knowledge (MS Office, Email communication, CRM tools)",
+            "Excellent presentation and interpersonal skills",
+            "Well-groomed, confident, and professional personality",
+            "Strong client-handling and relationship-building skills",
+            "Ability to attract, engage, and retain clients",
+            "Problem-solving and negotiation skills",
+            "Positive attitude and professional approach",
+            "Ability to work in a fast-paced environment",
+            "Strong organizational and time management skills",
+            "Prior experience in customer relationship management or client handling is an advantage"
+        ]
+    },
+    {
         id: 'us-it-recruiter',
         title: 'US IT Recruiter',
         type: 'Full Time',
