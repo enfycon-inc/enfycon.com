@@ -254,19 +254,22 @@ export async function POST(request) {
                 We appreciate the opportunity to support your global expansion strategy.
             </p>
             
-            <div style="margin-top: 32px; border-top: 1px solid #e2e8f0; padding-top: 24px;">
-                <p style="margin: 0 0 8px 0; color: #64748b; font-size: 14px;">Regards,</p>
-                <p style="margin: 0; color: #0f172a; font-size: 16px;"><strong>enfycon GCC Team</strong></p>
-                <p style="margin: 4px 0 16px 0; color: #1e3a8a; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;">ENFYCON INDIA | USA | UAE</p>
-
-                <div style="font-size: 13px; color: #64748b; line-height: 1.6;">
-                    <p style="margin: 0 0 4px 0;"><strong style="color: #475569;">A:</strong> N4/345, IRC Village, Bhubaneswar, Odisha 751015, India</p>
-                    <p style="margin: 0 0 4px 0;">
-                        <strong style="color: #475569;">W:</strong> <a href="https://www.enfycon.com" style="color: #1e3a8a; text-decoration: none;">www.enfycon.com</a> | 
-                        <strong style="color: #475569;">E:</strong> <a href="mailto:gcc@enfycon.com" style="color: #1e3a8a; text-decoration: none;">gcc@enfycon.com</a>
-                    </p>
-                    <p style="margin: 0;"><strong style="color: #475569;">P:</strong> +91 674 351 3070</p>
-                </div>
+            <div style="margin-top: 32px; border-top: 1px solid #e2e8f0; padding-top: 24px; font-size: 14px; color: #1e293b; line-height: 1.6;">
+                <p style="margin: 0;">With Warm Regards,</p>
+                <p style="margin: 10px 0 0 0; font-weight: 700; color: #0f172a; font-size: 16px;">GCC Team</p>
+                <p style="margin: 0;">enfycon Inc.</p>
+                <p style="margin: 0; color: #64748b;">USA | INDIA | UAE</p>
+                <p style="margin: 10px 0 0 0;"><span style="font-weight: 600;">A:</span> N4/345, IRC Village, Bhubaneswar, Odisha 751015, India</p>
+                <p style="margin: 10px 0 0 0;">
+                    <span style="font-weight: 600;">E:</span> <a href="mailto:gcc@enfycon.com" style="color: #1e3a8a; text-decoration: none;">gcc@enfycon.com</a>
+                    <span style="color: #cbd5e1; margin: 0 8px;">|</span>
+                    <span style="font-weight: 600;">W:</span> <a href="https://www.enfycon.com" style="color: #1e3a8a; text-decoration: none;">www.enfycon.com</a>
+                </p>
+                <p style="margin: 5px 0 0 0;"><span style="font-weight: 600;">P:</span> +91 674 351 3070</p>
+            </div>
+            
+            <div style="margin-top: 20px; border-radius: 8px; overflow: hidden;">
+                <img src="https://enfycon.com/images/email/email-branding.jpeg" alt="Empowering Business with Technology" style="display: block; width: 100%; height: auto; max-width: 600px;">
             </div>
         `;
 
