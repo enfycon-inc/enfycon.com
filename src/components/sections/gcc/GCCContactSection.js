@@ -39,12 +39,9 @@ const GCCContactSection = () => {
                 email,
                 mobile: formattedPhone || phone,
                 subject: `GCC Inquiry - ${formData.get("cfRequirement2") || "GCC Setup"}`,
-                message: [
-                    `Company Name: ${formData.get("cfCompany2") || "-"}`,
-                    `Requirement: ${formData.get("cfRequirement2") || "GCC Setup"}`,
-                    `Phone: ${formattedPhone || phone || "-"}`,
-                    "Source: GCC Contact Section",
-                ].join("\n"),
+                company: formData.get("cfCompany2") || "-",
+                requirement: formData.get("cfRequirement2") || "GCC Setup",
+                message: "Source: GCC Contact Section",
                 turnstileToken,
             };
 

@@ -134,6 +134,8 @@ export async function POST(request) {
             email,
             mobile,
             subject,
+            company,
+            requirement,
             message,
         } = cleanedData;
 
@@ -167,7 +169,7 @@ export async function POST(request) {
 
         if (!process.env.AZURE_CLIENT_ID || !process.env.AZURE_CLIENT_SECRET || !process.env.AZURE_TENANT_ID) {
             console.log("\x1b[33m%s\x1b[0m", "--- GCC Contact Demo Mode ---");
-            console.log("Data received:", { firstName, lastName, email, mobile, subject, message });
+            console.log("Data received:", { firstName, lastName, email, mobile, subject, company, requirement, message });
             console.log("To enable real emails, set AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, AZURE_GCC_SENDER_EMAIL, and AZURE_GCC_MAILBOX_OWNER.");
             console.log("\x1b[33m%s\x1b[0m", "------------------------------");
 
@@ -209,17 +211,26 @@ export async function POST(request) {
                     <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #64748b;">Phone</td>
                     <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #0f172a;">${safePhone}</td>
                 </tr>
+                ${company && company !== "-" ? `
+                <tr>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #64748b;">Company</td>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #0f172a;">${escapeHtml(company)}</td>
+                </tr>` : ""}
+                ${requirement ? `
+                <tr>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #64748b;">Requirement</td>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #0f172a;">${escapeHtml(requirement)}</td>
+                </tr>` : ""}
                 <tr>
                     <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #64748b;">Subject</td>
                     <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #0f172a;">${safeSubject}</td>
                 </tr>
+                ${message ? `
+                <tr>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #64748b; vertical-align: top;">Details</td>
+                    <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #1f2937; line-height: 1.6;">${safeMessage}</td>
+                </tr>` : ""}
             </table>
-            <div style="margin-top: 20px;">
-                <p style="margin: 0 0 8px 0; color: #64748b;">Inquiry Details</p>
-                <div style="padding: 14px 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; color: #1f2937; line-height: 1.6;">
-                    ${safeMessage}
-                </div>
-            </div>
         `;
 
         const userBody = `

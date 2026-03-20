@@ -30,7 +30,7 @@ const PATTERNS = {
  * @param {number} maxLength - Maximum allowed length.
  * @returns {object} - { value: string, error: string|null, isMalicious: boolean }
  */
-const sanitizeField = (input, fieldName, maxLength) => {
+const sanitizeField = (input, fieldName, maxLength, preserveNewlines = false) => {
     if (!input || typeof input !== 'string') {
         return { value: "", error: `${fieldName} is required.`, isMalicious: false };
     }
@@ -61,7 +61,12 @@ const sanitizeField = (input, fieldName, maxLength) => {
     sanitized = sanitized.replace(PATTERNS.ALL_TAGS, " ").trim();
 
     // Normalize whitespace (optional, but good for "plain text")
-    sanitized = sanitized.replace(/\s+/g, " ");
+    if (preserveNewlines) {
+        // Replace non-newline whitespace with single space, but handle newlines separately
+        sanitized = sanitized.replace(/[^\S\r\n]+/g, " ");
+    } else {
+        sanitized = sanitized.replace(/\s+/g, " ");
+    }
 
     return { value: sanitized, error, isMalicious };
 };
@@ -115,7 +120,7 @@ export const sanitizeContactForm = (data) => {
 
     // 4. Sanitize Message
     // Requirement: max 2000 chars
-    const message = sanitizeField(data.message, "Message", 2000);
+    const message = sanitizeField(data.message, "Message", 2000, true);
     if (message.isMalicious) hasMaliciousInput = true;
     // We might allow silent truncation for message or error
     if (message.error && !message.isMalicious) errors.push(message.error);
@@ -124,6 +129,14 @@ export const sanitizeContactForm = (data) => {
     // 5. Mobile (Basic sanitization)
     const mobile = sanitizeField(data.mobile, "Mobile", 20);
     cleanedData.mobile = mobile.value;
+
+    // 6. Company (Optional or Required based on form)
+    const company = sanitizeField(data.company || "", "Company", 100);
+    cleanedData.company = company.value;
+
+    // 7. Requirement (Optional or Required based on form)
+    const requirement = sanitizeField(data.requirement || "", "Requirement", 100);
+    cleanedData.requirement = requirement.value;
 
     if (hasMaliciousInput) {
         // Return a specific fatal error for malicious attempts
