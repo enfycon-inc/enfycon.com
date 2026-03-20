@@ -7,8 +7,8 @@ export const OPEN_POSITIONS = [
         desc: '🚀 enfycon Inc We’re Hiring: Are you someone who loves interacting with global clients, thrives in a high-energy environment, and can deliver a world-class customer experience? We’re looking for a dynamic Customer Engagement Manager to become the face of our company for international clients.',
         skills: ['International Client Management', 'Global Exposure (Singapore & UAE)', 'Customer Engagement', 'Professionalism', 'English Communication'],
         image: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-        qualification: 'Bachelor’s degree preferred (not mandatory for the right candidate)',
-        shift: 'Flexible (Global Clients)',
+        qualification: ["Bachelor’s degree preferred"],
+        shift: 'Day Shift',
         experience: 'Airline / Hospitality / Hotel / Customer Experience preferred',
         responsibilities: [
             "Manage and nurture relationships with global clients (Singapore & UAE)",
