@@ -145,6 +145,11 @@ const MobileNavbar = () => {
 									: ""}
 							</MobileMenuItem>
 							<li>
+								<Link href={blogsNav?.path ? blogsNav?.path : "/blogs"}>
+									{blogsNav?.name ? blogsNav?.name : "Blogs"}
+								</Link>
+							</li>
+							<li>
 								<Link href={careerNav?.path ? careerNav?.path : "/career"}>
 									{careerNav?.name ? careerNav?.name : "Career"}
 									<span style={{ 
@@ -163,11 +168,6 @@ const MobileNavbar = () => {
 										top: '-6px',
 										whiteSpace: 'nowrap'
 									}}>Ongoing Hiring</span>
-								</Link>
-							</li>
-							<li>
-								<Link href={blogsNav?.path ? blogsNav?.path : "/blogs"}>
-									{blogsNav?.name ? blogsNav?.name : "Blogs"}
 								</Link>
 							</li>
 

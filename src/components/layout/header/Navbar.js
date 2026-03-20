@@ -222,6 +222,13 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 						</ul>
 					</li>
 
+					{/* Blogs */}
+					<li className={`${blogsNav?.isActive ? "current-menu-ancestor" : ""}`}>
+						<Link href={blogsNav?.path ? blogsNav?.path : "/blogs"}>
+							{blogsNav?.name ? blogsNav?.name : "Blogs"}
+						</Link>
+					</li>
+
 					{/* Career */}
 					<li className={`${careerNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={careerNav?.path ? careerNav?.path : "#"}>
@@ -242,13 +249,6 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 								top: '-6px',
 								whiteSpace: 'nowrap'
 							}}>Ongoing Hiring</span>
-						</Link>
-					</li>
-
-					{/* Blogs */}
-					<li className={`${blogsNav?.isActive ? "current-menu-ancestor" : ""}`}>
-						<Link href={blogsNav?.path ? blogsNav?.path : "/blogs"}>
-							{blogsNav?.name ? blogsNav?.name : "Blogs"}
 						</Link>
 					</li>
 
