@@ -29,7 +29,9 @@ export const OPEN_POSITIONS = [
             "Handled international or VIP clients",
             "Aviation or luxury hospitality background",
             "Can represent a company with confidence and elegance"
-        ]
+        ],
+        metaTitle: "Customer Engagement Manager (Global Clients) | Careers @ enfycon",
+        metaDescription: "Join enfycon Inc as a Customer Engagement Manager in Bhubaneswar. Manage relationships with international clients (Singapore & UAE) and enjoy global travel opportunities."
     },
     {
         id: 'us-it-recruiter',
