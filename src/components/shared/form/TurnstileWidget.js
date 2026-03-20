@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Script from "next/script";
 
-const TurnstileWidget = ({ siteKey, theme = "light" }) => {
+const TurnstileWidget = ({ siteKey, theme = "light", size = "normal" }) => {
     const containerRef = useRef(null);
     const widgetIdRef = useRef(null);
     const [scriptReady, setScriptReady] = useState(false);
@@ -25,11 +25,12 @@ const TurnstileWidget = ({ siteKey, theme = "light" }) => {
         widgetIdRef.current = window.turnstile.render(containerRef.current, {
             sitekey: siteKey,
             theme,
+            size,
             appearance: "always",
             "response-field": true,
             "response-field-name": "cf-turnstile-response",
         });
-    }, [siteKey, theme]);
+    }, [siteKey, theme, size]);
 
     useEffect(() => {
         if (window.turnstile) {
