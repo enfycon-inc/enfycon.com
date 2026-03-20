@@ -24,7 +24,7 @@ const GccValueChain = () => {
     { 
       n: "03", 
       t: "Rapid Deployment", 
-      d: "Leveraging our 60,000 sq. ft. flagship facility, we transition you from concept to operational in record time.",
+      d: "Leveraging our 40,000 sq. ft. flagship facility, we transition you from concept to operational in record time.",
       outcomes: ["Infrastructure Fit-out", "IT & Security Stack", "Phase-1 Launch"],
       i: "🚀",
       img: "/images/gcc/step_03.png",

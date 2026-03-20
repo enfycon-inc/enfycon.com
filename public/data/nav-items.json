@@ -371,19 +371,21 @@
 			}
 		]
 	},
+		
 	{
 		"id": 8,
 		"name": "Career",
 		"path": "/career"
 	},
 	{
-		"id": 9,
-		"name": "Contact Us",
-		"path": "/contact-us"
-	},
-	{
 		"id": 10,
 		"name": "Blogs",
 		"path": "/blogs"
+	},
+	{
+		"id": 9,
+		"name": "Contact Us",
+		"path": "/contact-us"
 	}
+	
 ]

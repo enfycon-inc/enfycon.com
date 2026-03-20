@@ -12,15 +12,19 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 	const router = useRouter();
 	const makeActiveLink = useActiveLink();
 	const navItems = getNavItems();
-	const homeNav = makeActiveLink(navItems[0]);
-	const aboutNav = makeActiveLink(navItems[1]);
-	const serviceNav = makeActiveLink(navItems[2]);
-	const industriesNav = makeActiveLink(navItems[3]);
-	const productsNav = makeActiveLink(navItems[4]);
-	const gccNav = makeActiveLink(navItems[5]);
-	const companyNav = makeActiveLink(navItems[6]);
-	const careerNav = makeActiveLink(navItems[7]);
-	const blogsNav = makeActiveLink(navItems[8]);
+	const getActiveNavByName = (name) => {
+		const item = navItems.find((navItem) => navItem?.name === name);
+		return item ? makeActiveLink(item) : null;
+	};
+
+	const aboutNav = getActiveNavByName("About us");
+	const serviceNav = getActiveNavByName("Services");
+	const industriesNav = getActiveNavByName("Industries");
+	const productsNav = getActiveNavByName("Products");
+	const gccNav = getActiveNavByName("GCC Solutions");
+	const companyNav = getActiveNavByName("Company");
+	const careerNav = getActiveNavByName("Career");
+	const blogsNav = getActiveNavByName("Blogs");
 
 	const handleScroll = (e, href) => {
 		e.preventDefault();
@@ -238,6 +242,13 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 								top: '-6px',
 								whiteSpace: 'nowrap'
 							}}>Ongoing Hiring</span>
+						</Link>
+					</li>
+
+					{/* Blogs */}
+					<li className={`${blogsNav?.isActive ? "current-menu-ancestor" : ""}`}>
+						<Link href={blogsNav?.path ? blogsNav?.path : "/blogs"}>
+							{blogsNav?.name ? blogsNav?.name : "Blogs"}
 						</Link>
 					</li>
 

@@ -6,16 +6,16 @@ import MobileMenuItem from "./MobileMenuItem";
 
 const MobileNavbar = () => {
 	const navItems = getNavItems();
-	const homeNav = navItems[0];
-	const pagesNav = navItems[1];
-	const serviceNav = navItems[2];
-	const industriesNav = navItems[3];
-	const productsNav = navItems[4];
-	const gccNav = navItems[5];
-	const companyNav = navItems[6];
-	const careerNav = navItems[7];
-	const contactNav = navItems[8];
-	const blogsNav = navItems[9];
+	const getNavByName = (name) => navItems.find((item) => item?.name === name);
+	const homeNav = getNavByName("Home");
+	const pagesNav = getNavByName("About us");
+	const serviceNav = getNavByName("Services");
+	const industriesNav = getNavByName("Industries");
+	const productsNav = getNavByName("Products");
+	const gccNav = getNavByName("GCC Solutions");
+	const companyNav = getNavByName("Company");
+	const careerNav = getNavByName("Career");
+	const blogsNav = getNavByName("Blogs");
 	return (
 		<div className="hamburger_menu">
 			<div className="mobile_menu mean-container">
@@ -163,6 +163,11 @@ const MobileNavbar = () => {
 										top: '-6px',
 										whiteSpace: 'nowrap'
 									}}>Ongoing Hiring</span>
+								</Link>
+							</li>
+							<li>
+								<Link href={blogsNav?.path ? blogsNav?.path : "/blogs"}>
+									{blogsNav?.name ? blogsNav?.name : "Blogs"}
 								</Link>
 							</li>
 

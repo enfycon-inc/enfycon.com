@@ -21,7 +21,7 @@ export const gccRunSupportBlocks = [
         title: "Fully Managed GCC Infrastructure",
         icon: "fa-regular fa-building",
         points: [
-            "Ready-to-use office spaces (including our 60,000 sq. ft. flagship facility)",
+            "Ready-to-use office spaces (including our 40,000 sq. ft. flagship facility)",
             "Enterprise-grade IT infrastructure and secure environments",
             "Scalable seating capacity and business continuity setup",
         ],
