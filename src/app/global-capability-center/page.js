@@ -5,6 +5,8 @@ import BackToTop from "@/components/shared/others/BackToTop";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import { constructMetadata } from "@/libs/seo";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import { GCC_PAGE_SCHEMA } from "@/data/schema";
 
 export const metadata = constructMetadata({
     title: "Global Capability Center (GCC) in India | enfycon",
@@ -15,6 +17,7 @@ export const metadata = constructMetadata({
 export default function GCCPage() {
     return (
         <div>
+            <SchemaMarkup schema={GCC_PAGE_SCHEMA} />
             <BackToTop />
             <Header />
             <div id="smooth-wrapper">

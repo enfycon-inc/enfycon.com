@@ -9,6 +9,8 @@ import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 
 import { constructMetadata } from "@/libs/seo";
 import Contact2 from "@/components/sections/contacts/Contact2";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import { CONTACT_PAGE_SCHEMA } from "@/data/schema";
 
 export const metadata = constructMetadata({
     title: "Get Expert IT & AI Consultation | enfycon Contact",
@@ -19,6 +21,7 @@ export const metadata = constructMetadata({
 export default function ContactUs() {
     return (
         <div>
+            <SchemaMarkup schema={CONTACT_PAGE_SCHEMA} />
             <BackToTop />
             <Header />
 
