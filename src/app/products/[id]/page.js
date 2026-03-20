@@ -10,6 +10,8 @@ const items = productsData;
 
 import { constructMetadata, generateDynamicMetadata } from "@/libs/seo";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import { generateProductSchema } from "@/data/schema";
 
 export async function generateMetadata({ params }) {
     return generateDynamicMetadata({
@@ -39,9 +41,11 @@ export default async function ProductDetails({ params }) {
     }
 
     const blogCategory = getBlogCategoryForEntity('product', id);
+    const schema = generateProductSchema(isExistItem);
 
     return (
         <div>
+            <SchemaMarkup schema={schema} />
             <BackToTop />
             <Header />
 

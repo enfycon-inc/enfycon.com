@@ -16,6 +16,8 @@ const Faq2 = dynamic(() => import("@/components/sections/faq/Faq2"));
 import BackToTop from "@/components/shared/others/BackToTop";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import { getAllBlogs } from "@/libs/wpBlogs";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import { HOMEPAGE_SCHEMA } from "@/data/schema";
 
 export const metadata = {
 	title: "Enterprise AI, Cybersecurity & IT Staffing Solutions | enfycon",
@@ -28,6 +30,7 @@ export default async function Home() {
 
 	return (
 		<div>
+			<SchemaMarkup schema={HOMEPAGE_SCHEMA} />
 			<BackToTop />
 			<Header />
 			<div id="smooth-wrapper">

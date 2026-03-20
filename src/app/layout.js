@@ -45,12 +45,14 @@ import { LoadingProvider } from "@/components/shared/others/LoadingProvider";
 import CookieConsent from "@/components/shared/CookieConsent";
 import FloatingSocialShare from "@/components/shared/others/FloatingSocialShare";
 
-import Script from "next/script";
+import { GLOBAL_SCHEMA } from "@/data/schema";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
 
 export default function RootLayout({ children }) {
 	return (
 		<html lang="en" data-scroll-behavior="smooth" dir="ltr">
 			<body className={`${bodyFont.variable} ${headingFont.variable}`} suppressHydrationWarning>
+				<SchemaMarkup schema={GLOBAL_SCHEMA} />
 				<noscript>
 					<iframe
 						src="https://www.googletagmanager.com/ns.html?id=GTM-KCP2VGSK"
