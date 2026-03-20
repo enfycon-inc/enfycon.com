@@ -170,6 +170,24 @@ export default function JobDetailPage() {
                                         </ul>
                                     </div>
 
+                                    {/* Bonus Points */}
+                                    {job.bonusPoints && (
+                                        <div style={{ background: '#fff', borderRadius: 16, padding: '28px', border: '1px solid #e5e7eb', boxShadow: '0 2px 10px rgba(0,0,0,0.04)' }}>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
+                                                <div style={{ width: 38, height: 38, borderRadius: 10, background: '#fef3f2', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>🌟</div>
+                                                <h3 style={{ fontSize: 17, fontWeight: 700, color: '#111827', margin: 0 }}>Bonus Points</h3>
+                                            </div>
+                                            <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 11 }}>
+                                                {job.bonusPoints.map((item, idx) => (
+                                                    <li key={idx} style={{ display: 'flex', gap: 10, fontSize: 14, color: '#374151', lineHeight: 1.65 }}>
+                                                        <span style={{ color: '#ef4444', fontWeight: 700, flexShrink: 0 }}>★</span>
+                                                        {item}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+
                                     {/* Required Skills */}
                                     <div style={{ background: '#fff', borderRadius: 16, padding: '28px', border: '1px solid #e5e7eb', boxShadow: '0 2px 10px rgba(0,0,0,0.04)' }}>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>

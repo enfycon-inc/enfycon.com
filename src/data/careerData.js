@@ -1,39 +1,34 @@
 export const OPEN_POSITIONS = [
     {
         id: 'customer-relationship-manager',
-        title: 'Customer Relationship Manager (CRM)',
+        title: 'Customer Engagement Manager (Global Clients)',
         type: 'Full Time',
-        location: 'Bhubaneswar, Odisha',
-        desc: 'Female Candidates Only. We are looking for a dynamic and customer-focused Customer Relationship Manager to build and maintain strong client relationships. The ideal candidate should have a good understanding of the IT industry, excellent communication skills, and a presentable personality to effectively engage with clients and enhance business growth.',
-        skills: ['Female Candidates Only', 'IT Industry Knowledge', 'Communication', 'CRM Tools', 'Client Handling', 'Presentation'],
+        location: 'Bhubaneswar | International Exposure',
+        desc: '🚀 enfycon Inc We’re Hiring: Are you someone who loves interacting with global clients, thrives in a high-energy environment, and can deliver a world-class customer experience? We’re looking for a dynamic Customer Engagement Manager to become the face of our company for international clients.',
+        skills: ['International Client Management', 'Global Exposure (Singapore & UAE)', 'Customer Engagement', 'Professionalism', 'English Communication'],
         image: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-        qualification: 'B.Tech / MBA or any relevant degree',
-        shift: 'Night Shift',
-        experience: '3 to 10 Years',
+        qualification: 'Bachelor’s degree preferred (not mandatory for the right candidate)',
+        shift: 'Flexible (Global Clients)',
+        experience: 'Airline / Hospitality / Hotel / Customer Experience preferred',
         responsibilities: [
-            "Develop and maintain strong relationships with existing and potential clients",
-            "Understand client requirements and coordinate with internal teams to deliver appropriate solutions",
-            "Act as the primary point of contact for client communication",
-            "Ensure high levels of customer satisfaction through regular follow-ups and support",
-            "Identify new business opportunities through client interactions",
-            "Handle client queries, concerns, and escalations in a professional manner",
-            "Prepare presentations, reports, and client proposals",
-            "Maintain accurate client records and database"
+            "Manage and nurture relationships with global clients (Singapore & UAE)",
+            "Act as the primary point of contact for all client communication",
+            "Handle client visits to India (end-to-end coordination & experience)",
+            "Ensure top-notch engagement and satisfaction",
+            "Collaborate internally to deliver seamless client experiences"
         ],
         candidateProfile: [
-            "Female Candidates Only",
-            "Good knowledge of the IT industry and services",
-            "Strong verbal and written communication skills in English",
-            "Basic computer knowledge (MS Office, Email communication, CRM tools)",
-            "Excellent presentation and interpersonal skills",
-            "Well-groomed, confident, and professional personality",
-            "Strong client-handling and relationship-building skills",
-            "Ability to attract, engage, and retain clients",
-            "Problem-solving and negotiation skills",
-            "Positive attitude and professional approach",
-            "Ability to work in a fast-paced environment",
-            "Strong organizational and time management skills",
-            "Prior experience in customer relationship management or client handling is an advantage"
+            "Excellent English communication skills (must-have)",
+            "Strong personality with confidence and professionalism",
+            "Experience in Airline / Hospitality / Hotel / Customer Experience preferred",
+            "Ability to manage clients across time zones",
+            "Open to international travel (Valid passport required)",
+          
+        ],
+        bonusPoints: [
+            "Handled international or VIP clients",
+            "Aviation or luxury hospitality background",
+            "Can represent a company with confidence and elegance"
         ]
     },
     {
