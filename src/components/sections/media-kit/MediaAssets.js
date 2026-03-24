@@ -4,14 +4,18 @@ import React from 'react';
 import { Colors } from '../../gcc-solution/Constants';
 
 const MediaAssets = () => {
-    const logos = Array.from({ length: 12 }, (_, i) => {
-        const num = String(i + 1).padStart(2, '0');
-        return {
-            name: `Enfycon Logo-${num}`,
-            path: `/images/media-kit/Enfycon Logo-${num}.png`,
-            downloadName: `enfycon-logo-${num}.png`
-        };
-    });
+    const logos = [
+        { name: "Full Logo - Light Background", path: "/images/media-kit/full-logo-light.png", downloadName: "full-logo-light.png", darkBg: false },
+        { name: "Full Logo - Dark Background", path: "/images/media-kit/full-logo-dark.png", downloadName: "full-logo-dark.png", darkBg: true },
+        { name: "Multi-color Icon Mark", path: "/images/media-kit/multicolor-icon.png", downloadName: "multicolor-icon.png", darkBg: false },
+        { name: "Dark Blue Icon", path: "/images/media-kit/dark-blue-icon.png", downloadName: "dark-blue-icon.png", darkBg: false },
+        { name: "White Full Logo (High Contrast)", path: "/images/media-kit/white-full-logo.png", downloadName: "white-full-logo.png", darkBg: true },
+        { name: "Vibrant Icon - Dark Theme", path: "/images/media-kit/vibrant-icon-dark.png", downloadName: "vibrant-icon-dark.png", darkBg: true },
+        { name: "Deep Blue Icon Variant", path: "/images/media-kit/deep-blue-icon.png", downloadName: "deep-blue-icon.png", darkBg: false },
+        { name: "Dark Blue Wordmark", path: "/images/media-kit/dark-blue-wordmark.png", downloadName: "dark-blue-wordmark.png", darkBg: false },
+        { name: "White Emblem Variant", path: "/images/media-kit/white-emblem.png", downloadName: "white-emblem.png", darkBg: true },
+        { name: "Premium Signature Logo", path: "/images/media-kit/premium-signature.png", downloadName: "premium-signature.png", darkBg: true },
+    ];
 
     const handleDownload = (path, name) => {
         const link = document.createElement('a');
@@ -54,7 +58,7 @@ const MediaAssets = () => {
                                 display: "flex", 
                                 alignItems: "center", 
                                 justifyContent: "center",
-                                background: idx % 2 === 0 ? "transparent" : "#020828",
+                                background: logo.darkBg ? "#020828" : "transparent",
                                 borderRadius: "8px",
                                 padding: "1rem"
                             }}>
