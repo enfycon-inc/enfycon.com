@@ -1,0 +1,391 @@
+[
+	{
+		"id": 1,
+		"name": "Home",
+		"path": "/"
+	},
+	{
+		"id": 2,
+		"name": "About us",
+		"path": "/about",
+		"overview": "Learn more about our journey, our leaders, our values, and what drives enfycon forward in the digital age.",
+		"ctaText": "Discover Our Story",
+		"ctaLink": "/about",
+		"submenu": [
+			{
+				"id": 1,
+				"name": "Our Story",
+				"items": [
+					{
+						"id": 1,
+						"name": "Building Success Together",
+						"icon": "fa-light fa-handshake",
+						"path": "/about#building-success-together"
+					},
+					{
+						"id": 2,
+						"name": "Founder's Story",
+						"icon": "fa-light fa-user-tie",
+						"path": "/about#founders-story"
+					},
+					{
+						"id": 3,
+						"name": "Our Journey",
+						"icon": "fa-light fa-history",
+						"path": "/about#history"
+					},
+					{
+						"id": 4,
+						"name": "Why enfycon",
+						"icon": "fa-light fa-lightbulb",
+						"path": "/about#feature3"
+					}
+				]
+			},
+			{
+				"id": 2,
+				"name": "Partners",
+				"items": [
+					{
+						"id": 1,
+						"name": "Partner Values",
+						"icon": "fa-light fa-hand-holding-heart",
+						"path": "/about#partners"
+					},
+					{
+						"id": 2,
+						"name": "Portfolio",
+						"icon": "fa-light fa-briefcase",
+						"path": "/about#partners"
+					}
+				]
+			},
+			{
+				"id": 3,
+				"name": "Our Leaders",
+				"items": [
+					{
+						"id": 1,
+						"name": "Global Leaders",
+						"icon": "fa-light fa-users",
+						"path": "/about#leadership"
+					}
+				]
+			},
+			{
+				"id": 4,
+				"name": "Locations",
+				"items": [
+					{
+						"id": 1,
+						"name": "USA",
+						"icon": "fa-light fa-flag-usa",
+						"path": "/about#locations"
+					},
+					{
+						"id": 2,
+						"name": "India",
+						"icon": "fa-light fa-globe-asia",
+						"path": "/about#locations"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": 3,
+		"name": "Services",
+		"path": "/services",
+		"overview": "From AI enablement to IT professional staffing, discover how enfycon accelerates your business with cutting-edge enterprise services.",
+		"ctaText": "Explore All Services",
+		"ctaLink": "/services",
+		"submenu": [
+			{
+				"id": 1,
+				"name": "IT Professional Staffing",
+				"path": "/services/it-professional-staffing",
+				"items": [
+					{
+						"id": 1,
+						"name": "Technology Hiring Solutions",
+						"icon": "tji-service-1",
+						"path": "/services/it-professional-staffing/us-it-staffing"
+					},
+					{
+						"id": 2,
+						"name": "Domestic IT Staffing",
+						"icon": "tji-service-2",
+						"path": "/services/it-professional-staffing/domestic-it-staffing"
+					},
+					{
+						"id": 3,
+						"name": "Offshore Dedicated Teams",
+						"icon": "tji-service-3",
+						"path": "/services/it-professional-staffing/offshore-dedicated-teams"
+					}
+				]
+			},
+			{
+				"id": 2,
+				"name": "Custom Professional AI Services",
+				"path": "/services/ai-allied-services",
+				"items": [
+					{
+						"id": 4,
+						"name": "AI & Agentic Solutions Service",
+						"icon": "fa-light fa-robot",
+						"path": "/services/ai-allied-services/ai-agentic-solutions"
+					},
+					{
+						"id": 5,
+						"name": "AI-First Platforms Engineering",
+						"icon": "fa-light fa-laptop-code",
+						"path": "/services/ai-allied-services/ai-first-platforms"
+					},
+					{
+						"id": 6,
+						"name": "Personalized Customer Engagement",
+						"icon": "fa-light fa-users-gear",
+						"path": "/services/ai-allied-services/personalized-customer-engagement"
+					}
+				]
+			},
+			{
+				"id": 3,
+				"name": "Data & Analytics",
+				"path": "/services/data-analytics",
+				"items": [
+					{
+						"id": 7,
+						"name": "Data, Cloud & Enterprise Modernization",
+						"icon": "fa-light fa-cloud-arrow-up",
+						"path": "/services/data-analytics/enterprise-modernization"
+					},
+					{
+						"id": 8,
+						"name": "Advanced Analytics & Business Intelligence",
+						"icon": "tji-chart",
+						"path": "/services/data-analytics/advanced-analytics"
+					},
+					{
+						"id": 9,
+						"name": "Data Engineering & Pipeline Automation",
+						"icon": "fa-light fa-database",
+						"path": "/services/data-analytics/data-engineering"
+					}
+				]
+			},
+			{
+				"id": 4,
+				"name": "Cybersecurity Services",
+				"path": "/services/cybersecurity-services",
+				"items": [
+					{
+						"id": 10,
+						"name": "Comprehensive Security Assessment",
+						"icon": "fa-light fa-file-shield",
+						"path": "/services/cybersecurity-services/security-assessment"
+					},
+					{
+						"id": 11,
+						"name": "Operational Security Guidelines",
+						"icon": "fa-light fa-shield-check",
+						"path": "/services/cybersecurity-services/operational-security"
+					},
+					{
+						"id": 12,
+						"name": "Regulatory Compliance",
+						"icon": "fa-light fa-file-certificate",
+						"path": "/services/cybersecurity-services/regulatory-compliance"
+					},
+					{
+						"id": 13,
+						"name": "GRC Consulting",
+						"icon": "fa-light fa-briefcase",
+						"path": "/services/cybersecurity-services/grc-consulting"
+					}
+				]
+			},
+			{
+				"id": 5,
+				"name": "Digital Marketing Services",
+				"path": "/services/digital-marketing",
+				"items": [
+					{
+						"id": 14,
+						"name": "Social Media Marketing",
+						"icon": "fa-light fa-share-nodes",
+						"path": "/services/digital-marketing/social-media-marketing"
+					},
+					{
+						"id": 15,
+						"name": "Performance Marketing",
+						"icon": "fa-light fa-bullseye-arrow",
+						"path": "/services/digital-marketing/performance-marketing"
+					},
+					{
+						"id": 16,
+						"name": "SEO & Content Strategy",
+						"icon": "fa-light fa-magnifying-glass",
+						"path": "/services/digital-marketing/seo-organic"
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": 4,
+		"name": "Industries",
+		"path": "/industries",
+		"overview": "Creating bespoke digital solutions tailored to the unique regulatory, competitive, and operational needs of specialized global industries.",
+		"ctaText": "View All Industries",
+		"ctaLink": "/industries",
+		"submenu": [
+			{
+				"id": 1,
+				"name": "Banking",
+				"icon": "fa-light fa-landmark",
+				"path": "/industries/banking"
+			},
+			{
+				"id": 2,
+				"name": "Finance",
+				"icon": "fa-light fa-chart-line",
+				"path": "/industries/finance"
+			},
+			{
+				"id": 3,
+				"name": "Healthcare",
+				"icon": "fa-light fa-heart-pulse",
+				"path": "/industries/healthcare"
+			},
+			{
+				"id": 4,
+				"name": "Government & Civic Services",
+				"icon": "fa-light fa-landmark",
+				"path": "/industries/government"
+			},
+			{
+				"id": 5,
+				"name": "Human Resource",
+				"icon": "fa-light fa-users",
+				"path": "/industries/human-resource"
+			},
+			{
+				"id": 6,
+				"name": "Legal",
+				"icon": "fa-light fa-balance-scale",
+				"path": "/industries/legal"
+			},
+			{
+				"id": 7,
+				"name": "Logistics & Supply Chain",
+				"icon": "fa-light fa-truck-fast",
+				"path": "/industries/supply-chain-logistics"
+			},
+			{
+				"id": 8,
+				"name": "Manufacturing",
+				"icon": "fa-light fa-industry",
+				"path": "/industries/manufacturing"
+			},
+			{
+				"id": 9,
+				"name": "Tourism",
+				"icon": "fa-light fa-plane-departure",
+				"path": "/industries/tourism"
+			}
+		]
+	},
+	{
+		"id": 5,
+		"name": "Products",
+		"path": "/products",
+		"overview": "Explore our suite of AI-native products designed specifically to optimize operations, automate workflows, and deliver intelligent insights.",
+		"ctaText": "Discover Our Products",
+		"ctaLink": "/products",
+		"submenu": [
+			{
+				"id": 1,
+				"name": "iCognito.ai",
+				"icon": "fa-regular fa-comments",
+				"path": "/products/icognito-ai"
+			},
+			{
+				"id": 2,
+				"name": "iDental.ai",
+				"icon": "fa-regular fa-tooth",
+				"path": "/products/idental-ai"
+			},
+			{
+				"id": 3,
+				"name": "lexGenie.ai",
+				"icon": "fa-regular fa-gavel",
+				"path": "/products/lexgenie-ai"
+			},
+			{
+				"id": 4,
+				"name": "QuantFin.ai",
+				"icon": "fa-regular fa-chart-mixed",
+				"path": "/products/quantfin-ai"
+			},
+			{
+				"id": 5,
+				"name": "PerformanceEdge.ai",
+				"icon": "fa-regular fa-gauge-high",
+				"path": "/products/performanceedge-ai"
+			},
+			{
+				"id": 6,
+				"name": "iWac.ai",
+				"icon": "fa-regular fa-chart-mixed",
+				"path": "/products/iwac-ai"
+			}
+		]
+	},
+	{
+		"id": 9,
+		"name": "GCC Solutions",
+		"path": "/global-capability-center"
+	},
+
+	{
+		"id": 7,
+		"name": "Company",
+		"path": "#",
+		"overview": "Join a culture of continuous innovation and learning. Read about our corporate social responsibilities, careers, and foundational principles.",
+		"ctaText": "Learn About Our Culture",
+		"ctaLink": "/our-culture",
+		"submenu": [
+			{
+				"id": 2,
+				"name": "Our Culture",
+				"icon": "fa-light fa-users",
+				"path": "/our-culture"
+			},
+			{
+				"id": 3,
+				"name": "CSR Initiative",
+				"icon": "fa-light fa-hand-holding-heart",
+				"path": "/csr"
+			}
+		]
+	},
+		
+	{
+		"id": 8,
+		"name": "Career",
+		"path": "/career"
+	},
+	{
+		"id": 10,
+		"name": "Blogs",
+		"path": "/blogs"
+	},
+	{
+		"id": 9,
+		"name": "Contact Us",
+		"path": "/contact-us"
+	}
+	
+]
