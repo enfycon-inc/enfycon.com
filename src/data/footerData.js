@@ -48,7 +48,7 @@ export const footerData = {
         { label: "Terms of use", link: "/terms-and-conditions" },
         // { label: "Disclaimer", link: "#" },
         // { label: "Brand Name Disclaimer", link: "#" },
-        // { label: "Media Kit", link: "#" },
+        { label: "Media Kit", link: "/media-kit" },
     ],
     contactInfo: {
         description: "Accelerating your digital future with AI-driven innovation and engineering excellence.",
