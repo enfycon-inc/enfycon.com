@@ -27,7 +27,7 @@ export function constructMetadata({
             creator: "@enfycon",
         },
         icons,
-        metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://dev.enfyjobs.com"),
+        metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.enfycon.com"),
         ...(noIndex && {
             robots: {
                 index: false,
