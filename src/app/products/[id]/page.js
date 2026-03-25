@@ -11,7 +11,7 @@ const items = productsData;
 import { constructMetadata, generateDynamicMetadata } from "@/libs/seo";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateProductSchema } from "@/data/schema";
+import { generateProductSchema, getUnifiedSchema } from "@/data/schema";
 
 export async function generateMetadata({ params }) {
     return generateDynamicMetadata({
@@ -45,7 +45,7 @@ export default async function ProductDetails({ params }) {
 
     return (
         <div>
-            <SchemaMarkup schema={schema} />
+            <SchemaMarkup schema={getUnifiedSchema(schema)} />
             <BackToTop />
             <Header />
 

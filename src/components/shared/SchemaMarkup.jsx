@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * Reusable component for injecting JSON-LD schema markup into the page.
  * @param {Object} props - Component props

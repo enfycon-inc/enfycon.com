@@ -23,7 +23,7 @@ import { csrData } from "@/data/csrData";
 import { constructMetadata } from "@/libs/seo";
 import Services9 from "@/components/sections/services/Services9";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { ABOUT_PAGE_SCHEMA } from "@/data/schema";
+import { ABOUT_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = constructMetadata({
 	title: "Leading AI & Technology Consulting Firm | enfycon About",
@@ -34,7 +34,7 @@ export const metadata = constructMetadata({
 export default function About() {
 	return (
 		<div>
-			<SchemaMarkup schema={ABOUT_PAGE_SCHEMA} />
+			<SchemaMarkup schema={getUnifiedSchema(ABOUT_PAGE_SCHEMA)} />
 			<BackToTop />
 			<Header />
 			{/* <Header isStickyHeader={true} /> */}

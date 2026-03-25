@@ -2,7 +2,7 @@ import BlogDetailsMain from "@/components/layout/main/BlogDetailsMain";
 import { getAllBlogs, getBlogBySlug, getRelatedPosts } from "@/libs/wpBlogs";
 import { notFound } from "next/navigation";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateBlogSchema } from "@/data/schema";
+import { generateBlogSchema, getUnifiedSchema } from "@/data/schema";
 
 export default async function BlogDetails({ params }) {
 
@@ -19,7 +19,7 @@ export default async function BlogDetails({ params }) {
 
 	return (
 		<>
-			<SchemaMarkup schema={schema} />
+			<SchemaMarkup schema={getUnifiedSchema(schema)} />
 			<BlogDetailsMain post={post} relatedPosts={relatedPosts} />
 		</>
 	);

@@ -12,7 +12,7 @@ const items = industriesData;
 import { constructMetadata, generateDynamicMetadata } from "@/libs/seo";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateIndustrySchema } from "@/data/schema";
+import { generateIndustrySchema, getUnifiedSchema } from "@/data/schema";
 
 export async function generateMetadata({ params }) {
     return generateDynamicMetadata({
@@ -48,7 +48,7 @@ export default async function IndustryDetails({ params }) {
 
     return (
         <div>
-            <SchemaMarkup schema={schema} />
+            <SchemaMarkup schema={getUnifiedSchema(schema)} />
             <BackToTop />
             <Header />
 

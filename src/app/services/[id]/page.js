@@ -9,7 +9,7 @@ import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import { serviceCategories } from "@/data/servicesData";
 import { constructMetadata } from "@/libs/seo";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { getServiceSchema } from "@/data/schema";
+import { getServiceSchema, getUnifiedSchema } from "@/data/schema";
 
 export async function generateStaticParams() {
     return serviceCategories.map((category) => ({
@@ -48,7 +48,7 @@ export default async function ServiceCategoryPage({ params }) {
 
     return (
         <div>
-            <SchemaMarkup schema={schema} />
+            <SchemaMarkup schema={getUnifiedSchema(schema)} />
             <BackToTop />
             <Header />
             <div id="smooth-wrapper">

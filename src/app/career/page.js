@@ -10,7 +10,7 @@ import { OPEN_POSITIONS } from "@/data/careerData";
 import Image from "next/image";
 import { ScrollSmoother } from "@/libs/gsap.config";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { CAREER_PAGE_SCHEMA } from "@/data/schema";
+import { CAREER_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 // ── colour tokens (matches the dark‑navy site palette) ──────────────────────
 const C = {
@@ -38,7 +38,7 @@ export default function CareerPage() {
 
     return (
         <div style={{ backgroundColor: '#f8fafc', minHeight: '100vh', fontFamily: 'Inter, system-ui, -apple-system, sans-serif' }}>
-            <SchemaMarkup schema={CAREER_PAGE_SCHEMA} />
+            <SchemaMarkup schema={getUnifiedSchema(CAREER_PAGE_SCHEMA)} />
             <style jsx>{`
                 .hero-grid { grid-template-columns: 1fr 1fr !important; }
                 .job-card { flex-direction: row !important; }
