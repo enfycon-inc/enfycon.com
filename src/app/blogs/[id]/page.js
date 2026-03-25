@@ -2,7 +2,7 @@ import BlogDetailsMain from "@/components/layout/main/BlogDetailsMain";
 import { getAllBlogs, getBlogBySlug, getRelatedPosts } from "@/libs/wpBlogs";
 import { notFound } from "next/navigation";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { generateBlogSchema, getUnifiedSchema } from "@/data/schema";
+import { constructMetadata } from "@/libs/seo";
 
 export default async function BlogDetails({ params }) {
 
@@ -15,11 +15,11 @@ export default async function BlogDetails({ params }) {
 	}
 
 	const relatedPosts = await getRelatedPosts(post.categorySlug, post.id);
-	const schema = generateBlogSchema(post);
+	const schema = post.seo?.schemaRaw || null;
 
 	return (
 		<>
-			<SchemaMarkup schema={getUnifiedSchema(schema)} />
+			<SchemaMarkup schema={schema} />
 			<BlogDetailsMain post={post} relatedPosts={relatedPosts} />
 		</>
 	);
@@ -30,21 +30,48 @@ export async function generateMetadata({ params }) {
 	const post = await getBlogBySlug(id);
 
 	if (!post) {
-		return {
+		return constructMetadata({
 			title: "Blog Not Found | enfycon",
 			description: "The requested blog post could not be found.",
+			noIndex: true,
+		});
+	}
+
+	const seo = post.seo || {};
+	const metadata = constructMetadata({
+		title: seo.title || `${post.title} | enfycon`,
+		description: seo.metaDesc || post.desc || post.title,
+		image: seo.opengraphImage || post.featuredImage || "/images/og-image.jpg",
+		canonicalUrl: seo.canonical || `https://www.enfycon.com/blogs/${post.id}`,
+	});
+
+	metadata.openGraph = {
+		...metadata.openGraph,
+		title: seo.opengraphTitle || post.title,
+		description: seo.opengraphDescription || seo.metaDesc || post.desc || post.title,
+		url: seo.opengraphUrl || seo.canonical || `https://www.enfycon.com/blogs/${post.id}`,
+		siteName: "enfycon.com",
+		type: "article",
+		publishedTime: seo.opengraphPublishedTime || undefined,
+		modifiedTime: seo.opengraphModifiedTime || undefined,
+		images: [seo.opengraphImage || post.featuredImage || "/images/og-image.jpg"],
+	};
+
+	metadata.twitter = {
+		...metadata.twitter,
+		title: seo.twitterTitle || seo.opengraphTitle || post.title,
+		description: seo.twitterDescription || seo.opengraphDescription || seo.metaDesc || post.desc || post.title,
+		images: [seo.twitterImage || seo.opengraphImage || post.featuredImage || "/images/og-image.jpg"],
+	};
+
+	if (seo.metaRobotsNoindex || seo.metaRobotsNofollow) {
+		metadata.robots = {
+			index: !seo.metaRobotsNoindex,
+			follow: !seo.metaRobotsNofollow,
 		};
 	}
 
-	return {
-		title: `${post.title} | enfycon`,
-		description: post.desc || post.title,
-		openGraph: {
-			title: post.title,
-			description: post.desc,
-			images: post.featuredImage ? [post.featuredImage] : [],
-		},
-	};
+	return metadata;
 }
 
 export async function generateStaticParams() {
@@ -56,4 +83,3 @@ export async function generateStaticParams() {
 		return [];
 	}
 }
-

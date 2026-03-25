@@ -2,6 +2,10 @@ import siteConfig from "@/config/siteConfig";
 import GET_POSTS_QUERY, { GET_LATEST_POST_QUERY } from "@/libs/blogQueries";
 
 const API_URL = `${siteConfig.blogApiUrl}/graphql`;
+const WORDPRESS_SITE_URL = siteConfig.blogApiUrl.replace(/\/$/, "");
+const PUBLIC_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.enfycon.com").replace(/\/$/, "");
+const WORDPRESS_ASSET_PREFIXES = ["/wp-content/", "/wp-includes/", "/wp-json/", "/graphql"];
+const WORDPRESS_HOSTNAME = new URL(WORDPRESS_SITE_URL).hostname;
 
 async function fetchAPI(query, { variables } = {}) {
   const headers = { "Content-Type": "application/json" };
@@ -39,6 +43,201 @@ async function fetchAPI(query, { variables } = {}) {
   } catch (error) {
     console.error("Fetch API Internal Error:", error);
     throw error;
+  }
+}
+
+function getDefaultSeoData() {
+  return {
+    canonical: null,
+    title: null,
+    metaDesc: null,
+    metaRobotsNoindex: false,
+    metaRobotsNofollow: false,
+    opengraphTitle: null,
+    opengraphDescription: null,
+    opengraphUrl: null,
+    opengraphSiteName: null,
+    opengraphPublishedTime: null,
+    opengraphModifiedTime: null,
+    opengraphImage: null,
+    twitterTitle: null,
+    twitterDescription: null,
+    twitterImage: null,
+    schemaRaw: null,
+  };
+}
+
+function buildPublicBlogUrl(slug) {
+  return `${PUBLIC_SITE_URL}/blogs/${slug}`;
+}
+
+function buildPublicAuthorUrl(authorSlug) {
+  return `${PUBLIC_SITE_URL}/blogs?author=${encodeURIComponent(authorSlug)}`;
+}
+
+function buildPublicSearchUrlTemplate() {
+  return `${PUBLIC_SITE_URL}/blogs?search={search_term_string}`;
+}
+
+function isWordPressAssetUrl(parsedUrl) {
+  return WORDPRESS_ASSET_PREFIXES.some((prefix) => parsedUrl.pathname.startsWith(prefix));
+}
+
+function normalizeWordPressContentUrl(url) {
+  if (typeof url !== "string") return url;
+
+  try {
+    const parsedUrl = new URL(url);
+
+    if (parsedUrl.origin !== WORDPRESS_SITE_URL || isWordPressAssetUrl(parsedUrl)) {
+      return url;
+    }
+
+    const normalizedPath = parsedUrl.pathname.replace(/\/+$/, "") || "/";
+
+    if (normalizedPath === "/") {
+      return `${PUBLIC_SITE_URL}${parsedUrl.search}${parsedUrl.hash}`;
+    }
+
+    const authorMatch = normalizedPath.match(/^\/author\/([^/]+)$/);
+    if (authorMatch?.[1]) {
+      return buildPublicAuthorUrl(authorMatch[1]);
+    }
+
+    const postMatch = normalizedPath.match(/^\/([^/]+)$/);
+    if (postMatch?.[1]) {
+      return `${buildPublicBlogUrl(postMatch[1])}${parsedUrl.search}${parsedUrl.hash}`;
+    }
+
+    return url;
+  } catch {
+    return url;
+  }
+}
+
+export function normalizeWordPressContentLinks(html) {
+  if (!html) return html;
+
+  return html.replace(/href=(['"])(https?:\/\/[^'"]+)\1/gi, (match, quote, href) => {
+    const normalizedHref = normalizeWordPressContentUrl(href);
+    return `href=${quote}${normalizedHref}${quote}`;
+  });
+}
+
+export function normalizeWordPressPostNode(node) {
+  if (!node) return node;
+
+  return {
+    ...node,
+    excerpt: normalizeWordPressContentLinks(node.excerpt),
+    content: normalizeWordPressContentLinks(node.content),
+  };
+}
+
+function normalizeYoastPageUrl(url, slug, { key, parentType } = {}) {
+  if (typeof url !== "string") return url;
+
+  try {
+    const parsedUrl = new URL(url);
+
+    if (parsedUrl.origin !== WORDPRESS_SITE_URL || isWordPressAssetUrl(parsedUrl)) {
+      return url;
+    }
+
+    if (parentType === "ImageObject" && key !== "@id") {
+      return url;
+    }
+
+    const normalizedPath = parsedUrl.pathname.replace(/\/+$/, "") || "/";
+    let publicUrl = null;
+
+    if (parentType === "Person" && key === "url") {
+      const authorMatch = normalizedPath.match(/^\/author\/([^/]+)$/);
+      if (authorMatch?.[1]) {
+        publicUrl = buildPublicAuthorUrl(authorMatch[1]);
+      }
+    }
+
+    if (key === "urlTemplate" && parsedUrl.searchParams.get("s") === "{search_term_string}") {
+      publicUrl = buildPublicSearchUrlTemplate();
+    }
+
+    if (normalizedPath === "/") {
+      if (parsedUrl.hash.startsWith("#/schema/")) {
+        return url;
+      }
+
+      publicUrl = publicUrl || PUBLIC_SITE_URL;
+    } else if (slug && normalizedPath === `/${slug}`) {
+      publicUrl = buildPublicBlogUrl(slug);
+    }
+
+    if (!publicUrl) {
+      return url;
+    }
+
+    if (key === "urlTemplate") {
+      return publicUrl;
+    }
+
+    return `${publicUrl}${parsedUrl.search}${parsedUrl.hash}`;
+  } catch {
+    return url;
+  }
+}
+
+function normalizeYoastSchema(value, slug, parentType = null) {
+  if (Array.isArray(value)) {
+    return value.map((item) => normalizeYoastSchema(item, slug, parentType));
+  }
+
+  if (!value || typeof value !== "object") {
+    return value;
+  }
+
+  const currentType = Array.isArray(value["@type"])
+    ? value["@type"][0]
+    : value["@type"] || parentType;
+
+  return Object.fromEntries(
+    Object.entries(value).map(([key, entryValue]) => {
+      if (typeof entryValue === "string" && ["@id", "url", "item", "urlTemplate", "target"].includes(key)) {
+        return [key, normalizeYoastPageUrl(entryValue, slug, { key, parentType: currentType })];
+      }
+
+      if (key === "target" && Array.isArray(entryValue)) {
+        return [
+          key,
+          entryValue.map((targetValue) =>
+            typeof targetValue === "string"
+              ? normalizeYoastPageUrl(targetValue, slug, { key, parentType: currentType })
+              : normalizeYoastSchema(targetValue, slug, currentType)
+          ),
+        ];
+      }
+
+      if (currentType === "WebSite" && key === "name" && entryValue === WORDPRESS_HOSTNAME) {
+        return [key, "enfycon"];
+      }
+
+      if (currentType === "WebPage" && key === "name" && typeof entryValue === "string") {
+        return [key, entryValue.replace(` - ${WORDPRESS_HOSTNAME}`, " | enfycon")];
+      }
+
+      return [key, normalizeYoastSchema(entryValue, slug, currentType)];
+    })
+  );
+}
+
+function normalizeYoastSchemaRaw(schemaRaw, slug) {
+  if (!schemaRaw) return null;
+
+  try {
+    const parsedSchema = JSON.parse(schemaRaw);
+    return JSON.stringify(normalizeYoastSchema(parsedSchema, slug));
+  } catch (error) {
+    console.error("Error normalizing Yoast schema:", error);
+    return schemaRaw;
   }
 }
 
@@ -121,7 +320,7 @@ export async function getAllBlogs(categoryName = null, limit = 20) {
         id: post.slug,
         featuredImage: post.featuredImage?.node?.sourceUrl || null,
         title: post.title || "",
-        desc: post.excerpt || "",
+        desc: normalizeWordPressContentLinks(post.excerpt) || "",
         author: post.author?.node?.name || "enfycon",
         authorSlug: post.author?.node?.slug || "enfycon",
         day: date.getDate(),
@@ -174,6 +373,30 @@ export async function getBlogBySlug(slug) {
               slug
             }
           }
+          seo {
+            canonical
+            title
+            metaDesc
+            metaRobotsNoindex
+            metaRobotsNofollow
+            opengraphTitle
+            opengraphDescription
+            opengraphUrl
+            opengraphSiteName
+            opengraphPublishedTime
+            opengraphModifiedTime
+            opengraphImage {
+              sourceUrl
+            }
+            twitterTitle
+            twitterDescription
+            twitterImage {
+              sourceUrl
+            }
+            schema {
+              raw
+            }
+          }
         }
       }
     `,
@@ -186,12 +409,33 @@ export async function getBlogBySlug(slug) {
 
     const post = data.post;
     const date = new Date(post.date);
+    const seo = post.seo
+      ? {
+        canonical: normalizeYoastPageUrl(post.seo.canonical, post.slug, { key: "canonical" }) || null,
+        title: post.seo.title || null,
+        metaDesc: post.seo.metaDesc || null,
+        metaRobotsNoindex: Boolean(post.seo.metaRobotsNoindex),
+        metaRobotsNofollow: Boolean(post.seo.metaRobotsNofollow),
+        opengraphTitle: post.seo.opengraphTitle || null,
+        opengraphDescription: post.seo.opengraphDescription || null,
+        opengraphUrl: normalizeYoastPageUrl(post.seo.opengraphUrl || post.seo.canonical, post.slug, { key: "opengraphUrl" }) || null,
+        opengraphSiteName: post.seo.opengraphSiteName || null,
+        opengraphPublishedTime: post.seo.opengraphPublishedTime || null,
+        opengraphModifiedTime: post.seo.opengraphModifiedTime || null,
+        opengraphImage: post.seo.opengraphImage?.sourceUrl || null,
+        twitterTitle: post.seo.twitterTitle || null,
+        twitterDescription: post.seo.twitterDescription || null,
+        twitterImage: post.seo.twitterImage?.sourceUrl || null,
+        schemaRaw: normalizeYoastSchemaRaw(post.seo.schema?.raw, post.slug),
+      }
+      : getDefaultSeoData();
+
     return {
       id: post.slug,
       featuredImage: post.featuredImage?.node?.sourceUrl || null,
       title: post.title,
-      desc: post.excerpt,
-      content: post.content,
+      desc: normalizeWordPressContentLinks(post.excerpt),
+      content: normalizeWordPressContentLinks(post.content),
       author: post.author?.node?.name || "enfycon",
       authorSlug: post.author?.node?.slug || "enfycon",
       day: date.getDate(),
@@ -203,6 +447,7 @@ export async function getBlogBySlug(slug) {
       commentCount: post.commentCount || 0,
       avatar: post.author?.node?.avatar?.url || null,
       authorDesc: post.author?.node?.description || "",
+      seo,
     };
   } catch (error) {
     console.error("Error fetching blog by slug:", error);
@@ -410,8 +655,13 @@ export async function getBlogPageData(category = null, author = null) {
 
     const data = await fetchAPI(query, { variables });
 
-    const latestPost = data?.latestPosts?.nodes?.[0] || null;
-    const postsData = data?.posts;
+    const latestPost = normalizeWordPressPostNode(data?.latestPosts?.nodes?.[0] || null);
+    const postsData = data?.posts
+      ? {
+        ...data.posts,
+        nodes: data.posts.nodes?.map((post) => normalizeWordPressPostNode(post)) || [],
+      }
+      : null;
 
     return {
       latestPost,
@@ -523,7 +773,7 @@ export async function getRelatedPosts(category, currentSlug) {
         id: post.slug,
         featuredImage: post.featuredImage?.node?.sourceUrl || null,
         title: post.title || "",
-        desc: post.excerpt || "",
+        desc: normalizeWordPressContentLinks(post.excerpt) || "",
         author: post.author?.node?.name || "enfycon",
         authorSlug: post.author?.node?.slug || "enfycon",
         day: date.getDate(),

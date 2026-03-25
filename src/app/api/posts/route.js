@@ -1,6 +1,7 @@
 
 import GET_POSTS_QUERY from "@/libs/blogQueries";
 import { siteConfig } from "@/config/siteConfig";
+import { normalizeWordPressPostNode } from "@/libs/wpBlogs";
 
 export async function POST(req) {
     try {
@@ -29,7 +30,20 @@ export async function POST(req) {
             return Response.json({ error: "Failed to fetch posts" }, { status: 500 });
         }
 
-        return Response.json(json.data);
+        const normalizedData = {
+            ...json.data,
+            posts: json.data?.posts
+                ? {
+                    ...json.data.posts,
+                    edges: json.data.posts.edges?.map((edge) => ({
+                        ...edge,
+                        node: normalizeWordPressPostNode(edge.node),
+                    })) || [],
+                }
+                : json.data?.posts,
+        };
+
+        return Response.json(normalizedData);
     } catch (error) {
         console.error(error);
         return Response.json({ error: "Internal Server Error" }, { status: 500 });
