@@ -9,7 +9,6 @@ import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 
 import { constructMetadata } from "@/libs/seo";
 import Contact2 from "@/components/sections/contacts/Contact2";
-import PhilosophySection from "@/components/sections/about/PhilosophySection";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { CONTACT_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
@@ -30,7 +29,6 @@ export default function ContactUs() {
                 <div id="smooth-content">
                     <main>
                         <HeaderSpace />
-                        <PhilosophySection />
                         <Contact2 />
                         {/* <HeroInner title={"Contact Us"} text={"Contact Us"} /> */}
 
