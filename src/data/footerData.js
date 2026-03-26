@@ -20,6 +20,7 @@ export const footerData = {
         { label: "Our Culture", link: "/our-culture" },
         { label: "Social Responsibility", link: "/csr" },
         { label: "Career", link: "/career" },
+        { label: "Philosophy", link: "/philosophy" },
         { label: "Contact Us", link: "/contact-us" },
         { label: "Blogs", link: "/blogs" },
 

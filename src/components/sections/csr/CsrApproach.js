@@ -10,7 +10,7 @@ const CsrApproach = ({ data }) => {
                 <div className="row justify-content-center mb-4">
                     <div className="col-lg-10">
                         <div className="sec-heading text-center">
-                            <h3 className="sec-title uppercase">
+                            <h3 className="sec-title">
                                 {data.title}
                             </h3>
                             <p className="desc" style={{

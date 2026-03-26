@@ -1,4 +1,4 @@
-import { Mona_Sans } from "next/font/google";
+import { Mona_Sans, Cormorant_Garamond, DM_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import Script from "next/script";
 import "react-range-slider-input/dist/style.css";
 import "swiper/css";
@@ -35,6 +35,28 @@ const headingFont = Mona_Sans({
 	display: "swap",
 });
 
+const cormorantGaramond = Cormorant_Garamond({
+	variable: "--tj-ff-philosophy-heading",
+	subsets: ["latin"],
+	weight: ["300", "400", "500", "600", "700"],
+	style: ["normal", "italic"],
+	display: "swap",
+});
+
+const dmSans = DM_Sans({
+	variable: "--tj-ff-philosophy-body",
+	subsets: ["latin"],
+	weight: ["300", "400", "500", "700"],
+	display: "swap",
+});
+
+const notoDevaragari = Noto_Sans_Devanagari({
+	variable: "--tj-ff-sanskrit",
+	subsets: ["devanagari"],
+	weight: ["300", "400", "500", "700"],
+	display: "swap",
+});
+
 import { constructMetadata } from "@/libs/seo";
 
 export const metadata = constructMetadata({
@@ -49,7 +71,7 @@ import FloatingSocialShare from "@/components/shared/others/FloatingSocialShare"
 export default function RootLayout({ children }) {
 	return (
 		<html lang="en" data-scroll-behavior="smooth" dir="ltr">
-			<body className={`${bodyFont.variable} ${headingFont.variable}`} suppressHydrationWarning>
+			<body className={`${bodyFont.variable} ${headingFont.variable} ${cormorantGaramond.variable} ${dmSans.variable} ${notoDevaragari.variable}`} suppressHydrationWarning>
 				<noscript>
 					<iframe
 						src="https://www.googletagmanager.com/ns.html?id=GTM-KCP2VGSK"

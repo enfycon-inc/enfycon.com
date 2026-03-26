@@ -1,0 +1,173 @@
+.philosophy-csr-style {
+    // Shared Layout Base
+    .section-gap {
+        padding-top: 100px;
+        padding-bottom: 100px;
+        
+        @media (max-width: 991px) {
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+    }
+
+    // Architectural Mantra Section
+    .architectural-mantra-section {
+        .mantra-wrap {
+            .mantra-line {
+                color: var(--tj-color-heading-primary);
+                line-height: 1.4;
+            }
+            .mantra-divider {
+                transition: transform 0.6s ease;
+            }
+            &:hover .mantra-divider {
+                transform: scaleX(2);
+            }
+        }
+    }
+
+    // Content-Rich Card Styles
+    .philosophy-cards-section {
+        background: #fbfbfb; // Subtle off-white for contrast
+        padding-top: 60px;
+        padding-bottom: 60px;
+
+        .philosophy-content-card {
+            background: #fff;
+            padding: 1.5rem !important; // Tighter padding
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid rgba(0, 0, 0, 0.06) !important;
+            
+            &:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
+                border-color: var(--tj-color-theme-primary) !important;
+            }
+
+            .card-title {
+                color: var(--tj-color-heading-primary);
+                font-family: var(--tj-ff-heading);
+                font-size: 1.35rem;
+            }
+
+            .card-thoughts {
+                .thought-item {
+                    position: relative;
+                    padding-left: 15px;
+                    
+                    &:before {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        top: 10px;
+                        width: 6px;
+                        height: 1px;
+                        background: var(--tj-color-theme-primary);
+                        opacity: 0.5;
+                    }
+
+                    strong {
+                        color: var(--tj-color-heading-primary);
+                        font-weight: 700;
+                    }
+
+                    p {
+                        color: #4a5568;
+                    }
+                }
+            }
+
+            .card-image-mini {
+                img {
+                    border: 3px solid #fff;
+                    background: #fff;
+                }
+            }
+        }
+    }
+
+    // Centered Heading Styles (from CSR DNA)
+    .sec-heading {
+        margin-bottom: 60px;
+
+        .sec-title {
+            font-family: var(--tj-ff-heading);
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+            color: var(--tj-color-heading-primary);
+            line-height: 1.2;
+            margin-bottom: 15px;
+            text-transform: none !important; // Force brand-accurate casing
+            
+            &.uppercase {
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+        }
+
+        .desc {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--tj-color-text-body);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+    }
+
+    // Strategic Power Grid
+    .strategic-power-grid {
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 1rem;
+        overflow: hidden;
+
+        .strategic-step-card {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            border-right: 1px solid rgba(0, 0, 0, 0.08);
+            background: #fff;
+            
+            &:last-child { border-right: none; }
+            
+            &:hover {
+                background: #fff;
+                box-shadow: inset 0 0 0 1px var(--tj-color-theme-primary);
+                z-index: 1;
+                
+                .step-image-wrap img {
+                    transform: scale(1.1);
+                }
+            }
+
+            .step-image-wrap {
+                background: #f0f0f0;
+                height: 100px !important; // Reduced height
+                border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+                img {
+                    transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+                }
+            }
+
+            .step-details {
+                strong {
+                    color: var(--tj-color-heading-primary);
+                    font-weight: 700;
+                }
+            }
+        }
+
+        @media (max-width: 991px) {
+            .col-lg {
+                border-right: none !important;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+                &:last-child { border-bottom: none; }
+            }
+        }
+    }
+}
+
+// Global Help
+.swiper-pagination-csr {
+    .swiper-pagination-bullet-active {
+        background: var(--tj-color-theme-primary) !important;
+    }
+}
