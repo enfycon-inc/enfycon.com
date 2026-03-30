@@ -21,6 +21,7 @@ export const footerData = {
         { label: "Social Responsibility", link: "/csr" },
         { label: "Career", link: "/career" },
         { label: "Philosophy", link: "/philosophy" },
+        { label: "Code of Ethics", link: "/code-of-ethics" },
         { label: "Contact Us", link: "/contact-us" },
         { label: "Blogs", link: "/blogs" },
 
@@ -28,7 +29,6 @@ export const footerData = {
         // { label: "Awards & Recognitions", link: "#" },
         // { label: "Philosophy", link: "#" },
         // { label: "Quality", link: "#" },
-        // { label: "Code of Ethics", link: "#" },
         // { label: "Social Responsibility", link: "#" },
     ],
     products: [

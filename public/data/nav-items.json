@@ -348,7 +348,6 @@
 		"name": "GCC Solutions",
 		"path": "/global-capability-center"
 	},
-
 	{
 		"id": 7,
 		"name": "Company",
@@ -371,7 +370,6 @@
 			}
 		]
 	},
-		
 	{
 		"id": 8,
 		"name": "Career",
@@ -387,5 +385,4 @@
 		"name": "Contact Us",
 		"path": "/contact-us"
 	}
-	
 ]

@@ -1,0 +1,17 @@
+@media print {
+    .ethics-page-wrapper :is(header, footer, .circle-text-wrap, .tj-back-top, button:not(.print-visible)) {
+        display: none !important;
+    }
+    .ethics-hero-section {
+        background: #0c1e21 !important;
+        color: #fff !important;
+        padding: 50px 0 !important;
+    }
+    .catch-values-section, .index-conduct-section {
+        padding: 30px 0 !important;
+    }
+    .catch-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+}

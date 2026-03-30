@@ -41,7 +41,7 @@ const GCCLandingContent = () => {
                 ctaText="Book a Free Consultation"
                 ctaLink="#gcc-contact"
                 cta2Text="Download Brochure"
-                cta2Link="/data/gcc-enfycon.pdf"
+                cta2Link="/data/gccenfycon-compressed.pdf"
                 cta2Icon="fa-regular fa-download"
                 isGated={true}
                 isConsultationModal={true}
