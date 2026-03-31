@@ -67,6 +67,28 @@ function getDefaultSeoData() {
   };
 }
 
+function hasYoastRobotsDirective(value, directive) {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "number") return value === 1;
+
+  if (Array.isArray(value)) {
+    return value.some((entry) => hasYoastRobotsDirective(entry, directive));
+  }
+
+  if (typeof value !== "string") return false;
+
+  const normalizedValue = value.trim().toLowerCase();
+
+  if (!normalizedValue) return false;
+  if (["true", "1", "yes"].includes(normalizedValue)) return true;
+  if (["false", "0", "no"].includes(normalizedValue)) return false;
+
+  return normalizedValue
+    .split(/[,\s]+/)
+    .filter(Boolean)
+    .includes(directive);
+}
+
 function buildPublicBlogUrl(slug) {
   return `${PUBLIC_SITE_URL}/blogs/${slug}`;
 }
@@ -414,8 +436,8 @@ export async function getBlogBySlug(slug) {
         canonical: normalizeYoastPageUrl(post.seo.canonical, post.slug, { key: "canonical" }) || null,
         title: post.seo.title || null,
         metaDesc: post.seo.metaDesc || null,
-        metaRobotsNoindex: Boolean(post.seo.metaRobotsNoindex),
-        metaRobotsNofollow: Boolean(post.seo.metaRobotsNofollow),
+        metaRobotsNoindex: hasYoastRobotsDirective(post.seo.metaRobotsNoindex, "noindex"),
+        metaRobotsNofollow: hasYoastRobotsDirective(post.seo.metaRobotsNofollow, "nofollow"),
         opengraphTitle: post.seo.opengraphTitle || null,
         opengraphDescription: post.seo.opengraphDescription || null,
         opengraphUrl: normalizeYoastPageUrl(post.seo.opengraphUrl || post.seo.canonical, post.slug, { key: "opengraphUrl" }) || null,

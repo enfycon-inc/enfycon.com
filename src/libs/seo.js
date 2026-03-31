@@ -28,12 +28,15 @@ export function constructMetadata({
         },
         icons,
         metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.enfycon.com"),
-        ...(noIndex && {
-            robots: {
+        robots: noIndex
+            ? {
                 index: false,
                 follow: false,
+            }
+            : {
+                index: true,
+                follow: true,
             },
-        }),
         ...(canonicalUrl && {
             alternates: {
                 canonical: canonicalUrl,

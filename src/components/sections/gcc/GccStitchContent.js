@@ -20,6 +20,7 @@ import {
   gccV2ProcessContent,
   gccV2Steps,
 } from "@/components/sections/gcc/v2/gccV2Data";
+import GCCContactSection from "./GCCContactSection";
 
 const GccStitchContent = () => {
   useEffect(() => {
@@ -40,6 +41,7 @@ const GccStitchContent = () => {
       />
       <GccV2ModelsSection models={gccV2Models} />
       <GccV2ProcessSection content={gccV2ProcessContent} steps={gccV2Steps} />
+      <GCCContactSection/>
      
     </div>
   );

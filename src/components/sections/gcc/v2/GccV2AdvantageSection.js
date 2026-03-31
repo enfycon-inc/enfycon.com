@@ -7,8 +7,8 @@ export default function GccV2AdvantageSection({
     <section className="gcc-v2-advantage">
       <div className="gcc-v2-container">
         <div className="gcc-v2-advantage__header wow fadeInUp" data-wow-delay="0.1s">
-          <span className="gcc-v2-label">Why Enfycon</span>
-          <h2 className="gcc-v2-advantage__headline">The Enfycon Advantage</h2>
+          <span className="gcc-v2-label">Why enfycon</span>
+          <h2 className="gcc-v2-advantage__headline">The enfycon Advantage</h2>
         </div>
 
         <div className="gcc-v2-advantage__table-wrap wow fadeInUp" data-wow-delay="0.2s">
@@ -16,7 +16,7 @@ export default function GccV2AdvantageSection({
             <thead>
               <tr>
                 <th>Feature</th>
-                <th>The Enfycon Advantage</th>
+                <th>The enfycon Advantage</th>
               </tr>
             </thead>
             <tbody>

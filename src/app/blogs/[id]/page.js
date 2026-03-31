@@ -64,13 +64,6 @@ export async function generateMetadata({ params }) {
 		images: [seo.twitterImage || seo.opengraphImage || post.featuredImage || "/images/og-image.jpg"],
 	};
 
-	if (seo.metaRobotsNoindex || seo.metaRobotsNofollow) {
-		metadata.robots = {
-			index: !seo.metaRobotsNoindex,
-			follow: !seo.metaRobotsNofollow,
-		};
-	}
-
 	return metadata;
 }
 

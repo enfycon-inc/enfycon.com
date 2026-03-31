@@ -1,14 +1,14 @@
 const HERO_IMG =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuDM4MwSAq3PXNWEV3GxUZcBfmWXCBMoFedJt2dcXb49Y8DgxnDuYZYxrtz3v4uxNMcunxn9dxeumN2P03e_ouJG87b8LisToTYniSWIPdqoJgOSOOHLgy9skyejQUA0zbY14OelQ7J3ZnNOuHD1CMWa6cY05xoQ7JeZiafsvqo2a3zEGwghk7_WR--xYW46JxDzuI9W0YVEhb084W1CYqBEr-qIDIBN_BBCwXwRiZSLT0fI9V_Cun3rhw9nBrVvw-Nz7IuwFbRG4Q";
+  "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.42 (2).jpeg";
 
 const ABOUT_IMG =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuCEcnPd2B5poLtZN2Hq6eaIspTsbgtvohizh-IPf8x0WnpxnLMGAq4Xq11ZqeNikh9EunXnqTZCBekgDpbPmf3CwvyD1FptLmQyr7hs-yT9OWNIvHpjVzdwrJkOBAVBTH6fjt8T8cvOte6oeJZ1UKRgoGxz8aw65i5xy9fT9_jpx9-XbXhphCoaHYKH3qs4oDs-a74YD2PdlpPr-ovqLCAW-fg14uB_dH_ud6p-1bGX_WZDgPr-6xiB9b-3s-4Fu7QXTFrdXVWV6A";
+  "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.43 (1).jpeg";
 
 const FACILITY_IMG =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuBNAm8xoR-WQUnZYmidriKeOeT5rfP_wq-Ho_J0MFxrbMvc6Pa4WlSeYujtIV7WCPSM1u1Skm6r1xYMmy1b5MObslxpnuS19jGnzW0m_OmQgozKwOi06Hp6ZmIax49QHwt_cAEUZxyYk59UjlQCElelWI-mBM1cGJfp7w1mJQgqCk5rlWQYJRdHy8fVzrNlEaX7ppceEeiBR7cLtEwzfthMHJPzLOxTRX8QHcj5uHAL7yE5nlMZBFbN_3qs5wJRiYfc4sr624DOsA";
+  "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.45.jpeg";
 
 const CAPABILITIES_IMG =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuCOW5Nw5gPLht-X7zOr4duvGYnEH34H17aJDgqBSUu7NO0ZW54PVTF7wZex5eWiHAhm5J9hNPUDywUTNeuj3vJJu-81dbK8ggHtZmIytgz1sjmXtP2fhWqVzQSY7DrNeHQrL79JVHCwheJvOaX08m378x3RkxHSjLDk6Zok4aKczNrDD0x9Es6a09taKCLPqpwvLS7LBvP63i2jSiwTGIvgvMe0782CO55D0a1pKtzYsawJ1EfcCGjIDyzwI_F91loEscY4AgNNAg";
+  "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.44 (2).jpeg";
 
 export const gccV2HeroContent = {
   badge: "Odisha's Premier GCC Launchpad",
@@ -40,7 +40,7 @@ export const gccV2AboutContent = {
   eyebrow: "About Us",
   headline: "We handle the complexity, you focus on business outcomes.",
   paragraphs: [
-    "Enfycon enables global organizations to establish and scale their Global Capability Centers (GCCs) in India with speed, control, and cost efficiency.",
+    "enfycon enables global organizations to establish and scale their Global Capability Centers (GCCs) in India with speed, control, and cost efficiency.",
     "We act as a strategic facility and operations partner, helping multinational companies build offshore capabilities without the complexity of setting up and managing infrastructure independently.",
   ],
   image: {
@@ -231,7 +231,7 @@ export const gccV2Steps = [
 export const gccV2CtaContent = {
   heading: "Ready to Build Your Global Future?",
   description:
-    "Join the ranks of global leaders leveraging Odisha's potential with Enfycon as your trusted partner.",
+    "Join the ranks of global leaders leveraging Odisha's potential with enfycon as your trusted partner.",
   primaryAction: {
     label: "Schedule a Consultation",
   },
