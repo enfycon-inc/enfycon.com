@@ -370,8 +370,13 @@ $font-body:            var(--tj-ff-body);
           border-radius: 0 0 160px 160px;
           z-index: 0;
 
-          &.crescent--orange { background: #e88024; }
-          &.crescent--pink { background: #e83261; }
+          &.crescent--orange {
+            background: color-mix(in srgb, $gcc-primary-mid 88%, white 12%);
+          }
+
+          &.crescent--pink {
+            background: color-mix(in srgb, $gcc-primary 72%, $gcc-primary-mid 28%);
+          }
         }
 
         .feature-circle {
@@ -379,7 +384,7 @@ $font-body:            var(--tj-ff-body);
           z-index: 1;
           width: 250px;
           height: 250px;
-          background: #e9ebee;
+          background: color-mix(in srgb, $gcc-surface-low 72%, white 28%);
           border-radius: 50%;
           display: flex;
           flex-direction: column;
@@ -396,8 +401,13 @@ $font-body:            var(--tj-ff-body);
             margin-bottom: 0.75rem;
             line-height: 1.2;
 
-            &.text-orange { color: #e88024; }
-            &.text-blue { color: #357fa1; }
+            &.text-orange {
+              color: color-mix(in srgb, $gcc-primary-mid 82%, $gcc-primary 18%);
+            }
+
+            &.text-blue {
+              color: color-mix(in srgb, $gcc-primary 78%, $gcc-primary-mid 22%);
+            }
           }
 
           p {
@@ -547,13 +557,18 @@ $font-body:            var(--tj-ff-body);
       text-align: left;
 
       thead {
-        background: $gcc-primary;
+        background: linear-gradient(
+          135deg,
+          color-mix(in srgb, $gcc-primary-mid 92%, white 8%) 0%,
+          color-mix(in srgb, $gcc-primary 84%, $gcc-primary-mid 16%) 100%
+        );
         color: $gcc-white;
 
         th {
           padding: 1.5rem 2rem;
           font-size: 1.05rem;
           font-weight: 700;
+          border-bottom: 1px solid color-mix(in srgb, $gcc-primary-mid 35%, white 65%);
         }
       }
 
@@ -579,10 +594,7 @@ $font-body:            var(--tj-ff-body);
     }
 
     .gcc-v2-capabilities {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: center;
+      margin-top: 4rem;
 
       &__title {
         font-family: $font-headline;
@@ -598,55 +610,95 @@ $font-body:            var(--tj-ff-body);
         line-height: 1.75;
       }
 
-      &__list {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.75rem;
-        list-style: none;
+      &__intro {
+        max-width: 760px;
+        margin-bottom: 2rem;
+      }
+    }
+
+    .gcc-v2-capabilities-accordion {
+      background: transparent;
+      border: 0;
+      overflow: visible;
+
+      .h6-project-inner {
+        gap: 0.35rem;
         padding: 0;
-        margin: 0;
-
-        li {
-          display: flex;
-          align-items: center;
-          gap: 0.75rem;
-          padding: 1rem;
-          background: $gcc-white;
-          border-radius: $gcc-radius-sm;
-          box-shadow: $gcc-shadow-sm;
-          border: 1px solid $gcc-surface-border;
-          font-weight: 700;
-          font-size: 0.85rem;
-
-          .cap-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: $gcc-secondary;
-            flex-shrink: 0;
-          }
-        }
+        align-items: stretch;
       }
 
-      &__img-wrap {
-        position: relative;
-        border-radius: $gcc-radius-2xl;
-        overflow: hidden;
-        box-shadow: $gcc-shadow-lg;
+      .h6-project-item {
+        height: clamp(430px, 48vw, 520px);
+        min-width: 68px;
+        width: auto;
+        flex: 1 1 0;
+        border-radius: 1.5rem;
+        cursor: pointer;
+        outline: none;
+      }
 
-        img {
-          width: 100%;
-          aspect-ratio: 16/10;
-          object-fit: cover;
-          display: block;
+      .h6-project-item.active {
+        flex: 4 1 0;
+        width: auto;
+      }
+
+      .h6-project-item-inner {
+        border-radius: 1.5rem;
+
+        &::before {
+          background: linear-gradient(
+            180deg,
+            rgba(2, 15, 38, 0.06) 18%,
+            rgba(2, 15, 38, 0.82) 100%
+          );
         }
 
         &::after {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(to top, color-mix(in srgb, $gcc-primary 55%, transparent), transparent);
+          opacity: 0.5;
+          background: linear-gradient(
+            180deg,
+            rgba(15, 59, 146, 0.12) 0%,
+            rgba(4, 18, 46, 0.74) 100%
+          );
         }
+      }
+
+      .h6-project-item.active .h6-project-item-inner::after {
+        opacity: 0.9;
+      }
+
+      .project-content {
+        padding: 2rem;
+      }
+
+      .industry-vertical {
+        inset-inline-end: 14px;
+        font-size: 1rem;
+        letter-spacing: 0.14em;
+      }
+
+      .project-text {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+
+        .title {
+          max-width: 26rem;
+          min-width: 0;
+          width: 100%;
+          font-family: $font-headline;
+          font-size: clamp(1.45rem, 2vw, 2.3rem);
+          font-weight: 800;
+          line-height: 1.08;
+        }
+      }
+
+      .industry-desc {
+        max-width: 28rem;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.95rem;
+        line-height: 1.65;
       }
     }
   }
@@ -852,7 +904,11 @@ $font-body:            var(--tj-ff-body);
   .gcc-v2-models-split {
     padding: 6rem 0 8rem;
     position: relative;
-    background: linear-gradient(to bottom, $gcc-white 60%, #308cb1 60%);
+    background: linear-gradient(
+      to bottom,
+      $gcc-white 60%,
+      color-mix(in srgb, $gcc-primary-mid 88%, white 12%) 60%
+    );
 
     .gcc-v2-container {
       position: relative;
@@ -863,7 +919,7 @@ $font-body:            var(--tj-ff-body);
       font-family: $font-headline;
       font-size: 1.5rem;
       font-weight: 900;
-      color: #e88024;
+      color: $gcc-primary-mid;
       text-transform: uppercase;
       margin-bottom: 4rem;
       text-align: left;
@@ -883,7 +939,7 @@ $font-body:            var(--tj-ff-body);
         left: 10%;
         right: 10%;
         height: 3px;
-        background: #e9ebee;
+        background: color-mix(in srgb, $gcc-primary-mid 18%, white 82%);
         z-index: 0;
       }
 
@@ -913,18 +969,18 @@ $font-body:            var(--tj-ff-body);
         &:hover { transform: translateY(-5px); }
 
         &.model-circle--primary {
-          border-color: #308cb1;
-          .flow-title { color: #308cb1; }
+          border-color: color-mix(in srgb, $gcc-primary-mid 78%, white 22%);
+          .flow-title { color: color-mix(in srgb, $gcc-primary-mid 84%, $gcc-primary 16%); }
         }
 
         &.model-circle--secondary {
-          border-color: #e88024;
-          .flow-title { color: #e88024; }
+          border-color: color-mix(in srgb, $gcc-primary 58%, $gcc-primary-mid 42%);
+          .flow-title { color: $gcc-primary; }
         }
 
         &.model-circle--tertiary {
-          border-color: #e83261;
-          .flow-title { color: #e83261; }
+          border-color: color-mix(in srgb, $gcc-primary-mid 52%, $gcc-secondary-light 48%);
+          .flow-title { color: color-mix(in srgb, $gcc-primary-mid 72%, $gcc-primary 28%); }
         }
 
         .flow-title {
@@ -1088,7 +1144,13 @@ $font-body:            var(--tj-ff-body);
     }
 
     .gcc-v2-advantage {
-      .gcc-v2-capabilities { grid-template-columns: 1fr; gap: 3rem; }
+      .gcc-v2-capabilities { margin-top: 3rem; }
+      .gcc-v2-capabilities-accordion {
+        .h6-project-item {
+          height: 460px;
+          min-width: 56px;
+        }
+      }
     }
 
     .gcc-v2-process {
@@ -1135,7 +1197,18 @@ $font-body:            var(--tj-ff-body);
     }
 
     .gcc-v2-advantage {
-      .gcc-v2-capabilities__list { grid-template-columns: 1fr; }
+      .gcc-v2-capabilities__intro { margin-bottom: 1.5rem; }
+      .gcc-v2-capabilities-accordion {
+        .h6-project-item,
+        .h6-project-item.active {
+          width: 100%;
+          min-width: 100%;
+          height: 300px;
+        }
+        .industry-vertical { display: none; }
+        .project-content { padding: 1.5rem; }
+        .project-text .title { font-size: 1.55rem; }
+      }
     }
   }
 }

@@ -2,7 +2,7 @@ const HERO_IMG =
   "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.42 (2).jpeg";
 
 const ABOUT_IMG =
-  "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.43 (1).jpeg";
+  "/images/gcc/hero/steptodown.com674779.jpg";
 
 const FACILITY_IMG =
   "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.45.jpeg";
@@ -160,10 +160,43 @@ export const gccV2CapabilitiesContent = {
   title: "Our Capabilities",
   description:
     "We cater to a diverse range of business functions, ensuring your offshore team feels like a natural extension of your headquarters:",
-  image: {
-    src: CAPABILITIES_IMG,
-    alt: "Technology and human integration",
-  },
+  cards: [
+    {
+      src: "/images/gcc/cap/it-and-engineering.jpg",
+      alt: "IT and engineering collaboration workspace",
+      title: "IT & Engineering Support",
+      description:
+        "Build product, platform, and engineering teams that integrate seamlessly with your global delivery model.",
+    },
+    {
+      src: "/images/gcc/cap/non-it-back-office.jpg",
+      alt: "Non-IT back office operations team",
+      title: "Non-IT Back Office",
+      description:
+        "Streamline documentation, operations, and process-heavy functions with dependable shared services support.",
+    },
+    {
+      src: "/images/gcc/cap/recruiment.jpg",
+      alt: "Recruitment and talent enablement environment",
+      title: "Recruitment & Staffing",
+      description:
+        "Access structured hiring support to scale specialist teams quickly and confidently in Odisha.",
+    },
+    {
+      src: "/images/gcc/cap/finance.jpg",
+      alt: "Finance, staffing, and business services workspace",
+      title: "Finance & HR Services",
+      description:
+        "Support payroll, people operations, and business administration with coordinated local execution.",
+    },
+    {
+      src: "/images/gcc/cap/customer-supports.jpg",
+      alt: "Customer support professionals at work",
+      title: "Customer Support",
+      description:
+        "Deliver responsive customer experiences through trained teams aligned to your service standards.",
+    },
+  ],
 };
 
 export const gccV2Models = [
@@ -190,7 +223,7 @@ export const gccV2ProcessContent = {
   description:
     "A proven 5-step roadmap to building your global dream team in Odisha.",
   image: {
-    src: "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.45.jpeg",
+    src: "/images/gcc/hero/office-spacce.jpg",
     alt: "Strategic Infrastructure",
   },
 };

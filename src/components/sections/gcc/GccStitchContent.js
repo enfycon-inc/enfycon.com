@@ -41,7 +41,7 @@ const GccStitchContent = () => {
       />
       <GccV2ModelsSection models={gccV2Models} />
       <GccV2ProcessSection content={gccV2ProcessContent} steps={gccV2Steps} />
-      <GCCContactSection/>
+    
      
     </div>
   );
