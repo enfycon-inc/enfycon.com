@@ -1,16 +1,12 @@
 "use client";
 import React, { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, useGSAP } from "@/libs/gsap.config";
 import Link from "next/link";
 
 const GccCallToAction = () => {
   const containerRef = useRef(null);
 
   useGSAP(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
     gsap.from(".risk-card", {
       y: 40, opacity: 0, duration: 0.8, stagger: 0.15,
       scrollTrigger: { trigger: ".risk-grid", start: "top 85%" }

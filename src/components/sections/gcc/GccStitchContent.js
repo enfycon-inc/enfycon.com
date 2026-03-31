@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useRef } from "react";
+import { gsap, ScrollTrigger, useGSAP } from "@/libs/gsap.config";
 import GccV2AboutSection from "@/components/sections/gcc/v2/GccV2AboutSection";
 import GccV2AdvantageSection from "@/components/sections/gcc/v2/GccV2AdvantageSection";
 import GccV2ModelsSection from "@/components/sections/gcc/v2/GccV2ModelsSection";
@@ -21,11 +22,58 @@ import {
 } from "@/components/sections/gcc/v2/gccV2Data";
 
 const GccStitchContent = () => {
-  useEffect(() => {
-    import("wow.js").then(({ default: WOW }) => {
-      new WOW().init();
+  const pageRef = useRef(null);
+
+  useGSAP(() => {
+    const animatedItems = gsap.utils.toArray(".wow", pageRef.current);
+
+    const getFromVars = (item) => {
+      if (item.classList.contains("fadeInLeft") || item.classList.contains("fadeInLeftBig")) {
+        return { x: -60, autoAlpha: 0 };
+      }
+
+      if (item.classList.contains("fadeInRight") || item.classList.contains("fadeInRightBig")) {
+        return { x: 60, autoAlpha: 0 };
+      }
+
+      if (item.classList.contains("fadeInDown") || item.classList.contains("fadeInDownBig")) {
+        return { y: -40, autoAlpha: 0 };
+      }
+
+      if (item.classList.contains("zoomIn")) {
+        return { scale: 0.92, autoAlpha: 0 };
+      }
+
+      return { y: 40, autoAlpha: 0 };
+    };
+
+    animatedItems.forEach((item) => {
+      const delay = Number.parseFloat(item.dataset.wowDelay || "0");
+
+      gsap.set(item, { visibility: "visible" });
+      gsap.fromTo(
+        item,
+        getFromVars(item),
+        {
+          x: 0,
+          y: 0,
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.9,
+          delay: Number.isNaN(delay) ? 0 : delay,
+          ease: "power3.out",
+          overwrite: "auto",
+          scrollTrigger: {
+            trigger: item,
+            start: "top 88%",
+            once: true,
+          },
+        }
+      );
     });
-  }, []);
+
+    ScrollTrigger.refresh();
+  }, { scope: pageRef });
 
   const sections = [
     {
@@ -61,7 +109,7 @@ const GccStitchContent = () => {
   ];
 
   return (
-    <div className="gcc-v2-page">
+    <div ref={pageRef} className="gcc-v2-page">
       {sections.map(({ key, Component, props }) => (
         <Component key={key} {...props} />
       ))}

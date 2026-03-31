@@ -1,15 +1,11 @@
 "use client";
 import React, { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, useGSAP } from "@/libs/gsap.config";
 
 const GccHub = () => {
   const containerRef = useRef(null);
 
   useGSAP(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
     gsap.from(".hub-header-content", {
       y: 50, opacity: 0, duration: 1,
       scrollTrigger: { trigger: ".hub-header-content", start: "top 85%" }

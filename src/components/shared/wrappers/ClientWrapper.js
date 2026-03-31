@@ -24,18 +24,20 @@ import tjStackAnimation2 from "@/libs/tjStackAnimation2";
 import tjStackAnimation3 from "@/libs/tjStackAnimation3";
 import tjZoomInScroll from "@/libs/tjZoomInScroll";
 import { useEffect } from "react";
-const ClientWrapper = () => {
+const ClientWrapper = ({ disableWow = false }) => {
 	useEffect(() => {
-		import("wow.js").then(({ default: WOW }) => {
-			new WOW().init();
-		});
+		if (!disableWow) {
+			import("wow.js").then(({ default: WOW }) => {
+				new WOW().init();
+			});
+		}
 		const cleanupHashScroll = smoothScrollToTop();
 		const cleanup = tjMagicCursorAnimation();
 		return () => {
 			if (cleanup) cleanup();
 			if (cleanupHashScroll) cleanupHashScroll();
 		};
-	}, []);
+	}, [disableWow]);
 	useGSAP((context, contextSafe) => {
 		initSmoothScroller();
 		tjRightSwipeAnimation();

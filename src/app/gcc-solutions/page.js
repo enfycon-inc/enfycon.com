@@ -58,7 +58,7 @@ export default function GccSolutionsFullPage() {
         </div>
       </div>
 
-      <ClientWrapper />
+      <ClientWrapper disableWow />
     </div>
   );
 }

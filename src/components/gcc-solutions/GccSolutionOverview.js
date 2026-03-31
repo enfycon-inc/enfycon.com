@@ -1,16 +1,12 @@
 "use client";
 import React, { useRef, useState } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, useGSAP } from "@/libs/gsap.config";
 
 const GccSolutionOverview = () => {
   const containerRef = useRef(null);
   const [activeTab, setActiveTab] = useState(0);
 
   useGSAP(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
     gsap.from(".sol-header", {
       y: 50, opacity: 0, duration: 1,
       scrollTrigger: { trigger: ".sol-header", start: "top 85%" }
