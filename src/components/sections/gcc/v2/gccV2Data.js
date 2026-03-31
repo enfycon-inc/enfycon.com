@@ -125,6 +125,13 @@ export const gccV2Pillars = [
   },
 ];
 
+export const gccV2PillarsContent = {
+  eyebrow: "What We Do",
+  heading: "Our Four Core Pillars",
+  description:
+    "End-to-end support for organizations looking to build or expand their GCC operations in India.",
+};
+
 export const gccV2AdvantageRows = [
   {
     feature: "Speed to Market",
@@ -147,6 +154,15 @@ export const gccV2AdvantageRows = [
     advantage: "Leverage a massive talent pool across IT and non-IT domains.",
   },
 ];
+
+export const gccV2AdvantageContent = {
+  eyebrow: "Why enfycon",
+  heading: "The enfycon Advantage",
+  tableHeaders: {
+    feature: "Feature",
+    advantage: "The enfycon Advantage",
+  },
+};
 
 export const gccV2Capabilities = [
   "IT & Engineering Support",
@@ -216,6 +232,10 @@ export const gccV2Models = [
     variant: "model-circle--tertiary",
   },
 ];
+
+export const gccV2ModelsContent = {
+  title: "ENGAGEMENT MODELS",
+};
 
 export const gccV2ProcessContent = {
   eyebrow: "The Process",
