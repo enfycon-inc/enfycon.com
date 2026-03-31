@@ -88,25 +88,25 @@ const capabilities = [
 const steps = [
   {
     num: 1,
-    color: "#020828", // deep-blue
+    color: "#4361ee", // theme-primary
     title: "Consult",
     desc: "Understand your specific business needs.",
   },
   {
     num: 2,
-    color: "#4361ee", // theme-primary
+    color: "#e88024", // warm accent
     title: "Design",
     desc: "Architect the GCC structure and workflow.",
   },
   {
     num: 3,
-    color: "#0c1e21", // theme-dark
+    color: "#4361ee", // theme-primary
     title: "Deploy",
     desc: "Setup infrastructure utilizing our 40,000 sq. ft. space.",
   },
   {
     num: 4,
-    color: "#18292c", // theme-dark-2
+    color: "#e88024", // warm accent
     title: "Enable",
     desc: "Support hiring and team buildout.",
   },
@@ -394,11 +394,9 @@ const GccStitchContent = () => {
                 className="gcc-v2-step wow fadeInUp" 
                 data-wow-delay={`${0.2 + idx * 0.15}s`} 
                 key={s.num}
+                style={{ "--step-color": s.color }}
               >
-                <div
-                  className="gcc-v2-step__circle"
-                  style={{ background: s.color }}
-                >
+                <div className="gcc-v2-step__circle">
                   <span className="step-num">{s.num}</span>
                 </div>
                 <div className="gcc-v2-step__title">{s.title}</div>
