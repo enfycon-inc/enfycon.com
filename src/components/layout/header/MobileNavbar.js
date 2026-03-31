@@ -58,10 +58,6 @@ const MobileNavbar = () => {
 													<span className="mega-menu-service-title">
 														{item?.name ? item?.name : "Business process optimization"}
 													</span>{" "}
-													<span className="mega-menu-service-nav">
-														<i className="tji-arrow-right-long"></i>
-														<i className="tji-arrow-right-long"></i>
-													</span>
 												</Link>
 											</li>
 										))
@@ -82,10 +78,6 @@ const MobileNavbar = () => {
 													<span className="mega-menu-service-title">
 														{item?.name ? item?.name : "Industry"}
 													</span>{" "}
-													<span className="mega-menu-service-nav">
-														<i className="tji-arrow-right-long"></i>
-														<i className="tji-arrow-right-long"></i>
-													</span>
 												</Link>
 											</li>
 										))
@@ -106,10 +98,6 @@ const MobileNavbar = () => {
 													<span className="mega-menu-service-title">
 														{item?.name}
 													</span>{" "}
-													<span className="mega-menu-service-nav">
-														<i className="tji-arrow-right-long"></i>
-														<i className="tji-arrow-right-long"></i>
-													</span>
 												</Link>
 											</li>
 										))
@@ -135,10 +123,6 @@ const MobileNavbar = () => {
 													<span className="mega-menu-service-title">
 														{item?.name}
 													</span>{" "}
-													<span className="mega-menu-service-nav">
-														<i className="tji-arrow-right-long"></i>
-														<i className="tji-arrow-right-long"></i>
-													</span>
 												</Link>
 											</li>
 										))

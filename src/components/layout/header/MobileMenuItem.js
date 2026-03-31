@@ -21,10 +21,18 @@ const MobileMenuItem = ({ children, text, url, submenuClass }) => {
 			<Link
 				className={`mean-expand ${isOpen ? "mean-clicked" : ""}`}
 				href="#"
-				style={{ fontSize: "18px" }}
-				onClick={() => handleClick()}
+				style={{ 
+					fontSize: "18px", 
+					display: "flex",
+					alignItems: "center",
+					justifyContent: "center"
+				}}
+				onClick={(e) => {
+					e.preventDefault();
+					handleClick();
+				}}
 			>
-				<i className="tji-arrow-down"></i>
+				<i className="fa-regular fa-chevron-down"></i>
 			</Link>
 		</li>
 	);
