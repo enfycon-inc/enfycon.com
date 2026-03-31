@@ -121,7 +121,7 @@ START: Breadcrumb CSS
 		width: 100%;
 		height: 100%;
 		z-index: 2;
-		background: var(--tj-color-theme-hero-gradient);
+		background: linear-gradient(to bottom, rgba(7, 22, 50, 0.6) 0%, rgba(7, 22, 50, 0.8) 50%, rgba(2, 8, 40, 0.95) 100%);
 	}
 
 	.container {
@@ -174,16 +174,22 @@ START: Breadcrumb CSS
 			p {
 				font-size: 18px;
 				line-height: 1.444;
-				color: var(--tj-color-text-body-2);
+				color: rgba(255, 255, 255, 0.9);
 				margin-bottom: 30px;
 				max-width: 600px;
 			}
 		}
 
 		.tj-industry-hero-button {
-			.tj-btn-primary {
-				padding: 15px 30px;
-				font-size: 18px;
+			display: flex;
+			gap: 15px;
+			flex-wrap: wrap;
+
+			.tj-primary-btn {
+				@media #{$xs} {
+					width: 100%;
+					justify-content: space-between;
+				}
 			}
 		}
 	}
@@ -193,18 +199,19 @@ START: Breadcrumb CSS
 		left: 0;
 		bottom: 0;
 		width: 100%;
-		z-index: 3;
-		padding: 16px 0;
-		background: rgba(255, 255, 255, 0.14);
-		backdrop-filter: blur(6px);
-		border-top: 1px solid rgba(255, 255, 255, 0.25);
+		z-index: 10;
+		padding: 24px 0;
+		background: rgba(255, 255, 255, 0.05);
+		backdrop-filter: blur(12px);
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
 
 		.trust-item {
 			color: var(--tj-color-common-white);
 			font-size: 16px;
-			font-weight: var(--tj-fw-sbold);
+			font-weight: var(--tj-fw-medium);
 			text-align: center;
-			letter-spacing: 0.2px;
+			letter-spacing: 0.5px;
+			opacity: 0.9;
 		}
 	}
 
@@ -231,30 +238,50 @@ START: Breadcrumb CSS
 	@media #{$sm, $xs} {
 		height: auto;
 		min-height: auto;
-		padding: 120px 0;
+		padding: 100px 0 0;
+		flex-direction: column;
+		align-items: flex-start;
 
 		.tj-industry-hero-content {
+			.tj-industry-hero-breadcrumbs {
+				margin-bottom: 15px;
+				span { font-size: 14px; }
+			}
 			.title {
-				font-size: 32px;
+				font-size: 34px;
+				line-height: 1.1;
 				letter-spacing: -1.2px;
+				margin-bottom: 15px;
+				font-weight: 800;
 			}
 			.desc p {
 				font-size: 16px;
+				line-height: 1.5;
+				margin-bottom: 25px;
+				color: rgba(255, 255, 255, 0.9);
 			}
 		}
 
 		.tj-industry-hero-trust-strip {
 			position: static;
-			margin-top: 30px;
-			padding: 20px 0;
-			background: rgba(255, 255, 255, 0.08);
+			margin-top: 35px;
+			padding: 20px 15px;
+			background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+			border-radius: 16px;
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			backdrop-filter: blur(15px);
+			width: 100%;
 
 			.trust-item {
-				font-size: 13px;
-				margin-bottom: 10px;
+				font-size: 14px;
+				margin-bottom: 8px;
 				text-align: left;
-				padding-left: 15px;
-				border-left: 2px solid var(--tj-color-theme-primary);
+				padding: 10px 15px;
+				border-left: 3px solid var(--tj-color-theme-primary);
+				background: rgba(255, 255, 255, 0.05);
+				border-radius: 0 6px 6px 0;
+				line-height: 1.3;
+				font-weight: 500;
 			}
 
 			.col-md-6:last-child .trust-item {

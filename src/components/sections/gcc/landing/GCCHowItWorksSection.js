@@ -64,7 +64,7 @@ const GCCHowItWorksSection = ({
                             <div className="col-lg-6">
                                 <div className="advantage-visual h-100">
                                     <Image
-                                        src="/images/gcc/gcc2.jpg"
+                                        src="/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.45 (1).jpeg"
                                         alt="India GCC advantage"
                                         fill
                                         style={{ objectFit: "cover" }}

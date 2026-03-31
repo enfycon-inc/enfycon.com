@@ -29,7 +29,7 @@ const GCCAboutSection = ({ overviewParagraphs, featuredOpportunityPoints }) => {
                     title: "Ready-to-Move GCC Space",
                     desc: "We currently offer a 40,000 sq. ft. premium office environment designed specifically for GCC standards.",
                     points: featuredOpportunityPoints,
-                    image: "/images/gcc/gcc.jpg",
+                    image: "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.44 (1).jpeg",
                 }}
             />
         </>

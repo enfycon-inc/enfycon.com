@@ -37,7 +37,7 @@ const GCCLandingContent = () => {
                 title="Build Your Global Capability Center in Odisha - Fast and Scalable"
                 text="Launch offshore teams in 2-4 weeks with fully managed infrastructure, hiring, and operations support."
                 breadcrums={[{ name: "GCC Solutions", path: "/global-capability-center" }]}
-                image="/images/gcc/enfycon-room-3.jpg"
+                image="/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.42 (2).jpeg"
                 ctaText="Book a Free Consultation"
                 ctaLink="#gcc-contact"
                 cta2Text="Download Brochure"

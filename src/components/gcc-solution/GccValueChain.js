@@ -9,7 +9,7 @@ const GccValueChain = () => {
             d: "We begin with an in-depth discovery phase to align your offshore objectives with your global business strategy.",
             outcomes: ["Requirement Assessment", "Feasibility Study", "Talent Gap Analysis"],
             i: "🤝",
-            img: "/images/gcc/step_01.png",
+            img: "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.43.jpeg",
             side: "left"
         },
         {
@@ -18,7 +18,7 @@ const GccValueChain = () => {
             d: "Our experts design the legal, operational, and physical framework of your GCC, ensuring 100% compliance.",
             outcomes: ["Legal Entity Setup", "Operational Workflows", "Infrastructure Blueprints"],
             i: "📐",
-            img: "/images/gcc/step_02.png",
+            img: "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.42 (1).jpeg",
             side: "right"
         },
         {
@@ -27,7 +27,7 @@ const GccValueChain = () => {
             d: "Leveraging our 40,000 sq. ft. flagship facility, we transition you from concept to operational in record time.",
             outcomes: ["Infrastructure Fit-out", "IT & Security Stack", "Phase-1 Launch"],
             i: "🚀",
-            img: "/images/gcc/step_03.png",
+            img: "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.43 (1).jpeg",
             side: "left"
         },
         {
@@ -36,7 +36,7 @@ const GccValueChain = () => {
             d: "We build your team using our proprietary elite-hiring engine, focusing on cultural synergy and technical mastery.",
             outcomes: ["Niche Hiring Engine", "Cultural Onboarding", "Brand Alignment"],
             i: "👥",
-            img: "/images/gcc/step_04.png",
+            img: "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.44 (2).jpeg",
             side: "right"
         },
         {
@@ -45,7 +45,7 @@ const GccValueChain = () => {
             d: "Ongoing operational support and executive governance to ensure your India hub scales with your global growth.",
             outcomes: ["Managed Operations", "Expansion Capacity", "Performance Audits"],
             i: "🌱",
-            img: "/images/gcc/step_05.png",
+            img: "/images/gcc/hero/WhatsApp Image 2026-03-31 at 00.06.45 (2).jpeg",
             side: "left"
         }
     ];
