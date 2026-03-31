@@ -302,7 +302,7 @@ const GccHub = () => {
           padding: 2.5rem 2rem;
           position: relative;
           overflow: hidden;
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
           cursor: default;
         }
         .hub-pillar-item:hover {
@@ -322,12 +322,14 @@ const GccHub = () => {
           color: #020828;
           margin-bottom: 0.8rem;
           letter-spacing: -0.01em;
+          word-break: break-word;
         }
         .hpi-desc {
           font-size: 0.88rem;
           color: #64748b;
           line-height: 1.65;
           margin: 0;
+          word-break: break-word;
         }
         .hpi-num {
           position: absolute;
