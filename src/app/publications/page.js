@@ -4,6 +4,8 @@ import BlogHeroEnterprise from "@/components/sections/blogs/BlogHeroEnterprise";
 import PublicationSections from "@/components/sections/publications/PublicationPageSections";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import { constructMetadata } from "@/libs/seo";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import { PUBLICATIONS_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = constructMetadata({
     title: "Publications | enfycon",
@@ -22,6 +24,7 @@ export default function PublicationsPage() {
 
     return (
         <main>
+            <SchemaMarkup schema={getUnifiedSchema(PUBLICATIONS_PAGE_SCHEMA)} />
             <Header/>
             <HeaderSpace/>
 

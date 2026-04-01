@@ -491,6 +491,163 @@ export const DATA_ANALYTICS_SCHEMA = [
   }
 ];
 
+export const DIGITAL_MARKETING_SCHEMA = [
+  {
+    "@type": "WebPage",
+    "@id": "https://www.enfycon.com/services/digital-marketing/#webpage",
+    "url": "https://www.enfycon.com/services/digital-marketing",
+    "name": "Digital Marketing Services | Enfycon",
+    "description": "Grow your brand's online presence with Enfycon's full-spectrum digital marketing services — SEO, PPC, content marketing, and social media strategy.",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.enfycon.com/services" },
+        { "@type": "ListItem", "position": 3, "name": "Digital Marketing", "item": "https://www.enfycon.com/services/digital-marketing" }
+      ]
+    }
+  },
+  {
+    "@type": "Service",
+    "@id": "https://www.enfycon.com/services/digital-marketing/#service",
+    "name": "Digital Marketing Services",
+    "description": "Enfycon delivers end-to-end digital marketing strategies including SEO, paid media, content marketing, social media management, and performance analytics to drive measurable business growth.",
+    "provider": { "@id": "https://www.enfycon.com/#organization" },
+    "serviceType": "Digital Marketing & Growth",
+    "areaServed": ["United States", "India", "United Arab Emirates"],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Search Engine Optimization (SEO)",
+        "description": "Technical and content SEO strategies to drive organic traffic and search rankings."
+      },
+      {
+        "@type": "Offer",
+        "name": "Paid Media & PPC",
+        "description": "Data-driven paid advertising across Google, LinkedIn, and Meta platforms."
+      },
+      {
+        "@type": "Offer",
+        "name": "Content Marketing",
+        "description": "Strategic content creation to build brand authority and generate qualified leads."
+      }
+    ]
+  }
+];
+
+export const SERVICES_PAGE_SCHEMA = [
+  {
+    "@type": "WebPage",
+    "@id": "https://www.enfycon.com/services/#webpage",
+    "url": "https://www.enfycon.com/services",
+    "name": "AI, Staffing, Data & Cybersecurity Solutions | Enfycon Services",
+    "description": "Discover the range of services Enfycon offers to empower your business with cutting-edge technology — AI, IT staffing, cybersecurity, data analytics, and digital marketing.",
+    "isPartOf": { "@id": "https://www.enfycon.com/#website" },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.enfycon.com/services" }
+      ]
+    }
+  }
+];
+
+export const PHILOSOPHY_PAGE_SCHEMA = [
+  {
+    "@type": "WebPage",
+    "@id": "https://www.enfycon.com/philosophy/#webpage",
+    "url": "https://www.enfycon.com/philosophy",
+    "name": "Our Philosophy | enfycon",
+    "description": "Rooted in thought, driven by discipline. Discover the principles that guide enfycon's approach to technology and transformation.",
+    "isPartOf": { "@id": "https://www.enfycon.com/#website" },
+    "about": { "@id": "https://www.enfycon.com/#organization" },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://www.enfycon.com/about" },
+        { "@type": "ListItem", "position": 3, "name": "Philosophy", "item": "https://www.enfycon.com/philosophy" }
+      ]
+    }
+  }
+];
+
+export const CSR_PAGE_SCHEMA = [
+  {
+    "@type": "WebPage",
+    "@id": "https://www.enfycon.com/csr/#webpage",
+    "url": "https://www.enfycon.com/csr",
+    "name": "CSR - Corporate Social Responsibility | Enfycon",
+    "description": "Sustainable impact and transforming lives. Discover enfycon's CSR initiatives spanning education, digital inclusion, and community empowerment.",
+    "isPartOf": { "@id": "https://www.enfycon.com/#website" },
+    "about": { "@id": "https://www.enfycon.com/#organization" },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "CSR", "item": "https://www.enfycon.com/csr" }
+      ]
+    }
+  }
+];
+
+export const CULTURE_PAGE_SCHEMA = [
+  {
+    "@type": "WebPage",
+    "@id": "https://www.enfycon.com/our-culture/#webpage",
+    "url": "https://www.enfycon.com/our-culture",
+    "name": "Our Culture | enfycon",
+    "description": "Discover the culture that drives innovation at enfycon — built on collaboration, diversity, and a shared passion for technology.",
+    "isPartOf": { "@id": "https://www.enfycon.com/#website" },
+    "about": { "@id": "https://www.enfycon.com/#organization" },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Our Culture", "item": "https://www.enfycon.com/our-culture" }
+      ]
+    }
+  }
+];
+
+export const ETHICS_PAGE_SCHEMA = [
+  {
+    "@type": "WebPage",
+    "@id": "https://www.enfycon.com/code-of-ethics/#webpage",
+    "url": "https://www.enfycon.com/code-of-ethics",
+    "name": "Code of Business Conduct and Ethics | enfycon",
+    "description": "enfycon's Code of Ethics — a commitment to integrity, accountability, and responsible business practices across all our global operations.",
+    "isPartOf": { "@id": "https://www.enfycon.com/#website" },
+    "about": { "@id": "https://www.enfycon.com/#organization" },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Code of Ethics", "item": "https://www.enfycon.com/code-of-ethics" }
+      ]
+    }
+  }
+];
+
+export const PUBLICATIONS_PAGE_SCHEMA = [
+  {
+    "@type": "WebPage",
+    "@id": "https://www.enfycon.com/publications/#webpage",
+    "url": "https://www.enfycon.com/publications",
+    "name": "Publications | enfycon",
+    "description": "Explore enfycon's latest blogs, white papers, newsletters, and case studies on AI, digital transformation, IT staffing, and enterprise technology.",
+    "isPartOf": { "@id": "https://www.enfycon.com/#website" },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Publications", "item": "https://www.enfycon.com/publications" }
+      ]
+    }
+  }
+];
+
 /**
  * Returns the schema object for a given service ID.
  * @param {string} id - The service category ID
@@ -506,6 +663,8 @@ export function getServiceSchema(id) {
       return CYBERSECURITY_SCHEMA;
     case "data-analytics":
       return DATA_ANALYTICS_SCHEMA;
+    case "digital-marketing":
+      return DIGITAL_MARKETING_SCHEMA;
     default:
       return null;
   }
@@ -702,14 +861,111 @@ export function generateProductSchema(product) {
  * @returns {Object} Unified JSON-LD schema
  */
 export function getUnifiedSchema(pageSchema = []) {
-  const pageEntities = Array.isArray(pageSchema) ? pageSchema : [pageSchema];
+  // Deep clone to prevent mutating global constants
+  const pageEntities = JSON.parse(JSON.stringify(Array.isArray(pageSchema) ? pageSchema : [pageSchema]));
   
+  const graphEntities = [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA];
+  
+  // Find the primary WebPage entity to attach FAQs to, if any
+  const webPageRef = pageEntities.find(e => e["@type"] === "WebPage" || (Array.isArray(e["@type"]) && e["@type"].includes("WebPage")));
+
+  pageEntities.forEach(entity => {
+    // 1. Process FAQPage
+    if (entity["@type"] === "FAQPage") {
+      if (webPageRef) {
+        if (!Array.isArray(webPageRef["@type"])) {
+          webPageRef["@type"] = [webPageRef["@type"], "FAQPage"];
+        } else if (!webPageRef["@type"].includes("FAQPage")) {
+          webPageRef["@type"].push("FAQPage");
+        }
+        webPageRef.mainEntity = entity.mainEntity;
+        return; // Skip adding FAQPage as a separate root element
+      }
+    }
+
+    // 2. Process BreadcrumbList
+    if (entity.breadcrumb && entity.breadcrumb["@type"] === "BreadcrumbList") {
+      const pageId = entity["@id"] || "https://www.enfycon.com/";
+      const baseUrl = pageId.split('#')[0];
+      const breadcrumbId = `${baseUrl}#breadcrumb`;
+      
+      const breadcrumbObj = {
+        ...entity.breadcrumb,
+        "@id": breadcrumbId
+      };
+      
+      entity.breadcrumb = { "@id": breadcrumbId };
+      graphEntities.push(breadcrumbObj);
+    }
+    
+    graphEntities.push(entity);
+  });
+
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      ORGANIZATION_SCHEMA,
-      WEBSITE_SCHEMA,
-      ...pageEntities
-    ]
+    "@graph": graphEntities
   };
+}
+
+/**
+ * Generates schema markup for a job posting page.
+ * @param {Object} job - The job data object from careerData
+ * @returns {Object} The unified schema object
+ */
+export function generateJobSchema(job) {
+  if (!job) return getUnifiedSchema([]);
+
+  const url = `https://www.enfycon.com/career/${job.id}`;
+
+  return getUnifiedSchema([
+    {
+      "@type": "WebPage",
+      "@id": `${url}/#webpage`,
+      "url": url,
+      "name": `${job.title} | Careers at enfycon`,
+      "description": job.desc || `Apply for the ${job.title} position at enfycon.`,
+      "isPartOf": { "@id": "https://www.enfycon.com/#website" },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Careers", "item": "https://www.enfycon.com/career" },
+          { "@type": "ListItem", "position": 3, "name": job.title, "item": url }
+        ]
+      }
+    },
+    {
+      "@type": "JobPosting",
+      "@id": `${url}/#jobposting`,
+      "title": job.title,
+      "description": job.desc || `Exciting opportunity for a ${job.title} at enfycon.`,
+      "datePosted": new Date().toISOString().split("T")[0],
+      "employmentType": job.type === "Full-Time" ? "FULL_TIME" : job.type === "Part-Time" ? "PART_TIME" : "CONTRACTOR",
+      "hiringOrganization": {
+        "@type": "Organization",
+        "name": "Enfycon Inc",
+        "sameAs": "https://www.enfycon.com",
+        "logo": "https://www.enfycon.com/images/logos/logo-large.webp"
+      },
+      "jobLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": job.location?.includes("Bhubaneswar") ? "Bhubaneswar" : job.location?.includes("Hyderabad") ? "Hyderabad" : "Flower Mound",
+          "addressRegion": job.location?.includes("India") || job.location?.includes("Bhubaneswar") || job.location?.includes("Hyderabad") ? "IN" : "TX",
+          "addressCountry": job.location?.includes("India") || job.location?.includes("Bhubaneswar") || job.location?.includes("Hyderabad") ? "IN" : "US"
+        }
+      },
+      "skills": job.skills?.join(", ") || "",
+      "qualifications": job.qualification || "",
+      "estimatedSalary": {
+        "@type": "MonetaryAmountDistribution",
+        "name": "base",
+        "currency": "USD",
+        "duration": "P1Y",
+        "percentile10": "40000",
+        "percentile90": "120000"
+      }
+    }
+  ]);
 }

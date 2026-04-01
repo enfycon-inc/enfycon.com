@@ -10,6 +10,8 @@ import SplitImageQuote from "@/components/shared/sections/SplitImageQuote";
 import CsrApproach from "@/components/sections/csr/CsrApproach";
 
 import { csrData } from "@/data/csrData";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import { CSR_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = {
     title: "CSR - Corporate Social Responsibility | Enfycon",
@@ -19,6 +21,7 @@ export const metadata = {
 export default function CsrPage() {
     return (
         <div>
+            <SchemaMarkup schema={getUnifiedSchema(CSR_PAGE_SCHEMA)} />
             <BackToTop />
             <Header />
 

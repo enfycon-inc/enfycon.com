@@ -8,6 +8,8 @@ import BackToTop from "@/components/shared/others/BackToTop";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import { constructMetadata } from "@/libs/seo";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import { CULTURE_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import SplitImageQuote from "@/components/shared/sections/SplitImageQuote";
 
@@ -19,6 +21,7 @@ export const metadata = constructMetadata({
 export default function OurCulture() {
 	return (
 		<div>
+			<SchemaMarkup schema={getUnifiedSchema(CULTURE_PAGE_SCHEMA)} />
 			<BackToTop />
 			<Header />
 			<div id="smooth-wrapper">
