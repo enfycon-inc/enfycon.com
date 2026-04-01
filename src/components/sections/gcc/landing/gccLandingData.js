@@ -10,12 +10,6 @@ export const trustCredibilityPoints = [
     "Fast Setup | Scalable Teams | Full Compliance",
 ];
 
-export const featuredOpportunityPoints = [
-    "Plug-and-Play: Fully furnished and IT-enabled.",
-    "Scalable: Designed to accommodate growing teams.",
-    'Immediate Deployment: Reduce your "Time to Market" to zero.',
-];
-
 export const gccRunSupportBlocks = [
     {
         title: "Fully Managed GCC Infrastructure",

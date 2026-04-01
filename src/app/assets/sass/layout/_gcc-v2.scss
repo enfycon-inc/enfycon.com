@@ -374,6 +374,10 @@ $font-body:            var(--tj-ff-body);
             background: color-mix(in srgb, $gcc-primary-mid 88%, white 12%);
           }
 
+          &.crescent--accent {
+            background: color-mix(in srgb, $gcc-accent 92%, white 8%);
+          }
+
           &.crescent--pink {
             background: color-mix(in srgb, $gcc-primary 72%, $gcc-primary-mid 28%);
           }
@@ -403,6 +407,10 @@ $font-body:            var(--tj-ff-body);
 
             &.text-orange {
               color: color-mix(in srgb, $gcc-primary-mid 82%, $gcc-primary 18%);
+            }
+
+            &.text-accent {
+              color: color-mix(in srgb, $gcc-accent 88%, $gcc-primary 12%);
             }
 
             &.text-blue {
