@@ -5,30 +5,26 @@ import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import GccHub from "@/components/gcc-solutions/GccHub";
 import GCCContactSection from "@/components/sections/gcc/GCCContactSection";
 import GCCAboutSection from "@/components/sections/gcc/landing/GCCAboutSection";
+import GCCProposedEnablementSection from "@/components/sections/gcc/landing/GCCProposedEnablementSection";
 import GCCHowItWorksSection from "@/components/sections/gcc/landing/GCCHowItWorksSection";
 import GCCWhoWeWorkWithSection from "@/components/sections/gcc/landing/GCCWhoWeWorkWithSection";
 import GccV2AccordionCards from "@/components/sections/gcc/v2/components/GccV2AccordionCards";
 import GccV2AdvantageTable from "@/components/sections/gcc/v2/components/GccV2AdvantageTable";
+import GccV2CtaSection from "@/components/sections/gcc/v2/GccV2CtaSection";
 import GccV2ModelsSection from "@/components/sections/gcc/v2/GccV2ModelsSection";
 import GccV2PillarsSection from "@/components/sections/gcc/v2/GccV2PillarsSection";
 import GccV2ProcessSection from "@/components/sections/gcc/v2/GccV2ProcessSection";
 import GccV2SectionIntro from "@/components/sections/gcc/v2/components/GccV2SectionIntro";
-import GCCReadinessFrameworkSection from "@/components/sections/gcc/landing/GCCReadinessFrameworkSection";
 import {
     overviewParagraphs,
     trustCredibilityPoints,
-    setupProcessSteps,
-    indiaAdvantagePoints,
-    staffingCompaniesPoints,
-    recruitmentPipelineStages,
     whoWeWorkWithCards,
-    locationAdvantage,
-    approachSteps,
 } from "@/components/sections/gcc/landing/gccLandingData";
 import {
     gccV2AdvantageContent,
     gccV2AdvantageRows,
     gccV2CapabilitiesContent,
+    gccV2CtaContent,
     gccV2Models,
     gccV2ModelsContent,
     gccV2Pillars,
@@ -36,12 +32,26 @@ import {
     gccV2ProcessContent,
     gccV2Steps,
 } from "@/components/sections/gcc/v2/gccV2Data";
-import GccHero from "@/components/gcc-solution/GccHero";
-import GccValueChain from "@/components/gcc-solution/GccValueChain";
 import GCCContactModal from "./GCCContactModal";
 
 const GCCLandingContent = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const landingCtaContent = {
+        ...gccV2CtaContent,
+        heading: "Need Premium GCC Space in Bhubaneswar?",
+        description:
+            "Talk to our team about available space, infrastructure readiness, and the right facility model for your GCC plans.",
+        primaryAction: {
+            ...gccV2CtaContent.primaryAction,
+            label: "Talk to Our Team",
+            href: "#gcc-contact",
+        },
+        secondaryAction: {
+            ...gccV2CtaContent.secondaryAction,
+            label: "Download Brochure",
+            href: "/data/gccenfycon-compressed.pdf",
+        },
+    };
 
     return (
         <main>
@@ -128,7 +138,12 @@ const GCCLandingContent = () => {
                     />
                 </div>
 
-              
+                <GCCProposedEnablementSection />
+
+                <div className="gcc-v2-page">
+                    <GccV2CtaSection content={landingCtaContent} />
+                </div>
+
                 <GCCContactSection />
             </div>
             <GCCContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
