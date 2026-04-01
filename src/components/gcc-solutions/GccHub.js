@@ -55,14 +55,13 @@ const GccHub = () => {
       {/* Header Strip */}
       <div className="hub-header-strip">
         <div className="hub-header-content">
-          <div className="hub-kicker">Bhubaneswar Advantage — Page 9</div>
+          <div className="hub-kicker">Bhubaneswar Advantage</div>
           <h2 className="hub-main-title">
-            A Rising Hub for<br />
-            <span className="hub-highlight">Global Capability Centers</span>
+            Bhubaneswar for<br />
+            <span className="hub-highlight">Future-Ready GCC Space</span>
           </h2>
           <p className="hub-subtitle">
-            Bhubaneswar is now firmly on the radar of national and international technology companies as a viable,
-            cost-effective, and talent-rich alternative to saturated Tier-1 markets like Bengaluru, Hyderabad, and Pune.
+            For companies evaluating GCC space in India, Bhubaneswar offers the right mix of talent access, improving infrastructure, business readiness, and room to scale operations.
           </p>
         </div>
       </div>
@@ -72,42 +71,38 @@ const GccHub = () => {
         <div className="hub-img-col">
           <div className="hub-img-frame">
             <img
-              src="/images/gcc/bhubaneswar-city.png"
-              alt="Bhubaneswar Smart City aerial view"
+              src="/images/gcc/hero/office-spacce.jpg"
+              alt="Premium GCC workspace in Bhubaneswar"
               className="hub-city-img"
             />
             <div className="hub-overlay-badge">
-              <div className="ob-top">30–40%</div>
-              <div className="ob-bot">Cost Advantage vs. Tier-1 Cities</div>
+              <div className="ob-top">40,000</div>
+              <div className="ob-bot">Sq. Ft. Ready-to-Move GCC Space</div>
             </div>
           </div>
         </div>
         <div className="hub-text-col">
           <div className="hub-stat-row">
             <div className="hub-stat">
-              <div className="hs-val">1,600+</div>
-              <div className="hs-label">GCCs Currently in India</div>
+              <div className="hs-val">40,000+</div>
+              <div className="hs-label">Sq. Ft. Premium GCC Space</div>
             </div>
             <div className="hub-stat">
-              <div className="hs-val">2,400+</div>
-              <div className="hs-label">Projected by 2030</div>
+              <div className="hs-val">Ready</div>
+              <div className="hs-label">Plug-and-Play Infrastructure</div>
             </div>
             <div className="hub-stat">
-              <div className="hs-val">50+</div>
-              <div className="hs-label">Companies Exploring Bhubaneswar</div>
+              <div className="hs-val">Scalable</div>
+              <div className="hs-label">Built for Growing Teams</div>
             </div>
           </div>
           <p className="hub-body">
-            As of 2024, India hosts over <strong>1,600 GCCs</strong> employing more than 1.6 million professionals —
-            and the next wave is heading for high-potential Tier-2 cities. Rising costs, talent saturation, and quality-of-life
-            concerns are pushing companies toward Bhubaneswar, where enfycon provides the missing piece: 
-            <strong> world-class, enterprise-grade workspace infrastructure</strong>.
+            Bhubaneswar is becoming a strong destination for GCC investment because it combines access to skilled talent, improving urban infrastructure, and a business environment that supports long-term growth. enfycon adds to that advantage by offering <strong>enterprise-grade, ready-to-move GCC space</strong> for organizations that need quality infrastructure, operational readiness, and scalability in one location.
           </p>
           <div className="hub-quote-block">
             <div className="hq-line" />
             <p className="hq-text">
-              "What has been missing is enterprise-grade workspace infrastructure — exactly what enfycon's
-              proposed development will provide."
+              "For companies looking for GCC space in Bhubaneswar, the key differentiator is access to infrastructure that is ready, scalable, and aligned with global operating standards."
             </p>
           </div>
         </div>

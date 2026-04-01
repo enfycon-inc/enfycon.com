@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import FullScreenHero from "@/components/sections/hero/FullScreenHero";
+import GccHub from "@/components/gcc-solutions/GccHub";
 import GCCContactSection from "@/components/sections/gcc/GCCContactSection";
 import GCCAboutSection from "@/components/sections/gcc/landing/GCCAboutSection";
 import GCCHowItWorksSection from "@/components/sections/gcc/landing/GCCHowItWorksSection";
 import GCCWhoWeWorkWithSection from "@/components/sections/gcc/landing/GCCWhoWeWorkWithSection";
 import GccV2AccordionCards from "@/components/sections/gcc/v2/components/GccV2AccordionCards";
 import GccV2AdvantageTable from "@/components/sections/gcc/v2/components/GccV2AdvantageTable";
+import GccV2ModelsSection from "@/components/sections/gcc/v2/GccV2ModelsSection";
 import GccV2PillarsSection from "@/components/sections/gcc/v2/GccV2PillarsSection";
 import GccV2ProcessSection from "@/components/sections/gcc/v2/GccV2ProcessSection";
 import GccV2SectionIntro from "@/components/sections/gcc/v2/components/GccV2SectionIntro";
@@ -27,6 +29,8 @@ import {
     gccV2AdvantageContent,
     gccV2AdvantageRows,
     gccV2CapabilitiesContent,
+    gccV2Models,
+    gccV2ModelsContent,
     gccV2Pillars,
     gccV2PillarsContent,
     gccV2ProcessContent,
@@ -58,10 +62,12 @@ const GCCLandingContent = () => {
             />
          
 
-            <section className="tj-service-area gcc-page" id="gcc-details">
+            <div className="gcc-page" id="gcc-details">
                 <GCCAboutSection
                     overviewParagraphs={overviewParagraphs}
                 />
+
+                <GccHub />
 
                 <div className="gcc-v2-page">
                     <GccV2PillarsSection
@@ -107,6 +113,15 @@ const GCCLandingContent = () => {
                 </div>
 
                 <div className="gcc-v2-page">
+                    <GccV2ModelsSection
+                        content={gccV2ModelsContent}
+                        models={gccV2Models}
+                    />
+                </div>
+
+                <GCCWhoWeWorkWithSection whoWeWorkWithCards={whoWeWorkWithCards} />
+
+                <div className="gcc-v2-page">
                     <GccV2ProcessSection
                         content={gccV2ProcessContent}
                         steps={gccV2Steps}
@@ -115,7 +130,7 @@ const GCCLandingContent = () => {
 
               
                 <GCCContactSection />
-            </section>
+            </div>
             <GCCContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
         </main>
     );
