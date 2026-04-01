@@ -6,55 +6,55 @@ import { gsap, useGSAP } from "@/libs/gsap.config";
 const proposedTabs = [
     {
         key: "workspace",
-        label: "Proposed Workspace Infrastructure",
+        label: "Workspace Infrastructure",
         icon: "🏢",
-        subtitle: "Planned Development Vision",
+        subtitle: "Premium GCC Environment",
         img: "/images/gcc/hero/office-spacce.jpg",
         body:
-            "Our proposed GCC space vision for Bhubaneswar is designed around enterprise-grade office layouts, collaboration zones, meeting rooms, private cabins, and flexible expansion planning, subject to approvals and development milestones.",
+            "Our GCC space in Bhubaneswar is designed around enterprise-grade office layouts, collaboration zones, meeting rooms, private cabins, and flexible expansion planning for growing global teams.",
         features: [
             {
-                title: "Planned Premium Layouts",
-                desc: "Design intent for private offices, shared work areas, and meeting spaces.",
+                title: "Premium Layouts",
+                desc: "Private offices, shared work areas, and meeting spaces designed for enterprise use.",
             },
             {
                 title: "Scalable Floor Planning",
-                desc: "A facility roadmap built to support phased team growth over time.",
+                desc: "Facility layouts built to support phased team growth over time.",
             },
             {
                 title: "Collaboration-Ready Design",
-                desc: "Workspace concepts for client teams, leadership reviews, and hybrid operations.",
+                desc: "Workspace designed for client teams, leadership reviews, and hybrid operations.",
             },
             {
                 title: "Operational Convenience",
-                desc: "Provisioning vision for support areas, pantry zones, and business utilities.",
+                desc: "Support areas, pantry zones, and business utilities planned for everyday operations.",
             },
         ],
     },
     {
         key: "tech",
-        label: "Proposed Technology Readiness",
+        label: "Technology Readiness",
         icon: "🔌",
-        subtitle: "Enterprise Infrastructure Roadmap",
+        subtitle: "Enterprise Infrastructure",
         img: "/images/gcc/tech-infrastructure.png",
         body:
-            "The proposed environment is being planned with enterprise connectivity, security, and operational resilience in mind so that future occupiers have a space aligned to global working standards from day one of occupancy.",
+            "The environment is aligned to enterprise connectivity, security, and operational resilience standards so occupiers have a space that supports global ways of working from day one.",
         features: [
             {
-                title: "Network-Ready Planning",
-                desc: "Provisioning roadmap for leased-line connectivity, Wi-Fi, and secure access layers.",
+                title: "Network Readiness",
+                desc: "Leased-line connectivity, Wi-Fi, and secure access layers aligned to enterprise needs.",
             },
             {
                 title: "Security-First Infrastructure",
-                desc: "Planned controls for access management, surveillance, and operational governance.",
+                desc: "Access management, surveillance, and operational governance built into the environment.",
             },
             {
-                title: "Business Continuity Design",
-                desc: "Infrastructure intent for power backup and uptime-focused operations.",
+                title: "Business Continuity",
+                desc: "Infrastructure designed for power backup and uptime-focused operations.",
             },
             {
                 title: "Enterprise Workspace Standards",
-                desc: "Technology planning aligned to the needs of global GCC occupiers.",
+                desc: "Technology standards aligned to the needs of global GCC occupiers.",
             },
         ],
     },
@@ -65,7 +65,7 @@ const proposedTabs = [
         subtitle: "Location Advantage",
         img: "/images/gcc/talent-team.png",
         body:
-            "Alongside the proposed space, Bhubaneswar offers access to a growing professional ecosystem, strong educational institutions, and an expanding business environment that supports long-term GCC growth.",
+            "Alongside the space, Bhubaneswar offers access to a growing professional ecosystem, strong educational institutions, and a business environment that supports long-term GCC growth.",
         features: [
             {
                 title: "Skilled Talent Access",
@@ -80,8 +80,8 @@ const proposedTabs = [
                 desc: "A lower-density operating environment suited for long-term workspace growth.",
             },
             {
-                title: "Strategic Future Positioning",
-                desc: "A planned GCC space vision aligned to Bhubaneswar's emerging market potential.",
+                title: "Strategic Positioning",
+                desc: "A GCC space offering aligned to Bhubaneswar's growing market potential.",
             },
         ],
     },
@@ -113,15 +113,14 @@ export default function GCCProposedEnablementSection() {
     return (
         <section ref={containerRef} className="gcc-proposed-section">
             <div className="gcc-proposed-header">
-                <div className="gcc-proposed-kicker">Proposed GCC Development Vision</div>
+                <div className="gcc-proposed-kicker">Unified GCC Enablement</div>
                 <h2 className="gcc-proposed-title">
-                    Planned Enablement Layers for
+                    Unified Enablement Layers for
                     <br />
-                    <span>Future GCC Space in Bhubaneswar</span>
+                    <span>GCC Space in Bhubaneswar</span>
                 </h2>
                 <p className="gcc-proposed-subtitle">
-                    This section outlines enfycon&apos;s proposed approach to future GCC space development in Bhubaneswar.
-                    It reflects the intended workspace, technology, and ecosystem vision and should be read as a forward-looking plan, subject to approvals and implementation milestones.
+                    enfycon brings together workspace infrastructure, technology readiness, and Bhubaneswar&apos;s talent ecosystem to support organizations looking for GCC space aligned to global operating expectations.
                 </p>
             </div>
 
@@ -154,11 +153,6 @@ export default function GCCProposedEnablementSection() {
                     <div className="gcc-proposed-content-kicker">{active.subtitle}</div>
                     <h3 className="gcc-proposed-content-title">{active.label}</h3>
                     <p className="gcc-proposed-content-body">{active.body}</p>
-
-                    <div className="gcc-proposed-note">
-                        Forward-looking statement:
-                        This reflects planned infrastructure intent and positioning, not currently operational GCC inventory.
-                    </div>
 
                     <div className="gcc-proposed-features">
                         {active.features.map((feature) => (
