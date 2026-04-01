@@ -70,12 +70,6 @@ const GCCLandingContent = () => {
                     />
                 </div>
 
-                <GCCHowItWorksSection
-                    setupProcessSteps={setupProcessSteps}
-                    indiaAdvantagePoints={indiaAdvantagePoints}
-                    staffingCompaniesPoints={staffingCompaniesPoints}
-                    recruitmentPipelineStages={recruitmentPipelineStages}
-                />
 
                 <div className="gcc-v2-page">
                     <section className="gcc-v2-advantage">
@@ -119,15 +113,7 @@ const GCCLandingContent = () => {
                     />
                 </div>
 
-                {/* <GCCWhoWeWorkWithSection whoWeWorkWithCards={whoWeWorkWithCards} /> */}
-
-                {/* <GccValueChain/> */}
-
-                {/* <GCCReadinessFrameworkSection
-                    locationAdvantage={locationAdvantage}
-                    approachSteps={approachSteps}
-                /> */}
-
+              
                 <GCCContactSection />
             </section>
             <GCCContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />

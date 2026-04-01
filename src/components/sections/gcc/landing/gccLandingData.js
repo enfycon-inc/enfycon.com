@@ -1,7 +1,27 @@
 export const overviewParagraphs = [
     "enfycon enables global organizations to establish and scale their Global Capability Centers (GCCs) in Bhubaneswar with speed, control, and cost efficiency.",
     "We act as a strategic facility and operations partner, helping multinational companies build offshore capabilities without the complexity of setting up and managing infrastructure independently.",
+    "From ready-to-move workspace and enterprise-grade infrastructure to talent enablement, compliance, and operational support, we provide the foundation global businesses need to launch with confidence and scale sustainably.",
+    "With Bhubaneswar's growing talent ecosystem, strong connectivity, and cost advantage, enfycon helps organizations accelerate time-to-market while maintaining quality, governance, and long-term operational flexibility.",
     "Our focus is simple: You focus on business outcomes. We handle everything else.",
+];
+
+export const aboutUsStats = [
+    {
+        value: "40,000",
+        suffix: "sq. ft.",
+        label: "Premium GCC Space",
+    },
+    {
+        value: "2-4",
+        suffix: "weeks",
+        label: "Launch Timeline",
+    },
+    {
+        value: "Global",
+        suffix: "",
+        label: "Client-Ready Infrastructure",
+    },
 ];
 
 export const trustCredibilityPoints = [
