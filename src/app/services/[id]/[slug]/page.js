@@ -8,6 +8,8 @@ import { serviceCategories } from "@/data/servicesData";
 import { notFound } from "next/navigation";
 import { generateDynamicMetadata } from "@/libs/seo";
 import getALlServices from "@/libs/getALlServices";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import { generateSubServiceSchema } from "@/data/schema";
 
 // Import Templates
 import AIServiceTemplate from "@/components/templates/services/AIServiceTemplate";
@@ -74,6 +76,7 @@ export default async function ServiceDetails({ params }) {
 
     return (
         <div>
+            <SchemaMarkup schema={generateSubServiceSchema(categoryData, serviceData)} />
             <BackToTop />
             <Header />
 
