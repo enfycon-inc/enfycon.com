@@ -9,6 +9,8 @@ import BackToTop from "@/components/shared/others/BackToTop";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import { constructMetadata } from "@/libs/seo";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import { SERVICES_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = constructMetadata({
 	title: "AI, Staffing, Data & Cybersecurity Solutions | enfycon Services",
@@ -19,6 +21,7 @@ export const metadata = constructMetadata({
 export default function Services() {
 	return (
 		<div>
+			<SchemaMarkup schema={getUnifiedSchema(SERVICES_PAGE_SCHEMA)} />
 			<BackToTop />
 			<Header />
 			<div id="smooth-wrapper">

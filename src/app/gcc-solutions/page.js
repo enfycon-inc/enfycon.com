@@ -25,7 +25,7 @@ export const metadata = constructMetadata({
 export default function GccSolutionsFullPage() {
   return (
     <div className="bg-white">
-      <SchemaMarkup schema={getUnifiedSchema ? getUnifiedSchema(GCC_PAGE_SCHEMA) : GCC_PAGE_SCHEMA} />
+      <SchemaMarkup schema={getUnifiedSchema(GCC_PAGE_SCHEMA)} />
       
       <BackToTop />
       <Header />

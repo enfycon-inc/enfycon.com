@@ -9,6 +9,8 @@ import PrintButton from "./PrintButton";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import { constructMetadata } from "@/libs/seo";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import { ETHICS_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = constructMetadata({
     title: "Code of Business Conduct and Ethics | enfycon",
@@ -109,6 +111,7 @@ const CodeOfEthicsPage = () => {
 
     return (
         <div className="ethics-page-wrapper">
+            <SchemaMarkup schema={getUnifiedSchema(ETHICS_PAGE_SCHEMA)} />
             <BackToTop />
             <Header />
             <div id="smooth-wrapper">
