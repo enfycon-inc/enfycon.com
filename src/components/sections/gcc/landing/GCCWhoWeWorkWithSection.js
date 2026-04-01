@@ -13,7 +13,6 @@ const GCCWhoWeWorkWithSection = ({ whoWeWorkWithCards }) => {
                             <article className={`who-pillar-card who-pillar-${idx + 1} h-100`}>
                                 <div className="pillar-top">
                                     <span className="pillar-index">{String(idx + 1).padStart(2, "0")}</span>
-                                    <span className="pillar-label">Priority Segment</span>
                                 </div>
                                 <div className="content">
                                     <h5 className="title">{card.title}</h5>
