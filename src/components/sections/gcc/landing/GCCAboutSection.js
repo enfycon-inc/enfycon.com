@@ -142,6 +142,10 @@ const GCCAboutSection = ({ overviewParagraphs }) => {
 
                 .gcc-about-showcase__eyebrow {
                     color: #4cc9f0;
+                    background: linear-gradient(90deg, #4361ee 0%, #4cc9f0 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
                     font-size: 0.78rem;
                     font-weight: 800;
                     letter-spacing: 0.18em;
@@ -166,6 +170,10 @@ const GCCAboutSection = ({ overviewParagraphs }) => {
 
                 .gcc-about-showcase__stat-value {
                     color: #4cc9f0;
+                    background: linear-gradient(90deg, #4361ee 0%, #4cc9f0 100%);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
                     font-family: var(--tj-ff-heading);
                     font-size: 1.9rem;
                     font-weight: 900;

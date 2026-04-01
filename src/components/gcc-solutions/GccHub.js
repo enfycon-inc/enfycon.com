@@ -71,7 +71,7 @@ const GccHub = () => {
         <div className="hub-img-col">
           <div className="hub-img-frame">
             <img
-              src="/images/gcc/hero/office-spacce.jpg"
+              src="/images/gcc/bbs-gcc.jpg"
               alt="Premium GCC workspace in Bhubaneswar"
               className="hub-city-img"
             />
@@ -144,6 +144,10 @@ const GccHub = () => {
           font-size: 0.8rem;
           font-weight: 800;
           color: #4361ee;
+          background: linear-gradient(90deg, #4361ee 0%, #4cc9f0 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
           letter-spacing: 0.2em;
           text-transform: uppercase;
           margin-bottom: 1.2rem;
@@ -205,6 +209,10 @@ const GccHub = () => {
           font-size: 2.5rem;
           font-weight: 900;
           color: #4cc9f0;
+          background: linear-gradient(90deg, #4361ee 0%, #4cc9f0 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
           line-height: 1;
           font-family: var(--tj-ff-heading, 'Outfit', sans-serif);
         }
@@ -232,6 +240,10 @@ const GccHub = () => {
           font-size: 1.8rem;
           font-weight: 900;
           color: #4cc9f0;
+          background: linear-gradient(90deg, #4361ee 0%, #4cc9f0 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
           font-family: var(--tj-ff-heading, 'Outfit', sans-serif);
           line-height: 1;
         }

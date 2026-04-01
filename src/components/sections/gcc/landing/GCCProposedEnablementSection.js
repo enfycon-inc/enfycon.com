@@ -9,7 +9,7 @@ const proposedTabs = [
         label: "Workspace Infrastructure",
         icon: "🏢",
         subtitle: "Premium GCC Environment",
-        img: "/images/gcc/hero/office-spacce.jpg",
+        img: "/images/gcc/workspcace-infra.jpg",
         body:
             "Our GCC space in Bhubaneswar is designed around enterprise-grade office layouts, collaboration zones, meeting rooms, private cabins, and flexible expansion planning for growing global teams.",
         features: [
@@ -63,7 +63,7 @@ const proposedTabs = [
         label: "Bhubaneswar Talent & Ecosystem",
         icon: "👥",
         subtitle: "Location Advantage",
-        img: "/images/gcc/talent-team.png",
+        img: "/images/gcc/enfycon-coworking.jpg",
         body:
             "Alongside the space, Bhubaneswar offers access to a growing professional ecosystem, strong educational institutions, and a business environment that supports long-term GCC growth.",
         features: [

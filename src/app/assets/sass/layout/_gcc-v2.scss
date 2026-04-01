@@ -915,7 +915,7 @@ $font-body:            var(--tj-ff-body);
     background: linear-gradient(
       to bottom,
       $gcc-white 60%,
-      color-mix(in srgb, $gcc-primary-mid 88%, white 12%) 60%
+      color-mix(in srgb, #4BB2C9 70%, #325EB4 30%) 60%
     );
 
     .gcc-v2-container {
@@ -927,7 +927,11 @@ $font-body:            var(--tj-ff-body);
       font-family: $font-headline;
       font-size: 1.5rem;
       font-weight: 900;
-      color: $gcc-primary-mid;
+      color: #325EB4;
+      background: linear-gradient(90deg, #325EB4 0%, #F58616 52%, #4BB2C9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
       text-transform: uppercase;
       margin-bottom: 4rem;
       text-align: left;
@@ -947,7 +951,12 @@ $font-body:            var(--tj-ff-body);
         left: 10%;
         right: 10%;
         height: 3px;
-        background: color-mix(in srgb, $gcc-primary-mid 18%, white 82%);
+        background: linear-gradient(
+          90deg,
+          color-mix(in srgb, #325EB4 28%, white 72%) 0%,
+          color-mix(in srgb, #F58616 26%, white 74%) 50%,
+          color-mix(in srgb, #4BB2C9 30%, white 70%) 100%
+        );
         z-index: 0;
       }
 
@@ -965,7 +974,7 @@ $font-body:            var(--tj-ff-body);
         border-radius: 50%;
         background: $gcc-white;
         border: 4px solid;
-        box-shadow: 0 0 0 10px $gcc-white;
+        box-shadow: 0 0 0 10px $gcc-white, 0 18px 45px rgba(1, 28, 67, 0.08);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -977,18 +986,18 @@ $font-body:            var(--tj-ff-body);
         &:hover { transform: translateY(-5px); }
 
         &.model-circle--primary {
-          border-color: color-mix(in srgb, $gcc-primary-mid 78%, white 22%);
-          .flow-title { color: color-mix(in srgb, $gcc-primary-mid 84%, $gcc-primary 16%); }
+          border-color: #325EB4;
+          .flow-title { color: #325EB4; }
         }
 
         &.model-circle--secondary {
-          border-color: color-mix(in srgb, $gcc-primary 58%, $gcc-primary-mid 42%);
-          .flow-title { color: $gcc-primary; }
+          border-color: #F58616;
+          .flow-title { color: #011C43; }
         }
 
         &.model-circle--tertiary {
-          border-color: color-mix(in srgb, $gcc-primary-mid 52%, $gcc-secondary-light 48%);
-          .flow-title { color: color-mix(in srgb, $gcc-primary-mid 72%, $gcc-primary 28%); }
+          border-color: #4BB2C9;
+          .flow-title { color: #4BB2C9; }
         }
 
         .flow-title {
