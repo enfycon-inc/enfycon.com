@@ -1,17 +1,404 @@
+/* --- Global Ethics Variables --- */
+:root {
+    --primary-blue: #4361ee;
+    --deep-blue: #020828;
+    --gold-accent: #ffcc00;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+.text-primary-blue {
+    color: var(--primary-blue) !important;
+}
+
+.text-gradient-eth {
+    background: linear-gradient(135deg, #4361ee 0%, #ffcc00 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.text-grad-eth {
+    background: linear-gradient(135deg, #4361ee, #ffcc00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- Ethics Hero Section --- */
+.ethics-hero-new {
+    padding: 60px 0;
+    background: var(--deep-blue);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 500px;
+}
+
+.ethics-hero-new::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(7, 22, 50, 0.6) 0%, rgba(2, 8, 40, 0.95) 100%);
+    z-index: 1;
+}
+
+.ethics-hero-new .container {
+    position: relative;
+    z-index: 10;
+}
+
+.badge-ethics {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: rgba(67, 97, 238, 0.15);
+    border: 1px solid rgba(67, 97, 238, 0.3);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.hero-title {
+    font-size: 48px;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    font-weight: 850;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.hero-desc {
+    font-size: 17px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 580px;
+    margin-bottom: 35px;
+}
+
+/* --- E.T.H.O.S Pillars (Restored White Box System) --- */
+.ethos-pillars-white-system {
+    padding: 120px 0;
+    background-color: #fafbfc;
+    position: relative;
+    overflow: hidden;
+}
+
+.badge-ethics-light {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 30px;
+    background: rgba(67, 97, 238, 0.08);
+    color: #4361ee;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.section-title-dark {
+    font-size: 48px;
+    font-weight: 900;
+    color: #0c1e21;
+    margin-bottom: 20px;
+    letter-spacing: -1.5px;
+}
+
+.section-subtitle-dark {
+    font-size: 18px;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #4361ee, #4cc9f0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ethos-card {
+    padding: 50px 40px;
+    border-radius: 35px;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.ethos-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 30px 60px rgba(67, 97, 238, 0.15);
+    border-color: rgba(67, 97, 238, 0.2);
+}
+
+.card-icon-box {
+    width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 28px;
+    margin-bottom: 25px;
+    z-index: 2;
+    box-shadow: 0 10px 20px rgba(67, 97, 238, 0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ethos-card:hover .card-icon-box {
+    transform: translateY(-5px) rotateY(180deg);
+    background: linear-gradient(135deg, #3f37c9 0%, #4361ee 100%);
+}
+
+.card-icon-box i {
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));
+}
+
+.card-letter-bg {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    font-size: 140px;
+    font-weight: 900;
+    color: rgba(67, 97, 238, 0.04);
+    line-height: 0.8;
+    z-index: 1;
+    pointer-events: none;
+    transition: color 0.4s ease;
+}
+
+.ethos-card:hover .card-letter-bg {
+    color: rgba(67, 97, 238, 0.08);
+}
+
+.ethos-card .card-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0c1e21;
+    margin-bottom: 15px;
+    z-index: 2;
+}
+
+.ethos-card .card-desc {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    z-index: 2;
+}
+
+/* --- Ethical Standards (Horizontal side-by-side layout) --- */
+.ethics-standards-new {
+    padding: 120px 0;
+    background: #ffffff;
+}
+
+.ethics-std-card-horizontal {
+    background: #fff;
+    border-radius: 50px;
+    border: 1px solid #f1f1f1;
+    overflow: hidden;
+    height: 100%;
+    transition: all 0.4s ease;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.02);
+}
+
+.ethics-std-card-horizontal:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.06);
+    border-color: rgba(67, 97, 238, 0.12);
+}
+
+.card-flex-container {
+    display: flex;
+    align-items: center;
+    padding: 30px;
+    gap: 35px;
+    height: 100%;
+}
+
+.card-sidebar-img {
+    flex: 0 0 180px;
+    height: 200px;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.card-sidebar-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.ethics-std-card-horizontal:hover .card-sidebar-img img {
+    transform: scale(1.1);
+}
+
+.card-main-content {
+    flex: 1;
+    text-align: left;
+}
+
+.std-title {
+    font-size: 22px;
+    font-weight: 850;
+    color: #0c1e21;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.std-desc {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+    .card-flex-container {
+        padding: 25px;
+        gap: 25px;
+    }
+    .card-sidebar-img {
+        flex: 0 0 150px;
+        height: 160px;
+    }
+    .std-title {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 575px) {
+    .card-flex-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .card-sidebar-img {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 220px;
+    }
+}
+
+/* --- Commitment Pledge (Restored Side-by-Side Contacts) --- */
+.ethics-pledge-new {
+    padding: 120px 0;
+    background-color: #f6f6f8;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    overflow: hidden;
+}
+
+.pledge-card.glass-white {
+    background: #ffffff;
+    border: 1px solid #f1f1f1;
+    border-radius: 50px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.08);
+}
+
+.pledge-title {
+    font-size: 45px;
+    font-weight: 900;
+    color: #0c1e21;
+    letter-spacing: -1.5px;
+}
+
+.pledge-desc {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #fff;
+    padding: 15px 30px;
+    border-radius: 40px;
+    border: 1px solid #f1f1f1;
+    transition: all 0.4s ease;
+}
+
+.contact-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(67, 97, 238, 0.12);
+    border-color: rgba(67, 97, 238, 0.3);
+}
+
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 10px 20px rgba(67, 97, 238, 0.2);
+}
+
+.contact-text {
+    text-align: left;
+}
+
+.contact-text .label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #999;
+    margin-bottom: 2px;
+}
+
+.contact-text .value {
+    display: block;
+    font-size: 17px;
+    font-weight: 800;
+    color: #0c1e21;
+    transition: color 0.3s ease;
+}
+
+.contact-item:hover .value {
+    color: #4361ee;
+}
+
+@media (max-width: 767px) {
+    .pledge-title { font-size: 32px; }
+    .pledge-card { padding: 40px 20px !important; }
+}
+
 @media print {
     .ethics-page-wrapper :is(header, footer, .circle-text-wrap, .tj-back-top, button:not(.print-visible)) {
         display: none !important;
-    }
-    .ethics-hero-section {
-        background: #0c1e21 !important;
-        color: #fff !important;
-        padding: 50px 0 !important;
-    }
-    .catch-values-section, .index-conduct-section {
-        padding: 30px 0 !important;
-    }
-    .catch-card {
-        box-shadow: none !important;
-        border: 1px solid #ddd !important;
     }
 }
