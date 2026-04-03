@@ -54,24 +54,23 @@ const HeroSlider = ({ slides }) => {
                     </SwiperSlide>
                 ))}
 
-                <div
-                    className="hero-navigation d-inline-flex wow fadeIn"
-                    data-wow-delay="1.5s"
-                >
-                    <div className="slider-prev" role="button">
-                        <span className="anim-icon">
-                            <i className="tji-arrow-left"></i>
-                            <i className="tji-arrow-left"></i>
-                        </span>
-                    </div>
-                    <div className="slider-next" role="button">
-                        <span className="anim-icon">
-                            <i className="tji-arrow-right"></i>
-                            <i className="tji-arrow-right"></i>
-                        </span>
-                    </div>
-                </div>
             </Swiper>
+
+            <div className="hero-navigation d-flex">
+                <div className="slider-prev" role="button">
+                    <span className="anim-icon">
+                        <i className="tji-arrow-left"></i>
+                        <i className="tji-arrow-left"></i>
+                    </span>
+                </div>
+                <div className="slider-next" role="button">
+                    <span className="anim-icon">
+                        <i className="tji-arrow-right"></i>
+                        <i className="tji-arrow-right"></i>
+                    </span>
+                </div>
+            </div>
+
             <Swiper
                 onSwiper={setControlledMainSwiper} // capture thumbs swiper
                 slidesPerView={3}

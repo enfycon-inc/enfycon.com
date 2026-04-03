@@ -301,8 +301,10 @@ START: Theme Slider CSS
 	position: absolute;
 	top: 50%;
 	transform: translateY(-50%);
-	z-index: 5;
+	z-index: 10;
 	width: 100%;
+	left: 0;
+	display: flex;
 	justify-content: space-between;
 	padding: 0 30px;
 	margin-top: 26px;
