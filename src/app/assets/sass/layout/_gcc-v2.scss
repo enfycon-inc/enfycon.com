@@ -1135,32 +1135,38 @@ $font-body:            var(--tj-ff-body);
       align-items: center;
       background: $gcc-secondary;
       color: $gcc-white;
-      padding: 1.1rem 2.5rem;
+      padding: 1.25rem 2.75rem;
       border-radius: $gcc-radius-md;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 1.15rem;
       border: none;
       cursor: pointer;
-      transition: transform 0.2s;
+      transition: transform 0.2s, background-color 0.2s;
 
-      &:hover { transform: scale(1.05); }
+      &:hover { 
+        transform: translateY(-2px);
+        background-color: color-mix(in srgb, $gcc-secondary 85%, black 15%);
+      }
     }
 
     .gcc-v2-btn-cta-secondary {
       display: inline-flex;
       align-items: center;
-      background: color-mix(in srgb, $gcc-white 10%, transparent);
-      backdrop-filter: blur(8px);
+      background: transparent;
       color: $gcc-white;
-      padding: 1.1rem 2.5rem;
+      padding: 1.25rem 2.75rem;
       border-radius: $gcc-radius-md;
       font-weight: 900;
-      font-size: 1rem;
-      border: 1px solid color-mix(in srgb, $gcc-white 30%, transparent);
+      font-size: 1.15rem;
+      border: 1px solid rgba(255, 255, 255, 0.4);
       cursor: pointer;
-      transition: background 0.2s;
+      transition: all 0.2s;
 
-      &:hover { background: color-mix(in srgb, $gcc-white 20%, transparent); }
+      &:hover { 
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.8);
+        transform: translateY(-2px);
+      }
     }
   }
 

@@ -3,7 +3,7 @@ import React from "react";
 import { ScrollSmoother } from "@/libs/gsap.config";
 import Swal from "sweetalert2";
 
-const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaLink, cta2Text, cta2Link, cta2Icon, isGated, isConsultationModal, onCtaClick, trustPoints = [] }) => {
+const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaLink, cta2Text, cta2Link, cta2Icon, isGated, isConsultationModal, onCtaClick, onBrochureClick, trustPoints = [] }) => {
     const isAnchorCta = ctaLink?.startsWith("#");
 
     const handleConsultationClick = (e) => {
@@ -28,6 +28,17 @@ const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaL
                     targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
                 }
             }
+        }
+    };
+
+    const handleBrochureClick = (e) => {
+        if (onBrochureClick) {
+            e.preventDefault();
+            onBrochureClick();
+            return;
+        }
+        if (isGated) {
+            handleGatedDownload(e);
         }
     };
 
@@ -203,7 +214,7 @@ const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaL
 
                                 {cta2Text && cta2Link ? (
                                     <button
-                                        onClick={isGated ? handleGatedDownload : undefined}
+                                        onClick={handleBrochureClick}
                                         className="tj-primary-btn"
                                         style={{ cursor: "pointer", border: "none" }}
                                     >

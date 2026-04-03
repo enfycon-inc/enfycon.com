@@ -33,9 +33,12 @@ import {
     gccV2Steps,
 } from "@/components/sections/gcc/v2/gccV2Data";
 import GCCContactModal from "./GCCContactModal";
+import GCCBrochureModal from "./GCCBrochureModal";
 
 const GCCLandingContent = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isBrochureModalOpen, setIsBrochureModalOpen] = useState(false);
+
     const landingCtaContent = {
         ...gccV2CtaContent,
         heading: "Need Premium GCC Space in Bhubaneswar?",
@@ -49,7 +52,8 @@ const GCCLandingContent = () => {
         secondaryAction: {
             ...gccV2CtaContent.secondaryAction,
             label: "Download Brochure",
-            href: "/data/gccenfycon-compressed.pdf",
+            href: "javascript:void(0)",
+            onClick: () => setIsBrochureModalOpen(true),
         },
     };
 
@@ -68,6 +72,7 @@ const GCCLandingContent = () => {
                 isGated={true}
                 isConsultationModal={true}
                 onCtaClick={() => setIsModalOpen(true)}
+                onBrochureClick={() => setIsBrochureModalOpen(true)}
                 trustPoints={trustCredibilityPoints}
             />
          
@@ -147,12 +152,17 @@ const GCCLandingContent = () => {
                 <GCCProposedEnablementSection />
 
                 <div className="gcc-v2-page">
-                    <GccV2CtaSection content={landingCtaContent} />
+                    <GccV2CtaSection content={landingCtaContent} onSecondaryClick={() => setIsBrochureModalOpen(true)} />
                 </div>
 
                 <GCCContactSection />
             </div>
             <GCCContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+            <GCCBrochureModal 
+                isOpen={isBrochureModalOpen} 
+                onClose={() => setIsBrochureModalOpen(false)} 
+                brochureLink="/data/gccenfycon-compressed.pdf"
+            />
         </main>
     );
 };
