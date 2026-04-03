@@ -79,8 +79,7 @@ const HeroSlider = ({ slides }) => {
                 freeMode={true}
                 watchSlidesProgress={true}
                 modules={[Thumbs]}
-                className="hero-thumb wow fadeIn"
-                data-wow-delay="2s"
+                className="hero-thumb"
             >
                 {slides.map(
                     ({ thumbImg = "/images/hero/slider-thumb-1.webp", subtitle }, idx) => (
