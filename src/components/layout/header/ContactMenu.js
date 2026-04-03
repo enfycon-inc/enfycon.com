@@ -36,7 +36,7 @@ const ContactMenu = ({ isContactOpen, setIsContactOpen }) => {
 						</div>
 						<div className="offcanvas-text">
 							<p>
-								Developing personalize our customer journeys to increase
+								Personalized customer journeys to increase
 								satisfaction & loyalty of our expansion recognized by industry
 								leaders.
 							</p>

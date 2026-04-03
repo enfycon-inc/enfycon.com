@@ -20,14 +20,30 @@
     .cookie-consent-modal {
         background-color: #000;
         color: #fff;
-        padding: 2rem 3rem; // Reduced vertical padding, kept horizontal
+        padding: 2rem 3rem; 
         border-radius: 0.75rem;
-        max-width: 60rem; // Increased width significantly
+        max-width: 60rem; 
         width: 100%;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
         box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         border: 1px solid #333;
         position: relative;
         animation: fadeInUp 0.5s ease-out forwards;
+
+        @media #{$xs} {
+            padding: 1.25rem 1rem;
+            border-radius: 0;
+            max-height: 85vh;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
 
         &.customize-view {
             background-color: #fff;
@@ -45,16 +61,36 @@
                 width: 100%;
 
                 .close-btn {
-                    background: none;
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    background: #f3f4f6;
                     border: none;
                     cursor: pointer;
-                    font-size: 1.75rem;
-                    color: #6b7280;
-                    padding: 0.5rem;
+                    font-size: 1.5rem;
+                    color: #4b5563;
+                    width: 40px; // Larger for touch
+                    height: 40px; // Larger for touch
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 50%;
                     line-height: 1;
+                    z-index: 99;
+                    transition: all 0.2s ease;
+                    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 
                     &:hover {
+                        background: #e5e7eb;
                         color: #111;
+                    }
+
+                    @media #{$xs} {
+                        width: 36px;
+                        height: 36px;
+                        font-size: 1.25rem;
+                        top: 5px;
+                        right: 5px;
                     }
                 }
             }
@@ -63,12 +99,20 @@
                 color: #111;
                 font-size: 1.5rem;
                 margin-bottom: 0.5rem;
+
+                @media #{$xs} {
+                    font-size: 1.05rem;
+                }
             }
 
             p {
                 color: #4b5563;
                 font-size: 0.95rem;
                 margin-bottom: 1rem; // Reduced
+
+                @media #{$xs} {
+                    font-size: 0.85rem;
+                }
             }
         }
 
@@ -88,8 +132,12 @@
 
             img.dark-logo {
                 display: block;
-                width: 130px;
+                width: 120px;
                 height: auto;
+
+                @media #{$xs} {
+                    width: 100px;
+                }
             }
         }
 
@@ -98,6 +146,11 @@
             font-weight: 700;
             margin-bottom: 0.75rem; // Reduced
             color: #fff;
+
+            @media #{$xs} {
+                font-size: 1.25rem;
+                line-height: 1.3;
+            }
         }
 
         p {
@@ -105,6 +158,11 @@
             font-size: 1rem;
             line-height: 1.5; // Reduced line height slightly
             margin-bottom: 1.5rem; // Reduced
+
+            @media #{$xs} {
+                font-size: 0.9rem;
+                margin-bottom: 1.25rem;
+            }
 
             a {
                 color: #3b82f6;
@@ -118,10 +176,15 @@
 
         // Cookie Options List
         .cookie-options {
+            flex: 1;
             max-height: 55vh;
             overflow-y: auto;
             margin-bottom: 1.5rem;
             padding-right: 0.5rem;
+
+            @media #{$xs} {
+                max-height: 50vh;
+            }
 
             &::-webkit-scrollbar {
                 width: 6px;
@@ -158,6 +221,10 @@
                         font-size: 1.125rem;
                         font-weight: 600;
                         color: #111;
+
+                        @media #{$xs} {
+                            font-size: 1rem;
+                        }
                     }
 
                     .toggle-wrapper {
@@ -246,6 +313,13 @@
             width: calc(100% + 6rem);
             background-color: #000; // Ensure it covers backdrop if needed
             border-radius: 0 0 0.75rem 0.75rem;
+
+            @media #{$xs} {
+                margin: 0 -1rem -1.25rem -1rem;
+                padding: 1rem 1rem 1.25rem 1rem;
+                width: calc(100% + 2rem);
+                gap: 0.75rem;
+            }
 
             @media (min-width: 720px) {
                 flex-direction: row;
