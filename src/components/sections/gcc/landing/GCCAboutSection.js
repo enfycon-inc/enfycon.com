@@ -1,4 +1,5 @@
 import GccV2ReadySpace from "@/components/sections/gcc/v2/components/GccV2ReadySpace";
+import GccV2SectionIntro from "@/components/sections/gcc/v2/components/GccV2SectionIntro";
 import { gccV2AboutContent } from "@/components/sections/gcc/v2/gccV2Data";
 import { aboutUsStats } from "@/components/sections/gcc/landing/gccLandingData";
 
@@ -23,6 +24,8 @@ const landingReadySpaceContent = {
         ...gccV2AboutContent.readySpace.rows,
     ],
 };
+
+
 
 const GCCAboutSection = ({ overviewParagraphs }) => {
     return (
@@ -69,10 +72,12 @@ const GCCAboutSection = ({ overviewParagraphs }) => {
                 </div>
             </section>
 
-            <div className="gcc-v2-page">
+            <div className="gcc-v2-page" id="gcc-ready-space">
                 <section className="gcc-v2-about pt-0">
                     <div className="gcc-v2-container">
-                        <GccV2ReadySpace content={landingReadySpaceContent} />
+                        <GccV2ReadySpace
+                            content={landingReadySpaceContent}
+                        />
                     </div>
                 </section>
             </div>

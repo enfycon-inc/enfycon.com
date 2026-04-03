@@ -111,7 +111,7 @@ export default function GCCProposedEnablementSection() {
     const active = proposedTabs[activeTab];
 
     return (
-        <section ref={containerRef} className="gcc-proposed-section">
+        <section ref={containerRef} className="gcc-proposed-section" id="gcc-unified-enablement">
             <div className="gcc-proposed-header">
                 <div className="gcc-proposed-kicker">Unified GCC Enablement</div>
                 <h2 className="gcc-proposed-title">

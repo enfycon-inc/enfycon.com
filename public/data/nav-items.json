@@ -346,7 +346,90 @@
 	{
 		"id": 9,
 		"name": "GCC Solutions",
-		"path": "/global-capability-center"
+		"path": "/global-capability-center",
+		"overview": "Build and scale your Global Capability Center in India with enfycon's managed infrastructure and operations support.",
+		"ctaText": "Explore GCC Services",
+		"ctaLink": "/global-capability-center",
+		"submenu": [
+			{
+				"id": 1,
+				"name": "Core Overview",
+				"items": [
+					{
+						"id": 1,
+						"name": "Our Mission",
+						"icon": "fa-light fa-bullseye",
+						"path": "/global-capability-center#gcc-overview"
+					},
+					{
+						"id": 2,
+						"name": "Ready-to-Move Space",
+						"icon": "fa-light fa-building-circle-check",
+						"path": "/global-capability-center#gcc-ready-space"
+					},
+					{
+						"id": 3,
+						"name": "Bhubaneswar Hub",
+						"icon": "fa-light fa-city",
+						"path": "/global-capability-center#gcc-bhubaneswar"
+					},
+					{
+						"id": 4,
+						"name": "Why enfycon",
+						"icon": "fa-light fa-award",
+						"path": "/global-capability-center#gcc-advantage"
+					}
+				]
+			},
+			{
+				"id": 2,
+				"name": "Capabilities",
+				"items": [
+					{
+						"id": 1,
+						"name": "Support Pillars",
+						"icon": "fa-light fa-columns",
+						"path": "/global-capability-center#gcc-pillars"
+					},
+					{
+						"id": 2,
+						"name": "Our Capabilities",
+						"icon": "fa-light fa-sparkles",
+						"path": "/global-capability-center#gcc-capabilities"
+					},
+					{
+						"id": 3,
+						"name": "Unified Enablement",
+						"icon": "fa-light fa-layer-group",
+						"path": "/global-capability-center#gcc-unified-enablement"
+					},
+					{
+						"id": 4,
+						"name": "Implementation Process",
+						"icon": "fa-light fa-diagram-project",
+						"path": "/global-capability-center#gcc-process"
+					}
+				]
+			},
+			{
+				"id": 3,
+				"name": "Partnership",
+				"items": [
+					{
+						"id": 1,
+						"name": "Operating Models",
+						"icon": "fa-light fa-sitemap",
+						"path": "/global-capability-center#gcc-models"
+					},
+					{
+						"id": 2,
+						"name": "Target Audience",
+						"icon": "fa-light fa-users-gear",
+						"path": "/global-capability-center#gcc-clients"
+					}
+				]
+			}
+		]
 	},
 	{
 		"id": 7,

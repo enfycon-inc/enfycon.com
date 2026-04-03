@@ -103,11 +103,28 @@ const MobileNavbar = () => {
 										))
 									: ""}
 							</MobileMenuItem>
-							<li>
-								<Link href={gccNav?.path ? gccNav?.path : "#"}>
-									{gccNav?.name}
-								</Link>
-							</li>
+							<MobileMenuItem
+								text={gccNav?.name}
+								url={gccNav?.path ? gccNav?.path : "#"}
+								submenuClass={"mega-menu-service"}
+							>
+								{gccNav?.submenu?.length
+									? gccNav?.submenu?.map((section) => 
+										section?.items?.map((item, idx) => (
+											<li key={idx}>
+												<Link
+													className="mega-menu-service-single"
+													href={item?.path ? item?.path : "/"}
+												>
+													<span className="mega-menu-service-title">
+														{item?.name}
+													</span>{" "}
+												</Link>
+											</li>
+										))
+									)
+									: ""}
+							</MobileMenuItem>
 							<MobileMenuItem
 								text={companyNav?.name}
 								url={companyNav?.path ? companyNav?.path : "#"}

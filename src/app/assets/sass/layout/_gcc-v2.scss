@@ -624,25 +624,63 @@ $font-body:            var(--tj-ff-body);
       }
     }
 
-    .gcc-v2-capabilities-accordion {
-      background: transparent;
-      border: 0;
-      overflow: visible;
+    .gcc-v2-capabilities-accordion,
+    .gcc-v2-about-accordion {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: 0 !important;
+      overflow: visible !important; // Cards have their own clip now if needed
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
 
       .h6-project-inner {
-        gap: 0.35rem;
-        padding: 0;
+        gap: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
         align-items: stretch;
+        width: 100% !important;
+        max-width: 100% !important;
       }
 
       .h6-project-item {
-        height: clamp(430px, 48vw, 520px);
+        height: 520px !important;
         min-width: 68px;
         width: auto;
         flex: 1 1 0;
-        border-radius: 1.5rem;
+        border-radius: 0 !important;
         cursor: pointer;
         outline: none;
+        transition: flex 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s ease;
+        overflow: hidden;
+        margin: 0 !important;
+
+        .h6-project-item-inner {
+          border-radius: 0 !important;
+        }
+
+        &:first-child {
+          border-top-left-radius: 1.5rem !important;
+          border-bottom-left-radius: 1.5rem !important;
+          .h6-project-item-inner {
+            border-top-left-radius: 1.5rem !important;
+            border-bottom-left-radius: 1.5rem !important;
+          }
+        }
+
+        &:last-child {
+          border-top-right-radius: 1.5rem !important;
+          border-bottom-right-radius: 1.5rem !important;
+          .h6-project-item-inner {
+            border-top-right-radius: 1.5rem !important;
+            border-bottom-right-radius: 1.5rem !important;
+          }
+        }
+      }
+
+      .h6-project-item-inner {
+        border-radius: 0;
       }
 
       .h6-project-item.active {

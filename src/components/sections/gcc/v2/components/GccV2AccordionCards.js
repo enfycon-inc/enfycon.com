@@ -60,12 +60,7 @@ export default function GccV2AccordionCards({
 
     const media = window.matchMedia("(max-width: 767px)");
     const update = () => {
-      const nextIsMobile = media.matches;
-      setIsMobile(nextIsMobile);
-
-      if (!nextIsMobile) {
-        setActiveIndex(0);
-      }
+      setIsMobile(media.matches);
     };
 
     update();
@@ -81,7 +76,7 @@ export default function GccV2AccordionCards({
 
   return (
     <div
-      className={["h6-project", "h6-project--light", "industries-accordion", className, "wow fadeInUp"]
+      className={["h6-project", "industries-accordion", className, "wow fadeInUp"]
         .filter(Boolean)
         .join(" ")}
       data-wow-delay={delay}

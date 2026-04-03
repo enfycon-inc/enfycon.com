@@ -73,13 +73,17 @@ const GCCLandingContent = () => {
          
 
             <div className="gcc-page" id="gcc-details">
-                <GCCAboutSection
-                    overviewParagraphs={overviewParagraphs}
-                />
+                <div id="gcc-overview">
+                    <GCCAboutSection
+                        overviewParagraphs={overviewParagraphs}
+                    />
+                </div>
 
-                <GccHub />
+                <div id="gcc-bhubaneswar">
+                    <GccHub />
+                </div>
 
-                <div className="gcc-v2-page">
+                <div className="gcc-v2-page" id="gcc-pillars">
                     <GccV2PillarsSection
                         content={gccV2PillarsContent}
                         pillars={gccV2Pillars}
@@ -87,7 +91,7 @@ const GCCLandingContent = () => {
                 </div>
 
 
-                <div className="gcc-v2-page">
+                <div className="gcc-v2-page" id="gcc-advantage">
                     <section className="gcc-v2-advantage">
                         <div className="gcc-v2-container">
                             <GccV2SectionIntro
@@ -102,7 +106,7 @@ const GCCLandingContent = () => {
                                 rows={gccV2AdvantageRows}
                             />
 
-                            <div className="gcc-v2-capabilities">
+                            <div className="gcc-v2-capabilities" id="gcc-capabilities">
                                 <GccV2SectionIntro
                                     title={gccV2CapabilitiesContent.title}
                                     description={gccV2CapabilitiesContent.description}
@@ -122,16 +126,18 @@ const GCCLandingContent = () => {
                     </section>
                 </div>
 
-                <div className="gcc-v2-page">
+                <div className="gcc-v2-page" id="gcc-models">
                     <GccV2ModelsSection
                         content={gccV2ModelsContent}
                         models={gccV2Models}
                     />
                 </div>
 
-                <GCCWhoWeWorkWithSection whoWeWorkWithCards={whoWeWorkWithCards} />
+                <div id="gcc-clients">
+                    <GCCWhoWeWorkWithSection whoWeWorkWithCards={whoWeWorkWithCards} />
+                </div>
 
-                <div className="gcc-v2-page">
+                <div className="gcc-v2-page" id="gcc-process">
                     <GccV2ProcessSection
                         content={gccV2ProcessContent}
                         steps={gccV2Steps}

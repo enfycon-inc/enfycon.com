@@ -8,6 +8,7 @@ import Link from "next/link";
 
 const Navbar = ({ headerType, isStickyHeader }) => {
 	const [activeServiceHover, setActiveServiceHover] = useState(0);
+	const [isMenuForcedClosed, setIsMenuForcedClosed] = useState(false);
 	const pathname = usePathname();
 	const router = useRouter();
 	const makeActiveLink = useActiveLink();
@@ -26,9 +27,17 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 	const careerNav = getActiveNavByName("Career");
 	const blogsNav = getActiveNavByName("Blogs");
 
+	const closeMenu = () => {
+		setIsMenuForcedClosed(true);
+		setTimeout(() => setIsMenuForcedClosed(false), 500);
+	};
+
 	const handleScroll = (e, href) => {
 		e.preventDefault();
 		const [path, hash] = href.split("#");
+
+		// Force close menu
+		closeMenu();
 
 		if (pathname === path) {
 			const target = document.getElementById(hash);
@@ -50,7 +59,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 						<Link href={aboutNav?.path ? aboutNav?.path : "#"}>
 							{aboutNav?.name ? aboutNav?.name : "About us"}
 						</Link>
-						<ul className="sub-menu mega-menu">
+						<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
 							<li>
 								<div className="mega-menu-wrapper">
 									<div className="mega-menu-feature-col">
@@ -85,7 +94,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 						<Link href={serviceNav?.path ? serviceNav?.path : "#"}>
 							{serviceNav?.name}
 						</Link>
-						<ul className="sub-menu mega-menu">
+						<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
 							<li>
 								<div className="mega-menu-wrapper mega-menu-interactive">
 									<div className="mega-menu-feature-col">
@@ -130,7 +139,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 						<Link href={industriesNav?.path ? industriesNav?.path : "#"}>
 							{industriesNav?.name}
 						</Link>
-						<ul className="sub-menu mega-menu">
+						<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
 							<li>
 								<div className="mega-menu-wrapper">
 									<div className="mega-menu-feature-col">
@@ -143,7 +152,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 									<div className="mega-menu-list-col">
 										<div className="mega-menu-list-group mega-menu-grid">
 											{industriesNav?.submenu?.length ? industriesNav?.submenu?.map((item, idx) => (
-												<Link key={idx} href={item?.path ? item?.path : "/"} className="mega-menu-link">
+												<Link key={idx} href={item?.path ? item?.path : "/"} className="mega-menu-link" onClick={closeMenu}>
 													<span className="mega-menu-link-title">{item?.name ? item?.name : "Industry"}</span>
 													<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
 												</Link>
@@ -160,7 +169,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 						<Link href={productsNav?.path ? productsNav?.path : "#"}>
 							{productsNav?.name}
 						</Link>
-						<ul className="sub-menu mega-menu">
+						<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
 							<li>
 								<div className="mega-menu-wrapper">
 									<div className="mega-menu-feature-col">
@@ -173,7 +182,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 									<div className="mega-menu-list-col">
 										<div className="mega-menu-list-group mega-menu-grid-2">
 											{productsNav?.submenu?.length ? productsNav?.submenu?.map((item, idx) => (
-												<Link key={idx} href={item?.path ? item?.path : "/"} className="mega-menu-link">
+												<Link key={idx} href={item?.path ? item?.path : "/"} className="mega-menu-link" onClick={closeMenu}>
 													<span className="mega-menu-link-title">{item?.name ? item?.name : "Product"}</span>
 													<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
 												</Link>
@@ -186,10 +195,38 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* GCC Solutions */}
-					<li className={`${gccNav?.isActive ? "current-menu-ancestor" : ""}`}>
+					<li className={`has-dropdown ${gccNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={gccNav?.path ? gccNav?.path : "#"}>
 							{gccNav?.name}
 						</Link>
+						<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
+							<li>
+								<div className="mega-menu-wrapper">
+									<div className="mega-menu-feature-col">
+										<h3 className="mega-menu-feature-title">{gccNav?.name}</h3>
+										<p className="mega-menu-feature-desc">{gccNav?.overview}</p>
+										<Link href={gccNav?.ctaLink || "#"} className="mega-menu-feature-cta" onClick={(e) => handleScroll(e, gccNav?.ctaLink || "#")}>
+											<span>{gccNav?.ctaText}</span> <i className="fa-regular fa-arrow-right"></i>
+										</Link>
+									</div>
+									<div className="mega-menu-list-col mega-menu-masonry">
+										{gccNav?.submenu?.length ? gccNav?.submenu?.map((section, idx) => (
+											<div key={idx} className="mega-menu-list-group">
+												<h6 className="mega-menu-title">{section?.name}</h6>
+												<div className="mega-menu-list">
+													{section?.items?.length ? section?.items?.map((item, idx2) => (
+														<Link key={200 + idx2} href={item?.path ? item?.path : "/"} className={`mega-menu-link ${item?.isActive ? "active" : ""}`} onClick={(e) => handleScroll(e, item?.path)}>
+															<span className="mega-menu-link-title">{item?.name}</span>
+															<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
+														</Link>
+													)) : null}
+												</div>
+											</div>
+										)) : null}
+									</div>
+								</div>
+							</li>
+						</ul>
 					</li>
 
 					{/* Company */}
@@ -197,7 +234,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 						<Link href={companyNav?.path ? companyNav?.path : "#"}>
 							{companyNav?.name ? companyNav?.name : "Company"}
 						</Link>
-						<ul className="sub-menu mega-menu">
+						<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
 							<li>
 								<div className="mega-menu-wrapper">
 									<div className="mega-menu-feature-col">
@@ -210,7 +247,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 									<div className="mega-menu-list-col">
 										<div className="mega-menu-list-group mega-menu-grid-2">
 											{companyNav?.submenu?.length ? companyNav?.submenu?.map((item, idx) => (
-												<Link key={idx} href={item?.path ? item?.path : "/"} className="mega-menu-link">
+												<Link key={idx} href={item?.path ? item?.path : "/"} className="mega-menu-link" onClick={closeMenu}>
 													<span className="mega-menu-link-title">{item?.name}</span>
 													<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
 												</Link>
