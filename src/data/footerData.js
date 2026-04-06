@@ -22,6 +22,7 @@ export const footerData = {
         { label: "Career", link: "/career" },
         { label: "Philosophy", link: "/philosophy" },
         { label: "Code of Ethics", link: "/code-of-ethics" },
+        { label: "Candidate Awareness Notice", link: "/candidate-awareness-notice" },
         { label: "Contact Us", link: "/contact-us" },
         { label: "Blogs", link: "/blogs" },
 
