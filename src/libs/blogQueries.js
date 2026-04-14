@@ -75,4 +75,20 @@ export const GET_LATEST_POST_QUERY = `
   }
 `;
 
+export const SITEMAP_QUERY = `
+  query SitemapQuery($first: Int!, $after: String) {
+    posts(first: $first, after: $after, where: { orderby: { field: DATE, order: DESC } }) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        slug
+        modified
+        date
+      }
+    }
+  }
+`;
+
 export default GET_POSTS_QUERY;

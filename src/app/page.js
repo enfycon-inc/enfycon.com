@@ -4,6 +4,7 @@ import About3 from "@/components/sections/about/About3";
 import Brands2 from "@/components/sections/brands/Brands2";
 import Hero2 from "@/components/sections/hero/Hero2";
 import dynamic from "next/dynamic";
+import LandingPageWrapper from "@/components/shared/wrappers/LandingPageWrapper";
 
 const Blogs2 = dynamic(() => import("@/components/sections/blogs/Blogs2"));
 const Products2 = dynamic(() => import("@/components/sections/products/Products2"));
@@ -29,7 +30,7 @@ export default async function Home() {
 	const blogs = await getAllBlogs(null, 6);
 
 	return (
-		<div>
+		<LandingPageWrapper>
 			<SchemaMarkup schema={getUnifiedSchema(HOMEPAGE_SCHEMA)} />
 			<BackToTop />
 			<Header />
@@ -62,6 +63,6 @@ export default async function Home() {
 			</div>
 
 			<ClientWrapper />
-		</div>
+		</LandingPageWrapper>
 	);
 }

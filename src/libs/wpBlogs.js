@@ -1,5 +1,5 @@
 import siteConfig from "@/config/siteConfig";
-import GET_POSTS_QUERY, { GET_LATEST_POST_QUERY } from "@/libs/blogQueries";
+import GET_POSTS_QUERY, { GET_LATEST_POST_QUERY, SITEMAP_QUERY } from "@/libs/blogQueries";
 
 const API_URL = `${siteConfig.blogApiUrl}/graphql`;
 const WORDPRESS_SITE_URL = siteConfig.blogApiUrl.replace(/\/$/, "");
@@ -7,7 +7,7 @@ const PUBLIC_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.enfyco
 const WORDPRESS_ASSET_PREFIXES = ["/wp-content/", "/wp-includes/", "/wp-json/", "/graphql"];
 const WORDPRESS_HOSTNAME = new URL(WORDPRESS_SITE_URL).hostname;
 
-async function fetchAPI(query, { variables } = {}) {
+async function fetchAPI(query, { variables, revalidate = 60 } = {}) {
   const headers = { "Content-Type": "application/json" };
 
   try {
@@ -18,7 +18,7 @@ async function fetchAPI(query, { variables } = {}) {
         query,
         variables,
       }),
-      next: { revalidate: 60 },
+      next: { revalidate },
       // cache: "no-store", // Disabled to allow ISR
     });
 
@@ -261,6 +261,38 @@ function normalizeYoastSchemaRaw(schemaRaw, slug) {
     console.error("Error normalizing Yoast schema:", error);
     return schemaRaw;
   }
+}
+
+export async function getSitemapPosts() {
+  let allPosts = [];
+  let hasNextPage = true;
+  let after = null;
+
+  try {
+    while (hasNextPage) {
+      const data = await fetchAPI(SITEMAP_QUERY, {
+        variables: { first: 100, after }, // Fetch in batches of 100
+        revalidate: 86400, // Cache results for 24 hours
+      });
+
+      const posts = data?.posts?.nodes || [];
+      allPosts = [...allPosts, ...posts];
+
+      hasNextPage = data?.posts?.pageInfo?.hasNextPage;
+      after = data?.posts?.pageInfo?.endCursor;
+
+      // Safety limit to avoid excessive requests, though 10,000 is generous for 5k blogs
+      if (allPosts.length >= 10000) break;
+    }
+  } catch (error) {
+    console.error("Error fetching all sitemap posts:", error);
+    // Return what we have so far if an error occurs mid-stream
+  }
+
+  return allPosts.map((post) => ({
+    url: `${PUBLIC_SITE_URL}/blogs/${post.slug}`,
+    lastModified: new Date(post.modified || post.date),
+  }));
 }
 
 export async function getAllBlogs(categoryName = null, limit = 20) {

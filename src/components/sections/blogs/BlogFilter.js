@@ -5,8 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 const BlogFilter = ({ categories = [], authors = [], initialCategory = "", initialAuthor = "", onFilter, isParentLoading }) => {
     // const router = useRouter(); // Handled by parent
-    const [selectedCategory, setSelectedCategory] = useState(initialCategory);
-    const [selectedAuthor, setSelectedAuthor] = useState(initialAuthor);
+    const [selectedCategory, setSelectedCategory] = useState(initialCategory || "");
+    const [selectedAuthor, setSelectedAuthor] = useState(initialAuthor || "");
     // const [isPending, setIsPending] = useState(false); // Handled by parent
 
     const handleFilter = () => {

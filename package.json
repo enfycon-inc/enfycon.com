@@ -25,6 +25,7 @@
 		"imagesloaded": "^5.0.0",
 		"isomorphic-fetch": "^3.0.0",
 		"isotope-layout": "^3.0.6",
+		"motion": "^12.38.0",
 		"next": "^16.0.7",
 		"nice-select2": "^2.4.0",
 		"nodemailer": "^7.0.12",
@@ -37,6 +38,7 @@
 		"react-range-slider-input": "^3.2.1",
 		"sweetalert2": "^11.22.5",
 		"swiper": "^11.2.10",
+		"three": "^0.183.2",
 		"wow.js": "^1.2.2"
 	},
 	"devDependencies": {
