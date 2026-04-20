@@ -51,10 +51,10 @@ const About3 = ({ type, id }) => {
 					<div className="col-xl-6 col-lg-6 order-lg-2 order-1">
 						<div className="about-content-area">
 							<div className={`sec-heading ${type === 2 ? "" : "style-3"}`}>
-								<span className="sub-title wow fadeInUp" data-wow-delay=".3s">
+								<span className="sub-title">
 									<i className="tji-box"></i>Get to Know Us
 								</span>
-								<h2 className="sec-title title-anim">
+								<h2 className="sec-title">
 									{type === 2 ? (
 										<>
 											Empowering Enterprises Through AI-Driven Digital

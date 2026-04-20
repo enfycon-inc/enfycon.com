@@ -9,12 +9,12 @@ const Process = () => {
 		{
 			id: 1,
 			title: "Discovery & Planning",
-			desc: "The first step in our process is understanding your unique business needs,  objectives, and our cutomes challenges.",
+			desc: "The first step in our process is understanding your unique business needs, objectives, and our customers challenges.",
 		},
 		{
 			id: 2,
 			title: "Execution & Delivery",
-			desc: "Once the plan is in place, our team moves forward with execution, turning strategies into actiony to deliver.",
+			desc: "Once the plan is in place, our team moves forward with execution, turning strategies into action to deliver.",
 		},
 		{
 			id: 3,
@@ -23,26 +23,25 @@ const Process = () => {
 		},
 	];
 	return (
-		// <section className="tj-working-process section-gap section-gap-x">
 		<section className="tj-working-proces section-gap">
 			<div className="container">
 				<div className="row">
 					<div className="col-12">
 						<div className="sec-heading-wrap">
-							<span className="sub-title wow fadeInUp" data-wow-delay=".3s">
+							<span className="sub-title">
 								Our Process
 							</span>
 							<div className="heading-wrap-content">
 								<div className="sec-heading style-2">
-									<h2 className="sec-title text-anim">
+									<h2 className="sec-title">
 										Seamless Process, Great <span>Results.</span>
 									</h2>
 								</div>
-								<p className="desc wow fadeInUp" data-wow-delay=".5s">
+								<p className="desc">
 									Developing personalized customer journeys to increase
 									satisfaction and loyalty.
 								</p>
-								<div className="btn-wrap wow fadeInUp" data-wow-delay=".6s">
+								<div className="btn-wrap">
 									<ButtonPrimary text={"Request a Call"} url={"/contact-us"} />
 								</div>
 							</div>

@@ -43,10 +43,10 @@ const Industries6 = () => {
 					<div className="col-12">
 						<div className="heading-wrap-content">
 							<div className="sec-heading style-2 style-6">
-								<span className="sub-title wow fadeInUp" data-wow-delay=".3s">
+								<span className="sub-title">
 									<i className="tji-box"></i>Industries
 								</span>
-								<h2 className="sec-title title-anim">
+								<h2 className="sec-title">
 									Industries We Serve
 								</h2>
 							</div>
