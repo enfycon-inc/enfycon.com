@@ -11,6 +11,7 @@ import Image from "next/image";
 import { ScrollSmoother } from "@/libs/gsap.config";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { CAREER_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
+import { FileSearch, Target, Users, Zap } from "lucide-react";
 
 // ── colour tokens (matches the dark‑navy site palette) ──────────────────────
 const C = {
@@ -367,6 +368,102 @@ export default function CareerPage() {
                             </div>
                         </section>
 
+
+                        {/* ── DIGITAL RECRUITING TOOLS ── */}
+                        <section style={{ padding: '72px 24px', background: 'linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%)', borderBottom: '1px solid #e5e7eb' }}>
+                            <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+                                <div style={{ textAlign: 'center', marginBottom: 52 }}>
+                                    <span style={{ color: '#2563eb', fontWeight: 800, fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', display: 'inline-block', marginBottom: 10, background: '#dbeafe', padding: '6px 14px', borderRadius: 999 }}>✨ Digital Recruiting Tools</span>
+                                    <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em', marginBottom: 10 }}>
+                                        Analyze Your Potential With AI
+                                    </h2>
+                                    <p style={{ fontSize: 16, color: '#475569', maxWidth: 640, margin: '0 auto' }}>
+                                        Empower your career journey. Use our proprietary AI suite to optimize your resume, assess your fit, prepare for interviews, and accelerate your growth.
+                                    </p>
+                                </div>
+
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 24 }}>
+                                    {[
+                                        {
+                                            title: 'Resume Analyzer',
+                                            desc: 'Check your ATS compatibility, missing keywords, and get instant feedback.',
+                                            icon: <FileSearch size={24} strokeWidth={2.5} color="#2563eb" />,
+                                            color: '#2563eb',
+                                            bg: 'rgba(37,99,235,0.12)',
+                                            image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                                            link: '/tools/resume-analyzer'
+                                        },
+                                        {
+                                            title: 'Candidate Fit Score',
+                                            desc: 'Compare your resume directly against any job description for an AI fit match.',
+                                            icon: <Target size={24} strokeWidth={2.5} color="#8b5cf6" />,
+                                            color: '#8b5cf6',
+                                            bg: 'rgba(139,92,246,0.12)',
+                                            image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                                            link: '/tools/fit-score'
+                                        },
+                                        {
+                                            title: 'Interview Simulator',
+                                            desc: 'Practice with our AI Recruiter. Get instant feedback on your answers.',
+                                            icon: <Users size={24} strokeWidth={2.5} color="#0ea5e9" />,
+                                            color: '#0ea5e9',
+                                            bg: 'rgba(14,165,233,0.12)',
+                                            image: 'https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                                            link: '/tools/interview-simulator'
+                                        },
+                                        {
+                                            title: 'Skill Gap Analyzer',
+                                            desc: 'Identify missing skills for your dream role and get an AI learning roadmap.',
+                                            icon: <Zap size={24} strokeWidth={2.5} color="#10b981" />,
+                                            color: '#10b981',
+                                            bg: 'rgba(16,185,129,0.12)',
+                                            image: 'https://images.unsplash.com/photo-1634152962476-4b8a00e1915c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                                            link: '/tools/skill-gap'
+                                        }
+                                    ].map((tool) => (
+                                        <div
+                                            key={tool.title}
+                                            onClick={() => router.push(tool.link)}
+                                            style={{
+                                                background: '#fff',
+                                                border: `2px solid ${tool.color}33`,
+                                                borderRadius: 20,
+                                                textAlign: 'center',
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                alignItems: 'center',
+                                                transition: 'transform 0.25s, box-shadow 0.25s',
+                                                cursor: 'pointer',
+                                                overflow: 'hidden'
+                                            }}
+                                            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = `0 16px 40px ${tool.color}22`; }}
+                                            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
+                                        >
+                                            {/* Vibrant Picture Header */}
+                                            <div style={{ width: '100%', height: '130px', position: 'relative' }}>
+                                                <Image src={tool.image} alt={tool.title} width={400} height={200} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                                <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: '40px', background: 'linear-gradient(to top, #fff, transparent)' }}></div>
+                                            </div>
+                                            
+                                            {/* Content */}
+                                            <div style={{ padding: '0 24px 32px', display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
+                                                <div style={{
+                                                    width: 56, height: 56, borderRadius: '50%',
+                                                    background: tool.bg, display: 'flex',
+                                                    alignItems: 'center', justifyContent: 'center',
+                                                    margin: '-28px auto 16px', position: 'relative', zIndex: 2,
+                                                    border: '4px solid #fff',
+                                                    boxShadow: `0 8px 16px ${tool.color}22`
+                                                }}>{tool.icon}</div>
+                                                <h3 style={{ fontSize: 18, fontWeight: 800, color: '#111827', marginBottom: 10, lineHeight: 1.3 }}>{tool.title}</h3>
+                                                <p style={{ fontSize: 14, color: '#6b7280', lineHeight: 1.6, margin: 0 }}>{tool.desc}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
                         {/* ── OPEN POSITIONS LIST ── */}
                         <section id="open-positions" style={{ padding: '72px 24px 100px', background: '#f8fafc' }}>
                             <div style={{ maxWidth: 900, margin: '0 auto' }}>
@@ -389,7 +486,7 @@ export default function CareerPage() {
                                                 background: '#fff', borderRadius: 16,
                                                 border: '1px solid #e5e7eb',
                                                 overflow: 'hidden', display: 'flex',
-                                                alignItems: 'center', /* Changed from stretch to center */
+                                                alignItems: 'stretch', /* Restored to stretch so image covers full side */
                                                 minHeight: 200,
                                                 boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
                                                 transition: 'all 0.22s',
@@ -400,7 +497,7 @@ export default function CareerPage() {
                                             onClick={() => router.push(`/career/${job.id}`)}
                                         >
                                             {/* Image */}
-                                            <div className="job-card-img" style={{ width: 240, height: 200, flexShrink: 0, position: 'relative', overflow: 'hidden' }}>
+                                            <div className="job-card-img" style={{ width: 240, minHeight: 200, height: 'auto', flexShrink: 0, position: 'relative', overflow: 'hidden' }}>
                                                 <Image
                                                     src={job.image}
                                                     alt={job.title}
@@ -427,8 +524,9 @@ export default function CareerPage() {
                                                 {/* Qualification + Experience row */}
                                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 8, alignItems: 'center' }}>
                                                     {job.experience && (
-                                                        <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: '#374151', fontWeight: 600, whiteSpace: 'nowrap' }}>
-                                                            <span>⏱</span>{job.experience}
+                                                        <span style={{ display: 'flex', alignItems: 'flex-start', gap: 4, fontSize: 12, color: '#374151', fontWeight: 600 }}>
+                                                            <span style={{ flexShrink: 0, marginTop: 1 }}>⏱</span>
+                                                            <span style={{ lineHeight: 1.4 }}>{job.experience}</span>
                                                         </span>
                                                     )}
                                                     {job.qualification && (

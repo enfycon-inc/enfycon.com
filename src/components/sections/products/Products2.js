@@ -25,10 +25,10 @@ const Products2 = () => {
 				<div className="row">
 					<div className="col-12">
 						<div className="sec-heading style-2 text-center">
-							<span className="sub-title wow fadeInUp" data-wow-delay=".3s">
+							<span className="sub-title">
 								Our Products
 							</span>
-							<h2 className="sec-title text-anim">
+							<h2 className="sec-title">
 								Breaking Boundaries, Building <span>Dreams.</span>
 							</h2>
 						</div>

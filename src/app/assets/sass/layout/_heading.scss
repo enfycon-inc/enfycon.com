@@ -16,9 +16,15 @@ START: Heading CSS
 
 	.sec-title {
 		margin-bottom: 0;
-		color: var(--tj-color-heading-secondary);
+		color: var(--tj-color-heading-secondary); // Fallback
+		background-image: linear-gradient(90deg, var(--tj-color-heading-secondary) 0%, var(--tj-color-theme-primary) 80%, var(--tj-color-heading-secondary) 100%);
+		background-size: 200% auto;
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
 
 		span {
+			-webkit-text-fill-color: var(--tj-color-theme-primary);
 			color: var(--tj-color-theme-primary);
 		}
 	}

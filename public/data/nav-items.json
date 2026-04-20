@@ -456,7 +456,42 @@
 	{
 		"id": 8,
 		"name": "Career",
-		"path": "/career"
+		"path": "/career",
+		"overview": "Join Enfycon and accelerate your career journey with our AI-powered talent tools and global hiring opportunities.",
+		"ctaText": "Explore Open Positions",
+		"ctaLink": "/career",
+		"submenu": [
+			{
+				"id": 1,
+				"name": "AI Talent Tools",
+				"items": [
+					{
+						"id": 1,
+						"name": "AI Resume Analyzer",
+						"icon": "fa-light fa-file-magnifying-glass",
+						"path": "/tools/resume-analyzer"
+					},
+					{
+						"id": 2,
+						"name": "Candidate Fit Score",
+						"icon": "fa-light fa-user-check",
+						"path": "/tools/fit-score"
+					},
+					{
+						"id": 3,
+						"name": "Interview Simulator",
+						"icon": "fa-light fa-comments-question",
+						"path": "/tools/interview-simulator"
+					},
+					{
+						"id": 4,
+						"name": "Skill Gap Analyzer",
+						"icon": "fa-light fa-chart-line-up",
+						"path": "/tools/skill-gap"
+					}
+				]
+			}
+		]
 	},
 	{
 		"id": 10,

@@ -3,6 +3,7 @@ import Header from "@/components/layout/header/Header";
 import About3 from "@/components/sections/about/About3";
 import Brands2 from "@/components/sections/brands/Brands2";
 import Hero2 from "@/components/sections/hero/Hero2";
+import AIPowerMarquee from "@/components/sections/marquee/AIPowerMarquee";
 import dynamic from "next/dynamic";
 import LandingPageWrapper from "@/components/shared/wrappers/LandingPageWrapper";
 
@@ -14,6 +15,7 @@ const Testimonials2 = dynamic(() => import("@/components/sections/testimonials/T
 const Industries6 = dynamic(() => import("@/components/sections/industries/Industries6"));
 const HomePublications = dynamic(() => import("@/components/sections/publications/HomePublications"));
 const Faq2 = dynamic(() => import("@/components/sections/faq/Faq2"));
+import ToolsShowcase from "@/components/sections/tools/ToolsShowcase";
 import BackToTop from "@/components/shared/others/BackToTop";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import { getAllBlogs } from "@/libs/wpBlogs";
@@ -38,6 +40,7 @@ export default async function Home() {
 				<div id="smooth-content">
 					<main>
 						<Hero2 />
+						{/* <AIPowerMarquee /> */}
 						<Brands2 />
 						<About3 />
 						<Services6 />
@@ -46,6 +49,7 @@ export default async function Home() {
 
 
 						<Products2 />
+						<ToolsShowcase />
 						<Process />
 
 						{/* <Team1 /> */}

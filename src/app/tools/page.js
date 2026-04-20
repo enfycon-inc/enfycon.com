@@ -1,0 +1,22 @@
+import React from "react";
+import Header from "@/components/layout/header/Header";
+import Footer2 from "@/components/layout/footer/Footer2";
+import ToolsHub from "@/components/tools/ToolsHub";
+import LandingPageWrapper from "@/components/shared/wrappers/LandingPageWrapper";
+
+export const metadata = {
+  title: "AI Talent Tools & Career Resources | enfycon",
+  description: "Explore our suite of AI-powered talent tools, including Resume Analyzer, Fit Score Engine, and more to accelerate your career.",
+};
+
+export default function ToolsPage() {
+  return (
+    <LandingPageWrapper>
+      <Header />
+      <main className="pt-20">
+        <ToolsHub />
+      </main>
+      <Footer2 />
+    </LandingPageWrapper>
+  );
+}

@@ -266,8 +266,9 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 						</Link>
 					</li>
 
+
 					{/* Career */}
-					<li className={`${careerNav?.isActive ? "current-menu-ancestor" : ""}`}>
+					<li className={`has-dropdown ${careerNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={careerNav?.path ? careerNav?.path : "#"}>
 							{careerNav?.name}
 							<span style={{ 
@@ -287,6 +288,34 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 								whiteSpace: 'nowrap'
 							}}>Ongoing Hiring</span>
 						</Link>
+						<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
+							<li>
+								<div className="mega-menu-wrapper">
+									<div className="mega-menu-feature-col">
+										<h3 className="mega-menu-feature-title">{careerNav?.name}</h3>
+										<p className="mega-menu-feature-desc">{careerNav?.overview}</p>
+										<Link href={careerNav?.ctaLink || "#"} className="mega-menu-feature-cta" onClick={(e) => handleScroll(e, careerNav?.ctaLink || "#")}>
+											<span>{careerNav?.ctaText}</span> <i className="fa-regular fa-arrow-right"></i>
+										</Link>
+									</div>
+									<div className="mega-menu-list-col mega-menu-masonry">
+										{careerNav?.submenu?.length ? careerNav?.submenu?.map((section, idx) => (
+											<div key={idx} className="mega-menu-list-group">
+												<h6 className="mega-menu-title">{section?.name}</h6>
+												<div className="mega-menu-list">
+													{section?.items?.length ? section?.items?.map((item, idx2) => (
+														<Link key={300 + idx2} href={item?.path ? item?.path : "/"} className={`mega-menu-link ${item?.isActive ? "active" : ""}`} onClick={(e) => handleScroll(e, item?.path)}>
+															<span className="mega-menu-link-title">{item?.name}</span>
+															<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
+														</Link>
+													)) : null}
+												</div>
+											</div>
+										)) : null}
+									</div>
+								</div>
+							</li>
+						</ul>
 					</li>
 
 

@@ -246,3 +246,22 @@
 		}
 	}
 }
+
+// Mobile responsive fixes for Career Job Cards
+@media (max-width: 768px) {
+    .job-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        min-height: auto !important;
+    }
+    
+    .job-card-img {
+        width: 100% !important;
+        height: 200px !important;
+    }
+    
+    .job-card-btn-container {
+        padding: 0 24px 24px !important;
+        justify-content: flex-start !important;
+    }
+}

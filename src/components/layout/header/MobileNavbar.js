@@ -150,10 +150,9 @@ const MobileNavbar = () => {
 									{blogsNav?.name ? blogsNav?.name : "Blogs"}
 								</Link>
 							</li>
-							<li>
-								<Link href={careerNav?.path ? careerNav?.path : "/career"}>
-									{careerNav?.name ? careerNav?.name : "Career"}
-									<span style={{ 
+							<MobileMenuItem
+								text={
+									<>{careerNav?.name ? careerNav?.name : "Career"} <span style={{ 
 										backgroundColor: '#ef4444', 
 										color: '#fff', 
 										fontSize: '10px', 
@@ -168,9 +167,28 @@ const MobileNavbar = () => {
 										position: 'relative',
 										top: '-6px',
 										whiteSpace: 'nowrap'
-									}}>Ongoing Hiring</span>
-								</Link>
-							</li>
+									}}>Ongoing Hiring</span></>
+								}
+								url={careerNav?.path ? careerNav?.path : "/career"}
+								submenuClass={"mega-menu-service"}
+							>
+								{careerNav?.submenu?.length
+									? careerNav?.submenu?.map((section) => 
+										section?.items?.map((item, idx) => (
+											<li key={idx}>
+												<Link
+													className="mega-menu-service-single"
+													href={item?.path ? item?.path : "/"}
+												>
+													<span className="mega-menu-service-title">
+														{item?.name}
+													</span>{" "}
+												</Link>
+											</li>
+										))
+									)
+									: ""}
+							</MobileMenuItem>
 
 						</ul>
 					</nav>

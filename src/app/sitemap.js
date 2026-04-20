@@ -58,6 +58,11 @@ export default async function sitemap() {
         "/code-of-ethics",
         "/site-map",
         "/our-culture/life-at-enfycon",
+        "/tools",
+        "/tools/resume-analyzer",
+        "/tools/fit-score",
+        "/tools/interview-simulator",
+        "/tools/skill-gap",
     ].map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date(),
