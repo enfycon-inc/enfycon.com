@@ -13,45 +13,45 @@ export default function ToolsShowcase() {
   }, []);
 
   const toolsData = [
-      {
-          id: 'resume-analyzer',
-          title: 'Resume Analyzer',
-          img2: '/images/tools/resume-analyzer.png',
-          category: 'Career Growth',
-          link: '/tools/resume-analyzer'
-      },
-      {
-          id: 'fit-score',
-          title: 'Candidate Fit Score',
-          img2: '/images/tools/fit-score.png',
-          category: 'AI Matching',
-          link: '/tools/fit-score'
-      },
-      {
-          id: 'interview-pro',
-          title: 'Interview Simulator',
-          img2: '/images/tools/interview-pro.png',
-          category: 'Mock Interview',
-          link: '/tools/interview-simulator',
-          backgroundPosition: 'top'
-      },
-      {
-          id: 'skill-gap',
-          title: 'Skill Gap Analyzer',
-          img2: '/images/tools/skill-gap.png',
-          category: 'Pathways',
-          link: '/tools/skill-gap'
-      }
+    {
+      id: 'resume-analyzer',
+      title: 'Resume Analyzer',
+      img2: '/images/tools/resume-analyzer.png',
+      category: 'Career Growth',
+      link: '/tools/resume-analyzer'
+    },
+    {
+      id: 'fit-score',
+      title: 'Candidate Fit Score',
+      img2: '/images/tools/fit-score.png',
+      category: 'AI Matching',
+      link: '/tools/fit-score'
+    },
+    {
+      id: 'interview-pro',
+      title: 'Interview Simulator',
+      img2: '/images/tools/interview-pro.png',
+      category: 'Mock Interview',
+      link: '/tools/interview-simulator',
+      backgroundPosition: 'top'
+    },
+    {
+      id: 'skill-gap',
+      title: 'Skill Gap Analyzer',
+      img2: '/images/tools/skill-gap.png',
+      category: 'Pathways',
+      link: '/tools/skill-gap'
+    }
   ];
 
   // Map to PortfolioCard2 structure exactly
   const toolsList = toolsData.map(tool => ({
-      ...tool,
-      id: tool.id,
-      title: tool.title,
-      img2: tool.img2,
-      category: tool.category,
-      backgroundPosition: tool.backgroundPosition || 'center'
+    ...tool,
+    id: tool.id,
+    title: tool.title,
+    img2: tool.img2,
+    category: tool.category,
+    backgroundPosition: tool.backgroundPosition || 'center'
   }));
 
   const tools = [...toolsList, ...toolsList, ...toolsList, ...toolsList]; // Quadruple to guarantee smooth looping

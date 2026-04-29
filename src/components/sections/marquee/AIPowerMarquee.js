@@ -4,7 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const AIPowerMarquee = () => {
-  const slogan = "Empower Your Success with Enfycon AI Power";
+  const slogan = "Empower Your Success with Innovation";
   
   // Repeating the slogan to ensure seamless loop
   const items = Array(10).fill(slogan);

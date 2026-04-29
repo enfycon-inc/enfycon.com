@@ -19,11 +19,19 @@ export default async function BlogPage(props) {
 	const category = searchParams?.category || null;
 	const author = searchParams?.author || null;
 
-	const [data, categories, authors] = await Promise.all([
-		getBlogPageData(category, author),
-		getCategoryCounts(),
-		getAllAuthors(),
-	]);
+	let data = null;
+	let categories = [];
+	let authors = [];
+
+	try {
+		[data, categories, authors] = await Promise.all([
+			getBlogPageData(category, author),
+			getCategoryCounts(),
+			getAllAuthors(),
+		]);
+	} catch (error) {
+		console.error("Blog page data fetch error:", error);
+	}
 
 	const latestPost = data?.latestPost;
 	const postsData = data?.posts;

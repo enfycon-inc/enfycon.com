@@ -3,7 +3,6 @@ import Header from "@/components/layout/header/Header";
 import About3 from "@/components/sections/about/About3";
 import Brands2 from "@/components/sections/brands/Brands2";
 import Hero2 from "@/components/sections/hero/Hero2";
-import AIPowerMarquee from "@/components/sections/marquee/AIPowerMarquee";
 import dynamic from "next/dynamic";
 import LandingPageWrapper from "@/components/shared/wrappers/LandingPageWrapper";
 
@@ -28,8 +27,13 @@ export const metadata = {
 };
 
 export default async function Home() {
-	// Temporary delay removed
-	const blogs = await getAllBlogs(null, 6);
+	// Robust data fetching with fallback to prevent page-wide crash
+	let blogs = [];
+	try {
+		blogs = await getAllBlogs(null, 6);
+	} catch (error) {
+		console.error("Home page data fetch error:", error);
+	}
 
 	return (
 		<LandingPageWrapper>
@@ -40,7 +44,6 @@ export default async function Home() {
 				<div id="smooth-content">
 					<main>
 						<Hero2 />
-						{/* <AIPowerMarquee /> */}
 						<Brands2 />
 						<About3 />
 						<Services6 />
@@ -54,9 +57,8 @@ export default async function Home() {
 						{/* <Team1 /> */}
 						{/* <PricingPlan /> */}
 						{/* <PricingPlan /> */}
-						/
 						{/* <HomePublications blogs={blogs} /> */}
-					<Blogs2 blogs={blogs} />
+						<Blogs2 blogs={blogs} />
 
 						<Faq2 type={2} />
 						<Testimonials2 />

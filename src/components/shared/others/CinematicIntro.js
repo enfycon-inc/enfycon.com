@@ -60,21 +60,21 @@ const CinematicIntro = ({ onComplete }) => {
                         {particles.map((p) => (
                             <motion.div
                                 key={p.id}
-                                initial={{ 
-                                    x: "50vw", 
-                                    y: "50vh", 
-                                    scale: 0, 
-                                    opacity: 0 
+                                initial={{
+                                    x: "50vw",
+                                    y: "50vh",
+                                    scale: 0,
+                                    opacity: 0
                                 }}
-                                animate={{ 
+                                animate={{
                                     x: `calc(50vw + ${p.targetX}vw)`,
                                     y: `calc(50vh + ${p.targetY}vh)`,
                                     scale: [0, 2.5, 4],
                                     opacity: [0, 0.8, 0]
                                 }}
-                                transition={{ 
-                                    duration: p.duration, 
-                                    repeat: Infinity, 
+                                transition={{
+                                    duration: p.duration,
+                                    repeat: Infinity,
                                     delay: p.delay,
                                     ease: "easeIn"
                                 }}
@@ -96,12 +96,12 @@ const CinematicIntro = ({ onComplete }) => {
                         <motion.div
                             initial={{ scale: 0.8, opacity: 0, filter: "blur(10px)" }}
                             animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
-                            transition={{ 
-                                duration: 1.5, 
+                            transition={{
+                                duration: 1.5,
                                 ease: [0.34, 1.56, 0.64, 1] // Bouncy soft entry
                             }}
-                            style={{ 
-                                width: "clamp(220px, 65vw, 320px)", 
+                            style={{
+                                width: "clamp(220px, 65vw, 320px)",
                                 height: "auto"
                             }}
                         >
@@ -111,7 +111,7 @@ const CinematicIntro = ({ onComplete }) => {
                                 width={320}
                                 height={80}
                                 priority
-                                style={{ 
+                                style={{
                                     width: "100%",
                                     height: "auto",
                                     objectFit: "contain",
@@ -122,11 +122,11 @@ const CinematicIntro = ({ onComplete }) => {
 
                         {/* Core Aura Pulse */}
                         <motion.div
-                            animate={{ 
+                            animate={{
                                 scale: [1, 1.2, 1],
                                 opacity: [0.2, 0.5, 0.2]
                             }}
-                            transition={{ 
+                            transition={{
                                 duration: 4,
                                 repeat: Infinity,
                                 ease: "easeInOut"

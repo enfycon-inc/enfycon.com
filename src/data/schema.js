@@ -987,7 +987,7 @@ export function generateIndustrySchema(industry) {
   if (!industry) return null;
 
   const url = `https://www.enfycon.com/industries/${industry.id}`;
-  
+
   return [
     {
       "@type": "WebPage",
@@ -1164,7 +1164,7 @@ export function generateBlogSchema(post) {
   if (!post) return null;
 
   const url = `https://www.enfycon.com/blogs/${post.id}`;
-  
+
   return [
     {
       "@type": "BlogPosting",
@@ -1196,7 +1196,7 @@ export function generateProductSchema(product) {
   if (!product) return null;
 
   const url = `https://www.enfycon.com/products/${product.id}`;
-  
+
   return [
     {
       "@type": "SoftwareApplication",
@@ -1242,9 +1242,9 @@ export function generateProductSchema(product) {
 export function getUnifiedSchema(pageSchema = []) {
   // Deep clone to prevent mutating global constants
   const pageEntities = JSON.parse(JSON.stringify(Array.isArray(pageSchema) ? pageSchema : [pageSchema]));
-  
+
   const graphEntities = [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA];
-  
+
   // Find the primary WebPage entity to attach FAQs to, if any
   const webPageRef = pageEntities.find(e => e["@type"] === "WebPage" || (Array.isArray(e["@type"]) && e["@type"].includes("WebPage")));
 
@@ -1253,16 +1253,16 @@ export function getUnifiedSchema(pageSchema = []) {
     if (entity["@type"] === "FAQPage") {
       const pageId = webPageRef ? (webPageRef["@id"] || "https://www.enfycon.com/#webpage") : "https://www.enfycon.com/#webpage";
       const baseUrl = pageId.split('#')[0];
-      
+
       entity["@id"] = `${baseUrl}#faq`;
       entity.url = baseUrl;
       if (!entity.isPartOf) {
         entity.isPartOf = { "@id": "https://www.enfycon.com/#website" };
       }
-      
+
       // Ensure we push it as its own entity so GSC recognizes the FAQPage cleanly
       graphEntities.push(entity);
-      return; 
+      return;
     }
 
     // 2. Process BreadcrumbList
@@ -1270,16 +1270,16 @@ export function getUnifiedSchema(pageSchema = []) {
       const pageId = entity["@id"] || "https://www.enfycon.com/";
       const baseUrl = pageId.split('#')[0];
       const breadcrumbId = `${baseUrl}#breadcrumb`;
-      
+
       const breadcrumbObj = {
         ...entity.breadcrumb,
         "@id": breadcrumbId
       };
-      
+
       entity.breadcrumb = { "@id": breadcrumbId };
       graphEntities.push(breadcrumbObj);
     }
-    
+
     graphEntities.push(entity);
   });
 
@@ -1385,7 +1385,7 @@ export function generateSubServiceSchema(category, service) {
   if (!category || !service) return getUnifiedSchema([]);
 
   const categoryUrl = `https://www.enfycon.com/services/${category.id}`;
-  const serviceUrl  = `${categoryUrl}/${service.id}`;
+  const serviceUrl = `${categoryUrl}/${service.id}`;
 
   return getUnifiedSchema([
     {
@@ -1398,10 +1398,10 @@ export function generateSubServiceSchema(category, service) {
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home",           "item": "https://www.enfycon.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Services",       "item": "https://www.enfycon.com/services" },
-          { "@type": "ListItem", "position": 3, "name": category.name,    "item": categoryUrl },
-          { "@type": "ListItem", "position": 4, "name": service.title,    "item": serviceUrl }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.enfycon.com/services" },
+          { "@type": "ListItem", "position": 3, "name": category.name, "item": categoryUrl },
+          { "@type": "ListItem", "position": 4, "name": service.title, "item": serviceUrl }
         ]
       }
     },

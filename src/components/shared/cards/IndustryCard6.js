@@ -7,9 +7,8 @@ const IndustryCard6 = ({ industry, idx, handleCurrentIndex, currentIndex }) => {
 
 	return (
 		<div
-			className={`project-item h6-project-item ${
-				currentIndex === idx ? "active" : ""
-			}`}
+			className={`project-item h6-project-item ${currentIndex === idx ? "active" : ""
+				}`}
 			onMouseEnter={() => handleCurrentIndex(idx)}
 		>
 			<div

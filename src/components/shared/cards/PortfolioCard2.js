@@ -14,9 +14,9 @@ const PortfolioCard2 = ({ portfolio }) => {
 		<div className="project-item">
 			<div
 				className="project-img"
-				style={{ 
+				style={{
 					backgroundImage: `url(${img2})`,
-					backgroundPosition: backgroundPosition 
+					backgroundPosition: backgroundPosition
 				}}
 			></div>
 			<div className="project-content">

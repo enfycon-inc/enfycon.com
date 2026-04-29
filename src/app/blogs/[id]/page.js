@@ -8,13 +8,21 @@ export default async function BlogDetails({ params }) {
 
 
 	const { id } = await params;
-	const post = await getBlogBySlug(id);
+	let post = null;
+	let relatedPosts = [];
+
+	try {
+		post = await getBlogBySlug(id);
+		if (post) {
+			relatedPosts = await getRelatedPosts(post.categorySlug, post.id);
+		}
+	} catch (error) {
+		console.error("Blog detail fetch error:", error);
+	}
 
 	if (!post) {
 		notFound();
 	}
-
-	const relatedPosts = await getRelatedPosts(post.categorySlug, post.id);
 	const schema = post.seo?.schemaRaw || null;
 
 	return (
@@ -27,7 +35,12 @@ export default async function BlogDetails({ params }) {
 
 export async function generateMetadata({ params }) {
 	const { id } = await params;
-	const post = await getBlogBySlug(id);
+	let post = null;
+	try {
+		post = await getBlogBySlug(id);
+	} catch (error) {
+		console.error("Blog metadata fetch error:", error);
+	}
 
 	if (!post) {
 		return constructMetadata({
