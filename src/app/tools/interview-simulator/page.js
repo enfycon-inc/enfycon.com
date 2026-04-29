@@ -27,26 +27,9 @@ const InterviewSimulatorPage = () => {
                         <HeaderSpace />
                         <HeroInner 
                             title="AI Interview Simulator" 
-                            subtitle="interview simulator"
-                        >
-                            <div className="container">
-                                <div className="row justify-content-center">
-                                    <div className="col-lg-10 text-center">
-                                        <div className="sec-heading">
-                                            <span className="sub-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '16px', fontWeight: 700, textTransform: 'uppercase', color: '#f72585', letterSpacing: '2px', display: 'block', marginBottom: '16px' }}>
-                                                <i className="tji-box" style={{ marginRight: '8px' }}></i>Master Your Pitch
-                                            </span>
-                                            <h2 className="sec-title title-anim" style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 800 }}>
-                                                Master Your Next <span>Job Interview</span>
-                                            </h2>
-                                            <p className="sec-desc mt-3" style={{ fontSize: '18px', color: '#64748b' }}>
-                                                Practice with AI-generated role-specific questions and get instant feedback on your performance, confidence, and clarity.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </HeroInner>
+                            text="Practice with AI-generated role-specific questions and get instant feedback on your performance, confidence, and clarity." 
+                            breadcrums={[{ name: "Interview Simulator", path: "/tools/interview-simulator" }]}
+                        />
 
                         <InterviewSimulatorDetails />
 
