@@ -1,6 +1,8 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import chatbotData from "@/data/chatbot-data.json";
 import supabase from "@/libs/supabase";
+import { getFallbackContext } from "@/data/chatbotFallback";
+
 
 // ─── In-memory QA cache (lives for server lifetime) ───────────────────────────
 const inMemoryCache = new Map();
@@ -129,7 +131,8 @@ export async function POST(request) {
     // ── 5. Load company_knowledge from Supabase ──────────────────────────────
     let knowledgeContext = "";
     try {
-      const { data } = await supabase.from("company_knowledge").select("*");
+      const { data, error } = await supabase.from("company_knowledge").select("*");
+      if (error) throw error;
       if (data && data.length > 0) {
         knowledgeContext = data.map(r => `${r.topic}: ${r.content}`).join("\n");
 
@@ -158,10 +161,12 @@ export async function POST(request) {
           }
         }
       } else {
-        knowledgeContext = JSON.stringify(chatbotData);
+        console.warn("company_knowledge empty in Supabase, using fallback");
+        knowledgeContext = getFallbackContext(lowerMessage);
       }
-    } catch (_) {
-      knowledgeContext = JSON.stringify(chatbotData);
+    } catch (err) {
+      console.warn("Supabase fetch failed, using fallback:", err.message);
+      knowledgeContext = getFallbackContext(lowerMessage);
     }
 
     // ── 6. Try local knowledge base before hitting Gemini ───────────────────
