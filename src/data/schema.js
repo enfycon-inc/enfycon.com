@@ -1,8 +1,8 @@
 export const ORGANIZATION_SCHEMA = {
   "@type": "Organization",
   "@id": "https://www.enfycon.com/#organization",
-  "name": "Enfycon Inc",
-  "legalName": "Enfycon India Private Limited",
+  "name": "enfycon Inc",
+  "legalName": "enfycon India Private Limited",
   "url": "https://www.enfycon.com",
   "logo": {
     "@type": "ImageObject",
@@ -11,7 +11,7 @@ export const ORGANIZATION_SCHEMA = {
     "height": 100
   },
   "image": "https://www.enfycon.com/images/logos/logo-large.webp",
-  "description": "Enfycon is a global technology and talent partner specializing in AI-driven digital transformation, IT professional staffing, cybersecurity, GCC setup, and enterprise solutions.",
+  "description": "enfycon is a global technology and talent partner specializing in AI-driven digital transformation, IT professional staffing, cybersecurity, GCC setup, and enterprise solutions.",
   "foundingDate": "2004",
   "numberOfEmployees": {
     "@type": "QuantitativeValue",
@@ -75,7 +75,7 @@ export const ORGANIZATION_SCHEMA = {
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Enfycon Services",
+    "name": "enfycon Services",
     "itemListElement": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "IT Professional Staffing" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Professional AI Services" } },
@@ -92,8 +92,8 @@ export const HOMEPAGE_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/#webpage",
     "url": "https://www.enfycon.com/",
-    "name": "Enfycon | Enterprise AI, Cybersecurity & IT Staffing Solutions",
-    "description": "Enfycon accelerates your digital future with AI-driven innovation, IT staffing, cybersecurity, and GCC setup solutions for enterprises worldwide.",
+    "name": "enfycon | Enterprise AI, Cybersecurity & IT Staffing Solutions",
+    "description": "enfycon accelerates your digital future with AI-driven innovation, IT staffing, cybersecurity, and GCC setup solutions for enterprises worldwide.",
     "isPartOf": { "@id": "https://www.enfycon.com/#website" },
     "about": { "@id": "https://www.enfycon.com/#organization" },
     "breadcrumb": {
@@ -110,15 +110,15 @@ export const HOMEPAGE_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What services does Enfycon Inc offer?",
+        "name": "What services does enfycon Inc offer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon Inc is a global technology and talent partner specializing in AI-driven digital transformation. Our services include IT Professional Staffing, Custom Professional AI Services, Data & Analytics, Cybersecurity Services, Digital Marketing, and Global Capability Center (GCC) setup in India."
+          "text": "enfycon Inc is a global technology and talent partner specializing in AI-driven digital transformation. Our services include IT Professional Staffing, Custom Professional AI Services, Data & Analytics, Cybersecurity Services, Digital Marketing, and Global Capability Center (GCC) setup in India."
         }
       },
       {
         "@type": "Question",
-        "name": "What is Enfycon's mission and vision?",
+        "name": "What is enfycon's mission and vision?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Our mission is to enable enterprises to become intelligent, agile, and future-ready by delivering world-class technology, talent, and AI-driven solutions. We create lasting value for clients, employees, partners, and communities using technology responsibly."
@@ -126,23 +126,23 @@ export const HOMEPAGE_SCHEMA = [
       },
       {
         "@type": "Question",
-        "name": "Where does Enfycon operate?",
+        "name": "Where does enfycon operate?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon operates across three major regions — USA (Flower Mound, TX), India (Bhubaneswar and Hyderabad), and UAE. We serve global clients across these and other markets."
+          "text": "enfycon operates across three major regions — USA (Flower Mound, TX), India (Bhubaneswar and Hyderabad), and UAE. We serve global clients across these and other markets."
         }
       },
       {
         "@type": "Question",
-        "name": "What is Enfycon's track record?",
+        "name": "What is enfycon's track record?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "With over 20 years of experience, Enfycon has achieved a 98% client satisfaction rate and serves clients across USA, India, and UAE, with a mission to digitally transform over a million businesses worldwide."
+          "text": "With over 20 years of experience, enfycon has achieved a 98% client satisfaction rate and serves clients across USA, India, and UAE, with a mission to digitally transform over a million businesses worldwide."
         }
       },
       {
         "@type": "Question",
-        "name": "How do I get started with Enfycon?",
+        "name": "How do I get started with enfycon?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Simply reach out via our contact form at enfycon.com/contact-us or call +1 201.201.7078. We'll schedule a consultation to discuss your digital transformation needs."
@@ -157,8 +157,8 @@ export const ABOUT_PAGE_SCHEMA = [
     "@type": "AboutPage",
     "@id": "https://www.enfycon.com/about/#webpage",
     "url": "https://www.enfycon.com/about",
-    "name": "About Enfycon | Our Story, Leadership & Values",
-    "description": "Learn about Enfycon's journey, leadership team, core values, and what drives us forward in the digital age.",
+    "name": "About enfycon | Our Story, Leadership & Values",
+    "description": "Learn about enfycon's journey, leadership team, core values, and what drives us forward in the digital age.",
     "isPartOf": { "@id": "https://www.enfycon.com/#website" },
     "breadcrumb": {
       "@type": "BreadcrumbList",
@@ -173,26 +173,26 @@ export const ABOUT_PAGE_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What is Enfycon and what does the company do?",
+        "name": "What is enfycon and what does the company do?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon is a global technology and talent partner founded in 2004, with offices in the USA, India, and UAE. We help enterprises accelerate their digital future through AI-driven solutions, IT professional staffing, cybersecurity, data analytics, digital marketing, and Global Capability Center (GCC) setup in India."
+          "text": "enfycon is a global technology and talent partner founded in 2004, with offices in the USA, India, and UAE. We help enterprises accelerate their digital future through AI-driven solutions, IT professional staffing, cybersecurity, data analytics, digital marketing, and Global Capability Center (GCC) setup in India."
         }
       },
       {
         "@type": "Question",
-        "name": "Who leads Enfycon and what is the company's leadership background?",
+        "name": "Who leads enfycon and what is the company's leadership background?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon is led by a seasoned leadership team with deep expertise across global technology management, enterprise AI, workforce transformation, and business strategy. Our leaders bring decades of combined experience operating across US, Indian, and Middle Eastern markets, ensuring world-class delivery aligned to local market realities."
+          "text": "enfycon is led by a seasoned leadership team with deep expertise across global technology management, enterprise AI, workforce transformation, and business strategy. Our leaders bring decades of combined experience operating across US, Indian, and Middle Eastern markets, ensuring world-class delivery aligned to local market realities."
         }
       },
       {
         "@type": "Question",
-        "name": "What is Enfycon's global reach and client footprint?",
+        "name": "What is enfycon's global reach and client footprint?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon serves clients across USA, India, and the UAE with a 98% client satisfaction rate and over 20 years of experience. Our mission is to digitally transform over a million businesses worldwide through a combination of technology innovation, talent excellence, and strategic consulting."
+          "text": "enfycon serves clients across USA, India, and the UAE with a 98% client satisfaction rate and over 20 years of experience. Our mission is to digitally transform over a million businesses worldwide through a combination of technology innovation, talent excellence, and strategic consulting."
         }
       }
     ]
@@ -204,7 +204,7 @@ export const GCC_PAGE_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/global-capability-center/#webpage",
     "url": "https://www.enfycon.com/global-capability-center",
-    "name": "Global Capability Center (GCC) Setup in India | Enfycon",
+    "name": "Global Capability Center (GCC) Setup in India | enfycon",
     "description": "Launch your Global Capability Center in India in 2–4 weeks. Fully managed infrastructure, hiring, compliance, and operations support. 40–60% cost savings.",
     "breadcrumb": {
       "@type": "BreadcrumbList",
@@ -219,7 +219,7 @@ export const GCC_PAGE_SCHEMA = [
     "@id": "https://www.enfycon.com/global-capability-center/#service",
     "name": "Global Capability Center Setup & Operations",
     "alternateName": "GCC Setup India",
-    "description": "Enfycon India enables global organizations to establish and scale their Global Capability Centers (GCCs) in India with speed, control, and cost efficiency. Launch in 2–4 weeks with fully managed infrastructure, hiring, and operations.",
+    "description": "enfycon India enables global organizations to establish and scale their Global Capability Centers (GCCs) in India with speed, control, and cost efficiency. Launch in 2–4 weeks with fully managed infrastructure, hiring, and operations.",
     "provider": { "@id": "https://www.enfycon.com/#organization" },
     "serviceType": "Global Capability Center Facility & Operations",
     "areaServed": [
@@ -263,10 +263,10 @@ export const GCC_PAGE_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How fast can Enfycon set up a GCC in India?",
+        "name": "How fast can enfycon set up a GCC in India?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon can launch a fully operational Global Capability Center in India in 2–4 weeks, with the average team going live in under 21 days. This includes office infrastructure, IT setup, hiring, and compliance."
+          "text": "enfycon can launch a fully operational Global Capability Center in India in 2–4 weeks, with the average team going live in under 21 days. This includes office infrastructure, IT setup, hiring, and compliance."
         }
       },
       {
@@ -279,18 +279,18 @@ export const GCC_PAGE_SCHEMA = [
       },
       {
         "@type": "Question",
-        "name": "What types of teams can Enfycon build for my GCC?",
+        "name": "What types of teams can enfycon build for my GCC?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon builds IT & engineering support centers, non-IT back office operations, recruitment & staffing delivery centers, finance & HR shared services, customer support teams, and program governance teams."
+          "text": "enfycon builds IT & engineering support centers, non-IT back office operations, recruitment & staffing delivery centers, finance & HR shared services, customer support teams, and program governance teams."
         }
       },
       {
         "@type": "Question",
-        "name": "Where are Enfycon's GCC facilities located in India?",
+        "name": "Where are enfycon's GCC facilities located in India?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon operates GCC facilities in Bhubaneswar (N4/345, Block N4, IRC Village, Odisha 751015) and Hyderabad (Unit No. 308 & 309, Jains Sadguru Image's Capital Park, Madhapur, Hyderabad 500084)."
+          "text": "enfycon operates GCC facilities in Bhubaneswar (N4/345, Block N4, IRC Village, Odisha 751015) and Hyderabad (Unit No. 308 & 309, Jains Sadguru Image's Capital Park, Madhapur, Hyderabad 500084)."
         }
       },
       {
@@ -298,14 +298,14 @@ export const GCC_PAGE_SCHEMA = [
         "name": "Do I maintain control over my GCC team?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. You maintain 100% operational control over your teams, processes, and deliverables. Enfycon provides the infrastructure and support platform while you drive the outcomes."
+          "text": "Yes. You maintain 100% operational control over your teams, processes, and deliverables. enfycon provides the infrastructure and support platform while you drive the outcomes."
         }
       }
     ]
   },
   {
     "@type": "HowTo",
-    "name": "How to Set Up a GCC in India with Enfycon",
+    "name": "How to Set Up a GCC in India with enfycon",
     "description": "A simple 4-step process to launch your Global Capability Center in India in 2–4 weeks.",
     "totalTime": "P28D",
     "step": [
@@ -345,7 +345,7 @@ export const WEBSITE_SCHEMA = {
   "@type": "WebSite",
   "@id": "https://www.enfycon.com/#website",
   "url": "https://www.enfycon.com",
-  "name": "Enfycon",
+  "name": "enfycon",
   "description": "Enterprise AI, Cybersecurity & IT Staffing Solutions",
   "publisher": { "@id": "https://www.enfycon.com/#organization" },
   "potentialAction": {
@@ -369,8 +369,8 @@ export const IT_STAFFING_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/services/it-professional-staffing/#webpage",
     "url": "https://www.enfycon.com/services/it-professional-staffing",
-    "name": "IT Professional Staffing Services | Enfycon",
-    "description": "Connect with top-tier IT talent to power your digital transformation. Enfycon provides skilled technology professionals across all domains for US and domestic markets.",
+    "name": "IT Professional Staffing Services | enfycon",
+    "description": "Connect with top-tier IT talent to power your digital transformation. enfycon provides skilled technology professionals across all domains for US and domestic markets.",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -384,7 +384,7 @@ export const IT_STAFFING_SCHEMA = [
     "@type": "ProfessionalService",
     "@id": "https://www.enfycon.com/services/it-professional-staffing/#service",
     "name": "IT Professional Staffing",
-    "description": "Enfycon connects businesses with top-tier IT talent to power digital transformation. We provide skilled professionals across all technology domains for US staffing, domestic IT staffing, and offshore dedicated teams.",
+    "description": "enfycon connects businesses with top-tier IT talent to power digital transformation. We provide skilled professionals across all technology domains for US staffing, domestic IT staffing, and offshore dedicated teams.",
     "provider": { "@id": "https://www.enfycon.com/#organization" },
     "serviceType": "IT Staffing & Technology Recruitment",
     "areaServed": ["United States", "India"],
@@ -414,34 +414,34 @@ export const IT_STAFFING_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What types of IT staffing models does Enfycon offer?",
+        "name": "What types of IT staffing models does enfycon offer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon offers three primary IT staffing models: US IT Staffing (contract, contract-to-hire, and full-time placements for the US market), Domestic IT Staffing (IT talent solutions for the Indian market), and Offshore Dedicated Teams (fully integrated offshore technology teams working as an extension of your global operations)."
+          "text": "enfycon offers three primary IT staffing models: US IT Staffing (contract, contract-to-hire, and full-time placements for the US market), Domestic IT Staffing (IT talent solutions for the Indian market), and Offshore Dedicated Teams (fully integrated offshore technology teams working as an extension of your global operations)."
         }
       },
       {
         "@type": "Question",
-        "name": "How quickly can Enfycon fill an IT staffing requirement?",
+        "name": "How quickly can enfycon fill an IT staffing requirement?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon maintains a pre-vetted talent pool across all major technology domains. Depending on the specialization, we can typically shortlist qualified candidates within 48–72 hours, with full placement completed within 1–2 weeks for standard roles."
+          "text": "enfycon maintains a pre-vetted talent pool across all major technology domains. Depending on the specialization, we can typically shortlist qualified candidates within 48–72 hours, with full placement completed within 1–2 weeks for standard roles."
         }
       },
       {
         "@type": "Question",
-        "name": "What technology domains does Enfycon cover for IT staffing?",
+        "name": "What technology domains does enfycon cover for IT staffing?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon covers a broad spectrum of technology domains including software engineering, cloud & DevOps, cybersecurity, data science & analytics, AI/ML engineering, ERP & enterprise systems, QA & testing, and IT project management, among others."
+          "text": "enfycon covers a broad spectrum of technology domains including software engineering, cloud & DevOps, cybersecurity, data science & analytics, AI/ML engineering, ERP & enterprise systems, QA & testing, and IT project management, among others."
         }
       },
       {
         "@type": "Question",
-        "name": "Does Enfycon handle compliance and payroll for placed IT contractors?",
+        "name": "Does enfycon handle compliance and payroll for placed IT contractors?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Enfycon handles all employment compliance, payroll management, benefits, and statutory obligations for contractors placed through our staffing model, allowing your business to focus entirely on project delivery."
+          "text": "Yes. enfycon handles all employment compliance, payroll management, benefits, and statutory obligations for contractors placed through our staffing model, allowing your business to focus entirely on project delivery."
         }
       }
     ]
@@ -453,8 +453,8 @@ export const AI_SERVICES_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/services/ai-allied-services/#webpage",
     "url": "https://www.enfycon.com/services/ai-allied-services",
-    "name": "Custom Professional AI Services | Enfycon",
-    "description": "Transform your business with cutting-edge AI solutions. Enfycon builds intelligent systems using machine learning, agentic AI, and AI-first platform engineering.",
+    "name": "Custom Professional AI Services | enfycon",
+    "description": "Transform your business with cutting-edge AI solutions. enfycon builds intelligent systems using machine learning, agentic AI, and AI-first platform engineering.",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -468,7 +468,7 @@ export const AI_SERVICES_SCHEMA = [
     "@type": "Service",
     "@id": "https://www.enfycon.com/services/ai-allied-services/#service",
     "name": "Custom Professional AI Services",
-    "description": "Enfycon harnesses machine learning and emerging technologies to build intelligent systems that automate processes, enhance decision-making, and drive innovation across enterprises.",
+    "description": "enfycon harnesses machine learning and emerging technologies to build intelligent systems that automate processes, enhance decision-making, and drive innovation across enterprises.",
     "provider": { "@id": "https://www.enfycon.com/#organization" },
     "serviceType": "Artificial Intelligence & Machine Learning Solutions",
     "areaServed": ["United States", "India", "United Arab Emirates"],
@@ -498,10 +498,10 @@ export const AI_SERVICES_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What AI services does Enfycon provide for enterprises?",
+        "name": "What AI services does enfycon provide for enterprises?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon offers a full suite of enterprise AI services, including AI & Agentic Solutions (autonomous AI agents and workflow automation), AI-First Platforms Engineering (building AI-native platforms from the ground up), and Personalized Customer Engagement solutions powered by machine learning and real-time data."
+          "text": "enfycon offers a full suite of enterprise AI services, including AI & Agentic Solutions (autonomous AI agents and workflow automation), AI-First Platforms Engineering (building AI-native platforms from the ground up), and Personalized Customer Engagement solutions powered by machine learning and real-time data."
         }
       },
       {
@@ -509,15 +509,15 @@ export const AI_SERVICES_SCHEMA = [
         "name": "What is an Agentic AI solution and how does it help my business?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Agentic AI solutions are autonomous systems that can perceive, reason, and act on multi-step tasks without constant human supervision. Enfycon builds enterprise-grade agentic workflows that automate complex business processes, reduce operational costs, and dramatically accelerate decision-making cycles."
+          "text": "Agentic AI solutions are autonomous systems that can perceive, reason, and act on multi-step tasks without constant human supervision. enfycon builds enterprise-grade agentic workflows that automate complex business processes, reduce operational costs, and dramatically accelerate decision-making cycles."
         }
       },
       {
         "@type": "Question",
-        "name": "How does Enfycon ensure responsible AI development?",
+        "name": "How does enfycon ensure responsible AI development?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon follows responsible AI principles — ensuring transparency, fairness, and accountability in every solution we build. We implement bias detection frameworks, explainability layers, and human-in-the-loop mechanisms to ensure AI systems remain trustworthy and aligned with your business ethics."
+          "text": "enfycon follows responsible AI principles — ensuring transparency, fairness, and accountability in every solution we build. We implement bias detection frameworks, explainability layers, and human-in-the-loop mechanisms to ensure AI systems remain trustworthy and aligned with your business ethics."
         }
       }
     ]
@@ -529,8 +529,8 @@ export const CYBERSECURITY_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/services/cybersecurity-services/#webpage",
     "url": "https://www.enfycon.com/services/cybersecurity-services",
-    "name": "Cybersecurity Services | Enfycon",
-    "description": "Protect your digital assets with Enfycon's enterprise-grade cybersecurity solutions including security assessment, threat detection, and compliance frameworks.",
+    "name": "Cybersecurity Services | enfycon",
+    "description": "Protect your digital assets with enfycon's enterprise-grade cybersecurity solutions including security assessment, threat detection, and compliance frameworks.",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -544,7 +544,7 @@ export const CYBERSECURITY_SCHEMA = [
     "@type": "Service",
     "@id": "https://www.enfycon.com/services/cybersecurity-services/#service",
     "name": "Cybersecurity Services",
-    "description": "Enfycon's cybersecurity experts implement robust defense strategies, threat detection systems, and compliance frameworks to safeguard businesses from evolving threats.",
+    "description": "enfycon's cybersecurity experts implement robust defense strategies, threat detection systems, and compliance frameworks to safeguard businesses from evolving threats.",
     "provider": { "@id": "https://www.enfycon.com/#organization" },
     "serviceType": "Cybersecurity & Information Security",
     "areaServed": ["United States", "India", "United Arab Emirates"],
@@ -562,26 +562,26 @@ export const CYBERSECURITY_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What cybersecurity services does Enfycon offer?",
+        "name": "What cybersecurity services does enfycon offer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon provides enterprise-grade cybersecurity services including Comprehensive Security Assessment (identifying infrastructure gaps and vulnerabilities), threat detection & response, security compliance framework implementation (SOC 2, ISO 27001, GDPR), and ongoing managed security monitoring."
+          "text": "enfycon provides enterprise-grade cybersecurity services including Comprehensive Security Assessment (identifying infrastructure gaps and vulnerabilities), threat detection & response, security compliance framework implementation (SOC 2, ISO 27001, GDPR), and ongoing managed security monitoring."
         }
       },
       {
         "@type": "Question",
-        "name": "How does Enfycon help protect businesses from cyber threats?",
+        "name": "How does enfycon help protect businesses from cyber threats?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon's cybersecurity experts implement a layered defense strategy combining proactive threat intelligence, vulnerability scanning, penetration testing, incident response playbooks, and security training. Our approach reduces the risk of breaches and ensures business continuity."
+          "text": "enfycon's cybersecurity experts implement a layered defense strategy combining proactive threat intelligence, vulnerability scanning, penetration testing, incident response playbooks, and security training. Our approach reduces the risk of breaches and ensures business continuity."
         }
       },
       {
         "@type": "Question",
-        "name": "Which compliance frameworks does Enfycon support?",
+        "name": "Which compliance frameworks does enfycon support?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon helps organizations achieve and maintain compliance with major frameworks including SOC 2, ISO/IEC 27001, NIST Cybersecurity Framework, GDPR, HIPAA, and PCI-DSS, among others."
+          "text": "enfycon helps organizations achieve and maintain compliance with major frameworks including SOC 2, ISO/IEC 27001, NIST Cybersecurity Framework, GDPR, HIPAA, and PCI-DSS, among others."
         }
       }
     ]
@@ -593,8 +593,8 @@ export const DATA_ANALYTICS_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/services/data-analytics/#webpage",
     "url": "https://www.enfycon.com/services/data-analytics",
-    "name": "Data & Analytics Services | Enfycon",
-    "description": "Unlock the power of your data with Enfycon's advanced analytics — data engineering, predictive modeling, and visualizations that drive better business decisions.",
+    "name": "Data & Analytics Services | enfycon",
+    "description": "Unlock the power of your data with enfycon's advanced analytics — data engineering, predictive modeling, and visualizations that drive better business decisions.",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -618,10 +618,10 @@ export const DATA_ANALYTICS_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What data and analytics services does Enfycon provide?",
+        "name": "What data and analytics services does enfycon provide?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon delivers end-to-end data & analytics services including data engineering & pipeline development, cloud data modernization, predictive modeling & machine learning, and business intelligence dashboards (Power BI, Tableau). We help turn raw data into actionable insights that drive better business decisions."
+          "text": "enfycon delivers end-to-end data & analytics services including data engineering & pipeline development, cloud data modernization, predictive modeling & machine learning, and business intelligence dashboards (Power BI, Tableau). We help turn raw data into actionable insights that drive better business decisions."
         }
       },
       {
@@ -629,15 +629,15 @@ export const DATA_ANALYTICS_SCHEMA = [
         "name": "How can data analytics reduce costs and improve decision-making for my business?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "By centralizing and analyzing operational data, Enfycon helps businesses identify inefficiencies, forecast demand, reduce churn, and personalize customer experiences. Organizations leveraging data-driven decision-making typically see a 15-25% improvement in operational efficiency."
+          "text": "By centralizing and analyzing operational data, enfycon helps businesses identify inefficiencies, forecast demand, reduce churn, and personalize customer experiences. Organizations leveraging data-driven decision-making typically see a 15-25% improvement in operational efficiency."
         }
       },
       {
         "@type": "Question",
-        "name": "What cloud platforms does Enfycon support for data analytics?",
+        "name": "What cloud platforms does enfycon support for data analytics?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon supports all major cloud platforms for data modernization including AWS (Redshift, Glue, Athena), Microsoft Azure (Synapse, Data Factory), and Google Cloud Platform (BigQuery, Dataflow), as well as hybrid on-premise/cloud architectures."
+          "text": "enfycon supports all major cloud platforms for data modernization including AWS (Redshift, Glue, Athena), Microsoft Azure (Synapse, Data Factory), and Google Cloud Platform (BigQuery, Dataflow), as well as hybrid on-premise/cloud architectures."
         }
       }
     ]
@@ -649,8 +649,8 @@ export const DIGITAL_MARKETING_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/services/digital-marketing/#webpage",
     "url": "https://www.enfycon.com/services/digital-marketing",
-    "name": "Digital Marketing Services | Enfycon",
-    "description": "Grow your brand's online presence with Enfycon's full-spectrum digital marketing services — SEO, PPC, content marketing, and social media strategy.",
+    "name": "Digital Marketing Services | enfycon",
+    "description": "Grow your brand's online presence with enfycon's full-spectrum digital marketing services — SEO, PPC, content marketing, and social media strategy.",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -664,7 +664,7 @@ export const DIGITAL_MARKETING_SCHEMA = [
     "@type": "Service",
     "@id": "https://www.enfycon.com/services/digital-marketing/#service",
     "name": "Digital Marketing Services",
-    "description": "Enfycon delivers end-to-end digital marketing strategies including SEO, paid media, content marketing, social media management, and performance analytics to drive measurable business growth.",
+    "description": "enfycon delivers end-to-end digital marketing strategies including SEO, paid media, content marketing, social media management, and performance analytics to drive measurable business growth.",
     "provider": { "@id": "https://www.enfycon.com/#organization" },
     "serviceType": "Digital Marketing & Growth",
     "areaServed": ["United States", "India", "United Arab Emirates"],
@@ -691,26 +691,26 @@ export const DIGITAL_MARKETING_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What digital marketing services does Enfycon offer?",
+        "name": "What digital marketing services does enfycon offer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon offers a full spectrum of digital marketing services: Search Engine Optimization (SEO) for organic growth, Paid Media & PPC campaigns across Google, LinkedIn, and Meta, Content Marketing & thought leadership, Social Media Management, and performance analytics & conversion rate optimization."
+          "text": "enfycon offers a full spectrum of digital marketing services: Search Engine Optimization (SEO) for organic growth, Paid Media & PPC campaigns across Google, LinkedIn, and Meta, Content Marketing & thought leadership, Social Media Management, and performance analytics & conversion rate optimization."
         }
       },
       {
         "@type": "Question",
-        "name": "How does Enfycon measure the success of digital marketing campaigns?",
+        "name": "How does enfycon measure the success of digital marketing campaigns?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon uses a data-driven approach tied to your business KPIs. We track conversions, cost per acquisition (CPA), return on ad spend (ROAS), organic search rankings, click-through rates (CTR), and lead quality scores — delivering transparent monthly performance reports."
+          "text": "enfycon uses a data-driven approach tied to your business KPIs. We track conversions, cost per acquisition (CPA), return on ad spend (ROAS), organic search rankings, click-through rates (CTR), and lead quality scores — delivering transparent monthly performance reports."
         }
       },
       {
         "@type": "Question",
-        "name": "Can Enfycon help B2B technology companies with digital marketing?",
+        "name": "Can enfycon help B2B technology companies with digital marketing?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Enfycon specializes in B2B digital marketing for technology and enterprise services companies. We build targeted campaigns using LinkedIn, Google Ads, and SEO to reach CTOs, IT Directors, and enterprise decision-makers who are actively researching solutions like yours."
+          "text": "Yes. enfycon specializes in B2B digital marketing for technology and enterprise services companies. We build targeted campaigns using LinkedIn, Google Ads, and SEO to reach CTOs, IT Directors, and enterprise decision-makers who are actively researching solutions like yours."
         }
       }
     ]
@@ -722,8 +722,8 @@ export const SERVICES_PAGE_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/services/#webpage",
     "url": "https://www.enfycon.com/services",
-    "name": "AI, Staffing, Data & Cybersecurity Solutions | Enfycon Services",
-    "description": "Discover the range of services Enfycon offers to empower your business with cutting-edge technology — AI, IT staffing, cybersecurity, data analytics, and digital marketing.",
+    "name": "AI, Staffing, Data & Cybersecurity Solutions | enfycon Services",
+    "description": "Discover the range of services enfycon offers to empower your business with cutting-edge technology — AI, IT staffing, cybersecurity, data analytics, and digital marketing.",
     "isPartOf": { "@id": "https://www.enfycon.com/#website" },
     "breadcrumb": {
       "@type": "BreadcrumbList",
@@ -738,18 +738,18 @@ export const SERVICES_PAGE_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What core services does Enfycon offer?",
+        "name": "What core services does enfycon offer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon offers six core service lines: IT Professional Staffing (US and domestic talent placement), Custom Professional AI Services (agentic AI, ML, and AI-first platforms), Cybersecurity Services (threat detection, compliance), Data & Analytics (engineering, BI, predictive modeling), Digital Marketing (SEO, PPC, content), and Global Capability Center (GCC) setup & operations in India."
+          "text": "enfycon offers six core service lines: IT Professional Staffing (US and domestic talent placement), Custom Professional AI Services (agentic AI, ML, and AI-first platforms), Cybersecurity Services (threat detection, compliance), Data & Analytics (engineering, BI, predictive modeling), Digital Marketing (SEO, PPC, content), and Global Capability Center (GCC) setup & operations in India."
         }
       },
       {
         "@type": "Question",
-        "name": "How do I know which Enfycon service is right for my business?",
+        "name": "How do I know which enfycon service is right for my business?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon starts every engagement with a discovery session to understand your specific business objectives, technology landscape, and growth goals. Based on this assessment, we recommend a tailored combination of services designed to deliver maximum value and measurable outcomes."
+          "text": "enfycon starts every engagement with a discovery session to understand your specific business objectives, technology landscape, and growth goals. Based on this assessment, we recommend a tailored combination of services designed to deliver maximum value and measurable outcomes."
         }
       }
     ]
@@ -779,15 +779,15 @@ export const PHILOSOPHY_PAGE_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What is the core philosophy behind Enfycon's approach to technology?",
+        "name": "What is the core philosophy behind enfycon's approach to technology?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon's philosophy is rooted in the belief that technology, when applied with discipline and purpose, becomes a catalyst for human progress. We operate on first principles — dissecting complex problems to their fundamentals, then engineering solutions that are elegant, scalable, and lasting. We do not follow trends; we follow outcomes."
+          "text": "enfycon's philosophy is rooted in the belief that technology, when applied with discipline and purpose, becomes a catalyst for human progress. We operate on first principles — dissecting complex problems to their fundamentals, then engineering solutions that are elegant, scalable, and lasting. We do not follow trends; we follow outcomes."
         }
       },
       {
         "@type": "Question",
-        "name": "How does Enfycon's philosophy influence its client partnerships?",
+        "name": "How does enfycon's philosophy influence its client partnerships?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "We treat every client partnership as a long-term alliance built on trust, transparency, and shared responsibility. Our philosophy prioritizes the client's business outcomes over project scope — meaning we constantly ask 'does this decision move the needle for our client?' rather than simply delivering what was scoped."
@@ -802,7 +802,7 @@ export const CSR_PAGE_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/csr/#webpage",
     "url": "https://www.enfycon.com/csr",
-    "name": "CSR - Corporate Social Responsibility | Enfycon",
+    "name": "CSR - Corporate Social Responsibility | enfycon",
     "description": "Sustainable impact and transforming lives. Discover enfycon's CSR initiatives spanning education, digital inclusion, and community empowerment.",
     "isPartOf": { "@id": "https://www.enfycon.com/#website" },
     "about": { "@id": "https://www.enfycon.com/#organization" },
@@ -819,18 +819,18 @@ export const CSR_PAGE_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What CSR initiatives does Enfycon support?",
+        "name": "What CSR initiatives does enfycon support?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon's CSR initiatives focus on three pillars: Education & Digital Literacy (supporting technology education programs in underserved communities), Livelihood & Employment (creating pathways for youth to enter the technology workforce), and Community Empowerment (partnering with local NGOs and government bodies to drive social impact)."
+          "text": "enfycon's CSR initiatives focus on three pillars: Education & Digital Literacy (supporting technology education programs in underserved communities), Livelihood & Employment (creating pathways for youth to enter the technology workforce), and Community Empowerment (partnering with local NGOs and government bodies to drive social impact)."
         }
       },
       {
         "@type": "Question",
-        "name": "How can I partner with Enfycon on CSR initiatives?",
+        "name": "How can I partner with enfycon on CSR initiatives?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Organizations interested in collaborating on CSR programs, internship pipelines, or community technology initiatives are welcome to reach out to Enfycon at office@enfycon.com. We actively seek partnerships with NGOs, educational institutions, and enterprises with shared values."
+          "text": "Organizations interested in collaborating on CSR programs, internship pipelines, or community technology initiatives are welcome to reach out to enfycon at office@enfycon.com. We actively seek partnerships with NGOs, educational institutions, and enterprises with shared values."
         }
       }
     ]
@@ -859,18 +859,18 @@ export const CULTURE_PAGE_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What defines the culture at Enfycon?",
+        "name": "What defines the culture at enfycon?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon's culture is defined by four pillars: Collaboration (diverse, global teams that work as one), Innovation (a relentless drive to challenge the status quo), Integrity (transparent and accountable relationships inside and outside the company), and Growth (continuous learning and a shared commitment to personal and professional development)."
+          "text": "enfycon's culture is defined by four pillars: Collaboration (diverse, global teams that work as one), Innovation (a relentless drive to challenge the status quo), Integrity (transparent and accountable relationships inside and outside the company), and Growth (continuous learning and a shared commitment to personal and professional development)."
         }
       },
       {
         "@type": "Question",
-        "name": "Does Enfycon promote diversity and inclusion in its teams?",
+        "name": "Does enfycon promote diversity and inclusion in its teams?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Absolutely. Diversity is at the core of Enfycon's identity. Our globally distributed team spans the US, India, and UAE, bringing rich perspectives that fuel creative problem-solving. We promote an inclusive workplace where every individual is empowered to contribute, grow, and thrive."
+          "text": "Absolutely. Diversity is at the core of enfycon's identity. Our globally distributed team spans the US, India, and UAE, bringing rich perspectives that fuel creative problem-solving. We promote an inclusive workplace where every individual is empowered to contribute, grow, and thrive."
         }
       }
     ]
@@ -899,18 +899,18 @@ export const ETHICS_PAGE_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What is Enfycon's Code of Business Conduct and Ethics?",
+        "name": "What is enfycon's Code of Business Conduct and Ethics?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon's Code of Business Conduct and Ethics is a formal commitment to integrity, accountability, and responsible business practices across all global operations. It governs how we engage with clients, partners, employees, and communities — covering areas such as conflict of interest, anti-corruption, data privacy, fair competition, and human rights."
+          "text": "enfycon's Code of Business Conduct and Ethics is a formal commitment to integrity, accountability, and responsible business practices across all global operations. It governs how we engage with clients, partners, employees, and communities — covering areas such as conflict of interest, anti-corruption, data privacy, fair competition, and human rights."
         }
       },
       {
         "@type": "Question",
-        "name": "How does Enfycon enforce its ethical standards?",
+        "name": "How does enfycon enforce its ethical standards?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon enforces its ethical standards through mandatory employee training, regular audits, a confidential reporting mechanism for violations, and a zero-tolerance policy for breaches of conduct. Leadership is held to the same standards as every team member, with no exceptions."
+          "text": "enfycon enforces its ethical standards through mandatory employee training, regular audits, a confidential reporting mechanism for violations, and a zero-tolerance policy for breaches of conduct. Leadership is held to the same standards as every team member, with no exceptions."
         }
       }
     ]
@@ -938,18 +938,18 @@ export const PUBLICATIONS_PAGE_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What publications does Enfycon produce?",
+        "name": "What publications does enfycon produce?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon publishes a variety of thought leadership content including blog articles on AI, cybersecurity, IT staffing, and enterprise technology trends; white papers on GCC setup and digital transformation strategies; quarterly newsletters; and detailed case studies showcasing client success stories across industries."
+          "text": "enfycon publishes a variety of thought leadership content including blog articles on AI, cybersecurity, IT staffing, and enterprise technology trends; white papers on GCC setup and digital transformation strategies; quarterly newsletters; and detailed case studies showcasing client success stories across industries."
         }
       },
       {
         "@type": "Question",
-        "name": "How can I subscribe to Enfycon's publications and newsletters?",
+        "name": "How can I subscribe to enfycon's publications and newsletters?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can subscribe to Enfycon's newsletter and stay updated on the latest insights by visiting our Publications page and submitting your email. You'll receive curated content on technology trends, industry analysis, and Enfycon news directly to your inbox."
+          "text": "You can subscribe to enfycon's newsletter and stay updated on the latest insights by visiting our Publications page and submitting your email. You'll receive curated content on technology trends, industry analysis, and enfycon news directly to your inbox."
         }
       }
     ]
@@ -993,7 +993,7 @@ export function generateIndustrySchema(industry) {
       "@type": "WebPage",
       "@id": `${url}/#webpage`,
       "url": url,
-      "name": industry.metaTitle || `${industry.title} Solutions | Enfycon`,
+      "name": industry.metaTitle || `${industry.title} Solutions | enfycon`,
       "description": industry.metaDescription || industry.desc,
       "breadcrumb": {
         "@type": "BreadcrumbList",
@@ -1029,18 +1029,18 @@ export function generateIndustrySchema(industry) {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": `What technology and AI solutions does Enfycon offer for the ${industry.title} industry?`,
+          "name": `What technology and AI solutions does enfycon offer for the ${industry.title} industry?`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `Enfycon delivers purpose-built technology solutions for the ${industry.title} sector, including AI-driven automation, IT staffing, cybersecurity, data analytics, and digital transformation consulting. Our sector experts design solutions that address the specific compliance, operational, and competitive challenges unique to the ${industry.title} industry.`
+            "text": `enfycon delivers purpose-built technology solutions for the ${industry.title} sector, including AI-driven automation, IT staffing, cybersecurity, data analytics, and digital transformation consulting. Our sector experts design solutions that address the specific compliance, operational, and competitive challenges unique to the ${industry.title} industry.`
           }
         },
         {
           "@type": "Question",
-          "name": `How does Enfycon ensure its solutions meet the specific regulatory requirements of the ${industry.title} industry?`,
+          "name": `How does enfycon ensure its solutions meet the specific regulatory requirements of the ${industry.title} industry?`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `Enfycon's ${industry.title} practice team has deep domain expertise and stays current on evolving regulations and compliance requirements. We build compliance-first architectures and ensure all solutions are validated against the applicable standards before deployment.`
+            "text": `enfycon's ${industry.title} practice team has deep domain expertise and stays current on evolving regulations and compliance requirements. We build compliance-first architectures and ensure all solutions are validated against the applicable standards before deployment.`
           }
         }
       ]
@@ -1053,8 +1053,8 @@ export const CONTACT_PAGE_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/contact-us/#webpage",
     "url": "https://www.enfycon.com/contact-us",
-    "name": "Contact Enfycon | Get Expert IT & AI Consultation",
-    "description": "Get in touch with Enfycon. Our global presence ensures local excellence in delivering top-notch AI, cybersecurity, and staffing solutions.",
+    "name": "Contact enfycon | Get Expert IT & AI Consultation",
+    "description": "Get in touch with enfycon. Our global presence ensures local excellence in delivering top-notch AI, cybersecurity, and staffing solutions.",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -1066,7 +1066,7 @@ export const CONTACT_PAGE_SCHEMA = [
   {
     "@type": "LocalBusiness",
     "@id": "https://www.enfycon.com/#organization",
-    "name": "Enfycon Inc",
+    "name": "enfycon Inc",
     "image": "https://www.enfycon.com/images/logos/logo-large.webp",
     "telephone": "+1-201-201-7078",
     "email": "office@enfycon.com",
@@ -1091,10 +1091,10 @@ export const CONTACT_PAGE_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How can I get in touch with Enfycon?",
+        "name": "How can I get in touch with enfycon?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can reach Enfycon by phone at +1 201.201.7078, by email at office@enfycon.com, or by submitting the contact form on this page. Our global offices are located in Flower Mound, TX (USA), Bhubaneswar and Hyderabad (India). We typically respond within one business day."
+          "text": "You can reach enfycon by phone at +1 201.201.7078, by email at office@enfycon.com, or by submitting the contact form on this page. Our global offices are located in Flower Mound, TX (USA), Bhubaneswar and Hyderabad (India). We typically respond within one business day."
         }
       },
       {
@@ -1102,7 +1102,7 @@ export const CONTACT_PAGE_SCHEMA = [
         "name": "What happens after I submit the contact form?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Once you submit the contact form, an Enfycon representative will review your inquiry and reach out within one business day to schedule an initial discovery call. During this call, we assess your needs and recommend a tailored solution roadmap at no obligation."
+          "text": "Once you submit the contact form, an enfycon representative will review your inquiry and reach out within one business day to schedule an initial discovery call. During this call, we assess your needs and recommend a tailored solution roadmap at no obligation."
         }
       }
     ]
@@ -1114,8 +1114,8 @@ export const CAREER_PAGE_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/career/#webpage",
     "url": "https://www.enfycon.com/career",
-    "name": "Careers at Enfycon | Join Our Global Team",
-    "description": "Build the future with Enfycon. Explore open positions in US IT staffing, AI, engineering, and design.",
+    "name": "Careers at enfycon | Join Our Global Team",
+    "description": "Build the future with enfycon. Explore open positions in US IT staffing, AI, engineering, and design.",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -1129,26 +1129,26 @@ export const CAREER_PAGE_SCHEMA = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What career opportunities are available at Enfycon?",
+        "name": "What career opportunities are available at enfycon?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon hires across a wide range of disciplines including software engineering, AI & machine learning, cloud & DevOps, cybersecurity, data science, digital marketing, IT recruiting, and GCC operations. We offer full-time, contract, and hybrid working arrangements across our US, India, and UAE offices."
+          "text": "enfycon hires across a wide range of disciplines including software engineering, AI & machine learning, cloud & DevOps, cybersecurity, data science, digital marketing, IT recruiting, and GCC operations. We offer full-time, contract, and hybrid working arrangements across our US, India, and UAE offices."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the hiring process at Enfycon?",
+        "name": "What is the hiring process at enfycon?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Enfycon's hiring process consists of: (1) Application review, (2) an initial HR screening call, (3) a technical assessment or skills interview specific to the role, (4) a final interview with the hiring manager or team, and (5) an offer discussion. The end-to-end process typically takes 1-2 weeks."
+          "text": "enfycon's hiring process consists of: (1) Application review, (2) an initial HR screening call, (3) a technical assessment or skills interview specific to the role, (4) a final interview with the hiring manager or team, and (5) an offer discussion. The end-to-end process typically takes 1-2 weeks."
         }
       },
       {
         "@type": "Question",
-        "name": "Does Enfycon offer remote or hybrid work options?",
+        "name": "Does enfycon offer remote or hybrid work options?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Enfycon offers flexible working arrangements including fully remote, hybrid, and on-site roles, depending on the position and team requirements. We prioritize outcomes over location, empowering our team members to work where they are most productive."
+          "text": "Yes. enfycon offers flexible working arrangements including fully remote, hybrid, and on-site roles, depending on the position and team requirements. We prioritize outcomes over location, empowering our team members to work where they are most productive."
         }
       }
     ]
@@ -1177,7 +1177,7 @@ export function generateBlogSchema(post) {
       "image": post.featuredImage || "https://www.enfycon.com/images/logos/logo-large.webp",
       "author": {
         "@type": "Organization",
-        "name": "Enfycon Editorial Team",
+        "name": "enfycon Editorial Team",
         "url": "https://www.enfycon.com/about"
       },
       "publisher": { "@id": "https://www.enfycon.com/#organization" },
@@ -1218,7 +1218,7 @@ export function generateProductSchema(product) {
       "@type": "WebPage",
       "@id": `${url}/#webpage`,
       "url": url,
-      "name": product.metaTitle || `${product.title} | Enfycon`,
+      "name": product.metaTitle || `${product.title} | enfycon`,
       "description": product.metaDescription || product.desc,
       "breadcrumb": {
         "@type": "BreadcrumbList",
@@ -1325,7 +1325,7 @@ export function generateJobSchema(job) {
       "employmentType": job.type === "Full-Time" ? "FULL_TIME" : job.type === "Part-Time" ? "PART_TIME" : "CONTRACTOR",
       "hiringOrganization": {
         "@type": "Organization",
-        "name": "Enfycon Inc",
+        "name": "enfycon Inc",
         "sameAs": "https://www.enfycon.com",
         "logo": "https://www.enfycon.com/images/logos/logo-large.webp"
       },
@@ -1354,10 +1354,10 @@ export function generateJobSchema(job) {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": `What is the interview process for the ${job.title} position at Enfycon?`,
+          "name": `What is the interview process for the ${job.title} position at enfycon?`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `The hiring process for the ${job.title} role at Enfycon includes: (1) Application review, (2) an HR screening call to discuss your background and expectations, (3) a technical or skills-based interview specific to the ${job.title} role, (4) a final interview with the hiring team, and (5) an offer discussion. The process typically takes 1-2 weeks end-to-end.`
+            "text": `The hiring process for the ${job.title} role at enfycon includes: (1) Application review, (2) an HR screening call to discuss your background and expectations, (3) a technical or skills-based interview specific to the ${job.title} role, (4) a final interview with the hiring team, and (5) an offer discussion. The process typically takes 1-2 weeks end-to-end.`
           }
         },
         {
@@ -1365,7 +1365,7 @@ export function generateJobSchema(job) {
           "name": `What skills and qualifications are required for the ${job.title} role?`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `The ${job.title} position at Enfycon requires relevant experience and demonstrated expertise in the core competencies of the role. Specific qualifications, required skills, and preferred experience are detailed in the job description above. Enfycon values both technical proficiency and a collaborative, growth-oriented mindset.`
+            "text": `The ${job.title} position at enfycon requires relevant experience and demonstrated expertise in the core competencies of the role. Specific qualifications, required skills, and preferred experience are detailed in the job description above. enfycon values both technical proficiency and a collaborative, growth-oriented mindset.`
           }
         }
       ]
@@ -1392,7 +1392,7 @@ export function generateSubServiceSchema(category, service) {
       "@type": "WebPage",
       "@id": `${serviceUrl}/#webpage`,
       "url": serviceUrl,
-      "name": service.metaTitle || `${service.title} | Enfycon`,
+      "name": service.metaTitle || `${service.title} | enfycon`,
       "description": service.metaDescription || service.desc,
       "isPartOf": { "@id": "https://www.enfycon.com/#website" },
       "breadcrumb": {

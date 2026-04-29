@@ -15,7 +15,7 @@ export default function ToolsShowcase() {
   const toolsData = [
     {
       id: 'resume-analyzer',
-      title: 'Resume Analyzer',
+      title: 'resume analyzer',
       img2: '/images/tools/resume-analyzer.png',
       category: 'Career Growth',
       link: '/tools/resume-analyzer'
@@ -29,7 +29,7 @@ export default function ToolsShowcase() {
     },
     {
       id: 'interview-pro',
-      title: 'Interview Simulator',
+      title: 'interview simulator',
       img2: '/images/tools/interview-pro.png',
       category: 'Mock Interview',
       link: '/tools/interview-simulator',
@@ -67,7 +67,7 @@ export default function ToolsShowcase() {
               <span className="sub-title">
                 Accelerator Career Path
               </span>
-              <h2 className="sec-title">
+              <h2 className="sec-title" style={{ fontSize: '38px', fontWeight: 800 }}>
                 Empower Your Success with <span>enfycon AI Power</span>
               </h2>
             </div>

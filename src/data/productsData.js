@@ -1396,5 +1396,161 @@ export const productsData = [
             buttonText: "Book A Demo",
             buttonLink: "/contact-us"
         }
+    },
+    {
+        id: "enfysync",
+        title: "enfysync",
+        tagline: "Intelligent Workforce & Operations Platform",
+        desc: "A centralized internal platform built to manage end-to-end staffing operations, employee access, and organizational activity in one secure ecosystem.",
+        image: "/images/product/enfysync.jpg",
+        category: "Operations AI",
+        metaTitle: "enfysync - Unified Staffing & Operations Platform | enfycon",
+        metaDescription: "Streamline your staffing operations with enfysync. An all-in-one platform for internal ATS, employee monitoring, and role-based access control.",
+        overviewTitle: "Unified Staffing & Operations Platform",
+        longDesc: [
+            "Managing end-to-end staffing operations requires more than just a database—it requires a secure, transparent, and intelligent ecosystem. enfysync is designed specifically for US IT staffing and domestic hiring firms to bring order to the recruitment lifecycle while maintaining strict operational control.",
+            "enfysync is not just an ATS—it’s the backbone of staffing operations, employee control, and organizational transparency. It integrates recruitment workflows, employee monitoring, and role-based system control into a single intelligent platform."
+        ],
+        icon: "fa-regular fa-id-card-clip",
+        benefits: [
+            {
+                title: "Internal ATS Engine",
+                desc: "Unified pipeline to manage candidates across US and domestic requirements, tracking sourcing to placements.",
+                icon: "fa-regular fa-users-gear"
+            },
+            {
+                title: "Role-Based Access Control",
+                desc: "Secure login with role-specific dashboards (Admin, Recruiter, Manager) for controlled data visibility.",
+                icon: "fa-regular fa-user-lock"
+            },
+            {
+                title: "Employee Activity Logs",
+                desc: "Track user actions, login activity, and data modifications to maintain full transparency across teams.",
+                icon: "fa-regular fa-clipboard-list"
+            },
+            {
+                title: "Smart Duplicate Control",
+                desc: "Detect previously processed candidates to avoid duplicate submissions and repeated work across recruiters.",
+                icon: "fa-regular fa-copy"
+            },
+            {
+                title: "Security & Compliance",
+                desc: "Detailed audit logs for every action, built for high-accountability staffing environments.",
+                icon: "fa-regular fa-shield-check"
+            },
+            {
+                title: "Office Integration",
+                desc: "Seamlessly connects with email systems (M365/Google) and internal reporting tools.",
+                icon: "fa-regular fa-briefcase"
+            }
+        ],
+        transforms: [
+            {
+                title: "From Scattered Tools to Unified Hub",
+                desc: "Consolidate your operations into one platform instead of multiple disconnected tools.",
+                icon: "fa-regular fa-circle-nodes"
+            },
+            {
+                title: "From Manual Errors to Smart Detection",
+                desc: "AI-driven duplicate detection prevents wasted effort and double-billing risks.",
+                icon: "fa-regular fa-bullseye"
+            },
+            {
+                title: "From Opaqueness to Total Visibility",
+                desc: "Activity logs ensure management has complete visibility into every recruiter action.",
+                icon: "fa-regular fa-eye"
+            },
+            {
+                title: "From Basic Logging to Audit Readiness",
+                desc: "Every interaction is timestamped and logged for internal monitoring and compliance.",
+                icon: "fa-regular fa-file-check"
+            },
+            {
+                title: "From Low Accountability to RBAC Security",
+                desc: "Role-based control ensures employees only see what they need for their specific role.",
+                icon: "fa-regular fa-lock-keyhole"
+            },
+            {
+                title: "From Operational Leakage to Efficiency",
+                desc: "Streamlined workflows reduce time-to-hire and operational costs significantly.",
+                icon: "fa-regular fa-chart-line-up"
+            }
+        ],
+        howItWorks: [
+            {
+                title: "Role-Based Entry",
+                desc: "Users log in via secure portals with access levels tailored to their specific job function.",
+                icon: "fa-regular fa-right-to-bracket"
+            },
+            {
+                title: "Candidate Centralization",
+                desc: "Import or parse candidates from external boards into the secure internal database.",
+                icon: "fa-regular fa-file-import"
+            },
+            {
+                title: "Workflow Automation",
+                desc: "Candidates move through a structured pipeline (Sourcing -> Interview -> Placement) with auto-logs.",
+                icon: "fa-regular fa-gears"
+            },
+            {
+                title: "Monitoring & Auditing",
+                desc: "Admins monitor real-time activity feeds and audit logs to ensure policy enforcement.",
+                icon: "fa-regular fa-desktop"
+            },
+            {
+                title: "Reporting & Insights",
+                desc: "Generate performance reports for individual recruiters, teams, or the entire organization.",
+                icon: "fa-regular fa-chart-mixed"
+            },
+            {
+                title: "System Integration",
+                desc: "Syncs data with internal dashboards and external email systems for a connected ecosystem.",
+                icon: "fa-regular fa-link"
+            }
+        ],
+        useCases: [
+            {
+                title: "US IT Staffing",
+                items: [
+                    "Manage high-volume requirements across different US time zones.",
+                    "Track candidate submissions to various implementation partners/clients.",
+                    "Ensure US compliance and work authorization tracking."
+                ],
+                icon: "fa-regular fa-flag-usa"
+            },
+            {
+                title: "Domestic Recruitment",
+                items: [
+                    "Unified candidate sourcing for local business requirements.",
+                    "Manage high-velocity hiring cycles for domestic startups and enterprises.",
+                    "Regional language support for candidate interactions."
+                ],
+                icon: "fa-regular fa-house-chimney-user"
+            },
+            {
+                title: "Employee Performance Monitoring",
+                items: [
+                    "Audit recruiter daily activity (profiles viewed, calls logged, submissions).",
+                    "Identify top performers and areas needing training via data-driven KPIs.",
+                    "Maintain transparency in remote or hybrid work environments."
+                ],
+                icon: "fa-regular fa-chart-user"
+            },
+            {
+                title: "Security & Operations Hub",
+                items: [
+                    "Central control for all internal staffing-related data access.",
+                    "Prevent data theft or misuse with strict role-based permissions.",
+                    "Unified office reporting for management oversight."
+                ],
+                icon: "fa-regular fa-building-shield"
+            }
+        ],
+        cta: {
+            title: "Ready to Unify Your Staffing Operations?",
+            desc: "Stop using scattered tools. enfysync gives you the control and transparency your business needs.",
+            buttonText: "Request Access",
+            buttonLink: "/contact-us"
+        }
     }
 ];

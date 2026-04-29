@@ -180,7 +180,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 										</Link>
 									</div>
 									<div className="mega-menu-list-col">
-										<div className="mega-menu-list-group mega-menu-grid-2">
+										<div className="mega-menu-list-group mega-menu-grid">
 											{productsNav?.submenu?.length ? productsNav?.submenu?.map((item, idx) => (
 												<Link key={idx} href={item?.path ? item?.path : "/"} className="mega-menu-link" onClick={closeMenu}>
 													<span className="mega-menu-link-title">{item?.name ? item?.name : "Product"}</span>

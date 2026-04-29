@@ -385,7 +385,7 @@ export default function CareerPage() {
                                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 24 }}>
                                     {[
                                         {
-                                            title: 'Resume Analyzer',
+                                            title: 'resume analyzer',
                                             desc: 'Check your ATS compatibility, missing keywords, and get instant feedback.',
                                             icon: <FileSearch size={24} strokeWidth={2.5} color="#2563eb" />,
                                             color: '#2563eb',
@@ -403,7 +403,7 @@ export default function CareerPage() {
                                             link: '/tools/fit-score'
                                         },
                                         {
-                                            title: 'Interview Simulator',
+                                            title: 'interview simulator',
                                             desc: 'Practice with our AI Recruiter. Get instant feedback on your answers.',
                                             icon: <Users size={24} strokeWidth={2.5} color="#0ea5e9" />,
                                             color: '#0ea5e9',

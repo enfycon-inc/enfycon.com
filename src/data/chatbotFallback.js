@@ -1,5 +1,5 @@
 // ============================================================
-//  Enfycon Chatbot – Fallback Knowledge Base
+//  enfycon Chatbot – Fallback Knowledge Base
 //  Use this when Supabase API call fails to fetch company_knowledge
 // ============================================================
 
@@ -7,17 +7,17 @@ export const FALLBACK_KNOWLEDGE = [
   {
     topic: "Company Overview",
     content:
-      "Name: Enfycon Inc  Mission: Empowering enterprises to become intelligent, agile, and future-ready.  Founded: 2018 by Ashutosh Dash.  Type: Global technology and talent partner specializing in AI-driven digital transformation across the USA, India, and UAE.",
+      "Name: enfycon Inc  Mission: Empowering enterprises to become intelligent, agile, and future-ready.  Founded: 2018 by Ashutosh Dash.  Type: Global technology and talent partner specializing in AI-driven digital transformation across the USA, India, and UAE.",
   },
   {
-    topic: "What does Enfycon do",
+    topic: "What does enfycon do",
     content:
-      "Enfycon does three core things: (1) Technology Hiring – placing skilled IT professionals across North America; (2) AI & Digital Transformation – building AI products, data platforms, and custom software; (3) Managed IT Services – end-to-end IT management. Industries served: Banking, Healthcare, Finance, Legal, Logistics, Manufacturing, Supply Chain.",
+      "enfycon does three core things: (1) Technology Hiring – placing skilled IT professionals across North America; (2) AI & Digital Transformation – building AI products, data platforms, and custom software; (3) Managed IT Services – end-to-end IT management. Industries served: Banking, Healthcare, Finance, Legal, Logistics, Manufacturing, Supply Chain.",
   },
   {
     topic: "Services",
     content:
-      "Enfycon services: IT Staffing (contract/C2H/direct hire), AI & Digital Transformation, Data Analytics, Cybersecurity, Digital Marketing, Global Capability Center (GCC) Setup, MSP/VMS Workforce Management, Cloud & App Development, Legal Tech, Supply Chain Optimization, HR Tech.",
+      "enfycon services: IT Staffing (contract/C2H/direct hire), AI & Digital Transformation, Data Analytics, Cybersecurity, Digital Marketing, Global Capability Center (GCC) Setup, MSP/VMS Workforce Management, Cloud & App Development, Legal Tech, Supply Chain Optimization, HR Tech.",
   },
   {
     topic: "Locations",
@@ -32,62 +32,62 @@ export const FALLBACK_KNOWLEDGE = [
   {
     topic: "Leadership",
     content:
-      "CEO & Founder: Ashutosh Dash. Founded Enfycon in 2018 to build a trusted technology partner that delivers world-class technology while staying deeply human. Expanded the company across USA, India, and UAE.",
+      "CEO & Founder: Ashutosh Dash. Founded enfycon in 2018 to build a trusted technology partner that delivers world-class technology while staying deeply human. Expanded the company across USA, India, and UAE.",
   },
   {
     topic: "FAQ: gcc, global capability center, setup",
     content:
-      "Enfycon is a leader in GCC Enablement. It helps enterprises set up offshore capability centers — handling talent acquisition, infrastructure, compliance, and operations — enabling cost-effective tech team scaling in India.",
+      "enfycon is a leader in GCC Enablement. It helps enterprises set up offshore capability centers — handling talent acquisition, infrastructure, compliance, and operations — enabling cost-effective tech team scaling in India.",
   },
   {
     topic: "FAQ: ai, products, tools",
     content:
-      "Enfycon AI services: AI chatbots & virtual assistants, predictive analytics, ML model development, intelligent document processing, AI automation, and custom AI product development across banking, healthcare, and legal tech.",
+      "enfycon AI services: AI chatbots & virtual assistants, predictive analytics, ML model development, intelligent document processing, AI automation, and custom AI product development across banking, healthcare, and legal tech.",
   },
   {
     topic: "FAQ: staffing, hiring, recruitment",
     content:
-      "Enfycon provides IT staffing (contract, C2H, direct hire), MSP/VMS government staffing (AGSG division), and light industrial staffing. Domains: Cloud, ERP, Data Engineering, App Dev, BI, Cybersecurity.",
+      "enfycon provides IT staffing (contract, C2H, direct hire), MSP/VMS government staffing (AGSG division), and light industrial staffing. Domains: Cloud, ERP, Data Engineering, App Dev, BI, Cybersecurity.",
   },
   {
     topic: "FAQ: career, resume, interview, fit",
     content:
-      "Enfycon's Accelerator Career Path helps tech professionals with resume building, interview coaching, and placement into contract and full-time roles across the USA. Employee benefits include health insurance, 401k, and paid vacation.",
+      "enfycon's Accelerator Career Path helps tech professionals with resume building, interview coaching, and placement into contract and full-time roles across the USA. Employee benefits include health insurance, 401k, and paid vacation.",
   },
   {
     topic: "FAQ: contact, email, office, help, support",
     content:
-      "Reach Enfycon at: office@enfycon.com | +1 (201) 201-7078 | India: odc@enfycon.com | +91 674 351 3070. Visit www.enfycon.com for more.",
+      "Reach enfycon at: office@enfycon.com | +1 (201) 201-7078 | India: odc@enfycon.com | +91 674 351 3070. Visit www.enfycon.com for more.",
   },
   {
     topic: "FAQ: cybersecurity",
     content:
-      "Enfycon offers enterprise cybersecurity: threat detection, defense strategy, risk management, and compliance frameworks to safeguard business digital assets.",
+      "enfycon offers enterprise cybersecurity: threat detection, defense strategy, risk management, and compliance frameworks to safeguard business digital assets.",
   },
   {
     topic: "FAQ: data analytics",
     content:
-      "Enfycon builds data pipelines, BI dashboards, predictive models, and visualization platforms that turn raw data into actionable business insights.",
+      "enfycon builds data pipelines, BI dashboards, predictive models, and visualization platforms that turn raw data into actionable business insights.",
   },
   {
     topic: "FAQ: digital marketing",
     content:
-      "Enfycon Digital Marketing: SEO, paid advertising, content strategy, and AI-optimized campaigns for measurable, scalable growth.",
+      "enfycon Digital Marketing: SEO, paid advertising, content strategy, and AI-optimized campaigns for measurable, scalable growth.",
   },
   {
     topic: "Company Values",
     content:
-      "Enfycon values: Excellence, Empathy, Innovation, Integrity, and Community Impact (food drives, clothing donations, education scholarships).",
+      "enfycon values: Excellence, Empathy, Innovation, Integrity, and Community Impact (food drives, clothing donations, education scholarships).",
   },
   {
     topic: "FAQ: pricing, cost, engagement model",
     content:
-      "Enfycon offers flexible engagement models tailored to client needs: Time & Material, Fixed Price, and Managed Services retainer. For specific pricing, contact the sales team at office@enfycon.com or call +1 (201) 201-7078 for a consultation.",
+      "enfycon offers flexible engagement models tailored to client needs: Time & Material, Fixed Price, and Managed Services retainer. For specific pricing, contact the sales team at office@enfycon.com or call +1 (201) 201-7078 for a consultation.",
   },
   {
     topic: "FAQ: about enfycon, who are you, company background",
     content:
-      "Enfycon Inc is a global tech company founded in 2018 by Ashutosh Dash. HQ in Flower Mound, Texas with offices in Bhubaneswar India and UAE. Specializes in IT staffing, AI transformation, cybersecurity, data analytics, and managed IT services.",
+      "enfycon Inc is a global tech company founded in 2018 by Ashutosh Dash. HQ in Flower Mound, Texas with offices in Bhubaneswar India and UAE. Specializes in IT staffing, AI transformation, cybersecurity, data analytics, and managed IT services.",
   },
 ];
 

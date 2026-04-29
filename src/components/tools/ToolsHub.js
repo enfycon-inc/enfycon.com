@@ -61,9 +61,9 @@ export default function ToolsHub() {
             padding: '8px 16px', borderRadius: 99, fontSize: 13, 
             fontWeight: 800, textTransform: 'uppercase', marginBottom: 20 
           }}>
-            <Sparkles size={16} /> Enfycon AI Talent Suite
+            <Sparkles size={16} /> enfycon AI Talent Suite
           </div>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 900, color: '#0f172a', marginBottom: 20 }}>
+          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, color: '#0f172a', marginBottom: 20 }}>
             Precision AI Tools for your <span style={{ color: '#4361ee' }}>Career</span>
           </h1>
           <p style={{ fontSize: 18, color: '#64748b', maxWidth: 700, margin: '0 auto', lineHeight: 1.6 }}>

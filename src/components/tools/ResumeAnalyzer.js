@@ -115,10 +115,9 @@ export default function ResumeAnalyzer() {
 
   return (
     <div style={{ 
-      width: '100%', maxWidth: '1200px', margin: '0 auto', padding: '40px', 
-      background: '#ffffff', borderRadius: '40px', border: '1px solid #e2e8f0',
-      boxShadow: '0 25px 50px -12px rgba(0,0,0,0.05)',
-      minHeight: '800px'
+      width: '100%', maxWidth: '1200px', margin: '0 auto', padding: '10px', 
+      background: 'transparent',
+      minHeight: '600px'
     }}>
       <AnimatePresence mode="wait">
         {step === 1 && (
@@ -128,11 +127,14 @@ export default function ResumeAnalyzer() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
             style={{
-              padding: '80px', textAlign: 'center', 
-              background: '#f8fafc',
-              borderRadius: '60px', border: '1px solid #e2e8f0',
+              padding: '100px 40px', textAlign: 'center', 
+              background: '#ffffff',
+              borderRadius: '80px', border: '1px solid #e2e8f0',
+              boxShadow: '0 40px 100px -20px rgba(0,0,0,0.08)',
+              position: 'relative', overflow: 'hidden'
             }}
           >
+            <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.03) 0%, transparent 50%)', pointerEvents: 'none' }} />
             <div style={{ marginBottom: '48px' }}>
               <div style={{ 
                 display: 'inline-flex', alignItems: 'center', gap: 10, 
@@ -143,11 +145,11 @@ export default function ResumeAnalyzer() {
               }}>
                 <Zap size={14} fill="#3b82f6" /> Intelligence Dossier Audit
               </div>
-              <h2 style={{ fontSize: '48px', fontWeight: 900, color: '#0f172a', marginBottom: '20px', letterSpacing: '-0.04em' }}>
-                Analyze Your Potential
+              <h2 style={{ fontSize: '42px', fontWeight: 800, color: '#0f172a', marginBottom: '24px', letterSpacing: '-0.04em', lineHeight: 1.1 }}>
+                Upload Your Resume
               </h2>
-              <p style={{ color: '#64748b', fontSize: '20px', maxWidth: '640px', margin: '0 auto', lineHeight: 1.6 }}>
-                Our proprietary AI neural network performs a deep-scan to identify strategic career advantages.
+              <p style={{ color: '#64748b', fontSize: '22px', maxWidth: '700px', margin: '0 auto', lineHeight: 1.6 }}>
+                Drop your resume here or upload a file to get started with enfycon's AI Resume Analyzer.
               </p>
             </div>
 
@@ -155,22 +157,25 @@ export default function ResumeAnalyzer() {
             <div 
               onClick={() => fileInputRef.current?.click()}
               style={{
-                maxWidth: '740px', margin: '0 auto', padding: '80px 40px',
-                borderRadius: '48px', border: `2px dashed rgba(59, 130, 246, 0.3)`,
-                background: `#ffffff`, cursor: 'pointer',
-                transition: 'all 0.5s cubic-bezier(0.19, 1, 0.22, 1)',
+                maxWidth: '800px', margin: '0 auto', padding: '100px 40px',
+                borderRadius: '60px', border: `2px dashed rgba(59, 130, 246, 0.2)`,
+                background: `linear-gradient(135deg, #ffffff 0%, #f8faff 100%)`, cursor: 'pointer',
+                transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
                 display: 'flex', flexDirection: 'column', alignItems: 'center',
-                position: 'relative', overflow: 'hidden'
+                position: 'relative', overflow: 'hidden',
+                boxShadow: 'inset 0 2px 10px rgba(59, 130, 246, 0.02)'
               }}
               onMouseEnter={e => { 
                 e.currentTarget.style.borderColor = '#3b82f6'; 
-                e.currentTarget.style.background = `rgba(59, 130, 246, 0.04)`;
-                e.currentTarget.style.transform = 'scale(1.02)';
+                e.currentTarget.style.background = `#ffffff`;
+                e.currentTarget.style.transform = 'translateY(-5px) scale(1.01)';
+                e.currentTarget.style.boxShadow = '0 30px 60px -15px rgba(59, 130, 246, 0.1)';
               }}
               onMouseLeave={e => { 
-                e.currentTarget.style.borderColor = `rgba(59, 130, 246, 0.3)`; 
-                e.currentTarget.style.background = `#ffffff`;
-                e.currentTarget.style.transform = 'scale(1)';
+                e.currentTarget.style.borderColor = `rgba(59, 130, 246, 0.2)`; 
+                e.currentTarget.style.background = `linear-gradient(135deg, #ffffff 0%, #f8faff 100%)`;
+                e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                e.currentTarget.style.boxShadow = 'inset 0 2px 10px rgba(59, 130, 246, 0.02)';
               }}
             >
               <div style={{ 
@@ -181,11 +186,11 @@ export default function ResumeAnalyzer() {
               }}>
                 <Upload size={48} />
               </div>
-              <h3 style={{ fontSize: '28px', fontWeight: 900, color: '#0f172a', marginBottom: '12px' }}>
-                Secure Document Drop
+              <h3 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', marginBottom: '12px' }}>
+                Drop Resume Here
               </h3>
               <p style={{ color: '#64748b', fontSize: '18px', marginBottom: '40px' }}>
-                Accepting <span style={{ color: '#0f172a', fontWeight: 800 }}>PDF & DOCX</span> (Max 10MB)
+                Supported formats: <span style={{ color: '#0f172a', fontWeight: 800 }}>PDF & DOCX</span> (Max 2MB)
               </p>
               
               <button
@@ -214,7 +219,7 @@ export default function ResumeAnalyzer() {
             <input type="file" ref={fileInputRef} onChange={handleFileChange} accept=".pdf,.docx" style={{ display: 'none' }} />
             
             <p style={{ marginTop: '48px', fontSize: '15px', color: '#94a3b8', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
-              <ShieldCheck size={20} /> Encrypted Neural Processing. Identity Redacted.
+              <ShieldCheck size={20} /> 100% Secure & Confidential
             </p>
           </motion.div>
         )}
@@ -248,7 +253,7 @@ export default function ResumeAnalyzer() {
                 </motion.div>
               </div>
             </div>
-            <h3 style={{ fontSize: '36px', fontWeight: 900, color: '#0f172a', marginBottom: '16px' }}>
+            <h3 style={{ fontSize: '30px', fontWeight: 800, color: '#0f172a', marginBottom: '16px' }}>
               {step === 2 ? "Extracting Data..." : "Neural Scan Active"}
             </h3>
             <p style={{ color: '#64748b', fontSize: '20px' }}>
@@ -304,10 +309,10 @@ export default function ResumeAnalyzer() {
                   }}>
                     <Trophy size={20} /> Advanced Career Match
                   </div>
-                  <h2 style={{ fontSize: '48px', fontWeight: 900, color: '#0f172a', marginBottom: '20px', letterSpacing: '-0.04em' }}>
+                  <h2 style={{ fontSize: '32px', fontWeight: 800, color: '#0f172a', marginBottom: '24px', letterSpacing: '-0.04em', lineHeight: 1.1 }}>
                     {result.atsStatus}
                   </h2>
-                  <p style={{ color: '#475569', fontSize: '20px', lineHeight: 1.7 }}>{result.summary}</p>
+                  <p style={{ color: '#475569', fontSize: '20px', lineHeight: 1.6 }}>{result.summary}</p>
                   
                   <div style={{ display: 'flex', gap: '20px', marginTop: '40px' }}>
                      <button onClick={reset} style={{ padding: '16px 32px', border: '1px solid #cbd5e1', borderRadius: '100px', fontWeight: 900, color: '#0f172a', background: '#ffffff', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
@@ -325,7 +330,7 @@ export default function ResumeAnalyzer() {
                   <div style={{ width: '60px', height: '60px', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
                     <CheckCircle size={32} />
                   </div>
-                  <h3 style={{ fontSize: '28px', fontWeight: 900, color: '#0f172a' }}>Strategic Assets</h3>
+                  <h3 style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>Strategic Assets</h3>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                   {result.strengths.map((s, i) => (
@@ -343,7 +348,7 @@ export default function ResumeAnalyzer() {
                   <div style={{ width: '60px', height: '60px', background: 'rgba(245, 158, 11, 0.1)', color: '#fbbf24', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(245, 158, 11, 0.2)' }}>
                     <Target size={32} />
                   </div>
-                  <h3 style={{ fontSize: '28px', fontWeight: 900, color: '#0f172a' }}>Gap Intelligence</h3>
+                  <h3 style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>Gap Intelligence</h3>
                 </div>
                 <p style={{ color: '#64748b', fontSize: '17px', marginBottom: '32px' }}>Critical keywords absent from your document architecture:</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
@@ -365,7 +370,7 @@ export default function ResumeAnalyzer() {
             }}>
               <div style={{ position: 'absolute', top: '-20%', right: '-10%', width: '60%', height: '60%', background: `radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, transparent 70%)` }} />
               
-              <h3 style={{ color: '#ffffff', fontSize: '36px', fontWeight: 900, marginBottom: '60px', display: 'flex', alignItems: 'center', gap: '20px', position: 'relative' }}>
+              <h3 style={{ color: '#ffffff', fontSize: '30px', fontWeight: 800, marginBottom: '60px', display: 'flex', alignItems: 'center', gap: '20px', position: 'relative' }}>
                 <Zap size={40} style={{ color: '#fbbf24' }} /> Neural Optimization Strategy
               </h3>
               

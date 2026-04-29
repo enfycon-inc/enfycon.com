@@ -307,48 +307,54 @@
 		"submenu": [
 			{
 				"id": 1,
+				"name": "enfysync",
+				"icon": "fa-regular fa-id-card-clip",
+				"path": "/products/enfysync"
+			},
+			{
+				"id": 2,
 				"name": "iVaak.ai",
 				"icon": "fa-regular fa-phone-volume",
 				"path": "/products/ivaak-ai"
 			},
 			{
-				"id": 2,
+				"id": 3,
 				"name": "TrueFix AI",
 				"icon": "fa-regular fa-ticket",
 				"path": "/products/truefix-ai"
 			},
 			{
-				"id": 3,
+				"id": 4,
 				"name": "iCognito.ai",
 				"icon": "fa-regular fa-comments",
 				"path": "/products/icognito-ai"
 			},
 			{
-				"id": 4,
+				"id": 5,
 				"name": "iDental.ai",
 				"icon": "fa-regular fa-tooth",
 				"path": "/products/idental-ai"
 			},
 			{
-				"id": 5,
+				"id": 6,
 				"name": "lexGenie.ai",
 				"icon": "fa-regular fa-gavel",
 				"path": "/products/lexgenie-ai"
 			},
 			{
-				"id": 6,
+				"id": 7,
 				"name": "QuantFin.ai",
 				"icon": "fa-regular fa-chart-mixed",
 				"path": "/products/quantfin-ai"
 			},
 			{
-				"id": 7,
+				"id": 8,
 				"name": "PerformanceEdge.ai",
 				"icon": "fa-regular fa-gauge-high",
 				"path": "/products/performanceedge-ai"
 			},
 			{
-				"id": 8,
+				"id": 9,
 				"name": "iWac.ai",
 				"icon": "fa-regular fa-whatsapp",
 				"path": "/products/iwac-ai"
@@ -448,19 +454,19 @@
 		"name": "Company",
 		"path": "#",
 		"overview": "Join a culture of continuous innovation and learning. Read about our corporate social responsibilities, careers, and foundational principles.",
-		"ctaText": "Learn About Our Culture",
+		"ctaText": "Our Culture",
 		"ctaLink": "/our-culture",
 		"submenu": [
 			{
-				"id": 2,
+				"id": 1,
 				"name": "Our Culture",
-				"icon": "fa-light fa-users",
+				"icon": "fa-light fa-heart",
 				"path": "/our-culture"
 			},
 			{
-				"id": 3,
-				"name": "CSR Initiative",
-				"icon": "fa-light fa-hand-holding-heart",
+				"id": 2,
+				"name": "CSR Initiatives",
+				"icon": "fa-light fa-earth-americas",
 				"path": "/csr"
 			}
 		]
@@ -469,13 +475,13 @@
 		"id": 8,
 		"name": "Career",
 		"path": "/career",
-		"overview": "Join Enfycon and accelerate your career journey with our AI-powered talent tools and global hiring opportunities.",
-		"ctaText": "Explore Open Positions",
-		"ctaLink": "/career",
+		"overview": "Accelerate your career with enfycon. Join our global talent ecosystem and work on next-gen AI and enterprise platforms.",
+		"ctaText": "Explore Openings",
+		"ctaLink": "/career#openings",
 		"submenu": [
 			{
 				"id": 1,
-				"name": "AI Talent Tools",
+				"name": "Digital Recruiting Tools",
 				"items": [
 					{
 						"id": 1,
@@ -491,7 +497,7 @@
 					},
 					{
 						"id": 3,
-						"name": "Interview Simulator",
+						"name": "AI Interview Simulator",
 						"icon": "fa-light fa-comments-question",
 						"path": "/tools/interview-simulator"
 					},
@@ -509,10 +515,5 @@
 		"id": 10,
 		"name": "Blogs",
 		"path": "/blogs"
-	},
-	{
-		"id": 9,
-		"name": "Contact Us",
-		"path": "/contact-us"
 	}
 ]

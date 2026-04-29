@@ -1,6 +1,6 @@
 {
   "company_info": {
-    "name": "Enfycon",
+    "name": "enfycon",
     "mission": "Empowering global organizations through AI-driven digital transformation, GCC enablement, and strategic IT staffing.",
     "locations": [
       {
@@ -34,7 +34,7 @@
         "global capability center",
         "setup"
       ],
-      "answer": "Enfycon is a leader in GCC Enablement. Here's why companies choose us:\n• 40,000 sq. ft. ready-to-use flagship facility in Bhubaneswar.\n• End-to-end support: Infrastructure, Talent, BOS Model, and Compliance.\n• Strategic locations in Tier-2 cities for cost optimization and talent retention.\n• 24/7 operations support."
+      "answer": "enfycon is a leader in GCC Enablement. Here's why companies choose us:\n• 40,000 sq. ft. ready-to-use flagship facility in Bhubaneswar.\n• End-to-end support: Infrastructure, Talent, BOS Model, and Compliance.\n• Strategic locations in Tier-2 cities for cost optimization and talent retention.\n• 24/7 operations support."
     },
     {
       "keywords": [
@@ -68,5 +68,5 @@
   "leadership": {
     "ceo": "Ashutosh Dash"
   },
-  "default_response": "I specialize in Enfycon's services (GCC, AI Products, and IT Staffing). For random or off-topic questions, I may not have the answer, but you can always reach out to our team at office@enfycon.com for more help!"
+  "default_response": "I specialize in enfycon's services (GCC, AI Products, and IT Staffing). For random or off-topic questions, I may not have the answer, but you can always reach out to our team at office@enfycon.com for more help!"
 }

@@ -6,14 +6,41 @@ import BackToTop from "@/components/shared/others/BackToTop";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import ResumeAnalyzer from "@/components/tools/ResumeAnalyzer";
+import ResumeAnalyzerDetails from "@/components/sections/tools/ResumeAnalyzerDetails";
+import Faq2 from "@/components/sections/faq/Faq2";
+import Contact2 from "@/components/sections/contacts/Contact2";
+import { CheckCircle } from "lucide-react";
 
 import { constructMetadata } from "@/libs/seo";
 
 export const metadata = constructMetadata({
   title: "AI Resume Analyzer - enfycon",
-  description: "Analyze your resume with our AI tool to find strategic career advantages.",
+  description: "Analyze your resume with our AI tool to find strategic career advantages. Optimize for ATS and recruiters.",
   canonicalUrl: "https://www.enfycon.com/tools/resume-analyzer",
 });
+
+const faqData = [
+    {
+        title: "What is a resume analyzer?",
+        desc: "A resume analyzer is an AI-powered tool that evaluates your resume for ATS compatibility, content quality, and recruiter appeal. It helps identify gaps in keywords and structural issues that might prevent your resume from reaching human recruiters.",
+        initActive: true,
+    },
+    {
+        title: "How can I improve my resume score?",
+        desc: "Focus on adding relevant keywords from the job description, highlighting measurable achievements with numbers and metrics, and improving the overall structure and clarity of your sections.",
+        initActive: false,
+    },
+    {
+        title: "What is a good ATS score?",
+        desc: "A strong resume typically scores 80% or higher. This indicates high compatibility with most Applicant Tracking Systems and readiness for human recruiter review.",
+        initActive: false,
+    },
+    {
+        title: "Can ATS read PDFs?",
+        desc: "Yes, modern ATS systems can read PDFs, but only if they are properly formatted. Avoid using images of text, complex tables, or non-standard fonts that might break the parsing process. Our tool tests exactly how well your PDF is parsed.",
+        initActive: false,
+    }
+];
 
 export default function ResumeAnalyzerPage() {
     return (
@@ -26,14 +53,53 @@ export default function ResumeAnalyzerPage() {
                         <HeaderSpace />
                         <HeroInner 
                             title="AI Resume Analyzer" 
-                            text="Optimize your resume for ATS and modern career standards." 
+                            text="Is Your Resume Ready for the Global Stage? Our AI evaluates your resume across 16+ critical parameters to ensure maximum impact in ATS and recruiter screenings." 
                         />
                         
-                        <section className="py-24">
-                            <div className="container mx-auto px-4">
-                                <ResumeAnalyzer />
+                        <ResumeAnalyzerDetails />
+
+                        <section className="section-gap" style={{ backgroundColor: '#ffffff', position: 'relative', overflow: 'hidden' }}>
+                            <div style={{ position: 'absolute', top: 0, right: 0, width: '40%', height: '100%', background: 'radial-gradient(circle at top right, rgba(59, 130, 246, 0.05) 0%, transparent 70%)', pointerEvents: 'none' }} />
+                            
+                            <div className="container">
+                                <div className="row justify-content-center mb-5">
+                                    <div className="col-lg-10 text-center">
+                                        <div className="sec-heading">
+                                            <span className="sub-title wow fadeInUp" style={{ color: '#3b82f6', fontSize: '16px' }}>
+                                                <i className="tji-box"></i>ATS Readiness Check
+                                            </span>
+                                            <h2 className="sec-title title-anim" style={{ fontSize: '42px', fontWeight: 800 }}>
+                                                Upload & <span>Analyze Now</span>
+                                            </h2>
+                                            <p className="sec-desc mt-4" style={{ fontSize: '22px', color: '#64748b', maxWidth: '800px', margin: '24px auto 0', lineHeight: 1.6 }}>
+                                                Reverse-engineer modern ATS systems. Receive instant, actionable feedback to fix structure, keywords, and formatting.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="row justify-content-center">
+                                    <div className="col-lg-12">
+                                        <ResumeAnalyzer />
+                                        
+                                        <div className="mt-5 text-center d-flex flex-wrap justify-content-center gap-5" style={{ color: '#94a3b8', fontSize: '16px', fontWeight: 700 }}>
+                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> 100% Secure & Confidential</span>
+                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Supported formats: PDF & DOCX</span>
+                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Max file size: 2MB</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </section>
+
+                        <Faq2 
+                            data={faqData} 
+                            title="Frequently Asked Questions" 
+                            desc="Common questions about our AI Resume Analyzer and how it helps your career."
+                            type={3}
+                        />
+
+                        <Contact2 />
                     </main>
                     <Footer2 />
                 </div>

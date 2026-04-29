@@ -178,7 +178,7 @@ export const industriesData = [
         ],
         cta: {
             title: "Future-Proof Your Banking Operations",
-            desc: "Partner with Enfycon to leverage AI for secure, efficient, and customer-first banking solutions.",
+            desc: "Partner with enfycon to leverage AI for secure, efficient, and customer-first banking solutions.",
             buttonText: "Contact Us",
             buttonLink: "/contact-us"
         },
@@ -389,7 +389,7 @@ export const industriesData = [
         ],
         cta: {
             title: "Modernize Public Service Delivery",
-            desc: "Partner with Enfycon to build a smarter, safer, and more efficient government for your citizens.",
+            desc: "Partner with enfycon to build a smarter, safer, and more efficient government for your citizens.",
             buttonText: "Contact Us",
             buttonLink: "/contact-us"
         },
@@ -761,7 +761,7 @@ export const industriesData = [
         ],
         cta: {
             title: "Ready to Build AI-Powered Healthcare Systems?",
-            desc: "Let Enfycon help you unlock clinical, operational, and research excellence with custom AI solutions.",
+            desc: "Let enfycon help you unlock clinical, operational, and research excellence with custom AI solutions.",
             buttonText: "Contact Us",
             buttonLink: "/contact-us"
         },

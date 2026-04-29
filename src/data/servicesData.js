@@ -1461,8 +1461,8 @@ export const serviceCategories = [
         name: "Digital Marketing Services",
         title: "Digital Marketing Services",
         metaTitle: "Digital Marketing Services & Growth Solutions | enfycon",
-        metaDescription: "Leverage Enfycon’s Digital Marketing Services to build high-impact, measurable, and scalable growth engines.",
-        desc: "Leverage Enfycon’s Digital Marketing Services to build high-impact, measurable, and scalable growth engines. We design and execute performance-focused digital strategies that attract the right audience, convert intent into action, and turn customers into long-term brand advocates.",
+        metaDescription: "Leverage enfycon’s Digital Marketing Services to build high-impact, measurable, and scalable growth engines.",
+        desc: "Leverage enfycon’s Digital Marketing Services to build high-impact, measurable, and scalable growth engines. We design and execute performance-focused digital strategies that attract the right audience, convert intent into action, and turn customers into long-term brand advocates.",
         img: "/images/service/digital-marketing-banner.png",
         img4: "/images/service/digital-marketing-banner.png",
         services: [
