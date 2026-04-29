@@ -17,6 +17,7 @@ const About3 = ({ type, id }) => {
 									alt=""
 									width={591}
 									height={639}
+									style={{ width: "100%", height: "auto" }}
 								/>
 							</div>
 							<div className={`box-area ${type === 2 ? "style-2" : ""}`}>

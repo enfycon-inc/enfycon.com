@@ -67,6 +67,7 @@ export const metadata = constructMetadata({
 import { LoadingProvider } from "@/components/shared/others/LoadingProvider";
 import CookieConsent from "@/components/shared/CookieConsent";
 import FloatingSocialShare from "@/components/shared/others/FloatingSocialShare";
+import ChatBot from "@/components/shared/ChatBot";
 
 export default function RootLayout({ children }) {
 	return (
@@ -93,6 +94,7 @@ export default function RootLayout({ children }) {
 				<LoadingProvider>
 					{children}
 					<FloatingSocialShare />
+					<ChatBot />
 					<CookieConsent />
 					<SpeedInsights />
 					<Analytics />

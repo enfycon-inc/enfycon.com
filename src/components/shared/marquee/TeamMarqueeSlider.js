@@ -7,7 +7,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 const TeamMarqueeSlider = ({ isRtl }) => {
 	const showableItems = getTeamMembers()?.slice(isRtl ? 4 : 0, isRtl ? 8 : 4);
-	const items = [...showableItems, ...showableItems];
+	const items = [...showableItems, ...showableItems, ...showableItems, ...showableItems];
 
 	return (
 		<Swiper

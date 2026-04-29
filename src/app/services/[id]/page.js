@@ -10,16 +10,29 @@ import { serviceCategories } from "@/data/servicesData";
 import { constructMetadata } from "@/libs/seo";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { getServiceSchema, getUnifiedSchema } from "@/data/schema";
+import { redirect } from "next/navigation";
+import getALlServices from "@/libs/getALlServices";
 
 export async function generateStaticParams() {
-    return serviceCategories.map((category) => ({
+    const categories = serviceCategories.map((category) => ({
         id: category.id,
     }));
+    const services = getALlServices().map((service) => ({
+        id: service.id,
+    }));
+    return [...categories, ...services];
 }
 
 export async function generateMetadata({ params }) {
     const { id } = await params;
-    const category = serviceCategories.find(c => c.id === id);
+    let category = serviceCategories.find(c => c.id === id);
+
+    if (!category) {
+        const service = getALlServices().find(s => s.id === id);
+        if (service) {
+            category = serviceCategories.find(c => c.id === service.categoryId);
+        }
+    }
 
     if (!category) {
         return constructMetadata({
@@ -39,6 +52,13 @@ export async function generateMetadata({ params }) {
 export default async function ServiceCategoryPage({ params }) {
     const { id } = await params;
     const category = serviceCategories.find(c => c.id === id);
+
+    if (!category) {
+        const service = getALlServices().find(s => s.id === id);
+        if (service) {
+            redirect(`/services/${service.categoryId}/${service.id}`);
+        }
+    }
 
     // Fallback title if category not found (though generateStaticParams handles valid paths)
     const pageTitle = category ? category.name : "Services";

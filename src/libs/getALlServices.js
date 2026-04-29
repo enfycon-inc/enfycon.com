@@ -12,7 +12,8 @@ const getALlServices = () => {
       shortTitle: service.shortTitle || service.title,
       // Preserve category info if needed later
       category: category.name,
-      categoryId: category.id
+      categoryId: category.id,
+      path: `/services/${category.id}/${service.id}`
     }))
   );
 

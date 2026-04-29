@@ -9,10 +9,15 @@ import { useGSAP, gsap, ScrollTrigger } from "@/libs/gsap.config";
 const HeroSlider = ({ slides }) => {
     const [isLoaded, setIsLoaded] = useState(false);
     const [isServicesOpen, setIsServicesOpen] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
         setMounted(true);
+        const checkMobile = () => setIsMobile(window.innerWidth < 991);
+        checkMobile();
+        window.addEventListener("resize", checkMobile);
+        return () => window.removeEventListener("resize", checkMobile);
     }, []);
 
     const sectionRef = useRef(null);
@@ -122,11 +127,16 @@ const HeroSlider = ({ slides }) => {
                 {/* ── HERO CONTENT ── */}
                 <div
                     className="container"
-                    style={{ position: "relative", zIndex: 10, paddingTop: "130px", paddingBottom: "60px" }}
+                    style={{ 
+                        position: "relative", 
+                        zIndex: 10, 
+                        paddingTop: isMobile ? "130px" : "160px", 
+                        paddingBottom: isMobile ? "140px" : "60px" 
+                    }}
                 >
                     <div ref={textRef}>
                         <div className="row">
-                            {/* Text lives in 7/12 cols — no box, no panel, text-shadows do all the work */}
+                            {/* Text lives in 7/12 cols */}
                             <div className="col-12 col-lg-7">
 
                                 {/* Eyebrow tag */}
@@ -186,7 +196,6 @@ const HeroSlider = ({ slides }) => {
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : 20 }}
                                     transition={{ duration: 0.7, delay: 0.65 }}
-                                    style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center" }}
                                 >
                                     <ButtonPrimary text={"Discover True Potential"} url={"/about"} />
                                 </motion.div>
@@ -195,19 +204,64 @@ const HeroSlider = ({ slides }) => {
                     </div>
                 </div>
 
-                {/* ── EXPLORE MORE TRIGGER ── */}
+                {/* ── EXPLORE MORE TRIGGER (Desktop) ── */}
                 <div
-                    className="wow fadeInUp explore-more-trigger"
+                    className="wow fadeInUp hero-explore-trigger d-none d-lg-block"
                     data-wow-delay="1s"
                     onClick={() => setIsServicesOpen(true)}
                     style={{
                         position: "absolute",
-                        bottom: "3%",
-                        right: "2%",
+                        bottom: "20px",
+                        right: "120px", 
+                        width: "200px",
+                        height: "200px",
                         zIndex: 30,
-                        transform: "scale(0.85)",
-                        transformOrigin: "bottom right",
-                        pointerEvents: "auto",
+                        cursor: "pointer",
+                        transition: "all 0.3s ease",
+                        opacity: isServicesOpen ? 0 : 1,
+                        transform: "scale(0.7)",
+                    }}
+                >
+                    <div 
+                        className="circle-text-wrap pulsar-ring"
+                        style={{
+                            margin: 0,
+                            position: "relative",
+                            width: "100%",
+                            height: "100%",
+                            background: "transparent",
+                            WebkitBackdropFilter: "none",
+                            overflow: "visible",
+                            left: "auto", top: "auto", right: "auto", bottom: "auto",
+                            transform: "none",
+                            insetInlineEnd: "auto",
+                        }}
+                    >
+                        <span
+                            className="circle-text continuous-spin"
+                            style={{ backgroundImage: "url('/images/hero/circle-text.webp')" }}
+                        />
+                        <div className="circle-icon">
+                            <i className="tji-arrow-down-big" style={{ color: "#4361ee", display: "inline-block" }} />
+                        </div>
+                    </div>
+                </div>
+
+                {/* ── EXPLORE MORE TRIGGER (Mobile) ── */}
+                <div
+                    className="wow fadeInUp explore-more-trigger d-lg-none"
+                    data-wow-delay="1s"
+                    onClick={() => setIsServicesOpen(true)}
+                    style={{
+                        position: "absolute",
+                        bottom: "30px",
+                        left: "50%",
+                        transform: "translateX(-50%) scale(0.85)",
+                        width: "200px",
+                        height: "200px",
+                        zIndex: 30,
+                        transformOrigin: "center",
+                        pointerEvents: isServicesOpen ? "none" : "auto",
                         cursor: "pointer",
                         transition: "all 0.3s ease",
                         opacity: isServicesOpen ? 0 : 1,
@@ -229,12 +283,10 @@ const HeroSlider = ({ slides }) => {
                             style={{ backgroundImage: "url('/images/hero/circle-text.webp')" }}
                         />
                         <div className="circle-icon">
-                            <i className="tji-arrow-down-big" style={{ color: "#00b4d8", display: "inline-block" }} />
+                            <i className="tji-arrow-down-big" style={{ color: "#4361ee", display: "inline-block" }} />
                         </div>
                     </div>
                 </div>
-
-
             </section>
 
             {/* ── SERVICES MODAL ── */}
@@ -263,9 +315,9 @@ const HeroSlider = ({ slides }) => {
                                     position: "fixed",
                                     top: "max(30px, env(safe-area-inset-top, 30px))",
                                     right: "max(30px, env(safe-area-inset-right, 30px))",
-                                    background: "#00b4d8",
+                                    background: "#4361ee",
                                     border: "3px solid #ffffff",
-                                    boxShadow: "0 0 30px rgba(0, 180, 216, 0.6)",
+                                    boxShadow: "0 0 30px rgba(67, 97, 238, 0.6)",
                                     color: "#ffffff",
                                     width: "60px", height: "60px",
                                     borderRadius: "50%",
@@ -301,7 +353,7 @@ const HeroSlider = ({ slides }) => {
                                         <h2 style={{ color: "#fff", fontWeight: "900", fontSize: "clamp(2.2rem, 5vw, 4rem)", letterSpacing: "-1px" }}>
                                             Explore Our Capabilities
                                         </h2>
-                                        <h5 style={{ color: "#00b4d8", fontWeight: "600", marginTop: "15px", fontSize: "1.25rem", textTransform: "uppercase", letterSpacing: "2px" }}>
+                                        <h5 style={{ color: "#4361ee", fontWeight: "600", marginTop: "15px", fontSize: "1.25rem", textTransform: "uppercase", letterSpacing: "2px" }}>
                                             Transforming Enterprise Potential
                                         </h5>
                                     </div>
@@ -324,8 +376,8 @@ const HeroSlider = ({ slides }) => {
                                                         }}
                                                     >
                                                         <div className="d-flex flex-column align-items-start mb-4">
-                                                            <div style={{ background: "rgba(0,180,216,0.1)", padding: "12px", borderRadius: "12px", marginBottom: "20px" }}>
-                                                                <i className="tji-arrow-right icon-arrow" style={{ color: "#00b4d8", fontSize: "1.5rem" }} />
+                                                            <div style={{ background: "rgba(67,97,238,0.1)", padding: "12px", borderRadius: "12px", marginBottom: "20px" }}>
+                                                                <i className="tji-arrow-right icon-arrow" style={{ color: "#4361ee", fontSize: "1.5rem" }} />
                                                             </div>
                                                             <h4 style={{ color: "#ffffff", fontSize: "1.5rem", fontWeight: "800", margin: 0 }}>
                                                                 {title}
@@ -458,15 +510,15 @@ const HeroSlider = ({ slides }) => {
             .hero-accent-word {
                 display: inline;
                 position: relative;
-                background: linear-gradient(135deg, #4361ee 0%, #00b4d8 100%);
+                background: linear-gradient(135deg, #4361ee 0%, #ffffff 100%);
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
                 background-clip: text;
                 /* Glow behind the text — element-level, not text-shadow (which blurs gradient text) */
                 filter:
-                    drop-shadow(0 0 8px  rgba(67, 97, 238, 0.90))
-                    drop-shadow(0 2px 20px rgba(0, 180, 216, 0.70))
-                    drop-shadow(0 4px 40px rgba(0, 140, 200, 0.50));
+                    drop-shadow(0 0 10px  rgba(67, 97, 238, 0.90))
+                    drop-shadow(0 2px 25px rgba(255, 255, 255, 0.30))
+                    drop-shadow(0 4px 45px rgba(67, 97, 238, 0.50));
             }
             .hero-accent-word--secondary {
                 background: linear-gradient(135deg, #ffffff 0%, #cceeff 100%);
@@ -578,7 +630,7 @@ const HeroSlider = ({ slides }) => {
                 content: "";
                 position: absolute;
                 top: -10px; left: -10px; right: -10px; bottom: -10px;
-                border: 2px solid rgba(0, 180, 216, 0.5);
+                border: 2px solid rgba(67, 97, 238, 0.5);
                 border-radius: 50%;
                 animation: radarPulse 3s infinite cubic-bezier(0.25, 1, 0.5, 1);
                 pointer-events: none;
@@ -617,29 +669,44 @@ const HeroSlider = ({ slides }) => {
                 transform: translate(4px, -4px);
             }
 
-            /* ─── Mobile ─── */
-            @media (max-width: 991px) {
-                .explore-more-trigger {
-                    transform: scale(0.65) !important;
-                    bottom: 25px !important;
-                    right: 15px !important;
+                .hero-explore-trigger .circle-text-wrap {
+                    position: relative !important;
+                    inset-inline-end: auto !important;
+                    bottom: auto !important;
+                    margin: 0 !important;
+                    width: 100% !important;
+                    height: 100% !important;
+                    background: transparent !important;
                 }
-                .capabilities-container {
-                    margin-top: 50px !important;
-                    padding-top: 10px !important;
+                .hero-explore-trigger .circle-text,
+                .hero-explore-trigger .circle-icon {
+                    transform: translate(-50%, -50%) !important;
                 }
-                .tcs-hero-wrapper {
-                    height: 100vh !important;
-                    min-height: 100vh !important;
-                    align-items: center !important;
+
+                /* ─── Mobile ─── */
+                @media (max-width: 991px) {
+                    .explore-more-trigger {
+                        transform: scale(0.55) !important;
+                        bottom: 15px !important;
+                        right: 60px !important;
+                        left: auto !important;
+                    }
+                    .capabilities-container {
+                        margin-top: 50px !important;
+                        padding-top: 10px !important;
+                    }
+                    .tcs-hero-wrapper {
+                        height: 100vh !important;
+                        min-height: 100vh !important;
+                        align-items: center !important;
+                    }
+                    .hero-main-title {
+                        letter-spacing: -1px;
+                    }
+                    .hero-trust-strip {
+                        gap: 14px;
+                    }
                 }
-                .hero-main-title {
-                    letter-spacing: -1px;
-                }
-                .hero-trust-strip {
-                    gap: 14px;
-                }
-            }
         `}</style>
         </>
     );

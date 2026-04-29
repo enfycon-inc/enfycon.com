@@ -9,7 +9,9 @@ const ServiceCard10 = ({ service, idx, lastItemIdx }) => {
 		img5 = "/images/service/h9-service-1.webp",
 		svg,
 		iconName,
+		path
 	} = service || {};
+	const href = path || `/services/${id}`;
 
 	return (
 		<div className="service-item style-5 tj-progress-item">
@@ -19,7 +21,7 @@ const ServiceCard10 = ({ service, idx, lastItemIdx }) => {
 				</div>
 				<div className="service-content">
 					<h4 className="title">
-						<Link href={`/services/${id}`}>{title}</Link>
+						<Link href={href}>{title}</Link>
 					</h4>
 					<p className="desc">
 						Recognize that exceptional customer experiences are at the heart of
@@ -28,7 +30,7 @@ const ServiceCard10 = ({ service, idx, lastItemIdx }) => {
 						with your brand busin.
 					</p>
 				</div>
-				<Link href={`/services/${id}`} className="h9-service-nav">
+				<Link href={href} className="h9-service-nav">
 					<i className="tji-arrow-right-long"></i>
 				</Link>
 			</div>

@@ -5,10 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import ServiceCard11 from "../cards/ServiceCard11";
 const ServicesSlider4 = () => {
 	const showableSevices = getALlServices()?.slice(0, 6);
-	const services = [
-		...showableSevices,
-		// , ...showableSevices
-	];
+	const services = [...showableSevices, ...showableSevices, ...showableSevices];
 	return (
 		<Swiper
 			slidesPerView={1}

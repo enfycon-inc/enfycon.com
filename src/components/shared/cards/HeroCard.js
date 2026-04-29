@@ -7,7 +7,9 @@ const HeroCard = ({ item, idx }) => {
 		title,
 		img = "/images/hero/h6-hero-cart-1.webp",
 		videoUrl = "https://youtu.be/gXFATcwrO-U",
+		path
 	} = item || {};
+	const href = path || `/services/${id}`;
 
 	return (
 		<div className="h6-hero-card">
@@ -26,7 +28,7 @@ const HeroCard = ({ item, idx }) => {
 			</div>
 			<div className="h6-hero-card-content">
 				<h5 className="h6-hero-card-title">
-					<Link href={`/services/${id}`}>{title}</Link>
+					<Link href={href}>{title}</Link>
 				</h5>
 			</div>
 		</div>

@@ -95,7 +95,7 @@ const CookieConsent = () => {
                     <div className="content-wrapper">
                         {/* Header */}
                         <div className="logo-wrapper">
-                            <Image src="/images/logos/enfycon.png" alt="Logo" width={120} height={40} className="dark-logo" />
+                            <Image src="/images/logos/enfycon.png" alt="Logo" width={120} height={40} className="dark-logo" style={{ height: "auto" }} />
                             <button className="close-btn" onClick={() => setIsVisible(false)}>&times;</button>
                         </div>
 
@@ -238,7 +238,7 @@ const CookieConsent = () => {
                 <div className="content-wrapper">
                     {/* Logo */}
                     <div className="logo-wrapper">
-                        <Image src="/images/logos/enfycon-white.png" alt="Logo" width={120} height={40} className="white-logo" />
+                        <Image src="/images/logos/enfycon-white.png" alt="Logo" width={120} height={40} className="white-logo" style={{ height: "auto" }} />
                     </div>
 
                     {/* Heading */}

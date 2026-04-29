@@ -49,7 +49,6 @@ export default async function Home() {
 
 
 						<Products2 />
-						<ToolsShowcase />
 						<Process />
 
 						{/* <Team1 /> */}

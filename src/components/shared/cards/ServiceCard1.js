@@ -3,7 +3,8 @@ import Link from "next/link";
 import ButtonPrimary from "../buttons/ButtonPrimary";
 
 const ServiceCard1 = ({ service, idx, lastItem }) => {
-	const { title, desc, id, totalProject, img, svg, iconName } = service || {};
+	const { title, desc, id, categoryId, totalProject, img, svg, iconName } = service || {};
+	const href = categoryId ? `/services/${categoryId}/${id}` : `/services/${id}`;
 
 	return (
 		<div className="service-item style-1">
@@ -13,6 +14,7 @@ const ServiceCard1 = ({ service, idx, lastItem }) => {
 					alt="Images"
 					width={870}
 					height={450}
+					style={{ width: "100%", height: "auto" }}
 				/>
 			</div>
 			<div className="service-icon">
@@ -20,7 +22,7 @@ const ServiceCard1 = ({ service, idx, lastItem }) => {
 			</div>
 			<div className="service-content">
 				<h4 className="title">
-					<Link href={`/services/${id}`}>{title}</Link>
+					<Link href={href}>{title}</Link>
 				</h4>
 				<p className="desc">
 					Through a combination of data-driven insights and innovative
@@ -28,7 +30,7 @@ const ServiceCard1 = ({ service, idx, lastItem }) => {
 				</p>
 				<ButtonPrimary
 					text={"Learn More"}
-					url={`/services/${id}`}
+					url={href}
 					isTextBtn={true}
 				/>
 			</div>

@@ -10,7 +10,9 @@ const ServiceCard11 = ({ service, idx, lastItemIdx }) => {
 		img4 = "/images/service/h6-service-1.webp",
 		svg,
 		iconName,
+		path
 	} = service || {};
+	const href = path || `/services/${id}`;
 
 	return (
 		<div className="service-item style-4">
@@ -20,13 +22,13 @@ const ServiceCard11 = ({ service, idx, lastItemIdx }) => {
 			</div>
 			<div className="service-content">
 				<h4 className="title">
-					<Link href={`/services/${id}`}>{title}</Link>
+					<Link href={href}>{title}</Link>
 				</h4>
 				<p className="desc">
 					Through a combination of data-driven insights and innovative
 					approaches business.
 				</p>
-				<Link className="text-btn" href={`/services/${id}`}>
+				<Link className="text-btn" href={href}>
 					<span className="btn-text">
 						<span>Learn More</span>
 					</span>

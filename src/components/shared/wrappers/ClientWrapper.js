@@ -26,6 +26,16 @@ import tjZoomInScroll from "@/libs/tjZoomInScroll";
 import { useEffect } from "react";
 const ClientWrapper = ({ disableWow = false }) => {
 	useEffect(() => {
+		if (typeof window !== "undefined") {
+			const originalWarn = console.warn;
+			console.warn = (...args) => {
+				const msg = typeof args[0] === "string" ? args[0] : "";
+				if (msg.includes("Swiper Loop Warning")) return;
+				if (msg.includes("has either width or height modified, but not the other")) return;
+				if (msg.includes("was not released within 5000ms")) return;
+				originalWarn(...args);
+			};
+		}
 		if (!disableWow) {
 			import("wow.js").then(({ default: WOW }) => {
 				new WOW().init();

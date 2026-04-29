@@ -1,0 +1,72 @@
+{
+  "company_info": {
+    "name": "Enfycon",
+    "mission": "Empowering global organizations through AI-driven digital transformation, GCC enablement, and strategic IT staffing.",
+    "locations": [
+      {
+        "city": "Flower Mound",
+        "state": "Texas",
+        "type": "Global HQ"
+      },
+      {
+        "city": "Bhubaneswar",
+        "country": "India",
+        "type": "Flagship 40,000 sq. ft. Facility"
+      },
+      {
+        "city": "Hyderabad",
+        "country": "India"
+      },
+      {
+        "city": "Dubai",
+        "country": "UAE"
+      }
+    ],
+    "contact": {
+      "email": "office@enfycon.com",
+      "phone": "+1 201.201.7078"
+    }
+  },
+  "faq": [
+    {
+      "keywords": [
+        "gcc",
+        "global capability center",
+        "setup"
+      ],
+      "answer": "Enfycon is a leader in GCC Enablement. Here's why companies choose us:\n• 40,000 sq. ft. ready-to-use flagship facility in Bhubaneswar.\n• End-to-end support: Infrastructure, Talent, BOS Model, and Compliance.\n• Strategic locations in Tier-2 cities for cost optimization and talent retention.\n• 24/7 operations support."
+    },
+    {
+      "keywords": [
+        "ai",
+        "products",
+        "tools"
+      ],
+      "answer": "Our AI ecosystem empowers your success with several specialized products:\n• **iCognito.ai**: Enterprise-grade conversational AI.\n• **iDental.ai**: AI-powered dental practice management.\n• **lexGenie.ai**: Intelligent legal document processing.\n• **QuantaFin.ai**: Advanced financial analytics and automation.\n• **PerformEdge.ai**: AI workforce optimization."
+    },
+    {
+      "keywords": [
+        "staffing",
+        "hiring",
+        "recruitment"
+      ],
+      "answer": "We provide elite IT staffing solutions:\n• US Technology Hiring with 24-48h turnaround.\n• Dedicated offshore teams saving up to 60% in costs.\n• Expertise in Cloud, AI, and Cybersecurity talent."
+    },
+    {
+      "keywords": [
+        "contact",
+        "email",
+        "office",
+        "help",
+        "support",
+        "location",
+        "address"
+      ],
+      "answer": "Our Regional Office (ODC) is located at:\nN4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015, India.\n\nPhone: +91 674 351 3070\nEmail: odc@enfycon.com"
+    }
+  ],
+  "leadership": {
+    "ceo": "Ashutosh Dash"
+  },
+  "default_response": "I specialize in Enfycon's services (GCC, AI Products, and IT Staffing). For random or off-topic questions, I may not have the answer, but you can always reach out to our team at office@enfycon.com for more help!"
+}

@@ -271,12 +271,12 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					<li className={`has-dropdown ${careerNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={careerNav?.path ? careerNav?.path : "#"}>
 							{careerNav?.name}
-							<span style={{ 
-								backgroundColor: '#ef4444', 
-								color: '#fff', 
-								fontSize: '10px', 
-								fontWeight: '700', 
-								padding: '4px 8px', 
+							<span style={{
+								backgroundColor: '#ef4444',
+								color: '#fff',
+								fontSize: '10px',
+								fontWeight: '700',
+								padding: '4px 8px',
 								borderRadius: '999px',
 								lineHeight: '1',
 								letterSpacing: '0.02em',
@@ -298,11 +298,11 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 											<span>{careerNav?.ctaText}</span> <i className="fa-regular fa-arrow-right"></i>
 										</Link>
 									</div>
-									<div className="mega-menu-list-col mega-menu-masonry">
+									<div className="mega-menu-list-col">
 										{careerNav?.submenu?.length ? careerNav?.submenu?.map((section, idx) => (
 											<div key={idx} className="mega-menu-list-group">
 												<h6 className="mega-menu-title">{section?.name}</h6>
-												<div className="mega-menu-list">
+												<div className="mega-menu-grid-2">
 													{section?.items?.length ? section?.items?.map((item, idx2) => (
 														<Link key={300 + idx2} href={item?.path ? item?.path : "/"} className={`mega-menu-link ${item?.isActive ? "active" : ""}`} onClick={(e) => handleScroll(e, item?.path)}>
 															<span className="mega-menu-link-title">{item?.name}</span>

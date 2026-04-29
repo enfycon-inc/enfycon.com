@@ -5,7 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import ServiceCard from "../cards/ServiceCard7";
 const ServicesSlider3 = ({ services: propServices, categoryId, hideNavigation, prevRef, nextRef }) => {
 	const showableSevices = propServices ? propServices : getALlServices()?.slice(0, 3);
-	const services = [...showableSevices, ...showableSevices];
+	const services = [...showableSevices, ...showableSevices, ...showableSevices, ...showableSevices];
 	return (
 		<>
 			{!hideNavigation && (

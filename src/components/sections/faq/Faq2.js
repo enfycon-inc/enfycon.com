@@ -86,6 +86,7 @@ const Faq2 = ({
 										alt=""
 										width={585}
 										height={629}
+										style={{ width: "auto", height: "auto" }}
 									/>
 									<h2 className={`title ${type === 4 ? "title-anim" : ""}`}>
 										{title}

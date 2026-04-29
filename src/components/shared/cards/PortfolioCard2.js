@@ -8,12 +8,16 @@ const PortfolioCard2 = ({ portfolio }) => {
 		id,
 		dataFilter,
 		category = "Connect",
+		backgroundPosition = "center"
 	} = portfolio ? portfolio : {};
 	return (
 		<div className="project-item">
 			<div
 				className="project-img"
-				style={{ backgroundImage: `url(${img2})` }}
+				style={{ 
+					backgroundImage: `url(${img2})`,
+					backgroundPosition: backgroundPosition 
+				}}
 			></div>
 			<div className="project-content">
 				<span className="categories">

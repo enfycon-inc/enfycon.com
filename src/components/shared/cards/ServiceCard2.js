@@ -1,7 +1,8 @@
 import Link from "next/link";
 
 const ServiceCard2 = ({ service, idx, lastItem }) => {
-	const { title, desc, id, totalProject, img, svg, iconName } = service || {};
+	const { title, desc, id, path, img, svg, iconName } = service || {};
+	const href = path || `/services/${id}`;
 
 	return (
 		<div className="service-item-wrapper tj-fadein-right-on-scroll">
@@ -11,7 +12,7 @@ const ServiceCard2 = ({ service, idx, lastItem }) => {
 						<i className={iconName ? iconName : "tji-service-1"}></i>
 					</div>
 					<h4 className="title">
-						<Link href={`/services/${id}`}>{title}</Link>
+						<Link href={href}>{title}</Link>
 					</h4>
 				</div>
 				<div className="service-content">
