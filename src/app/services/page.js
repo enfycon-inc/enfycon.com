@@ -28,7 +28,7 @@ export default function Services() {
 				<div id="smooth-content">
 					<main>
 						<HeaderSpace />
-						<HeroInner title={"Services"} text={"Services"} />
+						<HeroInner title={"Services"} />
 						<ServicesCategorized />
 						<Contact2 />
 

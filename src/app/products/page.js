@@ -25,7 +25,7 @@ export default function Products() {
                 <div id="smooth-content">
                     <main>
                         <HeaderSpace />
-                        <HeroInner title={"Products"} text={"Products"} />
+                        <HeroInner title={"Products"} />
                         <ProductsPage />
                         <Contact2 />
 

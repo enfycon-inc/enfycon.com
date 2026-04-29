@@ -53,7 +53,6 @@ export default function SkillGapPage() {
                         <HeaderSpace />
                         <HeroInner 
                             title="Skill Gap Analyzer" 
-                            text="Bridge the Gap Between Where You Are and Where You Want to Be. Your next role isn’t out of reach—you just need the right roadmap." 
                         />
                         
                         <SkillGapDetails />

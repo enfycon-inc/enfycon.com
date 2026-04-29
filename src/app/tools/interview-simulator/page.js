@@ -27,7 +27,6 @@ const InterviewSimulatorPage = () => {
                         <HeaderSpace />
                         <HeroInner 
                             title="AI Interview Simulator" 
-                            text="Practice with AI-generated role-specific questions and get instant feedback on your performance, confidence, and clarity." 
                             breadcrums={[{ name: "Interview Simulator", path: "/tools/interview-simulator" }]}
                         />
 

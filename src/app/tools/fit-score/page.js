@@ -53,7 +53,6 @@ export default function FitScorePage() {
                         <HeaderSpace />
                         <HeroInner 
                             title="Candidate Fit Score" 
-                            text="How Well Does Your Resume Match the Job? Stop guessing. Start knowing with Enfycon’s AI-powered matching engine." 
                         />
                         
                         <FitScoreDetails />

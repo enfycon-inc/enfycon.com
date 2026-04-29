@@ -15,6 +15,17 @@ const HeroInner = ({ title, text, breadcrums = [], image, children, hideBreadcru
 						<div className="tj-page-header-content text-center">
 							{title && <h1 className={`tj-page-title`}>{title}</h1>}
 							
+							{text && (
+								<p className="tj-page-desc mt-3" style={{ 
+									color: 'rgba(255,255,255,0.8)', 
+									fontSize: '20px', 
+									maxWidth: '800px', 
+									margin: '15px auto 0' 
+								}}>
+									{text}
+								</p>
+							)}
+
 							{!hideBreadcrumbs && (
 								<div className="tj-page-link">
 									<span>
@@ -23,13 +34,13 @@ const HeroInner = ({ title, text, breadcrums = [], image, children, hideBreadcru
 									<span>
 										<Link href="/">Home</Link>
 									</span>
-									{text && (
+									{title && (
 										<>
 											<span>
 												<i className="tji-arrow-right"></i>
 											</span>
 											<span>
-												<span>{sliceText(text, 28, true)}</span>
+												<span>{title}</span>
 											</span>
 										</>
 									)}
@@ -55,3 +66,4 @@ const HeroInner = ({ title, text, breadcrums = [], image, children, hideBreadcru
 };
 
 export default HeroInner;
+

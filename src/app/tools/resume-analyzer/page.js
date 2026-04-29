@@ -53,7 +53,6 @@ export default function ResumeAnalyzerPage() {
                         <HeaderSpace />
                         <HeroInner 
                             title="AI Resume Analyzer" 
-                            text="Is Your Resume Ready for the Global Stage? Our AI evaluates your resume across 16+ critical parameters to ensure maximum impact in ATS and recruiter screenings." 
                         />
                         
                         <ResumeAnalyzerDetails />

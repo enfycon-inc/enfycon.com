@@ -17,7 +17,6 @@ export default function ToolsPage() {
       <main>
         <HeroInner 
           title="AI Talent Suite" 
-          text="Empowering candidates and businesses with cutting-edge AI technology to solve hiring challenges instantly." 
           breadcrums={[{ name: "Tools", path: "/tools" }]}
         />
         <ToolsHub />
