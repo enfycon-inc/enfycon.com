@@ -307,38 +307,50 @@
 		"submenu": [
 			{
 				"id": 1,
+				"name": "iVaak.ai",
+				"icon": "fa-regular fa-phone-volume",
+				"path": "/products/ivaak-ai"
+			},
+			{
+				"id": 2,
+				"name": "TrueFix AI",
+				"icon": "fa-regular fa-ticket",
+				"path": "/products/truefix-ai"
+			},
+			{
+				"id": 3,
 				"name": "iCognito.ai",
 				"icon": "fa-regular fa-comments",
 				"path": "/products/icognito-ai"
 			},
 			{
-				"id": 2,
+				"id": 4,
 				"name": "iDental.ai",
 				"icon": "fa-regular fa-tooth",
 				"path": "/products/idental-ai"
 			},
 			{
-				"id": 3,
+				"id": 5,
 				"name": "lexGenie.ai",
 				"icon": "fa-regular fa-gavel",
 				"path": "/products/lexgenie-ai"
 			},
 			{
-				"id": 4,
+				"id": 6,
 				"name": "QuantFin.ai",
 				"icon": "fa-regular fa-chart-mixed",
 				"path": "/products/quantfin-ai"
 			},
 			{
-				"id": 5,
+				"id": 7,
 				"name": "PerformanceEdge.ai",
 				"icon": "fa-regular fa-gauge-high",
 				"path": "/products/performanceedge-ai"
 			},
 			{
-				"id": 6,
+				"id": 8,
 				"name": "iWac.ai",
-				"icon": "fa-regular fa-chart-mixed",
+				"icon": "fa-regular fa-whatsapp",
 				"path": "/products/iwac-ai"
 			}
 		]

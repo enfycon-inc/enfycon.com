@@ -142,6 +142,8 @@ const ChatBot = () => {
   const [userInfo, setUserInfo] = useState({ name: "", email: "" });
   const [guestForm, setGuestForm] = useState({ name: "", email: "", phone: "", countryCode: "+91" });
   const [guestFormError, setGuestFormError] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [emailChecking, setEmailChecking] = useState(false);
   const [messages, setMessages] = useState([
     { 
       role: "assistant", 
@@ -307,62 +309,81 @@ const ChatBot = () => {
     "Tell me about AI products"
   ];
 
+  // ── Server-side email validation ────────────────────────────────────────────
+  const validateEmailWithServer = async (email) => {
+    setEmailError("");
+    if (!email || email.length < 5) return false;
+    setEmailChecking(true);
+    try {
+      const res = await fetch("/api/validate-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim() })
+      });
+      const data = await res.json();
+      if (!data.valid) {
+        setEmailError(data.reason || "Please enter a valid email address.");
+        return false;
+      }
+      setEmailError("");
+      return true;
+    } catch (_) {
+      return true; // allow through on network error
+    } finally {
+      setEmailChecking(false);
+    }
+  };
+
   const handleGuestFormSubmit = async () => {
+    // Basic presence check
     if (!guestForm.name.trim() || !guestForm.email.trim() || !guestForm.phone.trim()) {
       setGuestFormError("Please enter your name, email, and phone number.");
       return;
     }
+    // Basic format check
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestForm.email.trim())) {
-      setGuestFormError("Please enter a valid email address (e.g. name@company.com).");
+      setEmailError("Please enter a valid email address (e.g. name@company.com).");
       return;
     }
-    // Strict phone validation
+    // Strict phone validation — exactly 10 digits
     const rawPhone = (guestForm.phone || "").replace(/\D/g, "");
-    if (!rawPhone || rawPhone.length < 6 || rawPhone.length > 15) {
-      setGuestFormError("Please enter a valid phone number (6-15 digits).");
+    if (!rawPhone || rawPhone.length !== 10) {
+      setGuestFormError("Please enter a valid 10-digit phone number.");
       return;
     }
 
-    // List of blocked disposable/spam domains only (Allowing Gmail/Yahoo as requested)
-    const BLOCKED_DOMAINS = [
-      'fucmail.com', 'yopmail.com', 'guerrillamail.com', 'temp-mail.org', 
-      'mailinator.com', 'dispostable.com', 'sharklasers.com', '10minutemail.com'
-    ];
-
-    const emailParts = guestForm.email.trim().toLowerCase().split('@');
-    if (emailParts.length === 2 && BLOCKED_DOMAINS.includes(emailParts[1])) {
-      setGuestFormError("Please use your professional/company email address.");
-      return;
-    }
-    
+    // Server-side email verification (MX check + blocklist)
     setGuestFormError("");
-    setIsVerifying(true); // Start 'AI Verification' animation
+    setIsVerifying(true);
+    const emailValid = await validateEmailWithServer(guestForm.email.trim());
+    if (!emailValid) {
+      setIsVerifying(false);
+      return;
+    }
 
-    // Simulate AI Verification pulse (1.5 seconds)
+    // Save lead after 1.5s verification animation
     setTimeout(async () => {
       const name = guestForm.name.trim();
-      const email = guestForm.email.trim();
+      const email = guestForm.email.trim().toLowerCase();
       const deviceId = getOrCreateDeviceId();
       const fullPhone = guestForm.phone ? `${guestForm.countryCode}${guestForm.phone}` : "";
 
-      // Persist identity
       localStorage.setItem("enfycon_user_name", name);
       localStorage.setItem("enfycon_user_email", email);
       setUserInfo({ name, email });
-      
-      // Save lead to Supabase
+
       try {
         await supabase.from("chat_leads").upsert(
           [{ email, name, session_id: sessionId, device_id: deviceId, phone: fullPhone }],
           { onConflict: "email" }
         );
-      } catch (e) { 
-        console.error("Lead save error:", e); 
+      } catch (e) {
+        console.error("Lead save error:", e);
       }
 
       setIsVerifying(false);
       setView("chat");
-    }, 1500);
+    }, 1200);
   };
 
   const handleSend = async (customInput = null) => {
@@ -683,15 +704,28 @@ const ChatBot = () => {
                           </div>
                           <div>
                             <label style={{ fontSize: '12px', fontWeight: '600', color: '#475569', display: 'block', marginBottom: '4px' }}>Work Email</label>
-                            <input
+                            <div style={{ position: 'relative' }}>
+                               <input
                               type="email"
                               className="enfycon-input"
                               placeholder="e.g. rahul@company.com"
                               value={guestForm.email}
-                              onChange={e => setGuestForm(f => ({ ...f, email: e.target.value }))}
+                              onChange={e => { setGuestForm(f => ({ ...f, email: e.target.value })); setEmailError(''); }}
+                                 onBlur={e => { if (e.target.value.includes('@') && e.target.value.includes('.')) validateEmailWithServer(e.target.value); }}
                               onKeyDown={e => e.key === 'Enter' && handleGuestFormSubmit()}
-                              style={{ width: '100%', padding: '12px 14px', border: '1px solid #e2e8f0', borderRadius: '10px', fontSize: isMobile ? '16px' : '14px', outline: 'none', boxSizing: 'border-box', color: '#1e293b' }}
+                              style={{ width: '100%', padding: '12px 14px', border: emailError ? '1px solid #ef4444' : '1px solid #e2e8f0', borderRadius: '10px', fontSize: isMobile ? '16px' : '14px', outline: 'none', boxSizing: 'border-box', color: '#1e293b', transition: 'border-color 0.2s' }}
                             />
+                               {emailChecking && (
+                                 <div style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', fontSize: '11px', color: '#64748b', display: 'flex', alignItems: 'center', gap: '4px', pointerEvents: 'none' }}>
+                                   <div style={{ width: '10px', height: '10px', border: '1.5px solid #94a3b8', borderTopColor: '#4f46e5', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }}></div>
+                                   Checking...
+                                 </div>
+                               )}
+                               {!emailChecking && !emailError && guestForm.email.includes('@') && guestForm.email.includes('.') && (
+                                 <div style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', fontSize: '13px', color: '#22c55e', pointerEvents: 'none' }}>✓</div>
+                               )}
+                             </div>
+                             {emailError && <div style={{ fontSize: '11px', color: '#ef4444', marginTop: '4px' }}>{emailError}</div>}
                           </div>
                           <div>
                             <label style={{ fontSize: '12px', fontWeight: '600', color: '#475569', display: 'block', marginBottom: '6px' }}>
@@ -725,11 +759,11 @@ const ChatBot = () => {
                               <input
                                 type="tel"
                                 className="enfycon-input"
-                                placeholder="Mobile number"
-                                maxLength={15}
+                                placeholder="10-digit mobile number"
+                                maxLength={10}
                                 value={guestForm.phone || ""}
                                 onChange={e => {
-                                  const digits = e.target.value.replace(/\D/g, "").slice(0, 15);
+                                  const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
                                   setGuestForm(f => ({ ...f, phone: digits }));
                                 }}
                                 onKeyDown={e => e.key === 'Enter' && handleGuestFormSubmit()}
@@ -737,8 +771,8 @@ const ChatBot = () => {
                               />
                             </div>
                             {guestForm.phone && (
-                              <div style={{ fontSize: '11px', color: guestForm.phone.length >= 6 ? '#22c55e' : '#f59e0b', marginTop: '4px' }}>
-                                {guestForm.phone.length < 6 ? `Need at least ${6 - guestForm.phone.length} more digits` : '✓ Valid length'}
+                              <div style={{ fontSize: '11px', color: guestForm.phone.length === 10 ? '#22c55e' : '#f59e0b', marginTop: '4px' }}>
+                                {guestForm.phone.length < 10 ? `${10 - guestForm.phone.length} more digit${10 - guestForm.phone.length === 1 ? '' : 's'} needed` : '✓ Valid number'}
                               </div>
                             )}
                           </div>

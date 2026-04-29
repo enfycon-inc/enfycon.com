@@ -121,3 +121,228 @@ START: Industries CSS
 }
 
 /* !END: Industries CSS */
+
+/**----------------------------------------
+START: Industry Grid (iVaak-style 3×3)
+----------------------------------------*/
+.ind-grid-section {
+    background: var(--tj-color-common-white);
+    position: relative;
+    overflow: hidden;
+
+    &__desc {
+        color: var(--tj-color-text-body);
+        font-size: 17px;
+        line-height: 1.7;
+        margin-top: 16px;
+        margin-bottom: 0;
+        max-width: 600px;
+
+        @media #{$sm, $xs} {
+            font-size: 15px;
+        }
+    }
+}
+
+.ind-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    &__row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+
+        @media #{$md} {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media #{$sm, $xs} {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 36px 32px 32px;
+        border-radius: 18px;
+        border: 1px solid rgba(0, 0, 0, 0.07);
+        background: var(--tj-color-common-white);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+        text-decoration: none;
+        overflow: hidden;
+        transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                    box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                    border-color 0.3s ease;
+
+        // Top accent line using card color
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--card-gradient);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        &:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
+            border-color: var(--card-color);
+
+            &::before {
+                opacity: 1;
+            }
+
+            .ind-grid__card-icon {
+                background: var(--card-gradient);
+                transform: scale(1.08) rotate(-5deg);
+
+                i {
+                    color: #fff;
+                }
+            }
+
+            .ind-grid__card-arrow {
+                opacity: 1;
+                transform: translate(0, 0);
+                background: var(--card-gradient);
+                border-color: transparent;
+
+                i {
+                    color: #fff;
+                }
+            }
+
+            .ind-grid__card-blob {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            .ind-grid__card-title {
+                color: var(--card-color);
+            }
+        }
+
+        @media #{$sm, $xs} {
+            padding: 28px 24px 24px;
+        }
+    }
+
+    &__card-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(100, 116, 139, 0.1);
+        background: color-mix(in srgb, var(--card-color, #64748B) 12%, transparent);
+        border: 1px solid rgba(100, 116, 139, 0.18);
+        margin-bottom: 22px;
+        transition: background 0.35s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        flex-shrink: 0;
+
+        i {
+            font-size: 26px;
+            color: var(--card-color);
+            transition: color 0.3s ease;
+        }
+
+        @media #{$sm, $xs} {
+            width: 52px;
+            height: 52px;
+            margin-bottom: 18px;
+
+            i {
+                font-size: 22px;
+            }
+        }
+    }
+
+    &__card-body {
+        flex: 1;
+        padding-right: 48px; // Space for arrow
+    }
+
+    &__card-title {
+        font-size: 20px;
+        font-weight: var(--tj-fw-sbold);
+        color: var(--tj-color-heading-primary);
+        margin-bottom: 10px;
+        line-height: 1.3;
+        transition: color 0.3s ease;
+
+        @media #{$md} {
+            font-size: 18px;
+        }
+
+        @media #{$sm, $xs} {
+            font-size: 17px;
+        }
+    }
+
+    &__card-desc {
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--tj-color-text-body);
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    &__card-arrow {
+        position: absolute;
+        bottom: 28px;
+        right: 28px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.5;
+        transform: translate(4px, 4px);
+        transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+        i {
+            font-size: 14px;
+            color: var(--tj-color-text-body);
+            transition: color 0.3s ease;
+        }
+
+        @media #{$sm, $xs} {
+            width: 32px;
+            height: 32px;
+            bottom: 22px;
+            right: 22px;
+        }
+    }
+
+    &__card-blob {
+        position: absolute;
+        bottom: -40px;
+        right: -40px;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: rgba(100, 116, 139, 0.06);
+        background: color-mix(in srgb, var(--card-color, #64748B) 8%, transparent);
+        opacity: 0;
+        transform: scale(0.6);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        pointer-events: none;
+        z-index: 0;
+    }
+}
+/* !END: Industry Grid */

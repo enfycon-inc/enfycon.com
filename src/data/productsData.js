@@ -1066,5 +1066,335 @@ export const productsData = [
             buttonText: "Schedule a Demo",
             buttonLink: "/contact-us"
         }
+    },
+    {
+        id: "ivaak-ai",
+        title: "iVaak.ai",
+        tagline: "AI Voice Agents For Modern Customer Operations",
+        desc: "AI Voice Agents that handle customer conversations automatically — at any scale. Automate customer conversations, handle thousands of calls instantly, and deliver consistent service 24/7.",
+        image: "/images/product/ivaak.jpg",
+        category: "Conversational AI",
+        metaTitle: "iVaak.ai - AI Voice Agents for Customer Operations | enfycon",
+        metaDescription: "Handle thousands of calls instantly with iVaak.ai. Deliver consistent service 24/7 with our AI Voice Agents designed to scale customer conversations automatically.",
+        overviewTitle: "What If Customer Conversations Could Scale Instantly?",
+        longDesc: [
+            "Every call you miss is a customer you lose. During campaigns and peak hours, call volumes surge and your team simply cannot keep up. Service varies by agent mood, energy, and skill level, leading to long waits, missed calls, and declining customer experience.",
+            "iVaak.ai changes the reality today. Our AI voice agents allow businesses to handle any volume of customer conversations — instantly, consistently, and around the clock — without increasing support headcount. Your voice, amplified by AI."
+        ],
+        icon: "fa-regular fa-phone-volume",
+        benefits: [
+            {
+                title: "Answer Every Call Instantly",
+                desc: "Never miss a customer call. iVaak picks up instantly, every time, with zero wait times, regardless of the call volume.",
+                icon: "fa-regular fa-bolt"
+            },
+            {
+                title: "Handle Thousands Simultaneously",
+                desc: "Handle 1,000+ concurrent calls seamlessly without any capacity constraints or drop in quality.",
+                icon: "fa-regular fa-network-wired"
+            },
+            {
+                title: "Deliver Consistent Service",
+                desc: "100% energy, every single call. Maintains the same calm tone always, unaffected by stress or fatigue.",
+                icon: "fa-regular fa-star"
+            },
+            {
+                title: "Operate 24/7",
+                desc: "Always on, uninterrupted service coverage. No shifts, no holidays, no gaps — ever.",
+                icon: "fa-regular fa-clock"
+            },
+            {
+                title: "Multilingual Support",
+                desc: "Switches languages mid-conversation instantly to serve every customer in their preferred tongue.",
+                icon: "fa-regular fa-language"
+            },
+            {
+                title: "Automate Repetitive Queries",
+                desc: "Automates up to 60% of manual tasks, freeing your team for high-value work that requires a human touch.",
+                icon: "fa-regular fa-gears"
+            }
+        ],
+        transforms: [
+            {
+                title: "Availability",
+                desc: "From business hours only to 24/7 — Never offline.",
+                icon: "fa-regular fa-calendar-check"
+            },
+            {
+                title: "Simultaneous Calls",
+                desc: "From one call at a time to thousands of calls simultaneously.",
+                icon: "fa-regular fa-arrows-maximize"
+            },
+            {
+                title: "Energy & Tone",
+                desc: "From dropping after a few hours to 100% energy on every single call.",
+                icon: "fa-regular fa-battery-full"
+            },
+            {
+                title: "Mood & Consistency",
+                desc: "From being affected by stress to the same calm tone — always.",
+                icon: "fa-regular fa-face-smile"
+            },
+            {
+                title: "Memory & Context",
+                desc: "Consistent memory and accuracy across the entire conversation.",
+                icon: "fa-regular fa-brain"
+            },
+            {
+                title: "Continuous Learning",
+                desc: "Learns continuously at no extra training cost or overhead.",
+                icon: "fa-regular fa-rocket"
+            }
+        ],
+        howItWorks: [
+            {
+                title: "Customer Call Arrives",
+                desc: "Customers contact your business via phone or digital channels.",
+                icon: "fa-regular fa-phone-arrow-down-left"
+            },
+            {
+                title: "AI Agent Engages",
+                desc: "iVaak understands the request and responds naturally in real time.",
+                icon: "fa-regular fa-robot"
+            },
+            {
+                title: "Intelligent Processing",
+                desc: "Intent is identified and the best action is determined — instantly and automatically.",
+                icon: "fa-regular fa-microchip"
+            },
+            {
+                title: "Systems Updated Automatically",
+                desc: "Connects to your CRM and business tools to update records in real time.",
+                icon: "fa-regular fa-database"
+            },
+            {
+                title: "Human Escalation",
+                desc: "Complex cases are transferred seamlessly to your human agents when it truly matters.",
+                icon: "fa-regular fa-headset"
+            },
+            {
+                title: "Continuous Learning",
+                desc: "AI improves responses over time by analyzing conversation patterns at scale.",
+                icon: "fa-regular fa-chart-line-up"
+            }
+        ],
+        useCases: [
+            {
+                title: "E-Commerce & Retail",
+                items: [
+                    "Handle Order, Delivery & Refund Queries",
+                    "Automate Post-Purchase Follow-Ups",
+                    "Manage Peak Season Volumes With Ease"
+                ],
+                icon: "fa-regular fa-cart-shopping"
+            },
+            {
+                title: "Hospitality & Travel",
+                items: [
+                    "Reservation Inquiries & Confirmations",
+                    "Guest Service Requests At Any Volume",
+                    "Handle Seasonal Demand Spikes Instantly"
+                ],
+                icon: "fa-regular fa-plane"
+            },
+            {
+                title: "Healthcare & Clinics",
+                items: [
+                    "Appointment Scheduling & Reminders",
+                    "Patient Intake & Information Capture",
+                    "Route Urgent Cases To Medical Staff"
+                ],
+                icon: "fa-regular fa-hospital"
+            },
+            {
+                title: "Customer Support Ops",
+                items: [
+                    "Automated First-Line Customer Support",
+                    "Intelligent Routing To The Right Teams",
+                    "FAQ Handling & Smart Escalation"
+                ],
+                icon: "fa-regular fa-headset"
+            },
+            {
+                title: "Financial Services",
+                items: [
+                    "Account Inquiries & Support At Scale",
+                    "Payment Reminders & Fraud Alert Calls",
+                    "Compliance-Ready Call Monitoring"
+                ],
+                icon: "fa-regular fa-building-columns"
+            },
+            {
+                title: "Food & Restaurant Chains",
+                items: [
+                    "Instant Phone Order Transcription",
+                    "Real-Time Complaint Flagging To Ops",
+                    "Peak-Hour Call Pattern Insights"
+                ],
+                icon: "fa-regular fa-utensils"
+            }
+        ],
+        cta: {
+            title: "Ready To Transform Your Customer Conversations?",
+            desc: "Book a personalised demo and see iVaak AI voice agents in action — tailored to your industry, your team and your goals.",
+            buttonText: "Book A Demo",
+            buttonLink: "/contact-us"
+        }
+    },
+    {
+        id: "truefix-ai",
+        title: "TrueFix AI",
+        tagline: "Smart IT. Proven fixed.",
+        desc: "The complete audit-first AI service desk that classifies, resolves and verifies every facilities and IT support ticket — across voice, email, WhatsApp and chat.",
+        image: "/images/product/truefix.jpg",
+        category: "IT Service Management",
+        metaTitle: "TrueFix AI - Audit-First AI Service Desk | enfycon",
+        metaDescription: "TrueFix AI is the complete audit-first AI service desk that classifies, resolves and verifies every IT support ticket. A ticket isn't fixed until the customer says so.",
+        overviewTitle: "A ticket isn't fixed until the customer says so.",
+        longDesc: [
+            "TrueFix AI is the complete audit-first AI service desk that classifies, resolves, and verifies every facilities and IT support ticket across voice, email, WhatsApp, and chat. We prove the fix actually worked.",
+            "Voice, email, WhatsApp and chat are unified into one queue — every conversation is threaded, deduplicated and prioritised in seconds. Category, priority, urgency, sentiment, and ETA on every ticket are determined automatically. A ticket isn't fixed until the customer confirms it."
+        ],
+        icon: "fa-regular fa-ticket",
+        benefits: [
+            {
+                title: "Multichannel Ingestion",
+                desc: "Voice, email, WhatsApp and chat unified into one queue — every conversation threaded, deduplicated and prioritised in seconds.",
+                icon: "fa-regular fa-layer-group"
+            },
+            {
+                title: "AI Classification",
+                desc: "Category, priority P1–P4, urgency, sentiment, suggested resolution, duplicate detection and ETA on every ticket — automatically.",
+                icon: "fa-regular fa-microchip"
+            },
+            {
+                title: "Voice Agent Loop",
+                desc: "AI answers the call, files the ticket, then dials the customer back to confirm the fix — autoclosing only on positive confirmation.",
+                icon: "fa-regular fa-phone-volume"
+            },
+            {
+                title: "Resolution Trust Layer",
+                desc: "Every fix recorded with evidence, the customer's last reply and a 48-hour reopen window — clean audit trails and dispute resolution.",
+                icon: "fa-regular fa-shield-check"
+            },
+            {
+                title: "Multilingual Voice",
+                desc: "English, Hindi, Tamil, Telugu, Arabic natively switchable mid-call to support diverse markets.",
+                icon: "fa-regular fa-language"
+            },
+            {
+                title: "Audit-First Ledger",
+                desc: "Actor, action, evidence, timestamp — written to a ledger you can hand to a regulator without screenshots.",
+                icon: "fa-regular fa-file-invoice"
+            }
+        ],
+        transforms: [
+            {
+                title: "68% Tickets Autoresolved",
+                desc: "Self-service resolution at first touch — no human agent required.",
+                icon: "fa-regular fa-bolt"
+            },
+            {
+                title: "52% Cost Reduction",
+                desc: "Lower labour cost per resolved ticket vs. a human-only baseline.",
+                icon: "fa-regular fa-piggy-bank"
+            },
+            {
+                title: "3.4× Agent Productivity",
+                desc: "Tickets handled per agent per day with AI co-pilot & autodrafting.",
+                icon: "fa-regular fa-chart-line-up"
+            },
+            {
+                title: "4× Faster Resolution",
+                desc: "From first contact to customer-confirmed fix vs. legacy desk.",
+                icon: "fa-regular fa-rocket"
+            },
+            {
+                title: "<15m P1 First Response",
+                desc: "vs. 30–60 min industry baseline — SLA-safe by default.",
+                icon: "fa-regular fa-clock"
+            },
+            {
+                title: "85% Resolution Confirmed",
+                desc: "Customers verified the fix on a callback or WhatsApp loop.",
+                icon: "fa-regular fa-circle-check"
+            }
+        ],
+        howItWorks: [
+            {
+                title: "Aging-Ticket Dashboard",
+                desc: "Bucketed drilldown, no rotting queue.",
+                icon: "fa-regular fa-chart-mixed"
+            },
+            {
+                title: "SLA Breach Scanner",
+                desc: "Cron-driven, autoescalating, audit-stamped.",
+                icon: "fa-regular fa-radar"
+            },
+            {
+                title: "Outage Broadcasts",
+                desc: "One-click 'we're aware' notifications to all affected requesters.",
+                icon: "fa-regular fa-bullhorn"
+            },
+            {
+                title: "Resolution Callback",
+                desc: "We dial back to confirm the fix directly with the customer.",
+                icon: "fa-regular fa-phone-arrow-up-right"
+            },
+            {
+                title: "48-Hour Reopen Window",
+                desc: "Transparent dispute path for users to reopen unverified fixes.",
+                icon: "fa-regular fa-door-open"
+            },
+            {
+                title: "Row-Level Security",
+                desc: "Tenant-scoped at the database with BYO infrastructure.",
+                icon: "fa-regular fa-lock-keyhole"
+            }
+        ],
+        useCases: [
+            {
+                title: "IT Support Desk",
+                items: [
+                    "Resolve standard IT tickets and access requests automatically.",
+                    "Password resets handled natively via voice or chat.",
+                    "SLA breach scanning and aging ticket management."
+                ],
+                icon: "fa-regular fa-desktop"
+            },
+            {
+                title: "Facilities Management",
+                items: [
+                    "7 categories out-of-box for maintenance and physical security.",
+                    "Safety-keyword override automatically escalates to P1.",
+                    "Track repairs and vendor resolution natively."
+                ],
+                icon: "fa-regular fa-building"
+            },
+            {
+                title: "Compliance & Auditing",
+                items: [
+                    "Audit-first ledger tracks actor, action, evidence, and timestamp.",
+                    "Export immutable resolution ledgers directly to regulators.",
+                    "No more relying on screenshots for evidence validation."
+                ],
+                icon: "fa-regular fa-file-certificate"
+            },
+            {
+                title: "Multilingual Support Hubs",
+                items: [
+                    "Natively switch languages mid-call without translation lag.",
+                    "Supports English, Hindi, Tamil, Telugu, and Arabic.",
+                    "Built for the South Asian and Gulf markets."
+                ],
+                icon: "fa-regular fa-globe"
+            }
+        ],
+        cta: {
+            title: "Experience the Audit-First Service Desk",
+            desc: "Stop guessing if tickets are resolved. A ticket isn't fixed until the customer says so.",
+            buttonText: "Book A Demo",
+            buttonLink: "/contact-us"
+        }
     }
 ];
