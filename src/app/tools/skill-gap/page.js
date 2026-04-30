@@ -64,10 +64,10 @@ export default function SkillGapPage() {
                                 <div className="row justify-content-center mb-5">
                                     <div className="col-lg-10 text-center">
                                         <div className="sec-heading">
-                                            <span className="sub-title wow fadeInUp" style={{ color: '#4cc9f0', fontSize: '16px' }}>
+                                            <span className="sub-title wow fadeInUp" style={{ color: '#4361ee', fontSize: '16px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px' }}>
                                                 <i className="tji-box"></i>Career Roadmap
                                             </span>
-                                            <h2 className="sec-title title-anim" style={{ fontSize: '42px', fontWeight: 800 }}>
+                                            <h2 className="sec-title" style={{ fontSize: '42px', fontWeight: 800, color: '#0f172a', WebkitTextFillColor: '#0f172a' }}>
                                                 Define Your <span>Career Path</span>
                                             </h2>
                                             <p className="sec-desc mt-4" style={{ fontSize: '22px', color: '#64748b', maxWidth: '800px', margin: '24px auto 0', lineHeight: 1.6 }}>

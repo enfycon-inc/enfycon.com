@@ -59,11 +59,11 @@ const Faq2 = ({
 						<div className="col-lg-4">
 							<div className="content-wrap">
 								<div className="sec-heading">
-									<span className="sub-title wow fadeInUp" data-wow-delay=".3s">
+									<span className="sub-title" style={{ color: '#4361ee', fontSize: '16px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px' }}>
 										<i className="tji-box"></i>Common Questions
 									</span>
-									<h2 className="sec-title title-anim">
-										{title}
+									<h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ color: '#0f172a', WebkitTextFillColor: '#0f172a' }}>
+										{title ? title : "Common Questions"}
 									</h2>
 								</div>
 								<p className="desc wow fadeInUp" data-wow-delay=".6s">

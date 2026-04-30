@@ -10,10 +10,10 @@ const IndustriesPage = () => {
                 <div className="row mb-5">
                     <div className="col-12 text-center">
                         <div className="sec-heading">
-                            <span className="sub-title wow fadeInUp" data-wow-delay=".3s">
+                            <span className="sub-title" style={{ color: '#4361ee', fontSize: '16px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px' }}>
                                 <i className="tji-box"></i>Industries We Serve
                             </span>
-                            <h2 className="sec-title title-anim">
+                            <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ color: '#0f172a', WebkitTextFillColor: '#0f172a' }}>
                                 Empowering Innovation Across Sectors
                             </h2>
                             <p className="sec-desc mt-3" style={{ maxWidth: "800px", margin: "0 auto" }}>

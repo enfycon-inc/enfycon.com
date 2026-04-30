@@ -57,11 +57,11 @@ const SkillGapDetails = () => {
           <div className="row justify-content-center mb-5">
             <div className="col-lg-10 text-center">
               <div className="sec-heading">
-                <span className="sub-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '16px', fontWeight: 700, textTransform: 'uppercase', color: '#4cc9f0', letterSpacing: '2px', display: 'block', marginBottom: '16px' }}>
+                <span className="sub-title" data-wow-delay=".3s" style={{ fontSize: '16px', fontWeight: 800, textTransform: 'uppercase', color: '#4361ee', letterSpacing: '1px', display: 'block', marginBottom: '16px' }}>
                   <i className="tji-box" style={{ marginRight: '8px' }}></i>Career Acceleration
                 </span>
-                <h2 className="sec-title title-anim" style={{ fontSize: '38px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: 1.1 }}>
-                  What You'll <span style={{ color: '#4cc9f0' }}>Gain</span>
+                <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '38px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: 1.1, WebkitTextFillColor: '#0f172a' }}>
+                  What You'll <span style={{ color: '#4361ee' }}>Gain</span>
                 </h2>
                 <p className="sec-desc mt-4" style={{ fontSize: '20px', color: '#64748b', maxWidth: '800px', margin: '24px auto 0' }}>
                   Most professionals struggle not because of lack of effort—but lack of clarity. 
@@ -108,8 +108,8 @@ const SkillGapDetails = () => {
           <div className="row align-items-center">
             <div className="col-lg-6">
                <div className="sec-heading">
-                <span className="sub-title" style={{ color: '#4cc9f0' }}>Strategy First</span>
-                <h2 className="sec-title" style={{ fontSize: '32px', fontWeight: 800, marginBottom: '24px' }}>How It Works</h2>
+                <span className="sub-title" style={{ color: '#4361ee', fontSize: '16px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px' }}>Strategy First</span>
+                <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '32px', fontWeight: 800, marginBottom: '24px', color: '#0f172a', WebkitTextFillColor: '#0f172a' }}>How It Works</h2>
                 <p className="sec-desc" style={{ fontSize: '18px', marginBottom: '32px' }}>
                   Our AI analyzes your current role skill set against real-world industry expectations 
                   for your target role to create a personalized gap analysis.

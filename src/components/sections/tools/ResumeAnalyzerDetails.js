@@ -91,10 +91,10 @@ const ResumeAnalyzerDetails = () => {
           <div className="row justify-content-center mb-5">
             <div className="col-lg-10 text-center">
               <div className="sec-heading">
-                <span className="sub-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '16px', fontWeight: 700, textTransform: 'uppercase', color: '#3b82f6', letterSpacing: '2px', display: 'block', marginBottom: '16px' }}>
+                <span className="sub-title" style={{ fontSize: '16px', fontWeight: 800, textTransform: 'uppercase', color: '#4361ee', letterSpacing: '1px', display: 'block', marginBottom: '16px' }}>
                   <i className="tji-box" style={{ marginRight: '8px' }}></i>Our Process
                 </span>
-                <h2 className="sec-title title-anim" style={{ fontSize: '38px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: 1.1 }}>
+                <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '38px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: 1.1, WebkitTextFillColor: '#0f172a' }}>
                   How enfycon’s AI Evaluation Works
                 </h2>
                 <p className="sec-desc mt-4" style={{ fontSize: '20px', color: '#64748b', maxWidth: '800px', margin: '24px auto 0' }}>
@@ -155,10 +155,10 @@ const ResumeAnalyzerDetails = () => {
           <div className="row justify-content-center mb-5">
             <div className="col-lg-10 text-center">
               <div className="sec-heading">
-                <span className="sub-title wow fadeInUp" style={{ color: '#6366f1' }}>
+                <span className="sub-title" style={{ color: '#4361ee', fontSize: '16px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px' }}>
                   <i className="tji-box"></i>Quality Assurance
                 </span>
-                <h2 className="sec-title title-anim" style={{ fontSize: '32px', fontWeight: 800 }}>
+                <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '32px', fontWeight: 800, color: '#0f172a', WebkitTextFillColor: '#0f172a' }}>
                   16-Point Optimization Checklist
                 </h2>
                 <p className="sec-desc mt-3">

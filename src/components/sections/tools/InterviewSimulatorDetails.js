@@ -80,11 +80,11 @@ const InterviewSimulatorDetails = () => {
           <div className="row justify-content-center mb-5">
             <div className="col-lg-10 text-center">
               <div className="sec-heading">
-                <span className="sub-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '16px', fontWeight: 700, textTransform: 'uppercase', color: '#f72585', letterSpacing: '2px', display: 'block', marginBottom: '16px' }}>
+                <span className="sub-title" data-wow-delay=".3s" style={{ fontSize: '16px', fontWeight: 800, textTransform: 'uppercase', color: '#4361ee', letterSpacing: '1px', display: 'block', marginBottom: '16px' }}>
                   <i className="tji-box" style={{ marginRight: '8px' }}></i>Practice Like It’s Real. Perform Like a Pro.
                 </span>
-                <h2 className="sec-title title-anim" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: 1.1 }}>
-                  enfycon <span style={{ color: '#f72585' }}>interview simulator</span>
+                <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: 1.1, WebkitTextFillColor: '#0f172a' }}>
+                  enfycon <span style={{ color: '#4361ee' }}>interview simulator</span>
                 </h2>
                 <p className="sec-desc mt-4" style={{ fontSize: '20px', color: '#64748b', maxWidth: '900px', margin: '24px auto 0', lineHeight: 1.6 }}>
                   Interviews don’t test knowledge—they test execution under pressure. 
@@ -145,8 +145,8 @@ const InterviewSimulatorDetails = () => {
           <div className="row align-items-center">
             <div className="col-lg-6">
                <div className="sec-heading">
-                <span className="sub-title" style={{ color: '#f72585', fontWeight: 800 }}>Intelligent Simulation</span>
-                <h2 className="sec-title" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 800, marginBottom: '24px' }}>How It Works</h2>
+                <span className="sub-title" style={{ color: '#4361ee', fontSize: '16px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px' }}>Intelligent Simulation</span>
+                <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 800, marginBottom: '24px', color: '#0f172a', WebkitTextFillColor: '#0f172a' }}>How It Works</h2>
                 <p className="sec-desc" style={{ fontSize: '18px', marginBottom: '32px', color: '#64748b' }}>
                   Our AI simulates an interviewer that asks role-specific questions and 
                   evaluates your responses in real-time to score your performance objectively.

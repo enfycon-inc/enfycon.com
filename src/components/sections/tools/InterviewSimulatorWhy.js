@@ -12,7 +12,7 @@ const InterviewSimulatorWhy = () => {
         <div className="container">
           <div className="row justify-content-center text-center mb-5">
             <div className="col-lg-8">
-               <h2 style={{ fontSize: '32px', fontWeight: 800, color: '#0f172a' }}>Why This Matters</h2>
+               <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '32px', fontWeight: 800, color: '#0f172a', WebkitTextFillColor: '#0f172a' }}>Why This Matters</h2>
                <p style={{ fontSize: '18px', color: '#64748b', marginTop: '16px' }}>
                  Most candidates fail not because they lack skills—but because they lack real interview practice.
                </p>
@@ -44,7 +44,7 @@ const InterviewSimulatorWhy = () => {
         <div className="container">
           <div className="row align-items-center">
             <div className="col-lg-6">
-               <h2 style={{ fontSize: '36px', fontWeight: 800, marginBottom: '24px', color: '#fff' }}>Practice Before It Counts</h2>
+               <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '36px', fontWeight: 800, marginBottom: '24px', color: '#fff', WebkitTextFillColor: '#fff' }}>Practice Before It Counts</h2>
                <p style={{ fontSize: '18px', opacity: 0.8, marginBottom: '40px' }}>
                  Use enfycon's Interview Simulator before high-stakes opportunities to increase your selection probability.
                </p>
