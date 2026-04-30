@@ -449,7 +449,7 @@ const ChatBot = () => {
 
     } catch (err) {
       console.error("ChatBot error:", err);
-      setMessages((prev) => [...prev, { role: "assistant", content: "I am currently experiencing a high volume of requests. Please try again or email us at office@enfycon.com." }]);
+      setMessages((prev) => [...prev, { role: "assistant", content: "I'm sorry, I'm having trouble connecting right now. Please feel free to explore our site or reach out to us directly at office@enfycon.com, and we'll be happy to assist you!" }]);
     } finally {
       setIsLoading(false);
     }

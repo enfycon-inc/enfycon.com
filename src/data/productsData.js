@@ -1243,16 +1243,16 @@ export const productsData = [
     },
     {
         id: "truefix-ai",
-        title: "TrueFix AI",
+        title: "Truefix.ai",
         tagline: "Smart IT. Proven fixed.",
         desc: "The complete audit-first AI service desk that classifies, resolves and verifies every facilities and IT support ticket — across voice, email, WhatsApp and chat.",
         image: "/images/product/truefix.jpg",
         category: "IT Service Management",
-        metaTitle: "TrueFix AI - Audit-First AI Service Desk | enfycon",
-        metaDescription: "TrueFix AI is the complete audit-first AI service desk that classifies, resolves and verifies every IT support ticket. A ticket isn't fixed until the customer says so.",
+        metaTitle: "Truefix.ai - Audit-First AI Service Desk | enfycon",
+        metaDescription: "Truefix.ai is the complete audit-first AI service desk that classifies, resolves and verifies every IT support ticket. A ticket isn't fixed until the customer says so.",
         overviewTitle: "A ticket isn't fixed until the customer says so.",
         longDesc: [
-            "TrueFix AI is the complete audit-first AI service desk that classifies, resolves, and verifies every facilities and IT support ticket across voice, email, WhatsApp, and chat. We prove the fix actually worked.",
+            "Truefix.ai is the complete audit-first AI service desk that classifies, resolves, and verifies every facilities and IT support ticket across voice, email, WhatsApp, and chat. We prove the fix actually worked.",
             "Voice, email, WhatsApp and chat are unified into one queue — every conversation is threaded, deduplicated and prioritised in seconds. Category, priority, urgency, sentiment, and ETA on every ticket are determined automatically. A ticket isn't fixed until the customer confirms it."
         ],
         icon: "fa-regular fa-ticket",

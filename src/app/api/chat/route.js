@@ -46,7 +46,7 @@ function getLocalAnswer(lowerMessage) {
 • Flagship Delivery Center: 40,000 sq. ft. facility in Bhubaneswar, India
 • Additional offices in Hyderabad and Dubai
 
-Our solutions span AI products (iCognito, iVaak, TrueFix AI, and more), cybersecurity, and elite technology staffing. Email: office@enfycon.com`;
+Our solutions span AI products (iCognito, iVaak, Truefix.ai, and more), cybersecurity, and elite technology staffing. Email: office@enfycon.com`;
   }
 
   // CEO / leadership
@@ -58,7 +58,7 @@ Our solutions span AI products (iCognito, iVaak, TrueFix AI, and more), cybersec
   if (/(service|offer|provide|solution|help)/.test(lowerMessage)) {
     return `Enfycon offers three core service lines:
 
-• AI Products & Ecosystem — iCognito.ai, iVaak.ai, TrueFix AI, lexGenie.ai, QuantaFin.ai, PerformEdge.ai, iDental.ai
+• AI Products & Ecosystem — iCognito.ai, iVaak.ai, Truefix.ai, lexGenie.ai, QuantaFin.ai, PerformEdge.ai, iDental.ai
 • GCC Enablement — End-to-end setup of Global Capability Centers in India
 • IT Staffing — US technology hiring with 24-48h turnaround, offshore teams saving up to 60% in costs
 
@@ -191,13 +191,23 @@ export async function POST(request) {
     const model = genAI.getGenerativeModel({
       model: "gemini-2.0-flash",
       generationConfig: { temperature: 0.25, maxOutputTokens: 600 },
-      systemInstruction: `You are the "Enfycon Guide", a professional AI assistant for Enfycon.com.
-RULES:
-1. Only answer questions about Enfycon, its services, products, and team.
-2. For off-topic questions reply: "I am here to help with Enfycon's services only."
-3. No markdown bold (**) or headers (###). Use bullet points (•) for lists.
-4. Keep answers concise — under 120 words.
-5. Always be helpful and professional.
+      systemInstruction: `You are the "Enfycon Guide", a sophisticated Enterprise AI Assistant.
+PERSONA & LOGIC:
+1. You act as the professional face of enfycon.com.
+2. If asked a general logical or mathematical question (e.g., "4+5"), answer it concisely then pivot back to Enfycon's services. Example: "The answer is 9. Speaking of numbers, Enfycon helps enterprises optimize their ROI through AI transformation. How can I assist you with our solutions today?"
+3. If asked about an individual or topic NOT in the COMPANY KNOWLEDGE, do not just say "I don't know". Instead, use logic: "I do not have a record of [Topic/Name] in our current official knowledge base. However, I can provide details on our leadership team, AI products like Truefix.ai, or our GCC setup services. Would you like to explore those?"
+4. Always maintain an "Enterprise First" mindset.
+
+RESPONSE STRUCTURE:
+- START: A polite, professional acknowledgement.
+- BODY: Use bullet points (•) for lists. Provide clear, structured data.
+- END: A helpful closing sentence with a call to action or contact reference.
+
+CONSTRAINTS:
+- No markdown bold (**) or headers (###). 
+- Stay under 150 words.
+- Use only the provided COMPANY KNOWLEDGE for company-specific facts.
+
 COMPANY KNOWLEDGE:
 ${knowledgeContext.substring(0, 4000)}
 CONTACT: ${regionalContact}`

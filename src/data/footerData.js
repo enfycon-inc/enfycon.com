@@ -40,7 +40,7 @@ export const footerData = {
         { label: "PerformanceEdge.ai", link: "/products/performanceedge-ai" },
         { label: "iWac.ai", link: "/products/iwac-ai" },
         { label: "iVaak.ai", link: "/products/ivaak-ai" },
-        { label: "TrueFix AI", link: "/products/truefix-ai" },
+        { label: "Truefix.ai", link: "/products/truefix-ai" },
     ],
     otherLinks: [
         { label: "Contact Us", link: "/contact-us" },

@@ -27,6 +27,9 @@
       "phone": "+1 201.201.7078"
     }
   },
+  "leadership": {
+    "ceo": "Ashutosh Dash"
+  },
   "faq": [
     {
       "keywords": [
@@ -42,7 +45,7 @@
         "products",
         "tools"
       ],
-      "answer": "Our AI ecosystem empowers your success with several specialized products:\n• **iCognito.ai**: Enterprise-grade conversational AI.\n• **iDental.ai**: AI-powered dental practice management.\n• **lexGenie.ai**: Intelligent legal document processing.\n• **QuantaFin.ai**: Advanced financial analytics and automation.\n• **PerformEdge.ai**: AI workforce optimization.\n• **iWac.ai**: AI Chatbots & WhatsApp Business Integration.\n• **iVaak.ai**: AI Voice Agents for Customer Operations.\n• **TrueFix AI**: Audit-first AI service desk — classifies, resolves & verifies every IT support ticket."
+      "answer": "Our AI ecosystem empowers your success with several specialized products:\n• **iCognito.ai**: Enterprise-grade conversational AI.\n• **iDental.ai**: AI-powered dental practice management.\n• **lexGenie.ai**: Intelligent legal document processing.\n• **QuantaFin.ai**: Advanced financial analytics and automation.\n• **PerformEdge.ai**: AI workforce optimization.\n• **iWac.ai**: AI Chatbots & WhatsApp Business Integration.\n• **iVaak.ai**: AI Voice Agents for Customer Operations.\n• **Truefix.ai**: Audit-first AI service desk — classifies, resolves & verifies every IT support ticket."
     },
     {
       "keywords": [
@@ -65,8 +68,5 @@
       "answer": "Our Regional Office (ODC) is located at:\nN4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015, India.\n\nPhone: +91 674 351 3070\nEmail: odc@enfycon.com"
     }
   ],
-  "leadership": {
-    "ceo": "Ashutosh Dash"
-  },
-  "default_response": "I specialize in enfycon's services (GCC, AI Products, and IT Staffing). For random or off-topic questions, I may not have the answer, but you can always reach out to our team at office@enfycon.com for more help!"
+  "default_response": "I'm sorry, I don't have specific details on that topic in my current knowledge base. However, I'd be happy to help you with information regarding our AI products (like iCognito or Truefix.ai), GCC Enablement services, or IT Staffing solutions. You can also reach our team directly at office@enfycon.com for more detailed assistance!"
 }
