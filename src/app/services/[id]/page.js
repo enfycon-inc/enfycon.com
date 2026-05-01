@@ -24,11 +24,12 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-    const { id } = await params;
-    let category = serviceCategories.find(c => c.id === id);
+    const { id: rawId } = await params;
+    const id = rawId.replace(/\/$/, "").toLowerCase();
+    let category = serviceCategories.find(c => c.id.toLowerCase() === id);
 
     if (!category) {
-        const service = getALlServices().find(s => s.id === id);
+        const service = getALlServices().find(s => s.id.toLowerCase() === id);
         if (service) {
             category = serviceCategories.find(c => c.id === service.categoryId);
         }
@@ -50,11 +51,12 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ServiceCategoryPage({ params }) {
-    const { id } = await params;
-    const category = serviceCategories.find(c => c.id === id);
+    const { id: rawId } = await params;
+    const id = rawId.replace(/\/$/, "").toLowerCase();
+    const category = serviceCategories.find(c => c.id.toLowerCase() === id);
 
     if (!category) {
-        const service = getALlServices().find(s => s.id === id);
+        const service = getALlServices().find(s => s.id.toLowerCase() === id);
         if (service) {
             redirect(`/services/${service.categoryId}/${service.id}`);
         }

@@ -44,7 +44,7 @@ const BlogDetailsPrimary = ({ post, option, relatedPosts }) => {
 								return (
 									<>
 										{headings.length > 0 && (
-											<div className="blog-toc-wrapper wow fadeInUp" data-wow-delay=".3s">
+											<div className="blog-toc-wrapper wow fadeInUp" data-wow-delay=".3s" suppressHydrationWarning={true}>
 												<div className="toc-header">
 													<i className="fa-regular fa-list-ul"></i>
 													<h4 className="toc-title">Table of Contents</h4>
@@ -64,6 +64,7 @@ const BlogDetailsPrimary = ({ post, option, relatedPosts }) => {
 												className="wow fadeInUp wp-content"
 												data-wow-delay=".3s"
 												dangerouslySetInnerHTML={{ __html: processedContent }}
+												suppressHydrationWarning={true}
 											/>
 										</div>
 										<AuthorCard
@@ -76,7 +77,7 @@ const BlogDetailsPrimary = ({ post, option, relatedPosts }) => {
 							})()}
 
 							{/* Tags and Social Share */}
-							<div className="tags-share-wrapper wow fadeInUp" data-wow-delay="0.3s">
+							<div className="tags-share-wrapper wow fadeInUp" data-wow-delay="0.3s" suppressHydrationWarning={true}>
 								{/* Tags */}
 								<div className="tags-section">
 									<span>Tags:</span>
@@ -141,6 +142,7 @@ const BlogDetailsPrimary = ({ post, option, relatedPosts }) => {
 							<div
 								className="tj-post__navigation  wow fadeInUp"
 								data-wow-delay="0.3s"
+								suppressHydrationWarning={true}
 							>
 								{/* <!-- previous post --> */}
 								<div

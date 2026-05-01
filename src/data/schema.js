@@ -1240,15 +1240,18 @@ export function generateProductSchema(product) {
  * @returns {Object} Unified JSON-LD schema
  */
 export function getUnifiedSchema(pageSchema = []) {
-  // Deep clone to prevent mutating global constants
-  const pageEntities = JSON.parse(JSON.stringify(Array.isArray(pageSchema) ? pageSchema : [pageSchema]));
+  // Deep clone to prevent mutating global constants, filtering out null/undefined first
+  const inputArr = Array.isArray(pageSchema) ? pageSchema : [pageSchema];
+  const validArr = inputArr.filter(e => e !== null && e !== undefined);
+  const pageEntities = JSON.parse(JSON.stringify(validArr));
 
   const graphEntities = [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA];
 
   // Find the primary WebPage entity to attach FAQs to, if any
-  const webPageRef = pageEntities.find(e => e["@type"] === "WebPage" || (Array.isArray(e["@type"]) && e["@type"].includes("WebPage")));
+  const webPageRef = pageEntities.find(e => e && (e["@type"] === "WebPage" || (Array.isArray(e["@type"]) && e["@type"].includes("WebPage"))));
 
   pageEntities.forEach(entity => {
+    if (!entity) return;
     // 1. Process FAQPage
     if (entity["@type"] === "FAQPage") {
       const pageId = webPageRef ? (webPageRef["@id"] || "https://www.enfycon.com/#webpage") : "https://www.enfycon.com/#webpage";

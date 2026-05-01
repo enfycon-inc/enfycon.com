@@ -2,6 +2,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import chatbotData from "@/data/chatbot-data.json";
 import supabase from "@/libs/supabase";
 import { getFallbackContext } from "@/data/chatbotFallback";
+import { generateEmbedding } from "@/libs/gemini";
 
 
 // ─── In-memory QA cache (lives for server lifetime) ───────────────────────────
@@ -128,44 +129,36 @@ export async function POST(request) {
       // Supabase down — continue
     }
 
-    // ── 5. Load company_knowledge from Supabase ──────────────────────────────
+    // ── 5. Vector Search (RAG) ──────────────────────────────────────────────
     let knowledgeContext = "";
     try {
-      const { data, error } = await supabase.from("company_knowledge").select("*");
-      if (error) throw error;
-      if (data && data.length > 0) {
-        knowledgeContext = data.map(r => `${r.topic}: ${r.content}`).join("\n");
+      // Step A: Embed the user's question
+      const queryEmbedding = await generateEmbedding(userMessage);
 
-        // ── 5a. Direct keyword → topic match ──────────────────────────────
-        const keywordMap = [
-          { keywords: ["product", "icognito", "idental", "lexgenie", "quantafin", "performedge", "ivaak", "truefix", "iwac", "ai product", "ai ecosystem"], topicMatch: "product" },
-          { keywords: ["service", "what do", "what does", "what is enfycon", "what enfycon", "what are", "offerings", "provide", "provides"], topicMatch: "service" },
-          { keywords: ["contact", "phone", "email", "address", "office", "location", "reach"], topicMatch: "contact" },
-          { keywords: ["ceo", "founder", "leadership", "leader", "head", "ashutosh", "asutosh"], topicMatch: "leadership" },
-          { keywords: ["gcc", "global capability", "gcc enablement"], topicMatch: "gcc" },
-          { keywords: ["cybersecurity", "security", "cyber"], topicMatch: "cybersecurity" },
-          { keywords: ["staffing", "hiring", "recruitment", "it staffing"], topicMatch: "staffing" },
-        ];
+      // Step B: Query Supabase for most relevant content chunks
+      const { data: matchedChunks, error: searchError } = await supabase.rpc("match_site_indices", {
+        query_embedding: queryEmbedding,
+        match_threshold: 0.5,
+        match_count: 5
+      });
 
-        for (const { keywords, topicMatch } of keywordMap) {
-          if (keywords.some(kw => lowerMessage.includes(kw))) {
-            const row = data.find(r => r.topic.toLowerCase().includes(topicMatch));
-            if (row && row.content) {
-              inMemoryCache.set(lowerMessage, row.content);
-              saveToQACache(userMessage, row.content);
-              return new Response(
-                createSimulatedStream(row.content),
-                { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8" } }
-              );
-            }
-          }
-        }
+      if (searchError) throw searchError;
+
+      if (matchedChunks && matchedChunks.length > 0) {
+        knowledgeContext = matchedChunks
+          .map(chunk => `[Source: ${chunk.url}]\n${chunk.content}`)
+          .join("\n\n---\n\n");
       } else {
-        console.warn("company_knowledge empty in Supabase, using fallback");
-        knowledgeContext = getFallbackContext(lowerMessage);
+        // Fallback to existing company_knowledge if vector search yields nothing
+        const { data: legacyData } = await supabase.from("company_knowledge").select("*");
+        if (legacyData && legacyData.length > 0) {
+          knowledgeContext = legacyData.map(r => `${r.topic}: ${r.content}`).join("\n");
+        } else {
+          knowledgeContext = getFallbackContext(lowerMessage);
+        }
       }
     } catch (err) {
-      console.warn("Supabase fetch failed, using fallback:", err.message);
+      console.warn("Vector search failed, using fallback:", err.message);
       knowledgeContext = getFallbackContext(lowerMessage);
     }
 

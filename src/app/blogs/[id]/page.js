@@ -1,20 +1,25 @@
 import BlogDetailsMain from "@/components/layout/main/BlogDetailsMain";
-import { getAllBlogs, getBlogBySlug, getRelatedPosts } from "@/libs/wpBlogs";
+import { getBlogBySlug, getRelatedPosts, getAllBlogs } from "@/libs/wpBlogs";
 import { notFound } from "next/navigation";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { constructMetadata } from "@/libs/seo";
 
+export const dynamicParams = true;
+
 export default async function BlogDetails({ params }) {
-
-
-	const { id } = await params;
+	const { id: rawId } = await params;
+	
+	// Simplify ID handling. Next.js handles decoding automatically.
+	// We only strip the trailing slash if present.
+	const id = rawId.replace(/\/$/, "");
+	
 	let post = null;
 	let relatedPosts = [];
 
 	try {
 		post = await getBlogBySlug(id);
 		if (post) {
-			relatedPosts = await getRelatedPosts(post.categorySlug, post.id);
+			relatedPosts = await getRelatedPosts(post.categorySlug, id);
 		}
 	} catch (error) {
 		console.error("Blog detail fetch error:", error);
@@ -34,7 +39,9 @@ export default async function BlogDetails({ params }) {
 }
 
 export async function generateMetadata({ params }) {
-	const { id } = await params;
+	const { id: rawId } = await params;
+	const id = rawId.replace(/\/$/, "");
+	
 	let post = null;
 	try {
 		post = await getBlogBySlug(id);
@@ -55,14 +62,14 @@ export async function generateMetadata({ params }) {
 		title: seo.title || `${post.title} | enfycon`,
 		description: seo.metaDesc || post.desc || post.title,
 		image: seo.opengraphImage || post.featuredImage || "/images/og-image.jpg",
-		canonicalUrl: seo.canonical || `https://www.enfycon.com/blogs/${post.id}`,
+		canonicalUrl: seo.canonical || `https://www.enfycon.com/blogs/${id}`,
 	});
 
 	metadata.openGraph = {
 		...metadata.openGraph,
 		title: seo.opengraphTitle || post.title,
 		description: seo.opengraphDescription || seo.metaDesc || post.desc || post.title,
-		url: seo.opengraphUrl || seo.canonical || `https://www.enfycon.com/blogs/${post.id}`,
+		url: seo.opengraphUrl || seo.canonical || `https://www.enfycon.com/blogs/${id}`,
 		siteName: "enfycon.com",
 		type: "article",
 		publishedTime: seo.opengraphPublishedTime || undefined,
@@ -82,8 +89,12 @@ export async function generateMetadata({ params }) {
 
 export async function generateStaticParams() {
 	try {
-		const items = await getAllBlogs();
-		return items?.map(({ id }) => ({ id: id.toString() })) || [];
+		// Fetch a smaller set of recent blogs for pre-rendering to ensure stability
+		// The rest will be handled dynamically via dynamicParams = true
+		const items = await getAllBlogs(null, 50);
+		return items?.map((item) => ({
+			id: item.id.toString(),
+		})) || [];
 	} catch (error) {
 		console.error("Error generating static params for blogs:", error);
 		return [];

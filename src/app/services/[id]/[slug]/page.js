@@ -33,8 +33,9 @@ const TEMPLATE_MAP = {
 export async function generateMetadata({ params }) {
     return generateDynamicMetadata({
         params,
-        items,
+        items: getALlServices(),
         resourceName: "Service",
+        idParser: (id) => id.replace(/\/$/, "").toLowerCase(),
         keywordContext: (item) => {
             const challenges = item.challenges?.map(c => `${c.title} ${c.desc}`).join(" ") || "";
             const keyBenefits = item.keyBenefits?.map(b => `${b.title} ${b.desc}`).join(" ") || "";
@@ -52,17 +53,19 @@ import { getBlogCategoryForEntity } from "@/utils/blogCategoryMapping";
 export default async function ServiceDetails({ params }) {
     // 'id' here corresponds to the Category ID (first segment)
     // 'slug' corresponds to the Service ID (second segment)
-    const { id, slug } = await params;
+    const { id: rawId, slug: rawSlug } = await params;
+    const id = rawId.replace(/\/$/, "").toLowerCase();
+    const slug = rawSlug.replace(/\/$/, "").toLowerCase();
 
     // Validate Category (id)
-    const categoryData = serviceCategories.find(c => c.id === id);
+    const categoryData = serviceCategories.find(c => c.id.toLowerCase() === id);
 
     if (!categoryData) {
         notFound();
     }
 
     // Validate Service within Category
-    const serviceData = categoryData.services.find(s => s.id === slug);
+    const serviceData = categoryData.services.find(s => s.id.toLowerCase() === slug);
 
     if (!serviceData) {
         notFound();

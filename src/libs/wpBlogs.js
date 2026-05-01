@@ -7,7 +7,7 @@ const PUBLIC_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.enfyco
 const WORDPRESS_ASSET_PREFIXES = ["/wp-content/", "/wp-includes/", "/wp-json/", "/graphql"];
 const WORDPRESS_HOSTNAME = new URL(WORDPRESS_SITE_URL).hostname;
 
-async function fetchAPI(query, { variables, revalidate = 60 } = {}) {
+async function fetchAPI(query, { variables, revalidate = 60, next = {} } = {}) {
   const headers = { "Content-Type": "application/json" };
 
   try {
@@ -18,7 +18,7 @@ async function fetchAPI(query, { variables, revalidate = 60 } = {}) {
         query,
         variables,
       }),
-      next: { revalidate },
+      next: { revalidate, ...next },
       // cache: "no-store", // Disabled to allow ISR
     });
 
@@ -272,7 +272,10 @@ export async function getSitemapPosts() {
     while (hasNextPage) {
       const data = await fetchAPI(SITEMAP_QUERY, {
         variables: { first: 100, after }, // Fetch in batches of 100
-        revalidate: 86400, // Cache results for 24 hours
+        next: { 
+          revalidate: 3600, // Cache results for 1 hour
+          tags: ["sitemap-posts"]
+        },
       });
 
       const posts = data?.posts?.nodes || [];
@@ -297,7 +300,7 @@ export async function getSitemapPosts() {
 
 export async function getAllBlogs(categoryName = null, limit = 20) {
   const safeLimit = Number.isFinite(Number(limit))
-    ? Math.max(1, Math.min(50, Number(limit)))
+    ? Math.max(1, Math.min(1000, Number(limit)))
     : 20;
   const query = categoryName
     ? `

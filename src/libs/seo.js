@@ -6,10 +6,12 @@ export function constructMetadata({
     noIndex = false,
     canonicalUrl,
     keywords = [],
+    verification = {},
 } = {}) {
     return {
         title,
         description,
+        verification,
         openGraph: {
             title,
             description,

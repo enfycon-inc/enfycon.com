@@ -13,7 +13,7 @@ const AuthorCard = ({ author, avatar, role }) => {
 
 
     return (
-        <div className="blog-author-card wow fadeInUp" data-wow-delay=".3s">
+        <div className="blog-author-card wow fadeInUp" data-wow-delay=".3s" suppressHydrationWarning={true}>
             <div className="author-image">
                 {avatar ? (
                     <Image src={avatar} alt={author} width={100} height={100} />
