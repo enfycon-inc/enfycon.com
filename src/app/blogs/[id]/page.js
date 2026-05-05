@@ -58,16 +58,23 @@ export async function generateMetadata({ params }) {
 	}
 
 	const seo = post.seo || {};
+	
+	// Clean up title - Yoast often appends " - wp.enfycon.com" or similar
+	const rawTitle = seo.title || `${post.title} | enfycon`;
+	const cleanTitle = rawTitle.replace(/ - (wp\.)?enfycon\.com$/i, "").trim();
+	const finalTitle = cleanTitle.includes("enfycon") ? cleanTitle : `${cleanTitle} | enfycon`;
+
 	const metadata = constructMetadata({
-		title: seo.title || `${post.title} | enfycon`,
+		title: finalTitle,
 		description: seo.metaDesc || post.desc || post.title,
 		image: seo.opengraphImage || post.featuredImage || "/images/og-image.jpg",
 		canonicalUrl: seo.canonical || `https://www.enfycon.com/blogs/${id}`,
+		noIndex: seo.metaRobotsNoindex, // Respect WordPress/Yoast setting
 	});
 
 	metadata.openGraph = {
 		...metadata.openGraph,
-		title: seo.opengraphTitle || post.title,
+		title: seo.opengraphTitle || finalTitle,
 		description: seo.opengraphDescription || seo.metaDesc || post.desc || post.title,
 		url: seo.opengraphUrl || seo.canonical || `https://www.enfycon.com/blogs/${id}`,
 		siteName: "enfycon.com",
@@ -79,7 +86,7 @@ export async function generateMetadata({ params }) {
 
 	metadata.twitter = {
 		...metadata.twitter,
-		title: seo.twitterTitle || seo.opengraphTitle || post.title,
+		title: seo.twitterTitle || seo.opengraphTitle || finalTitle,
 		description: seo.twitterDescription || seo.opengraphDescription || seo.metaDesc || post.desc || post.title,
 		images: [seo.twitterImage || seo.opengraphImage || post.featuredImage || "/images/og-image.jpg"],
 	};

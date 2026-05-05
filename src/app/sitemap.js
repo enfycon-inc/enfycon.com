@@ -8,16 +8,29 @@ export const revalidate = 3600;
 export default async function sitemap() {
     const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.enfycon.com").replace(/\/$/, "");
 
-    // 1. Fetch All Blogs (Using optimized sitemap fetcher)
+    // 1. Fetch All Blogs (Using optimized sitemap fetcher with fallback)
     let blogUrls = [];
     try {
-        const blogPosts = await getSitemapPosts();
-        blogUrls = blogPosts.map((post) => ({
-            url: post.url,
-            lastModified: post.lastModified,
-            changeFrequency: "weekly",
-            priority: 0.7,
-        }));
+        let blogPosts = await getSitemapPosts();
+        
+        // Fallback: If optimized fetch fails or returns nothing, try the general fetcher
+        if (!blogPosts || blogPosts.length === 0) {
+            console.warn("Sitemap: getSitemapPosts returned no results, trying fallback...");
+            const fallbackPosts = await getAllBlogs(null, 500); // Fetch up to 500 recent blogs
+            blogPosts = fallbackPosts.map(post => ({
+                url: `${baseUrl}/blogs/${post.id}`,
+                lastModified: new Date()
+            }));
+        }
+
+        if (blogPosts && blogPosts.length > 0) {
+            blogUrls = blogPosts.map((post) => ({
+                url: post.url,
+                lastModified: post.lastModified,
+                changeFrequency: "weekly",
+                priority: 0.7,
+            }));
+        }
     } catch (error) {
         console.error("Error fetching sitemap blogs:", error);
     }
