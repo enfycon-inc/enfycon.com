@@ -17,6 +17,8 @@ const ProductDetailsMain = ({ currentItemId }) => {
 				text={tagline || currentItem?.desc || "Product Details"}
 				breadcrums={[{ name: "Products", path: "/products" }]}
 				image={currentItem?.image}
+				ctaText={currentId === "enfysync" ? "Request Demo" : undefined}
+				ctaLink={currentId === "enfysync" ? "#demo-form" : undefined}
 			/>
 			<ProductDetailsPrimary
 				option={{

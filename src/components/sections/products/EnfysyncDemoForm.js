@@ -93,7 +93,7 @@ ${formData.get("notes")}
     };
 
     return (
-        <section className="tj-contact-form-section section-gap-bottom mt-5">
+        <section id="demo-form" className="tj-contact-form-section section-gap-bottom mt-5">
             <div className="container">
                 <div className="row justify-content-center">
                     <div className="col-lg-10">

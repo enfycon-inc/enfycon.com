@@ -38,6 +38,15 @@ const ProductDetailsPrimary = ({ option }) => {
                                     ) : (
                                         desc && <p className="mb-4 text-lg">{desc}</p>
                                     )}
+                                    
+                                    {/* Request Demo Button for enfysync */}
+                                    {currentItem.id === "enfysync" && (
+                                        <div className="mt-4">
+                                            <a href="#demo-form" className="tj-btn-primary">
+                                                Request Demo <i className="tji-arrow-right"></i>
+                                            </a>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </div>
