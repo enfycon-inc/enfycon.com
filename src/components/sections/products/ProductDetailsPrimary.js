@@ -2,6 +2,7 @@
 import Link from "next/link";
 import IconFeatureGrid from "@/components/shared/sections/IconFeatureGrid";
 import ProductUseCaseSection from "@/components/sections/products/ProductUseCaseSection";
+import EnfysyncDemoForm from "@/components/sections/products/EnfysyncDemoForm";
 
 const ProductDetailsPrimary = ({ option }) => {
     // const [isHovering, setIsHovering] = useState(false);
@@ -74,6 +75,9 @@ const ProductDetailsPrimary = ({ option }) => {
 
             {/* Use Cases Section - Gradient Cards */}
             <ProductUseCaseSection items={currentItem.useCases} />
+
+            {/* Enfysync Demo Form */}
+            {currentItem.id === "enfysync" && <EnfysyncDemoForm />}
 
             {/* CTA & Navigation - Containerized */}
             <div className="container section-gap-bottom mt-5">
