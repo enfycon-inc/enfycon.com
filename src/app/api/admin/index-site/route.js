@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import * as cheerio from "cheerio";
 import crypto from "crypto";
-import supabase from "@/libs/supabase";
+import { createClient } from "@supabase/supabase-js";
 import { generateBatchEmbeddings } from "@/libs/gemini";
 import sitemap from "@/app/sitemap";
 
@@ -16,6 +16,12 @@ export async function GET(request) {
     if (secret !== INDEX_SECRET) {
         return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
+
+    // Use Service Role Key to bypass RLS for administrative indexing
+    const supabaseAdmin = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
+        process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    );
 
     try {
         // 1. Get all URLs from the dynamic sitemap
@@ -43,7 +49,7 @@ export async function GET(request) {
 
                 // 3. Check if we need to re-index (Incremental Indexing)
                 if (!force) {
-                    const { data: existing } = await supabase
+                    const { data: existing } = await supabaseAdmin
                         .from("site_indices")
                         .select("content_hash")
                         .eq("url", url)
@@ -64,7 +70,7 @@ export async function GET(request) {
 
                 // 6. Store in Supabase
                 // First, remove old entries for this URL
-                await supabase.from("site_indices").delete().eq("url", url);
+                await supabaseAdmin.from("site_indices").delete().eq("url", url);
 
                 const insertData = chunks.map((chunk, i) => ({
                     url,
@@ -74,7 +80,7 @@ export async function GET(request) {
                     metadata: { chunk_index: i, total_chunks: chunks.length }
                 }));
 
-                const { error: insertError } = await supabase.from("site_indices").insert(insertData);
+                const { error: insertError } = await supabaseAdmin.from("site_indices").insert(insertData);
                 if (insertError) throw insertError;
 
                 results.push({ url, status: "indexed", chunks: chunks.length });
