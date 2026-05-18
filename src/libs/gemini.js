@@ -33,3 +33,41 @@ export async function generateBatchEmbeddings(texts, maxRetries = 3) {
         }
     }
 }
+
+export async function generateGeminiResponse(systemPrompt, userPrompt, jsonMode = true) {
+    if (!process.env.GEMINI_API_KEY) {
+        throw new Error("GEMINI_API_KEY is not configured in environment variables.");
+    }
+
+    try {
+        const model = genAI.getGenerativeModel({ 
+            model: "gemini-1.5-flash",
+            generationConfig: {
+                responseMimeType: jsonMode ? "application/json" : "text/plain",
+            }
+        });
+
+        const prompt = `${systemPrompt}\n\nUSER PROMPT:\n${userPrompt}`;
+        
+        console.log("🚀 Calling Gemini API...");
+        const result = await model.generateContent(prompt);
+        const response = await result.response;
+        const text = response.text();
+
+        if (jsonMode) {
+            try {
+                // Gemini sometimes wraps JSON in markdown blocks even with mimeType
+                const cleanText = text.replace(/```json/g, "").replace(/```/g, "").trim();
+                return JSON.parse(cleanText);
+            } catch (e) {
+                console.error("Failed to parse Gemini response as JSON:", text);
+                throw new Error("The AI returned an invalid JSON format.");
+            }
+        }
+
+        return text;
+    } catch (error) {
+        console.error("Gemini Helper Error:", error);
+        throw error;
+    }
+}

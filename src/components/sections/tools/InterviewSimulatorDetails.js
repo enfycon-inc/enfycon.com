@@ -31,7 +31,7 @@ const InterviewSimulatorDetails = () => {
       title: "AI-Powered Feedback",
       description: "After every session, get deep insights on answer quality, communication skills, and confidence levels.",
       icon: <Brain size={32} />,
-      color: "#7209b7",
+      color: "#3b82f6",
       bg: "rgba(114, 9, 183, 0.05)",
       bullets: ["Answer quality & clarity", "Communication skills", "Confidence & structure"]
     },
@@ -188,13 +188,13 @@ const InterviewSimulatorDetails = () => {
                     <h5 style={{ fontWeight: 800, fontSize: '16px', marginBottom: '16px', color: '#334155' }}>Built for Real Results</h5>
                     <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
                         <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 600, color: '#475569', fontSize: '16px' }}>
-                          <Zap size={18} style={{ color: '#f59e0b' }} /> Improve confidence under pressure
+                          <Zap size={18} style={{ color: '#3b82f6' }} /> Improve confidence under pressure
                         </li>
                         <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 600, color: '#475569', fontSize: '16px' }}>
-                          <Zap size={18} style={{ color: '#f59e0b' }} /> Master structured answering
+                          <Zap size={18} style={{ color: '#3b82f6' }} /> Master structured answering
                         </li>
                         <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 600, color: '#475569', fontSize: '16px' }}>
-                          <Zap size={18} style={{ color: '#f59e0b' }} /> Align with global expectations
+                          <Zap size={18} style={{ color: '#3b82f6' }} /> Align with global expectations
                         </li>
                     </ul>
                  </div>

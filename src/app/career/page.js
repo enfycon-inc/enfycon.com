@@ -11,7 +11,7 @@ import Image from "next/image";
 import { ScrollSmoother } from "@/libs/gsap.config";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { CAREER_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
-import { FileSearch, Target, Users, Zap } from "lucide-react";
+import { FileSearch, Target, Users, Zap, Briefcase, Calculator } from "lucide-react";
 
 // ── colour tokens (matches the dark‑navy site palette) ──────────────────────
 const C = {
@@ -419,6 +419,24 @@ export default function CareerPage() {
                                             bg: 'rgba(16,185,129,0.12)',
                                             image: 'https://images.unsplash.com/photo-1634152962476-4b8a00e1915c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
                                             link: '/tools/skill-gap'
+                                        },
+                                        {
+                                            title: 'Resume vs JD Match',
+                                            desc: 'Compare your resume against any job description instantly using our AI.',
+                                            icon: <Briefcase size={24} strokeWidth={2.5} color="#d946ef" />,
+                                            color: '#d946ef',
+                                            bg: 'rgba(217,70,239,0.12)',
+                                            image: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                                            link: '/tools/jd-match'
+                                        },
+                                        {
+                                            title: 'Offer Predictor',
+                                            desc: 'Calculate the probability of a candidate accepting your job offer based on data.',
+                                            icon: <Calculator size={24} strokeWidth={2.5} color="#10b981" />,
+                                            color: '#10b981',
+                                            bg: 'rgba(16,185,129,0.12)',
+                                            image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                                            link: '/tools/offer-predictor'
                                         }
                                     ].map((tool) => (
                                         <div

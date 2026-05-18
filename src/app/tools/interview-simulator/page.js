@@ -28,11 +28,13 @@ const InterviewSimulatorPage = () => {
                         <HeroInner 
                             title="AI Interview Simulator" 
                             breadcrums={[{ name: "Interview Simulator", path: "/tools/interview-simulator" }]}
+                            ctaText="Run AI Tool"
+                            ctaLink="#tool-section"
                         />
 
                         <InterviewSimulatorDetails />
 
-                        <section className="tool-section section-gap" style={{ background: '#f8fafc', paddingTop: '40px' }}>
+                        <section id="tool-section" className="tool-section section-gap" style={{ background: '#f8fafc', paddingTop: '40px' }}>
                             <div className="container">
                                 <InterviewSimulator />
                             </div>

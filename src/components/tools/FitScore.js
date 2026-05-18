@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import { triggerLeadModal } from '@/utils/leadModal';
 import { 
   Users, 
   FileText, 
@@ -28,6 +29,16 @@ export default function FitScore() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
   const fileInputRef = useRef(null);
+  const resultRef = useRef(null);
+
+  useEffect(() => {
+    if (step === 3 && resultRef.current) {
+      const headerOffset = 120;
+      const elementPosition = resultRef.current.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+    }
+  }, [step]);
 
   const extractTextFromPDF = async (file) => {
     try {
@@ -64,8 +75,9 @@ export default function FitScore() {
     setStep(2);
     setError(null);
 
-    try {
-      let resumeText = "";
+    triggerLeadModal(async () => {
+      try {
+        let resumeText = "";
       if (file.type === "application/pdf") {
         resumeText = await extractTextFromPDF(file);
       } else {
@@ -92,6 +104,7 @@ export default function FitScore() {
     } finally {
       setLoading(false);
     }
+    });
   };
 
   const reset = () => {
@@ -284,6 +297,7 @@ export default function FitScore() {
 
         {step === 3 && result && (
           <motion.div
+            ref={resultRef}
             key="results"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}

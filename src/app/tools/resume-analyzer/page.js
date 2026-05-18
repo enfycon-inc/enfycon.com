@@ -52,12 +52,14 @@ export default function ResumeAnalyzerPage() {
                     <main>
                         <HeaderSpace />
                         <HeroInner 
-                            title="AI Resume Analyzer" 
+                            title="AI Resume Analyzer"
+                            ctaText="Run AI Tool"
+                            ctaLink="#tool-section"
                         />
                         
                         <ResumeAnalyzerDetails />
 
-                        <section className="section-gap" style={{ backgroundColor: '#ffffff', position: 'relative', overflow: 'hidden' }}>
+                        <section id="tool-section" className="section-gap" style={{ backgroundColor: '#ffffff', position: 'relative', overflow: 'hidden' }}>
                             <div style={{ position: 'absolute', top: 0, right: 0, width: '40%', height: '100%', background: 'radial-gradient(circle at top right, rgba(59, 130, 246, 0.05) 0%, transparent 70%)', pointerEvents: 'none' }} />
                             
                             <div className="container">

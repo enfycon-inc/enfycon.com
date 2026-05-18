@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { triggerLeadModal } from '@/utils/leadModal';
 import { 
   Mic, 
   Video, 
@@ -32,6 +33,16 @@ export default function InterviewSimulator() {
   const [loading, setLoading] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [results, setResults] = useState(null);
+  const resultRef = useRef(null);
+
+  useEffect(() => {
+    if (step === 3 && resultRef.current) {
+      const headerOffset = 120;
+      const elementPosition = resultRef.current.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+    }
+  }, [step]);
 
   const mockQuestions = [
     "Tell me about a time you handled a difficult situation at work.",
@@ -44,10 +55,12 @@ export default function InterviewSimulator() {
   const handleStart = () => {
     if (!role.trim()) return;
     setLoading(true);
-    setTimeout(() => {
-      setStep(2);
-      setLoading(false);
-    }, 1500);
+    triggerLeadModal(() => {
+      setTimeout(() => {
+        setStep(2);
+        setLoading(false);
+      }, 1500);
+    });
   };
 
   const handleNext = () => {
@@ -287,6 +300,7 @@ export default function InterviewSimulator() {
 
         {step === 3 && results && (
           <motion.div
+            ref={resultRef}
             key="feedback"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}

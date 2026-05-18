@@ -37,13 +37,76 @@ const tools = [
     badge: "Recommended"
   },
   {
+    id: "jd-match",
+    name: "Resume vs JD Match Tool",
+    description: "Compare your resume against any job description and get a detailed ATS match score, keyword gaps, and actionable recommendations.",
+    path: "/tools/jd-match",
+    image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+    color: "#d946ef",
+    badge: "High Accuracy"
+  },
+  {
+    id: "bench-resource-tracker",
+    name: "Bench Resource Tracker",
+    description: "Manage and optimize your bench resources with a centralized tracking system. Monitor availability, skills, and redeployment opportunities.",
+    path: "/tools/bench-resource-tracker",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+    color: "#4361ee",
+    badge: "For Staffing"
+  },
+  {
+    id: "interview-generator",
+    name: "AI Interview Question Generator",
+    description: "Generate high-quality interview questions instantly using AI based on job roles and required skills.",
+    path: "/tools/interview-generator",
+    image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+    color: "#f72585",
+    badge: "Recruiter Tool"
+  },
+  {
     id: "skill-gap",
-    name: "Skill Gap Analyzer",
-    description: "Define your career goal and let AI create a personalized learning roadmap to bridge your skill gaps.",
+    name: "Candidate Skill Gap Analyzer",
+    description: "Identify missing skills and create a clear roadmap for career growth. Analyzes candidate profiles against job requirements.",
     path: "/tools/skill-gap",
-    image: "/images/tools/skill-gap.png",
+    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
     color: "#4cc9f0",
     badge: "Career Growth"
+  },
+  {
+    id: "hiring-risk",
+    name: "AI Hiring Risk Analyzer",
+    description: "Make smarter hiring decisions with AI-powered risk analysis evaluating job-hopping patterns and employment gaps.",
+    path: "/tools/hiring-risk",
+    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+    color: "#e63946",
+    badge: "Risk Management"
+  },
+  {
+    id: "availability-predictor",
+    name: "Candidate Availability Predictor",
+    description: "Predict whether a candidate is likely to join your organization based on engagement and behavioral signals.",
+    path: "/tools/availability-predictor",
+    image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+    color: "#f4a261",
+    badge: "Predictive"
+  },
+  {
+    id: "offer-predictor",
+    name: "Offer Acceptance Predictor",
+    description: "Increase your offer acceptance rate with predictive insights based on salary, intent, and market benchmarking.",
+    path: "/tools/offer-predictor",
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+    color: "#10b981",
+    badge: "Data Driven"
+  },
+  {
+    id: "passive-candidate",
+    name: "Passive Candidate Finder",
+    description: "Discover where to find top passive candidates. Get platform recommendations and sourcing strategies.",
+    path: "/tools/passive-candidate",
+    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+    color: "#7209b7",
+    badge: "Sourcing"
   }
 ];
 

@@ -1,7 +1,26 @@
+"use client";
 import sliceText from "@/libs/sliceText";
 import Link from "next/link";
 import React from "react";
-const HeroInner = ({ title, text, breadcrums = [], image, children, hideBreadcrumbs = false }) => {
+
+const HeroInner = ({ title, text, breadcrums = [], image, children, hideBreadcrumbs = false, ctaText, ctaLink }) => {
+	const handleScroll = (e) => {
+		if (ctaLink && ctaLink.startsWith("#")) {
+			e.preventDefault();
+			const element = document.getElementById(ctaLink.replace("#", ""));
+			if (element) {
+				const headerOffset = 120; // Ensure header doesn't cover the top
+				const elementPosition = element.getBoundingClientRect().top;
+				const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+	  
+				window.scrollTo({
+					 top: offsetPosition,
+					 behavior: "smooth"
+				});
+			}
+		}
+	};
+	
 	return (
 		<section
 			className="tj-page-header"
@@ -44,6 +63,19 @@ const HeroInner = ({ title, text, breadcrums = [], image, children, hideBreadcru
 											</span>
 										</>
 									)}
+								</div>
+							)}
+							
+							{ctaText && ctaLink && (
+								<div className="mt-5" style={{ display: 'flex', justifyContent: 'center' }}>
+									<button type="button" onClick={handleScroll} className="tj-primary-btn" style={{ border: 'none', cursor: 'pointer', background: 'transparent' }}>
+										<span className="btn-text">
+											<span>{ctaText}</span>
+										</span>
+										<span className="btn-icon">
+											<i className="fa-regular fa-arrow-down"></i>
+										</span>
+									</button>
 								</div>
 							)}
 							

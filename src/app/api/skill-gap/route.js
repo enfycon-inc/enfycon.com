@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
-
-
+import { logToolUsage } from "@/libs/db/logger";
 
 const SYSTEM_PROMPT = `
 You are a Senior Career Coach and Industry Expert at Enfycon.
@@ -16,10 +15,6 @@ Provide your response in STRICT JSON format with the following keys:
 - estimatedTimeline: A string (e.g., "3-6 months of dedicated learning").
 - expertTip: A one-sentence high-value career tip.
 
-Input Data:
-CURRENT ROLE: {{CURRENT_ROLE}}
-TARGET ROLE: {{TARGET_ROLE}}
-
 Return ONLY the JSON. No markdown formatting.
 `;
 
@@ -28,55 +23,39 @@ export async function POST(request) {
     const { currentRole, targetRole } = await request.json();
 
     if (!currentRole || !targetRole) {
-      return NextResponse.json({ error: "Please provide both current and target roles." }, { status: 400 });
+      return NextResponse.json({ error: "Please provide both roles." }, { status: 400 });
     }
 
     if (!process.env.GEMINI_API_KEY) {
-      return NextResponse.json({ error: "AI service is not configured." }, { status: 500 });
+      return NextResponse.json({ error: "Gemini API key is missing." }, { status: 500 });
     }
 
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-flash-lite-latest" }, { apiVersion: "v1beta" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
-    const prompt = SYSTEM_PROMPT
-      .replace("{{CURRENT_ROLE}}", currentRole)
-      .replace("{{TARGET_ROLE}}", targetRole);
+    const prompt = `${SYSTEM_PROMPT}\n\nCURRENT ROLE: ${currentRole}\nTARGET ROLE: ${targetRole}`;
 
-    console.log(`🚀 Generating Skill Gap roadmap for ${currentRole} -> ${targetRole}...`);
+    console.log(`🚀 Generating Skill Gap roadmap via Gemini...`);
     const result = await model.generateContent(prompt);
     const response = await result.response;
-
-    if (response.promptFeedback?.blockReason) {
-      console.error("❌ Gemini blocked the Skill Gap prompt:", response.promptFeedback.blockReason);
-      return NextResponse.json({ error: "AI blocked the content. Please try different roles." }, { status: 400 });
-    }
-
     const responseText = response.text().replace(/```json/g, "").replace(/```/g, "").trim();
-    console.log("✅ Roadmap generated successfully.");
+    
+    const analysis = JSON.parse(responseText);
+    
+    logToolUsage("SkillGapAnalyzer", { currentRole, targetRole });
 
-    try {
-      const analysis = JSON.parse(responseText);
-      return NextResponse.json(analysis);
-    } catch (err) {
-      console.error("❌ Failed to parse Gemini response for Skill Gap:", responseText);
-      return NextResponse.json({ error: "The AI returned an invalid format. Please try again." }, { status: 500 });
-    }
+    return NextResponse.json(analysis);
 
   } catch (error) {
     console.error("❌ /api/skill-gap critical error:", error);
-    // Fallback dummy data
     return NextResponse.json({
-      currentRoleAnalysis: "You possess a solid foundation in your current domain, demonstrating competence in standard tools and processes.",
-      targetRoleOverview: "The target role requires advanced strategic thinking, deeper specialization, and familiarity with scalable enterprise trends.",
-      missingHardSkills: ["Advanced Technical Communication", "Cloud/Enterprise Fundamentals", "Agile Frameworks", "Data Analysis Basics", "Scalable Architectural Knowledge"],
-      missingSoftSkills: ["Cross-functional Leadership", "Strategic Influence", "Executive Presentation"],
-      priorityRoadmap: [
-        { phase: "Weeks 1-2", focus: "Foundational Theory", items: ["Assess free online modules", "Identify specific software used in target role"] },
-        { phase: "Weeks 3-5", focus: "Hands-On Application", items: ["Develop a lightweight portfolio project", "Shadow an expert if possible"] },
-        { phase: "Week 6+", focus: "Credential Verification", items: ["Complete a recognized micro-certification", "Update resume with new skills"] }
-      ],
-      estimatedTimeline: "3-6 months of dedicated learning",
-      expertTip: "Companies are heavily prioritizing 'T-shaped' professionals who pair deep expertise in one area with broad cross-functional knowledge."
+      currentRoleAnalysis: "Solid foundation.",
+      targetRoleOverview: "Requires advanced specialization.",
+      missingHardSkills: ["Technical Communication", "Cloud Fundamentals"],
+      missingSoftSkills: ["Leadership"],
+      priorityRoadmap: [],
+      estimatedTimeline: "3-6 months",
+      expertTip: "Prioritize T-shaped growth."
     });
   }
 }

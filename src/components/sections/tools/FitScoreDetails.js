@@ -22,7 +22,7 @@ const FitScoreDetails = () => {
       title: "Match Percentage Score",
       description: "See exactly how closely your profile aligns with the job requirements using our advanced neural matching.",
       icon: <Target size={32} />,
-      color: "#7209b7",
+      color: "#3b82f6",
       bg: "rgba(114, 9, 183, 0.05)"
     },
     {
@@ -43,7 +43,7 @@ const FitScoreDetails = () => {
       title: "Optimization Suggestions",
       description: "Get AI-backed recommendations to improve alignment and strengthen your positioning for the role.",
       icon: <Zap size={32} />,
-      color: "#f59e0b",
+      color: "#3b82f6",
       bg: "rgba(245, 158, 11, 0.05)"
     }
   ];
@@ -124,7 +124,7 @@ const FitScoreDetails = () => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
                   {parameters.map((p, idx) => (
                     <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                      <CheckCircle size={18} style={{ color: '#7209b7' }} />
+                      <CheckCircle size={18} style={{ color: '#3b82f6' }} />
                       <span style={{ fontWeight: 700, color: '#334155', fontSize: '18px' }}>{p}</span>
                     </div>
                   ))}
@@ -142,7 +142,7 @@ const FitScoreDetails = () => {
                    position: 'relative'
                  }}
                >
-                 <div style={{ position: 'absolute', top: '-20px', right: '40px', padding: '12px 24px', background: '#7209b7', color: '#fff', borderRadius: '100px', fontWeight: 800, fontSize: '14px', boxShadow: '0 10px 20px rgba(114, 9, 183, 0.3)' }}>
+                 <div style={{ position: 'absolute', top: '-20px', right: '40px', padding: '12px 24px', background: '#3b82f6', color: '#fff', borderRadius: '100px', fontWeight: 800, fontSize: '14px', boxShadow: '0 10px 20px rgba(114, 9, 183, 0.3)' }}>
                     Pro Tip
                  </div>
                  <h4 style={{ fontSize: '22px', fontWeight: 800, marginBottom: '20px', color: '#0f172a' }}>Don't send the same resume everywhere.</h4>
@@ -174,7 +174,7 @@ const FitScoreDetails = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             style={{ 
-              background: 'linear-gradient(135deg, #7209b7 0%, #3a0ca3 100%)', 
+              background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)', 
               borderRadius: '48px', 
               padding: 'min(80px, 10vw) min(60px, 8vw)', 
               color: '#ffffff',

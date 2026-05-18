@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
-
-
+import { logToolUsage } from "@/libs/db/logger";
 
 const SYSTEM_PROMPT = `
 You are a Senior Strategic Hiring Manager and Technical Recruiter.
@@ -15,17 +14,6 @@ Provide your response in STRICT JSON format with the following keys:
 - recommendation: A 2-3 sentence personalized advice on whether to proceed with an interview and what to focus on.
 - industryAlignment: A string (e.g., "Perfect alignment with Fintech sector").
 
-Input Data:
-RESUME: 
----
-{{RESUME_TEXT}}
----
-
-JOB DESCRIPTION:
----
-{{JD_TEXT}}
----
-
 Return ONLY the JSON. Do not include any markdown formatting.
 `;
 
@@ -33,73 +21,39 @@ export async function POST(request) {
   try {
     const { resumeText, jdText } = await request.json();
 
-    if (!resumeText || resumeText.length < 20) {
-      return NextResponse.json(
-        { error: "Insufficient resume text. Please upload a valid resume." },
-        { status: 400 }
-      );
-    }
-
-    if (!jdText || jdText.length < 5) {
-      return NextResponse.json(
-        { error: "Job description is too short. Please provide at least a few keywords or a job title." },
-        { status: 400 }
-      );
+    if (!resumeText || !jdText) {
+      return NextResponse.json({ error: "Insufficient text provided." }, { status: 400 });
     }
 
     if (!process.env.GEMINI_API_KEY) {
-      return NextResponse.json(
-        { error: "AI service is not configured." },
-        { status: 500 }
-      );
+      return NextResponse.json({ error: "Gemini API key is missing." }, { status: 500 });
     }
 
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-flash-lite-latest" }, { apiVersion: "v1beta" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
-    const prompt = SYSTEM_PROMPT
-      .replace("{{RESUME_TEXT}}", resumeText)
-      .replace("{{JD_TEXT}}", jdText);
+    const prompt = `${SYSTEM_PROMPT}\n\nRESUME:\n---\n${resumeText.substring(0, 5000)}\n---\n\nJOB DESCRIPTION:\n---\n${jdText.substring(0, 5000)}\n---`;
 
     console.log("🚀 Starting Gemini Match analysis for Fit Score...");
     const result = await model.generateContent(prompt);
     const response = await result.response;
+    const responseText = response.text().replace(/```json/g, "").replace(/```/g, "").trim();
+    
+    const analysis = JSON.parse(responseText);
+    
+    logToolUsage("FitScore", { matchScore: analysis.matchScore });
 
-    // Check if blocked by safety
-    if (response.promptFeedback?.blockReason) {
-      console.error("❌ Gemini blocked the Fit Score prompt:", response.promptFeedback.blockReason);
-      return NextResponse.json(
-        { error: `AI blocked the content: ${response.promptFeedback.blockReason}` },
-        { status: 400 }
-      );
-    }
-
-    let responseText = response.text();
-    console.log("✅ Gemini Match analysis successful.");
-
-    responseText = responseText.replace(/```json/g, "").replace(/```/g, "").trim();
-
-    try {
-      const analysis = JSON.parse(responseText);
-      return NextResponse.json(analysis);
-    } catch (parseError) {
-      console.error("❌ Failed to parse Gemini response for Fit Score:", responseText);
-      return NextResponse.json(
-        { error: "The AI returned an invalid format. Please try again." },
-        { status: 500 }
-      );
-    }
+    return NextResponse.json(analysis);
 
   } catch (error) {
     console.error("❌ /api/fit-score critical error:", error);
-    // Fallback dummy data
     return NextResponse.json({
       matchScore: 70,
-      status: "Moderate Fit - Upskilling Recommended",
-      strengths: ["Solid foundational experience", "Core technical competencies present", "Demonstrated problem-solving ability"],
-      weaknesses: ["Lacks documented evidence of specific advanced niche requirements", "Missing direct terminology from the provided Job Description", "Quantitative impact metrics are light"],
-      recommendation: "You meet the core baseline criteria. Proceed with applying, but ensure you tailor your opening summary and incorporate exact keywords from the JD beforehand to significantly improve your match probability.",
-      industryAlignment: "General alignment with standard enterprise domains."
+      status: "Moderate Fit",
+      strengths: ["Solid foundational experience"],
+      weaknesses: ["Lacks specific advanced requirements"],
+      recommendation: "You meet the core baseline criteria. Proceed with applying.",
+      industryAlignment: "General alignment."
     });
   }
 }

@@ -52,12 +52,14 @@ export default function FitScorePage() {
                     <main>
                         <HeaderSpace />
                         <HeroInner 
-                            title="Candidate Fit Score" 
+                            title="Candidate Fit Score"
+                            ctaText="Run AI Tool"
+                            ctaLink="#tool-section"
                         />
                         
                         <FitScoreDetails />
 
-                        <section className="section-gap" style={{ backgroundColor: '#ffffff', position: 'relative', overflow: 'hidden' }}>
+                        <section id="tool-section" className="section-gap" style={{ backgroundColor: '#ffffff', position: 'relative', overflow: 'hidden' }}>
                             <div style={{ position: 'absolute', top: 0, left: 0, width: '40%', height: '100%', background: 'radial-gradient(circle at top left, rgba(114, 9, 183, 0.05) 0%, transparent 70%)', pointerEvents: 'none' }} />
                             
                             <div className="container">

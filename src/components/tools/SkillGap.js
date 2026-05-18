@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import { triggerLeadModal } from '@/utils/leadModal';
 import { 
   LineChart, 
   Map, 
@@ -27,6 +28,16 @@ export default function SkillGap() {
   const [step, setStep] = useState(1); // 1: Input, 2: Analyzing, 3: Results
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
+  const resultRef = useRef(null);
+
+  useEffect(() => {
+    if (step === 3 && resultRef.current) {
+      const headerOffset = 120;
+      const elementPosition = resultRef.current.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+    }
+  }, [step]);
 
   const handleAnalysis = async () => {
     if (!currentRole.trim() || !targetRole.trim()) {
@@ -38,8 +49,9 @@ export default function SkillGap() {
     setStep(2);
     setError(null);
 
-    try {
-      const resp = await fetch("/api/skill-gap", {
+    triggerLeadModal(async () => {
+      try {
+        const resp = await fetch("/api/skill-gap", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ currentRole, targetRole })
@@ -51,9 +63,10 @@ export default function SkillGap() {
     } catch (err) {
       setError(err.message);
       setStep(1);
-    } finally {
-      setLoading(false);
-    }
+      } finally {
+        setLoading(false);
+      }
+    });
   };
 
   const reset = () => {
@@ -190,6 +203,7 @@ export default function SkillGap() {
 
         {step === 3 && result && (
           <motion.div
+            ref={resultRef}
             key="results"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}

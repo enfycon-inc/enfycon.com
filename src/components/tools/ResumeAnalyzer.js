@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import { triggerLeadModal } from '@/utils/leadModal';
 import { 
   Upload, 
   FileText, 
@@ -25,6 +26,16 @@ export default function ResumeAnalyzer() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
   const fileInputRef = useRef(null);
+  const resultRef = useRef(null);
+
+  useEffect(() => {
+    if (step === 4 && resultRef.current) {
+      const headerOffset = 120;
+      const elementPosition = resultRef.current.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+    }
+  }, [step]);
 
   const extractTextFromPDF = async (file) => {
     try {
@@ -77,8 +88,9 @@ export default function ResumeAnalyzer() {
     setLoading(true);
     setStep(2);
     setError(null);
-    try {
-      let extractedText = "";
+    triggerLeadModal(async () => {
+      try {
+        let extractedText = "";
       if (selectedFile.type === "application/pdf") {
         extractedText = await extractTextFromPDF(selectedFile);
       } else {
@@ -100,9 +112,10 @@ export default function ResumeAnalyzer() {
     } catch (err) {
       setError(err.message);
       setStep(1);
-    } finally {
-      setLoading(false);
-    }
+      } finally {
+        setLoading(false);
+      }
+    });
   };
 
   const reset = () => {
@@ -264,6 +277,7 @@ export default function ResumeAnalyzer() {
 
         {step === 4 && result && (
           <motion.div
+            ref={resultRef}
             key="results"
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}

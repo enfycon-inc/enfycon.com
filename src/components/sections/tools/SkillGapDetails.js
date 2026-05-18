@@ -44,7 +44,7 @@ const SkillGapDetails = () => {
       title: "Actionable Strategy",
       description: "Not just theory—execution. Get specific projects to work on and experience to gain for your next move.",
       icon: <Zap size={32} />,
-      color: "#f59e0b",
+      color: "#3b82f6",
       bg: "rgba(245, 158, 11, 0.05)"
     }
   ];

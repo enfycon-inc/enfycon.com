@@ -481,7 +481,7 @@
 		"submenu": [
 			{
 				"id": 1,
-				"name": "Digital Recruiting Tools",
+				"name": "Candidate AI Tools",
 				"items": [
 					{
 						"id": 1,
@@ -491,21 +491,75 @@
 					},
 					{
 						"id": 2,
-						"name": "Candidate Fit Score",
-						"icon": "fa-light fa-user-check",
-						"path": "/tools/fit-score"
+						"name": "Resume vs JD Match",
+						"icon": "fa-light fa-briefcase",
+						"path": "/tools/jd-match"
 					},
 					{
 						"id": 3,
-						"name": "AI Interview Simulator",
-						"icon": "fa-light fa-comments-question",
-						"path": "/tools/interview-simulator"
+						"name": "Candidate Fit Score",
+						"icon": "fa-light fa-user-check",
+						"path": "/tools/fit-score"
 					},
 					{
 						"id": 4,
 						"name": "Skill Gap Analyzer",
 						"icon": "fa-light fa-chart-line-up",
 						"path": "/tools/skill-gap"
+					},
+					{
+						"id": 5,
+						"name": "AI Interview Simulator",
+						"icon": "fa-light fa-comments-question",
+						"path": "/tools/interview-simulator"
+					}
+				]
+			},
+			{
+				"id": 2,
+				"name": "Recruitment AI Tools",
+				"items": [
+					{
+						"id": 6,
+						"name": "Interview Generator",
+						"icon": "fa-light fa-comments-question",
+						"path": "/tools/interview-generator"
+					},
+					{
+						"id": 7,
+						"name": "Hiring Risk Analyzer",
+						"icon": "fa-light fa-shield-exclamation",
+						"path": "/tools/hiring-risk"
+					},
+					{
+						"id": 8,
+						"name": "Passive Candidate Finder",
+						"icon": "fa-light fa-magnifying-glass-location",
+						"path": "/tools/passive-candidate"
+					}
+				]
+			},
+			{
+				"id": 3,
+				"name": "Talent Analytics",
+				"items": [
+					{
+						"id": 9,
+						"name": "Bench Resource Tracker",
+						"icon": "fa-light fa-users-gear",
+						"path": "/tools/bench-resource-tracker"
+					},
+					{
+						"id": 10,
+						"name": "Availability Predictor",
+						"icon": "fa-light fa-calendar-check",
+						"path": "/tools/availability-predictor"
+					},
+					{
+						"id": 11,
+						"name": "Offer Predictor",
+						"icon": "fa-light fa-calculator",
+						"path": "/tools/offer-predictor"
 					}
 				]
 			}
