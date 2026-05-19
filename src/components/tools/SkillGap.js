@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { triggerLeadModal } from '@/utils/leadModal';
 import { 
   LineChart, 
@@ -28,16 +29,13 @@ export default function SkillGap() {
   const [step, setStep] = useState(1); // 1: Input, 2: Analyzing, 3: Results
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const resultRef = useRef(null);
 
   useEffect(() => {
-    if (step === 3 && resultRef.current) {
-      const headerOffset = 120;
-      const elementPosition = resultRef.current.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-    }
-  }, [step]);
+    setMounted(true);
+  }, []);
 
   const handleAnalysis = async () => {
     if (!currentRole.trim() || !targetRole.trim()) {
@@ -59,7 +57,8 @@ export default function SkillGap() {
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error);
       setResult(data);
-      setStep(3);
+      setStep(1);
+      setIsModalOpen(true);
     } catch (err) {
       setError(err.message);
       setStep(1);
@@ -201,143 +200,186 @@ export default function SkillGap() {
           </motion.div>
         )}
 
-        {step === 3 && result && (
-          <motion.div
-            ref={resultRef}
-            key="results"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}
-          >
-            {/* Header Summary */}
-            <div style={{ background: '#fff', borderRadius: '48px', padding: '60px', boxShadow: '0 40px 100px -20px rgba(0, 0, 0, 0.1)', border: '1px solid #f1f5f9', position: 'relative', overflow: 'hidden' }}>
-               <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '8px', background: BRAND_COLOR }} />
-               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '48px' }}>
-                  <div style={{ padding: '10px 24px', background: `${BRAND_COLOR}10`, color: BRAND_NAVY, borderRadius: '100px', fontWeight: 900, fontSize: '14px', textTransform: 'uppercase', letterSpacing: '2px' }}>
-                    Career Gap Analysis Complete
-                  </div>
-                  <button onClick={reset} style={{ background: 'none', border: 'none', color: '#64748b', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '15px' }}>
-                    <RefreshCw size={18} /> New Analysis
-                  </button>
-               </div>
-
-               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', marginBottom: '40px' }}>
-                  <div style={{ padding: '12px 24px', border: `2px solid ${BRAND_COLOR}`, color: BRAND_NAVY, borderRadius: '24px', fontWeight: 900, fontSize: '18px' }}>
-                    {currentRole}
-                  </div>
-                  <div style={{ alignSelf: 'center', color: BRAND_COLOR }}>
-                    <ArrowRight size={32} />
-                  </div>
-                  <div style={{ padding: '12px 24px', background: BRAND_COLOR, color: BRAND_NAVY, borderRadius: '24px', fontWeight: 900, fontSize: '18px' }}>
-                    {targetRole}
-                  </div>
-               </div>
-
-               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '40px' }}>
-                  <div>
-                    <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '16px' }}>Expert Role Overview</h4>
-                    <p style={{ fontSize: '20px', color: BRAND_NAVY, fontWeight: 700, lineHeight: 1.5, margin: 0 }}>{result.targetRoleOverview}</p>
-                  </div>
-                  <div style={{ background: '#f8fafc', padding: '32px', borderRadius: '32px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: BRAND_COLOR, fontWeight: 900, fontSize: '15px', marginBottom: '12px', textTransform: 'uppercase' }}>
-                       <Calendar size={20} /> Estimated Roadmap Duration
-                    </div>
-                    <p style={{ fontSize: '32px', fontWeight: 900, color: BRAND_NAVY, margin: 0 }}>{result.estimatedTimeline}</p>
-                  </div>
-               </div>
-            </div>
-
-            {/* Missing Skills Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '32px' }}>
-               <div style={{ background: '#fff', borderRadius: '32px', padding: '40px', border: '1px solid #f1f5f9', boxShadow: '0 20px 40px rgba(0,0,0,0.03)' }}>
-                  <h4 style={{ display: 'flex', alignItems: 'center', gap: '14px', fontSize: '24px', fontWeight: 900, color: BRAND_NAVY, marginBottom: '32px' }}>
-                     <div style={{ width: '40px', height: '40px', background: '#fef2f2', color: '#ef4444', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <Target size={24} />
-                     </div>
-                     Hard Skills Gaps
-                  </h4>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-                    {result.missingHardSkills.map((s, i) => (
-                      <span key={i} style={{ padding: '10px 20px', background: '#fef2f2', border: '1px solid #fee2e2', color: '#dc2626', borderRadius: '16px', fontSize: '15px', fontWeight: 700 }}>
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-               </div>
-               <div style={{ background: '#fff', borderRadius: '32px', padding: '40px', border: '1px solid #f1f5f9', boxShadow: '0 20px 40px rgba(0,0,0,0.03)' }}>
-                  <h4 style={{ display: 'flex', alignItems: 'center', gap: '14px', fontSize: '24px', fontWeight: 900, color: BRAND_NAVY, marginBottom: '32px' }}>
-                     <div style={{ width: '40px', height: '40px', background: '#fffbeb', color: '#f59e0b', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <Zap size={24} />
-                     </div>
-                     Essential Soft Skills
-                  </h4>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-                    {result.missingSoftSkills.map((s, i) => (
-                      <span key={i} style={{ padding: '10px 20px', background: '#fffbeb', border: '1px solid #fef3c7', color: '#d97706', borderRadius: '16px', fontSize: '15px', fontWeight: 700 }}>
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-               </div>
-            </div>
-
-            {/* Roadmap Steps */}
-            <div style={{ background: '#fff', borderRadius: '48px', padding: '60px', border: '1px solid #f1f5f9', boxShadow: '0 4px 20px rgba(0, 0, 0, 0.05)' }}>
-               <h4 style={{ fontSize: '36px', fontWeight: 900, color: BRAND_NAVY, marginBottom: '60px', textAlign: 'center' }}>Your Strategic Learning Roadmap</h4>
-               <div style={{ display: 'flex', flexDirection: 'column', gap: '48px', position: 'relative', maxWidth: '800px', margin: '0 auto' }}>
-                  <div style={{ position: 'absolute', top: '0', bottom: '0', left: '23px', width: '2px', background: 'rgba(76, 201, 240, 0.4)', zIndex: 0 }}></div>
-                  {result.priorityRoadmap.map((phase, i) => (
-                    <motion.div 
-                      key={i} 
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.2 }}
-                      style={{ display: 'flex', gap: '40px', position: 'relative', zIndex: 1 }}
-                    >
-                       <div style={{ width: '48px', height: '48px', background: BRAND_COLOR, color: BRAND_NAVY, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '20px', border: '6px solid #fff', boxShadow: '0 4px 10px rgba(0,0,0,0.1)', flexShrink: 0 }}>{i + 1}</div>
-                       <div style={{ flex: 1, background: '#fbfcfd', padding: '32px', borderRadius: '32px', border: '1px solid #e2e8f0', boxShadow: '0 10px 30px rgba(0,0,0,0.02)' }}>
-                          <h5 style={{ fontSize: '22px', fontWeight: 900, color: BRAND_NAVY, marginBottom: '12px' }}>{phase.phase}</h5>
-                          <div style={{ display: 'inline-block', padding: '6px 16px', background: `${BRAND_COLOR}15`, color: BRAND_NAVY, borderRadius: '100px', fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '24px', letterSpacing: '1px' }}>
-                             Focus: {phase.focus}
-                          </div>
-                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
-                             {phase.items.map((item, j) => (
-                               <div key={j} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 16px', background: '#fff', border: '1px solid #f1f5f9', borderRadius: '12px', fontSize: '15px', color: '#475569', fontWeight: 700 }}>
-                                  <CheckCircle size={18} style={{ color: BRAND_COLOR }} /> {item}
-                               </div>
-                             ))}
-                          </div>
-                       </div>
-                    </motion.div>
-                  ))}
-               </div>
-            </div>
-
-            {/* Pro Tip Box */}
-            <div style={{ 
-              background: `linear-gradient(135deg, ${BRAND_NAVY} 0%, #1e293b 100%)`, 
-              padding: '60px', borderRadius: '48px', textAlign: 'center', color: '#fff',
-              position: 'relative', overflow: 'hidden'
+      {mounted && typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {isModalOpen && result && (
+            <div style={{
+              position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
+              zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center',
+              padding: '20px', boxSizing: 'border-box'
             }}>
-               <div style={{ position: 'absolute', top: '-10%', left: '-10%', width: '300px', height: '300px', background: 'radial-gradient(circle, rgba(76, 201, 240, 0.1) 0%, transparent 70%)', pointerEvents: 'none' }} />
-               
-               <div style={{ width: '80px', height: '80px', background: 'rgba(251, 191, 36, 0.1)', borderRadius: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fbbf24', margin: '0 auto 32px' }}>
-                  <Lightbulb size={40} fill="rgba(251, 191, 36, 0.2)" />
-               </div>
-               <h3 style={{ fontSize: '32px', fontWeight: 900, marginBottom: '20px' }}>Enfycon Career Tip</h3>
-               <p style={{ fontSize: '22px', fontStyle: 'italic', opacity: 0.9, maxWidth: '800px', margin: '0 auto 48px', lineHeight: 1.6 }}>
-                 "{result.expertTip}"
-               </p>
-               <button 
-                 onClick={() => window.location.href = '/career'}
-                 style={{ background: '#fff', color: BRAND_NAVY, padding: '24px 56px', borderRadius: '100px', fontWeight: 900, fontSize: '18px', border: 'none', cursor: 'pointer', boxShadow: '0 20px 40px rgba(0,0,0,0.3)' }}
-               >
-                 Discover Career Opportunities <ArrowRight size={22} style={{ marginLeft: '12px' }} />
-               </button>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setIsModalOpen(false)}
+                style={{
+                  position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
+                  background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(8px)'
+                }}
+              />
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 30 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 30 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 250 }}
+                style={{
+                  position: 'relative', width: '100%', maxWidth: '1000px',
+                  maxHeight: '90vh', background: '#ffffff', borderRadius: '32px',
+                  boxShadow: '0 25px 70px rgba(0,0,0,0.3)', border: '1px solid rgba(0,0,0,0.05)',
+                  display: 'flex', flexDirection: 'column', zIndex: 100000, overflow: 'hidden'
+                }}
+              >
+                <div style={{
+                  padding: '25px 40px', borderBottom: '1px solid #f1f5f9',
+                  display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                  background: '#ffffff', flexShrink: 0
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <div style={{ width: '40px', height: '40px', background: `${BRAND_COLOR}15`, color: BRAND_COLOR, borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Sparkles size={20} fill={BRAND_COLOR} style={{ color: BRAND_NAVY }} />
+                    </div>
+                    <h2 style={{ fontSize: '24px', fontWeight: 900, color: BRAND_NAVY, margin: 0 }}>Career Gap & Roadmap Analysis</h2>
+                  </div>
+                  <button
+                    onClick={() => setIsModalOpen(false)}
+                    style={{
+                      width: '40px', height: '40px', background: '#f1f5f9', border: 'none',
+                      borderRadius: '50%', color: '#64748b', cursor: 'pointer',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontSize: '18px', fontWeight: 'bold', transition: 'all 0.2s', outline: 'none'
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.background = '#e2e8f0'}
+                    onMouseLeave={e => e.currentTarget.style.background = '#f1f5f9'}
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div style={{
+                  padding: '40px', overflowY: 'auto', flex: 1,
+                  display: 'flex', flexDirection: 'column', gap: '30px'
+                }}>
+                  <div style={{ background: '#f8fafc', borderRadius: '24px', padding: '30px', border: '1px solid #e2e8f0' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', alignItems: 'center', marginBottom: '20px' }}>
+                      <span style={{ padding: '10px 20px', border: `2px solid ${BRAND_COLOR}`, color: BRAND_NAVY, borderRadius: '16px', fontWeight: 800, fontSize: '15px' }}>
+                        {currentRole}
+                      </span>
+                      <ArrowRight size={24} style={{ color: BRAND_COLOR }} />
+                      <span style={{ padding: '10px 20px', background: BRAND_COLOR, color: BRAND_NAVY, borderRadius: '16px', fontWeight: 800, fontSize: '15px' }}>
+                        {targetRole}
+                      </span>
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '25px', marginTop: '20px' }}>
+                      <div>
+                        <h4 style={{ fontSize: '12px', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>Expert Role Overview</h4>
+                        <p style={{ fontSize: '16px', color: BRAND_NAVY, fontWeight: 700, lineHeight: 1.5, margin: 0 }}>{result.targetRoleOverview}</p>
+                      </div>
+                      <div style={{ background: '#ffffff', padding: '20px', borderRadius: '16px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: BRAND_NAVY, fontWeight: 800, fontSize: '13px', marginBottom: '6px' }}>
+                          <Calendar size={16} style={{ color: BRAND_COLOR }} /> ESTIMATED TIMELINE
+                        </div>
+                        <p style={{ fontSize: '24px', fontWeight: 900, color: BRAND_NAVY, margin: 0 }}>{result.estimatedTimeline}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '25px' }}>
+                    <div style={{ background: '#fef2f2', borderRadius: '24px', padding: '30px', border: '1px solid #fee2e2' }}>
+                      <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#991b1b', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <Target size={24} style={{ color: '#ef4444' }} /> Hard Skills Gaps
+                      </h3>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                        {result.missingHardSkills.map((s, i) => (
+                          <span key={i} style={{ padding: '8px 16px', background: '#fee2e2', border: '1px solid #fecaca', borderRadius: '100px', fontSize: '14px', fontWeight: 700, color: '#991b1b' }}>
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div style={{ background: '#fffbeb', borderRadius: '24px', padding: '30px', border: '1px solid #fef3c7' }}>
+                      <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#92400e', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <Zap size={24} style={{ color: '#f59e0b' }} /> Essential Soft Skills
+                      </h3>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                        {result.missingSoftSkills.map((s, i) => (
+                          <span key={i} style={{ padding: '8px 16px', background: '#fef3c7', border: '1px solid #fde68a', borderRadius: '100px', fontSize: '14px', fontWeight: 700, color: '#92400e' }}>
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ background: '#ffffff', borderRadius: '24px', padding: '30px', border: '1px solid #e2e8f0' }}>
+                    <h3 style={{ fontSize: '22px', fontWeight: 900, color: BRAND_NAVY, marginBottom: '30px', textAlign: 'center' }}>Strategic Learning Roadmap</h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '30px', position: 'relative', maxWidth: '700px', margin: '0 auto' }}>
+                      <div style={{ position: 'absolute', top: '0', bottom: '0', left: '19px', width: '2px', background: 'rgba(76, 201, 240, 0.4)', zIndex: 0 }}></div>
+                      {result.priorityRoadmap.map((phase, i) => (
+                        <div key={i} style={{ display: 'flex', gap: '20px', position: 'relative', zIndex: 1 }}>
+                          <div style={{ width: '40px', height: '40px', background: BRAND_COLOR, color: BRAND_NAVY, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: '16px', border: '4px solid #fff', boxShadow: '0 2px 6px rgba(0,0,0,0.1)', flexShrink: 0 }}>
+                            {i + 1}
+                          </div>
+                          <div style={{ flex: 1, background: '#f8fafc', padding: '24px', borderRadius: '24px', border: '1px solid #e2e8f0' }}>
+                            <h4 style={{ fontSize: '18px', fontWeight: 800, color: BRAND_NAVY, marginBottom: '8px' }}>{phase.phase}</h4>
+                            <div style={{ display: 'inline-block', padding: '4px 12px', background: `${BRAND_COLOR}20`, color: BRAND_NAVY, borderRadius: '100px', fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', marginBottom: '16px' }}>
+                              Focus: {phase.focus}
+                            </div>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
+                              {phase.items.map((item, j) => (
+                                <div key={j} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 12px', background: '#fff', border: '1px solid #f1f5f9', borderRadius: '8px', fontSize: '13px', color: '#475569', fontWeight: 700 }}>
+                                  <CheckCircle size={14} style={{ color: BRAND_COLOR }} /> {item}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div style={{
+                    background: `linear-gradient(135deg, ${BRAND_NAVY} 0%, #1e293b 100%)`,
+                    borderRadius: '24px', padding: '40px', color: '#fff', textAlign: 'center',
+                    position: 'relative', overflow: 'hidden'
+                  }}>
+                    <div style={{ width: '48px', height: '48px', background: 'rgba(251, 191, 36, 0.1)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fbbf24', margin: '0 auto 20px' }}>
+                      <Lightbulb size={24} fill="rgba(251, 191, 36, 0.2)" />
+                    </div>
+                    <h3 style={{ fontSize: '20px', fontWeight: 800, marginBottom: '10px' }}>Enfycon Career Tip</h3>
+                    <p style={{ fontSize: '16px', fontStyle: 'italic', opacity: 0.9, maxWidth: '600px', margin: '0 auto', lineHeight: 1.5 }}>
+                      "{result.expertTip}"
+                    </p>
+                  </div>
+                </div>
+
+                <div style={{
+                  padding: '20px 40px', borderTop: '1px solid #f1f5f9',
+                  display: 'flex', justifyContent: 'center', background: '#ffffff', flexShrink: 0
+                }}>
+                  <button
+                    onClick={() => setIsModalOpen(false)}
+                    style={{
+                      padding: '12px 40px', background: BRAND_NAVY, color: '#fff',
+                      borderRadius: '100px', fontSize: '16px', fontWeight: 800,
+                      border: 'none', cursor: 'pointer', transition: 'all 0.2s',
+                      boxShadow: '0 4px 12px rgba(15,23,42,0.15)'
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
+                    onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
+                  >
+                    Close Roadmap
+                  </button>
+                </div>
+              </motion.div>
             </div>
-          </motion.div>
-        )}
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
       </AnimatePresence>
     </div>
   );

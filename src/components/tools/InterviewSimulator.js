@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { triggerLeadModal } from '@/utils/leadModal';
 import { 
   Mic, 
@@ -33,16 +34,13 @@ export default function InterviewSimulator() {
   const [loading, setLoading] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [results, setResults] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const resultRef = useRef(null);
 
   useEffect(() => {
-    if (step === 3 && resultRef.current) {
-      const headerOffset = 120;
-      const elementPosition = resultRef.current.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-    }
-  }, [step]);
+    setMounted(true);
+  }, []);
 
   const mockQuestions = [
     "Tell me about a time you handled a difficult situation at work.",
@@ -82,7 +80,8 @@ export default function InterviewSimulator() {
         strengths: ["Clear tone", "Strong leadership examples", "Professional vocabulary"],
         weaknesses: ["Occasional filler words", "Could be more concise in technical explanations"]
       });
-      setStep(3);
+      setStep(1);
+      setIsModalOpen(true);
       setLoading(false);
     }, 2000);
   };
@@ -298,98 +297,175 @@ export default function InterviewSimulator() {
           </motion.div>
         )}
 
-        {step === 3 && results && (
-          <motion.div
-            ref={resultRef}
-            key="feedback"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}
-          >
-             {/* Feedback Header */}
-             <div style={{ background: '#fff', borderRadius: '48px', padding: '60px', boxShadow: '0 40px 100px -20px rgba(0, 0, 0, 0.1)', border: '1px solid #f1f5f9' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '48px' }}>
-                  <div style={{ padding: '10px 24px', background: `${BRAND_COLOR}10`, color: BRAND_COLOR, borderRadius: '100px', fontWeight: 900, fontSize: '14px', textTransform: 'uppercase', letterSpacing: '2px' }}>
-                    Performance Report Generated
+      {/* Premium Glassmorphic Results Modal using React Portal */}
+      {mounted && typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {isModalOpen && results && (
+            <div style={{
+              position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
+              zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center',
+              padding: '20px', boxSizing: 'border-box'
+            }}>
+              {/* Backdrop */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setIsModalOpen(false)}
+                style={{
+                  position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
+                  background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(8px)'
+                }}
+              />
+
+              {/* Modal Card */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 30 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 30 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 250 }}
+                style={{
+                  position: 'relative', width: '100%', maxWidth: '1000px',
+                  maxHeight: '90vh', background: '#ffffff', borderRadius: '32px',
+                  boxShadow: '0 25px 70px rgba(0,0,0,0.3)', border: '1px solid rgba(0,0,0,0.05)',
+                  display: 'flex', flexDirection: 'column', zIndex: 100000, overflow: 'hidden'
+                }}
+              >
+                {/* Sticky Modal Header */}
+                <div style={{
+                  padding: '25px 40px', borderBottom: '1px solid #f1f5f9',
+                  display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                  background: '#ffffff', flexShrink: 0
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <div style={{ width: '40px', height: '40px', background: `${BRAND_COLOR}15`, color: BRAND_COLOR, borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Award size={20} fill={BRAND_COLOR} style={{ color: BRAND_NAVY }} />
+                    </div>
+                    <h2 style={{ fontSize: '24px', fontWeight: 900, color: BRAND_NAVY, margin: 0 }}>Interview Simulator Report</h2>
                   </div>
-                  <button onClick={reset} style={{ background: 'none', border: 'none', color: '#64748b', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '15px' }}>
-                    <RefreshCw size={18} /> New Session
+                  <button
+                    onClick={() => setIsModalOpen(false)}
+                    style={{
+                      width: '40px', height: '40px', background: '#f1f5f9', border: 'none',
+                      borderRadius: '50%', color: '#64748b', cursor: 'pointer',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontSize: '18px', fontWeight: 'bold', transition: 'all 0.2s', outline: 'none'
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.background = '#e2e8f0'}
+                    onMouseLeave={e => e.currentTarget.style.background = '#f1f5f9'}
+                  >
+                    ✕
                   </button>
                 </div>
 
-                <div className="row align-items-center">
-                   <div className="col-lg-7">
-                      <h2 style={{ fontSize: '32px', fontWeight: 800, color: BRAND_NAVY, marginBottom: '24px' }}>Great Job, Candidate!</h2>
-                      <p style={{ fontSize: '20px', color: '#64748b', lineHeight: 1.6, marginBottom: '32px' }}>{results.summary}</p>
-                      
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '20px' }}>
-                         <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '24px', textAlign: 'center' }}>
-                            <div style={{ color: BRAND_COLOR, fontSize: '32px', fontWeight: 900 }}>{results.confidence}%</div>
-                            <div style={{ fontSize: '13px', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase' }}>Confidence</div>
-                         </div>
-                         <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '24px', textAlign: 'center' }}>
-                            <div style={{ color: '#3b82f6', fontSize: '32px', fontWeight: 900 }}>{results.clarity}%</div>
-                            <div style={{ fontSize: '13px', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase' }}>Clarity</div>
-                         </div>
-                         <div style={{ background: '#f8fafc', padding: '24px', borderRadius: '24px', textAlign: 'center' }}>
-                            <div style={{ color: '#10b981', fontSize: '32px', fontWeight: 900 }}>{results.technicalScore}%</div>
-                            <div style={{ fontSize: '13px', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase' }}>Expertise</div>
-                         </div>
-                      </div>
-                   </div>
-                   <div className="col-lg-5 text-center mt-5 mt-lg-0">
-                      <div style={{ width: '200px', height: '200px', background: `${BRAND_COLOR}10`, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto', border: `10px solid ${BRAND_COLOR}20` }}>
-                         <Award size={80} style={{ color: BRAND_COLOR }} />
-                      </div>
-                      <h4 style={{ marginTop: '24px', fontWeight: 800, color: BRAND_NAVY }}>Certified Performance</h4>
-                   </div>
-                </div>
-             </div>
+                {/* Scrollable Modal Content */}
+                <div style={{
+                  padding: '40px', overflowY: 'auto', flex: 1,
+                  display: 'flex', flexDirection: 'column', gap: '30px'
+                }}>
+                  {/* Summary & Certification */}
+                  <div style={{ background: '#f8fafc', borderRadius: '24px', padding: '40px', display: 'flex', alignItems: 'center', gap: '50px', border: '1px solid #e2e8f0', flexWrap: 'wrap', justifyContent: 'center' }}>
+                    <div style={{ flex: 1, minWidth: '280px', textAlign: 'left' }}>
+                      <h3 style={{ fontSize: '28px', fontWeight: 900, color: BRAND_NAVY, marginBottom: '10px' }}>Great Job, Candidate!</h3>
+                      <p style={{ fontSize: '16px', color: '#475569', lineHeight: 1.6, margin: 0 }}>{results.summary}</p>
+                    </div>
+                    <div style={{ width: '140px', height: '140px', background: `${BRAND_COLOR}10`, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: `6px solid ${BRAND_COLOR}20`, flexShrink: 0 }}>
+                      <Award size={64} style={{ color: BRAND_COLOR }} />
+                    </div>
+                  </div>
 
-             {/* Detail Grid */}
-             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
-                <div style={{ background: '#fff', borderRadius: '40px', padding: '40px', border: '1px solid #f1f5f9' }}>
-                   <h4 style={{ fontSize: '20px', fontWeight: 800, color: BRAND_NAVY, marginBottom: '32px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                      <div style={{ width: '40px', height: '40px', background: '#f0fdf4', color: '#10b981', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                         <Zap size={20} />
-                      </div>
-                      Highlights
-                   </h4>
-                   <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                      {results.strengths.map((s, i) => (
-                        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', background: '#f0fdf4', borderRadius: '16px', color: '#166534', fontWeight: 700, fontSize: '18px' }}>
-                           <CheckCircle size={20} /> {s}
-                        </div>
-                      ))}
-                   </div>
-                </div>
-                <div style={{ background: '#fff', borderRadius: '40px', padding: '40px', border: '1px solid #f1f5f9' }}>
-                   <h4 style={{ fontSize: '20px', fontWeight: 800, color: BRAND_NAVY, marginBottom: '32px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                      <div style={{ width: '40px', height: '40px', background: '#fef2f2', color: '#ef4444', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                         <AlertCircle size={20} />
-                      </div>
-                      Growth Areas
-                   </h4>
-                   <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                      {results.weaknesses.map((w, i) => (
-                        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', background: '#fef2f2', borderRadius: '16px', color: '#991b1b', fontWeight: 700, fontSize: '18px' }}>
-                           <TrendingUp size={20} style={{ transform: 'rotate(180deg)' }} /> {w}
-                        </div>
-                      ))}
-                   </div>
-                </div>
-             </div>
+                  {/* Performance Indicators */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
+                    <div style={{ background: '#f8fafc', padding: '20px', borderRadius: '20px', textAlign: 'center', border: '1px solid #e2e8f0' }}>
+                      <div style={{ color: BRAND_COLOR, fontSize: '32px', fontWeight: 900 }}>{results.confidence}%</div>
+                      <div style={{ fontSize: '12px', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', marginTop: '4px' }}>Confidence</div>
+                    </div>
+                    <div style={{ background: '#f8fafc', padding: '20px', borderRadius: '20px', textAlign: 'center', border: '1px solid #e2e8f0' }}>
+                      <div style={{ color: '#3b82f6', fontSize: '32px', fontWeight: 900 }}>{results.clarity}%</div>
+                      <div style={{ fontSize: '12px', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', marginTop: '4px' }}>Clarity</div>
+                    </div>
+                    <div style={{ background: '#f8fafc', padding: '20px', borderRadius: '20px', textAlign: 'center', border: '1px solid #e2e8f0' }}>
+                      <div style={{ color: '#10b981', fontSize: '32px', fontWeight: 900 }}>{results.technicalScore}%</div>
+                      <div style={{ fontSize: '12px', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', marginTop: '4px' }}>Expertise</div>
+                    </div>
+                  </div>
 
-             {/* Final CTA */}
-             <div style={{ background: `linear-gradient(135deg, ${BRAND_NAVY} 0%, #1e293b 100%)`, padding: '60px', borderRadius: '48px', textAlign: 'center', color: '#fff' }}>
-                <h3 style={{ fontSize: '30px', fontWeight: 800, marginBottom: '20px' }}>Ready for the real thing?</h3>
-                <p style={{ fontSize: '22px', opacity: 0.8, marginBottom: '40px' }}>Use your performance report to fine-tune your actual interview strategy.</p>
-                <button onClick={reset} style={{ background: BRAND_COLOR, color: '#fff', padding: '24px 56px', borderRadius: '100px', fontWeight: 900, fontSize: '18px', border: 'none', cursor: 'pointer' }}>
-                   Book a Consultation <ArrowRight size={22} style={{ marginLeft: '12px' }} />
-                </button>
-             </div>
-          </motion.div>
-        )}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '25px' }}>
+                    {/* Strengths */}
+                    <div style={{ background: '#f0fdf4', borderRadius: '24px', padding: '30px', border: '1px solid #bbf7d0' }}>
+                      <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#166534', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <CheckCircle size={24} style={{ color: '#16a34a' }} /> Key Strengths
+                      </h3>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                        {results.strengths.map((s, i) => (
+                          <div key={i} style={{ display: 'flex', gap: '10px', color: '#15803d', fontSize: '15px', fontWeight: 600 }}>
+                            <CheckCircle size={18} style={{ color: '#16a34a', flexShrink: 0, marginTop: '2px' }} />
+                            {s}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Growth Areas */}
+                    <div style={{ background: '#fef2f2', borderRadius: '24px', padding: '30px', border: '1px solid #fee2e2' }}>
+                      <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#991b1b', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <AlertCircle size={24} style={{ color: '#ef4444' }} /> Growth Areas
+                      </h3>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                        {results.weaknesses.map((w, i) => (
+                          <div key={i} style={{ display: 'flex', gap: '10px', color: '#991b1b', fontSize: '15px', fontWeight: 600 }}>
+                            <TrendingUp size={18} style={{ color: '#ef4444', flexShrink: 0, marginTop: '2px', transform: 'rotate(180deg)' }} />
+                            {w}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Ready for actual thing? */}
+                  <div style={{
+                    background: `linear-gradient(135deg, ${BRAND_NAVY} 0%, #1e293b 100%)`,
+                    borderRadius: '24px', padding: '40px', color: '#fff', textAlign: 'center',
+                    position: 'relative', overflow: 'hidden'
+                  }}>
+                    <h3 style={{ fontSize: '22px', fontWeight: 900, marginBottom: '10px' }}>Ready for the real thing?</h3>
+                    <p style={{ fontSize: '16px', opacity: 0.9, maxWidth: '600px', margin: '0 auto 20px', lineHeight: 1.5 }}>
+                      Use your performance report to fine-tune your actual interview strategy and stand out.
+                    </p>
+                    <button 
+                      onClick={() => window.location.href = '/career'}
+                      style={{ background: BRAND_COLOR, color: '#fff', padding: '12px 36px', borderRadius: '100px', fontWeight: 900, fontSize: '15px', border: 'none', cursor: 'pointer', boxShadow: '0 4px 12px rgba(247,37,133,0.3)' }}
+                    >
+                      Book a Consultation <ArrowRight size={16} style={{ marginLeft: '8px' }} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Sticky Modal Footer */}
+                <div style={{
+                  padding: '20px 40px', borderTop: '1px solid #f1f5f9',
+                  display: 'flex', justifyContent: 'center', background: '#ffffff', flexShrink: 0
+                }}>
+                  <button
+                    onClick={() => setIsModalOpen(false)}
+                    style={{
+                      padding: '12px 40px', background: BRAND_NAVY, color: '#fff',
+                      borderRadius: '100px', fontSize: '16px', fontWeight: 800,
+                      border: 'none', cursor: 'pointer', transition: 'all 0.2s',
+                      boxShadow: '0 4px 12px rgba(15,23,42,0.15)'
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
+                    onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
+                  >
+                    Close Feedback
+                  </button>
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
       </AnimatePresence>
     </div>
   );

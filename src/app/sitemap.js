@@ -87,6 +87,13 @@ export default async function sitemap() {
         "/tools/fit-score",
         "/tools/interview-simulator",
         "/tools/skill-gap",
+        "/tools/availability-predictor",
+        "/tools/bench-resource-tracker",
+        "/tools/hiring-risk",
+        "/tools/interview-generator",
+        "/tools/jd-match",
+        "/tools/offer-predictor",
+        "/tools/passive-candidate",
     ].map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date(),

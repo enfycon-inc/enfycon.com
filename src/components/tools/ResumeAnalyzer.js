@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { triggerLeadModal } from '@/utils/leadModal';
 import { 
   Upload, 
@@ -25,17 +26,14 @@ export default function ResumeAnalyzer() {
   const [step, setStep] = useState(1); 
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const fileInputRef = useRef(null);
   const resultRef = useRef(null);
 
   useEffect(() => {
-    if (step === 4 && resultRef.current) {
-      const headerOffset = 120;
-      const elementPosition = resultRef.current.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-    }
-  }, [step]);
+    setMounted(true);
+  }, []);
 
   const extractTextFromPDF = async (file) => {
     try {
@@ -108,7 +106,8 @@ export default function ResumeAnalyzer() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Analysis failed.");
       setResult(data);
-      setStep(4);
+      setStep(1);
+      setIsModalOpen(true);
     } catch (err) {
       setError(err.message);
       setStep(1);
@@ -275,136 +274,178 @@ export default function ResumeAnalyzer() {
           </motion.div>
         )}
 
-        {step === 4 && result && (
-          <motion.div
-            ref={resultRef}
-            key="results"
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}
-          >
+      {/* Premium Glassmorphic Results Modal using React Portal */}
+      {mounted && typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {isModalOpen && result && (
             <div style={{
-              background: '#f8fafc',
-              borderRadius: '60px', padding: '60px',
-              border: '1px solid #e2e8f0', position: 'relative', overflow: 'hidden',
+              position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
+              zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center',
+              padding: '20px', boxSizing: 'border-box'
             }}>
-              <div style={{ position: 'absolute', top: 0, right: 0, width: '50%', height: '100%', background: `linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.05))`, pointerEvents: 'none' }} />
-              
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '60px', alignItems: 'center' }}>
-                <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                   <svg width="260" height="260" style={{ transform: 'rotate(-90deg)', filter: 'drop-shadow(0 0 15px rgba(59, 130, 246, 0.1))' }}>
-                    <circle cx="130" cy="130" r="120" fill="none" stroke="#e2e8f0" strokeWidth="18" />
-                    <motion.circle
-                      cx="130"
-                      cy="130"
-                      r="120"
-                      fill="none"
-                      stroke={result.score > 70 ? "#10b981" : result.score > 40 ? "#fbbf24" : "#ef4444"}
-                      strokeWidth="18"
-                      strokeDasharray="753.98"
-                      initial={{ strokeDashoffset: 753.98 }}
-                      animate={{ strokeDashoffset: 753.98 - (753.98 * result.score) / 100 }}
-                      transition={{ duration: 3, ease: "easeOut" }}
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                  <div style={{ position: 'absolute', textAlign: 'center' }}>
-                    <div style={{ fontSize: '80px', fontWeight: 900, color: '#0f172a', lineHeight: 1 }}>{result.score}</div>
-                    <div style={{ fontSize: '13px', fontWeight: 900, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '4px', marginTop: '8px' }}>Neural Index</div>
-                  </div>
-                </div>
+              {/* Backdrop */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setIsModalOpen(false)}
+                style={{
+                  position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
+                  background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(8px)'
+                }}
+              />
 
-                <div style={{ flex: 1, minWidth: '340px' }}>
-                  <div style={{ 
-                    display: 'inline-flex', alignItems: 'center', gap: '12px',
-                    padding: '12px 28px', background: 'rgba(59, 130, 246, 0.1)',
-                    color: '#3b82f6', borderRadius: '100px', fontSize: '16px',
-                    fontWeight: 900, marginBottom: '28px', border: '1px solid rgba(59, 130, 246, 0.2)'
-                  }}>
-                    <Trophy size={20} /> Advanced Career Match
-                  </div>
-                  <h2 style={{ fontSize: '32px', fontWeight: 800, color: '#0f172a', marginBottom: '24px', letterSpacing: '-0.04em', lineHeight: 1.1 }}>
-                    {result.atsStatus}
-                  </h2>
-                  <p style={{ color: '#475569', fontSize: '20px', lineHeight: 1.6 }}>{result.summary}</p>
-                  
-                  <div style={{ display: 'flex', gap: '20px', marginTop: '40px' }}>
-                     <button onClick={reset} style={{ padding: '16px 32px', border: '1px solid #cbd5e1', borderRadius: '100px', fontWeight: 900, color: '#0f172a', background: '#ffffff', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '12px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
-                      <RefreshCw size={20} /> Re-Scan Dossier
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '40px' }}>
-              {/* Strategic Assets */}
-              <div style={{ background: '#f8fafc', borderRadius: '48px', padding: '48px', border: '1px solid #e2e8f0' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '18px', marginBottom: '32px' }}>
-                  <div style={{ width: '60px', height: '60px', background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
-                    <CheckCircle size={32} />
-                  </div>
-                  <h3 style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>Strategic Assets</h3>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                  {result.strengths.map((s, i) => (
-                    <div key={i} style={{ display: 'flex', gap: '16px', padding: '24px', background: '#ffffff', borderRadius: '24px', border: '1px solid #e2e8f0' }}>
-                      <Star size={22} style={{ color: '#fbbf24', shrink: 0, marginTop: '2px' }} />
-                      <span style={{ fontWeight: 800, color: '#334155', fontSize: '18px' }}>{s}</span>
+              {/* Modal Card */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 30 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 30 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 250 }}
+                style={{
+                  position: 'relative', width: '100%', maxWidth: '1000px',
+                  maxHeight: '90vh', background: '#ffffff', borderRadius: '32px',
+                  boxShadow: '0 25px 70px rgba(0,0,0,0.3)', border: '1px solid rgba(0,0,0,0.05)',
+                  display: 'flex', flexDirection: 'column', zIndex: 100000, overflow: 'hidden'
+                }}
+              >
+                {/* Sticky Modal Header */}
+                <div style={{
+                  padding: '25px 40px', borderBottom: '1px solid #f1f5f9',
+                  display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                  background: '#ffffff', flexShrink: 0
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <div style={{ width: '40px', height: '40px', background: '#eff6ff', color: '#3b82f6', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <Trophy size={20} fill="#3b82f6" />
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Keyword Intelligence */}
-              <div style={{ background: '#f8fafc', borderRadius: '48px', padding: '48px', border: '1px solid #e2e8f0' }}>
-                 <div style={{ display: 'flex', alignItems: 'center', gap: '18px', marginBottom: '32px' }}>
-                  <div style={{ width: '60px', height: '60px', background: 'rgba(245, 158, 11, 0.1)', color: '#fbbf24', borderRadius: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(245, 158, 11, 0.2)' }}>
-                    <Target size={32} />
+                    <h2 style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a', margin: 0 }}>AI Resume Audit Report</h2>
                   </div>
-                  <h3 style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>Gap Intelligence</h3>
-                </div>
-                <p style={{ color: '#64748b', fontSize: '17px', marginBottom: '32px' }}>Critical keywords absent from your document architecture:</p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
-                  {result.missingKeywords.map((kw, i) => (
-                    <span key={i} style={{ padding: '14px 24px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '18px', fontSize: '16px', fontWeight: 900, color: '#2563eb', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-                      + {kw}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* AI Optimization Roadmap */}
-            <div style={{ 
-              background: `linear-gradient(135deg, #1e293b 0%, #0f172a 100%)`, 
-              borderRadius: '60px', padding: '80px', color: '#fff',
-              position: 'relative', overflow: 'hidden',
-              boxShadow: '0 20px 40px -10px rgba(0, 0, 0, 0.2)',
-            }}>
-              <div style={{ position: 'absolute', top: '-20%', right: '-10%', width: '60%', height: '60%', background: `radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, transparent 70%)` }} />
-              
-              <h3 style={{ color: '#ffffff', fontSize: '30px', fontWeight: 800, marginBottom: '60px', display: 'flex', alignItems: 'center', gap: '20px', position: 'relative' }}>
-                <Zap size={40} style={{ color: '#fbbf24' }} /> Neural Optimization Strategy
-              </h3>
-              
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px', position: 'relative' }}>
-                {result.suggestions.map((sug, i) => (
-                  <motion.div 
-                    key={i}
-                    whileHover={{ scale: 1.05, y: -5 }}
-                    style={{ background: 'rgba(255,255,255,0.05)', padding: '40px', borderRadius: '40px', border: '1px solid rgba(255,255,255,0.1)' }}
+                  <button
+                    onClick={() => setIsModalOpen(false)}
+                    style={{
+                      width: '40px', height: '40px', background: '#f1f5f9', border: 'none',
+                      borderRadius: '50%', color: '#64748b', cursor: 'pointer',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontSize: '18px', fontWeight: 'bold', transition: 'all 0.2s', outline: 'none'
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.background = '#e2e8f0'}
+                    onMouseLeave={e => e.currentTarget.style.background = '#f1f5f9'}
                   >
-                    <div style={{ width: '48px', height: '48px', borderRadius: '16px', background: 'rgba(96, 165, 250, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px', fontSize: '20px', fontWeight: 900, color: '#60a5fa', border: '1px solid rgba(96, 165, 250, 0.2)' }}>
-                      {i + 1}
+                    ✕
+                  </button>
+                </div>
+
+                {/* Scrollable Modal Content */}
+                <div style={{
+                  padding: '40px', overflowY: 'auto', flex: 1,
+                  display: 'flex', flexDirection: 'column', gap: '30px'
+                }}>
+                  {/* Score & Summary */}
+                  <div style={{ background: '#f8fafc', borderRadius: '24px', padding: '40px', display: 'flex', alignItems: 'center', gap: '50px', border: '1px solid #e2e8f0', flexWrap: 'wrap', justifyContent: 'center' }}>
+                    <div style={{ position: 'relative', width: '160px', height: '160px', flexShrink: 0 }}>
+                      <svg width="160" height="160" viewBox="0 0 100 100" style={{ transform: 'rotate(-90deg)' }}>
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#e2e8f0" strokeWidth="8" />
+                        <motion.circle
+                          cx="50" cy="50" r="45" fill="none" stroke={result.score > 70 ? "#10b981" : result.score > 40 ? "#fbbf24" : "#ef4444"} strokeWidth="8"
+                          strokeDasharray="283"
+                          initial={{ strokeDashoffset: 283 }}
+                          animate={{ strokeDashoffset: 283 - (283 * result.score) / 100 }}
+                          transition={{ duration: 1.5, ease: "easeOut" }}
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                      <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+                        <span style={{ fontSize: '38px', fontWeight: 900, color: '#0f172a', lineHeight: 1 }}>{result.score}</span>
+                        <span style={{ fontSize: '10px', fontWeight: 700, color: '#94a3b8', letterSpacing: '1px' }}>INDEX</span>
+                      </div>
                     </div>
-                    <p style={{ fontSize: '20px', fontWeight: 800, lineHeight: 1.6, color: '#f8fafc' }}>{sug}</p>
-                  </motion.div>
-                ))}
-              </div>
+                    <div style={{ flex: 1, minWidth: '250px', textAlign: 'left' }}>
+                      <h3 style={{ fontSize: '28px', fontWeight: 900, color: '#0f172a', marginBottom: '10px' }}>{result.atsStatus}</h3>
+                      <p style={{ fontSize: '16px', color: '#475569', lineHeight: 1.6, margin: 0 }}>{result.summary}</p>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '25px' }}>
+                    {/* Strengths */}
+                    <div style={{ background: '#f0fdf4', borderRadius: '24px', padding: '30px', border: '1px solid #bbf7d0' }}>
+                      <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#166534', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <CheckCircle size={24} style={{ color: '#16a34a' }} /> Strategic Assets
+                      </h3>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                        {result.strengths.map((s, i) => (
+                          <div key={i} style={{ display: 'flex', gap: '10px', color: '#15803d', fontSize: '15px', fontWeight: 600 }}>
+                            <Star size={18} style={{ color: '#fbbf24', flexShrink: 0, marginTop: '2px' }} />
+                            {s}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Gap Intelligence */}
+                    <div style={{ background: '#eff6ff', borderRadius: '24px', padding: '30px', border: '1px solid #bfdbfe' }}>
+                      <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#1e40af', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <Target size={24} style={{ color: '#2563eb' }} /> Gap Intelligence
+                      </h3>
+                      <p style={{ color: '#64748b', fontSize: '14px', marginBottom: '15px' }}>Critical keywords absent from your document:</p>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                        {result.missingKeywords.map((kw, i) => (
+                          <span key={i} style={{ padding: '8px 16px', background: '#dbeafe', border: '1px solid #bfdbfe', borderRadius: '100px', fontSize: '14px', fontWeight: 700, color: '#1e40af' }}>
+                            + {kw}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* AI Optimization Roadmap */}
+                  {result.suggestions && (
+                    <div style={{
+                      background: `linear-gradient(135deg, #1e293b 0%, #0f172a 100%)`,
+                      borderRadius: '24px', padding: '40px', color: '#fff',
+                      position: 'relative', overflow: 'hidden'
+                    }}>
+                      <h3 style={{ color: '#ffffff', fontSize: '22px', fontWeight: 800, marginBottom: '30px', display: 'flex', alignItems: 'center', gap: '15px' }}>
+                        <Zap size={28} style={{ color: '#fbbf24' }} /> Neural Optimization Strategy
+                      </h3>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px' }}>
+                        {result.suggestions.map((sug, i) => (
+                          <div key={i} style={{ background: 'rgba(255,255,255,0.05)', padding: '20px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.1)' }}>
+                            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(96, 165, 250, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '15px', fontSize: '14px', fontWeight: 900, color: '#60a5fa', border: '1px solid rgba(96, 165, 250, 0.2)' }}>
+                              {i + 1}
+                            </div>
+                            <p style={{ fontSize: '15px', fontWeight: 600, lineHeight: 1.5, color: '#f8fafc', margin: 0 }}>{sug}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Sticky Modal Footer */}
+                <div style={{
+                  padding: '20px 40px', borderTop: '1px solid #f1f5f9',
+                  display: 'flex', justifyContent: 'center', background: '#ffffff', flexShrink: 0
+                }}>
+                  <button
+                    onClick={() => setIsModalOpen(false)}
+                    style={{
+                      padding: '12px 40px', background: '#0f172a', color: '#fff',
+                      borderRadius: '100px', fontSize: '16px', fontWeight: 800,
+                      border: 'none', cursor: 'pointer', transition: 'all 0.2s',
+                      boxShadow: '0 4px 12px rgba(15,23,42,0.15)'
+                    }}
+                    onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
+                    onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
+                  >
+                    Close Report
+                  </button>
+                </div>
+              </motion.div>
             </div>
-          </motion.div>
-        )}
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
       </AnimatePresence>
     </div>
   );
