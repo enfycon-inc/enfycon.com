@@ -107,19 +107,25 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 									</div>
 									<div className="mega-menu-interactive-categories">
 										{serviceNav?.submenu?.length ? serviceNav?.submenu?.map((category, idx) => (
-											<div
+											<Link
+												href={category?.path ? category.path : "#"}
 												key={idx}
 												className={`mega-menu-link interactive-cat-link ${activeServiceHover === idx ? "active" : ""}`}
 												onMouseEnter={() => setActiveServiceHover(idx)}
 												onClick={(e) => {
 													if (window.innerWidth <= 991) {
+														e.preventDefault();
 														setActiveServiceHover(idx);
+													} else if (category?.path) {
+														handleScroll(e, category.path);
+													} else {
+														e.preventDefault();
 													}
 												}}
 											>
 												<span className="mega-menu-link-title">{category?.name}</span>
 												<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
-											</div>
+											</Link>
 										)) : null}
 									</div>
 									<div className="mega-menu-interactive-items">
@@ -301,19 +307,25 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 									</div>
 									<div className="mega-menu-interactive-categories">
 										{careerNav?.submenu?.length ? careerNav?.submenu?.map((category, idx) => (
-											<div
+											<Link
+												href={category?.path ? category.path : "#"}
 												key={idx}
 												className={`mega-menu-link interactive-cat-link ${activeCareerHover === idx ? "active" : ""}`}
 												onMouseEnter={() => setActiveCareerHover(idx)}
 												onClick={(e) => {
 													if (window.innerWidth <= 991) {
+														e.preventDefault();
 														setActiveCareerHover(idx);
+													} else if (category?.path) {
+														handleScroll(e, category.path);
+													} else {
+														e.preventDefault();
 													}
 												}}
 											>
 												<span className="mega-menu-link-title">{category?.name}</span>
 												<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
-											</div>
+											</Link>
 										)) : null}
 									</div>
 									<div className="mega-menu-interactive-items">
