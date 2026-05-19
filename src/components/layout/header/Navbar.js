@@ -107,19 +107,16 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 									</div>
 									<div className="mega-menu-interactive-categories">
 										{serviceNav?.submenu?.length ? serviceNav?.submenu?.map((category, idx) => (
-											<div
+											<Link
 												key={idx}
+												href={category?.path ? category?.path : "#"}
 												className={`mega-menu-link interactive-cat-link ${activeServiceHover === idx ? "active" : ""}`}
 												onMouseEnter={() => setActiveServiceHover(idx)}
-												onClick={(e) => {
-													if (window.innerWidth <= 991) {
-														setActiveServiceHover(idx);
-													}
-												}}
+												onClick={(e) => handleScroll(e, category?.path || "#")}
 											>
 												<span className="mega-menu-link-title">{category?.name}</span>
 												<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
-											</div>
+											</Link>
 										)) : null}
 									</div>
 									<div className="mega-menu-interactive-items">
