@@ -89,7 +89,7 @@ const HeroSlider = ({ slides }) => {
                         muted
                         loop
                         playsInline
-                        preload="auto"
+                        preload="metadata"
                         poster="/images/hero/hero-poster.png"
                         disablePictureInPicture
                         x-webkit-airplay="deny"

@@ -45,7 +45,7 @@ export const footerData = {
     otherLinks: [
         { label: "Contact Us", link: "/contact-us" },
         { label: "Feedback", link: "#" },
-        { label: "Career", link: "/careers" },
+        { label: "Career", link: "/career" },
         // { label: "Recruitment Fraud Alert", link: "#" },
         { label: "Privacy Policy", link: "/terms-and-conditions" },
         // { label: "Cookie Policy", link: "/terms-and-conditions" },

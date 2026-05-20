@@ -12,7 +12,7 @@ export default async function sitemap() {
     let blogUrls = [];
     try {
         let blogPosts = await getSitemapPosts();
-        
+
         // Fallback: If optimized fetch fails or returns nothing, try the general fetcher
         if (!blogPosts || blogPosts.length === 0) {
             console.warn("Sitemap: getSitemapPosts returned no results, trying fallback...");

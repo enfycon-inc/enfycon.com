@@ -462,7 +462,7 @@ export default function CareerPage() {
                                                 <Image src={tool.image} alt={tool.title} width={400} height={200} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                                 <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', height: '40px', background: 'linear-gradient(to top, #fff, transparent)' }}></div>
                                             </div>
-                                            
+
                                             {/* Content */}
                                             <div style={{ padding: '0 24px 32px', display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
                                                 <div style={{
