@@ -5,8 +5,8 @@ import HeroInner from "@/components/sections/hero/HeroInner";
 import BackToTop from "@/components/shared/others/BackToTop";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
-import JdMatch from "@/components/tools/JdMatch";
-import JdMatchDetails from "@/components/sections/tools/JdMatchDetails";
+import AvailabilityPredictor from "@/components/tools/AvailabilityPredictor";
+import AvailabilityPredictorDetails from "@/components/sections/tools/AvailabilityPredictorDetails";
 import Faq2 from "@/components/sections/faq/Faq2";
 import Contact2 from "@/components/sections/contacts/Contact2";
 import { CheckCircle } from "lucide-react";
@@ -14,27 +14,27 @@ import { CheckCircle } from "lucide-react";
 import { constructMetadata } from "@/libs/seo";
 
 export const metadata = constructMetadata({
-  title: "Resume vs JD Match | enfycon",
-  description: "Compare resumes against job descriptions to find the perfect candidate match.",
-  canonicalUrl: "https://www.enfycon.com/tools/jd-match",
+  title: "Candidate Availability Predictor | enfycon",
+  description: "Predict when passive candidates are most likely to be open to new opportunities.",
+  canonicalUrl: "https://www.enfycon.com/tools/candidate-availability-predictor",
 });
 
-export default function JdMatchPage() {
+export default function AvailabilityPredictorPage() {
     const faqData = [
         {
                 id: 1,
-                title: "How is the match calculated?",
-                desc: "It compares the skills and experience in the resume against the requirements in the JD."
+                title: "How does it predict availability?",
+                desc: "By analyzing average tenure in specific roles and industries."
         },
         {
                 id: 2,
-                title: "Does it highlight missing skills?",
-                desc: "Yes, it provides a detailed breakdown of skills present and missing."
+                title: "Is it useful for proactive sourcing?",
+                desc: "Yes, it helps you reach out to candidates right before they start looking."
         },
         {
                 id: 3,
-                title: "Can candidates use this?",
-                desc: "Yes, candidates can use it to tailor their resumes before applying."
+                title: "Can I track specific candidates?",
+                desc: "You can input candidate details to get a personalized availability forecast."
         }
 ];
 
@@ -47,11 +47,11 @@ export default function JdMatchPage() {
                     <main>
                         <HeaderSpace />
                         <HeroInner 
-                            title="Resume vs JD Match"
+                            title="Availability Predictor"
                             ctaText="Run AI Tool"
                             ctaLink="#tool-section"
                         />
-                        <JdMatchDetails />
+                        <AvailabilityPredictorDetails />
                         
                         <section id="tool-section" className="section-gap" style={{ backgroundColor: '#ffffff', position: 'relative', overflow: 'hidden' }}>
                             <div style={{ position: 'absolute', top: 0, left: 0, width: '40%', height: '100%', background: 'radial-gradient(circle at top left, rgba(59, 130, 246, 0.05) 0%, transparent 70%)', pointerEvents: 'none' }} />
@@ -61,12 +61,12 @@ export default function JdMatchPage() {
                                     <div className="col-lg-10 text-center">
                                         <div className="sec-heading">
                                             <span className="sub-title" style={{ color: '#4361ee', fontSize: '16px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px' }}>
-                                                <i className="tji-box"></i>Precision Matching
+                                                <i className="tji-box"></i>Timing is Everything
                                             </span>
-                                            <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '42px', fontWeight: 800, color: '#0f172a', WebkitTextFillColor: '#0f172a' }} dangerouslySetInnerHTML={{ __html: 'Match Resume to <span>JD</span>' }}>
+                                            <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '42px', fontWeight: 800, color: '#0f172a', WebkitTextFillColor: '#0f172a' }} dangerouslySetInnerHTML={{ __html: 'Predict <span>Availability</span>' }}>
                                             </h2>
                                             <p className="sec-desc mt-4" style={{ fontSize: '22px', color: '#64748b', maxWidth: '800px', margin: '24px auto 0', lineHeight: 1.6 }}>
-                                                Instantly score resumes against job descriptions. Identify missing keywords and assess candidate fit.
+                                                Forecast when candidates will likely hit the market based on their tenure, industry trends, and role history.
                                             </p>
                                         </div>
                                     </div>
@@ -74,12 +74,12 @@ export default function JdMatchPage() {
                                 
                                 <div className="row justify-content-center">
                                     <div className="col-lg-12">
-                                        <JdMatch />
+                                        <AvailabilityPredictor />
                                         
                                         <div className="mt-5 text-center d-flex flex-wrap justify-content-center gap-5" style={{ color: '#94a3b8', fontSize: '16px', fontWeight: 700 }}>
-                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Instant Scoring</span>
-                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Keyword Gap Analysis</span>
-                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> ATS Optimization</span>
+                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Tenure Analysis</span>
+                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Industry Trends</span>
+                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Proactive Sourcing</span>
                                         </div>
                                     </div>
                                 </div>
@@ -89,7 +89,7 @@ export default function JdMatchPage() {
                         <Faq2 
                             data={faqData} 
                             title="Frequently Asked Questions" 
-                            desc="Common questions about our Resume vs JD Match tool."
+                            desc="Common questions about our Availability Predictor tool."
                             type={3}
                         />
 

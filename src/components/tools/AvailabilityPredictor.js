@@ -41,7 +41,7 @@ export default function AvailabilityPredictor() {
 
     triggerLeadModal(async () => {
       try {
-        const res = await fetch("/api/tools/availability-predictor", {
+        const res = await fetch("/api/tools/candidate-availability-predictor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

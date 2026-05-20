@@ -162,7 +162,7 @@ export default function JdMatch() {
           throw new Error("Could not extract enough text from the job description.");
         }
 
-        const response = await fetch("/api/tools/jd-match", {
+        const response = await fetch("/api/tools/resume-vs-jd-match", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

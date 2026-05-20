@@ -5,8 +5,8 @@ import HeroInner from "@/components/sections/hero/HeroInner";
 import BackToTop from "@/components/shared/others/BackToTop";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
-import InterviewGenerator from "@/components/tools/InterviewGenerator";
-import InterviewGeneratorDetails from "@/components/sections/tools/InterviewGeneratorDetails";
+import PassiveCandidate from "@/components/tools/PassiveCandidate";
+import PassiveCandidateDetails from "@/components/sections/tools/PassiveCandidateDetails";
 import Faq2 from "@/components/sections/faq/Faq2";
 import Contact2 from "@/components/sections/contacts/Contact2";
 import { CheckCircle } from "lucide-react";
@@ -14,27 +14,27 @@ import { CheckCircle } from "lucide-react";
 import { constructMetadata } from "@/libs/seo";
 
 export const metadata = constructMetadata({
-  title: "Interview Questions Generator | enfycon",
-  description: "Generate role-specific, technical, and behavioral interview questions instantly.",
-  canonicalUrl: "https://www.enfycon.com/tools/interview-generator",
+  title: "Passive Candidate Finder | enfycon",
+  description: "Discover top-tier passive candidates who aren't actively looking but are open to the right offer.",
+  canonicalUrl: "https://www.enfycon.com/tools/passive-candidate-finder",
 });
 
-export default function InterviewGeneratorPage() {
+export default function PassiveCandidatePage() {
     const faqData = [
         {
                 id: 1,
-                title: "Are the questions customizable?",
-                desc: "Yes, you can edit and refine the generated questions to suit your specific needs."
+                title: "What is a passive candidate?",
+                desc: "Someone currently employed and not actively applying for jobs, but open to good opportunities."
         },
         {
                 id: 2,
-                title: "Does it include technical questions?",
-                desc: "Yes, it generates technical questions based on the skills required for the role."
+                title: "How does the finder work?",
+                desc: "It aggregates data from multiple sources to identify potential matches."
         },
         {
                 id: 3,
-                title: "Can I generate questions for soft skills?",
-                desc: "Absolutely, behavioral questions are included to assess cultural fit and soft skills."
+                title: "Is passive sourcing better?",
+                desc: "Passive candidates often have higher retention rates and are not interviewing with competitors."
         }
 ];
 
@@ -47,11 +47,11 @@ export default function InterviewGeneratorPage() {
                     <main>
                         <HeaderSpace />
                         <HeroInner 
-                            title="Interview Generator"
+                            title="Passive Candidate Finder"
                             ctaText="Run AI Tool"
                             ctaLink="#tool-section"
                         />
-                        <InterviewGeneratorDetails />
+                        <PassiveCandidateDetails />
                         
                         <section id="tool-section" className="section-gap" style={{ backgroundColor: '#ffffff', position: 'relative', overflow: 'hidden' }}>
                             <div style={{ position: 'absolute', top: 0, left: 0, width: '40%', height: '100%', background: 'radial-gradient(circle at top left, rgba(59, 130, 246, 0.05) 0%, transparent 70%)', pointerEvents: 'none' }} />
@@ -61,12 +61,12 @@ export default function InterviewGeneratorPage() {
                                     <div className="col-lg-10 text-center">
                                         <div className="sec-heading">
                                             <span className="sub-title" style={{ color: '#4361ee', fontSize: '16px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px' }}>
-                                                <i className="tji-box"></i>Interview Prep
+                                                <i className="tji-box"></i>Hidden Talent
                                             </span>
-                                            <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '42px', fontWeight: 800, color: '#0f172a', WebkitTextFillColor: '#0f172a' }} dangerouslySetInnerHTML={{ __html: 'Generate <span>Questions</span>' }}>
+                                            <h2 className="sec-title wow fadeInUp" data-wow-delay=".3s" style={{ fontSize: '42px', fontWeight: 800, color: '#0f172a', WebkitTextFillColor: '#0f172a' }} dangerouslySetInnerHTML={{ __html: 'Find <span>Passive Talent</span>' }}>
                                             </h2>
                                             <p className="sec-desc mt-4" style={{ fontSize: '22px', color: '#64748b', maxWidth: '800px', margin: '24px auto 0', lineHeight: 1.6 }}>
-                                                Create tailored interview guides for any role. Get a mix of behavioral, technical, and situational questions instantly.
+                                                Unlock access to high-quality candidates who are not on active job boards but are a perfect fit for your roles.
                                             </p>
                                         </div>
                                     </div>
@@ -74,12 +74,12 @@ export default function InterviewGeneratorPage() {
                                 
                                 <div className="row justify-content-center">
                                     <div className="col-lg-12">
-                                        <InterviewGenerator />
+                                        <PassiveCandidate />
                                         
                                         <div className="mt-5 text-center d-flex flex-wrap justify-content-center gap-5" style={{ color: '#94a3b8', fontSize: '16px', fontWeight: 700 }}>
-                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Role-Specific</span>
-                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Behavioral & Technical</span>
-                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Exportable Guides</span>
+                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Deep Search</span>
+                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Profile Enrichment</span>
+                                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><CheckCircle size={20} style={{ color: '#10b981' }} /> Outreach Strategies</span>
                                         </div>
                                     </div>
                                 </div>
@@ -89,7 +89,7 @@ export default function InterviewGeneratorPage() {
                         <Faq2 
                             data={faqData} 
                             title="Frequently Asked Questions" 
-                            desc="Common questions about our Interview Generator tool."
+                            desc="Common questions about our Passive Candidate Finder tool."
                             type={3}
                         />
 

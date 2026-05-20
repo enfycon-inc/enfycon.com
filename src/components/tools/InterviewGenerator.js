@@ -40,7 +40,7 @@ export default function InterviewGenerator() {
       setResult(null);
 
       try {
-        const res = await fetch("/api/tools/interview-generator", {
+        const res = await fetch("/api/tools/interview-questions-generator", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(formData),

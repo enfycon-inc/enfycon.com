@@ -493,19 +493,19 @@
 						"id": 2,
 						"name": "Resume vs JD Match",
 						"icon": "fa-light fa-briefcase",
-						"path": "/tools/jd-match"
+						"path": "/tools/resume-vs-jd-match"
 					},
 					{
 						"id": 3,
 						"name": "Candidate Fit Score",
 						"icon": "fa-light fa-user-check",
-						"path": "/tools/fit-score"
+						"path": "/tools/candidate-fit-score"
 					},
 					{
 						"id": 4,
 						"name": "Skill Gap Analyzer",
 						"icon": "fa-light fa-chart-line-up",
-						"path": "/tools/skill-gap"
+						"path": "/tools/skill-gap-analyzer"
 					},
 					{
 						"id": 5,
@@ -523,19 +523,19 @@
 						"id": 6,
 						"name": "Interview Generator",
 						"icon": "fa-light fa-comments-question",
-						"path": "/tools/interview-generator"
+						"path": "/tools/interview-questions-generator"
 					},
 					{
 						"id": 7,
 						"name": "Hiring Risk Analyzer",
 						"icon": "fa-light fa-shield-exclamation",
-						"path": "/tools/hiring-risk"
+						"path": "/tools/hiring-risk-analyzer"
 					},
 					{
 						"id": 8,
 						"name": "Passive Candidate Finder",
 						"icon": "fa-light fa-magnifying-glass-location",
-						"path": "/tools/passive-candidate"
+						"path": "/tools/passive-candidate-finder"
 					}
 				]
 			},
@@ -553,13 +553,13 @@
 						"id": 10,
 						"name": "Availability Predictor",
 						"icon": "fa-light fa-calendar-check",
-						"path": "/tools/availability-predictor"
+						"path": "/tools/candidate-availability-predictor"
 					},
 					{
 						"id": 11,
 						"name": "Offer Predictor",
 						"icon": "fa-light fa-calculator",
-						"path": "/tools/offer-predictor"
+						"path": "/tools/offer-acceptance-predictor"
 					}
 				]
 			}

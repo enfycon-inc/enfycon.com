@@ -41,7 +41,7 @@ export default function HiringRisk() {
 
     triggerLeadModal(async () => {
       try {
-        const res = await fetch("/api/tools/hiring-risk", {
+        const res = await fetch("/api/tools/hiring-risk-analyzer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
