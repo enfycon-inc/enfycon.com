@@ -64,7 +64,7 @@ const Header = ({ isStickyHeader = false }) => {
 								{/* Header Right Info */}
 								<div className="header-right-item d-none d-lg-inline-flex">
 									{/* Search */}
-									<div className="header-search">
+									<div className="header-search d-none d-xl-block">
 										<button
 											className={`search ${isSearchOpen ? "search-hide" : ""}`}
 											onClick={() => setIsSearchOpen(true)}
@@ -103,7 +103,7 @@ const Header = ({ isStickyHeader = false }) => {
 									</div>
 
 									{/* CTA Button */}
-									<div className="header-button">
+									<div className="header-button d-none d-xl-block">
 										<ButtonPrimary text={"Contact Us"} url={"/contact-us"} />
 									</div>
 
