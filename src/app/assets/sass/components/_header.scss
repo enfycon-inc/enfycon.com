@@ -285,7 +285,7 @@ START: Theme Header CSS
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	z-index: 99;
 	position: relative;
 
@@ -318,7 +318,8 @@ START: Theme Header CSS
 		display: flex;
 		align-items: center;
 		column-gap: 30px;
-		flex-wrap: wrap;
+		flex-wrap: nowrap;
+		white-space: nowrap;
 
 		>li {
 			position: relative;
