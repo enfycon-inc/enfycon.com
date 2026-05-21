@@ -319,7 +319,6 @@ START: Theme Header CSS
 		align-items: center;
 		column-gap: 30px;
 		flex-wrap: nowrap;
-		white-space: nowrap;
 
 		>li {
 			position: relative;
@@ -333,6 +332,7 @@ START: Theme Header CSS
 				padding: 37px 0;
 				font-weight: var(--tj-fw-medium);
 				line-height: 1;
+				white-space: nowrap;
 			}
 
 			&.menu-item-has-children,
