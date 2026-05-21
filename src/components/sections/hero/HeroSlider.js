@@ -126,12 +126,10 @@ const HeroSlider = ({ slides }) => {
 
                 {/* ── HERO CONTENT ── */}
                 <div
-                    className="container"
+                    className="container hero-container"
                     style={{ 
                         position: "relative", 
-                        zIndex: 10, 
-                        paddingTop: isMobile ? "130px" : "160px", 
-                        paddingBottom: isMobile ? "140px" : "60px" 
+                        zIndex: 10
                     }}
                 >
                     <div ref={textRef}>
@@ -399,7 +397,11 @@ const HeroSlider = ({ slides }) => {
                 document.body
             )}
 
-            <style jsx="true">{`
+            <style jsx>{`
+            .hero-container {
+                padding-top: 160px !important;
+                padding-bottom: 60px !important;
+            }
             /* ─── Video Background ─── */
             .video-bg-wrap {
                 position: absolute;
@@ -685,18 +687,23 @@ const HeroSlider = ({ slides }) => {
 
                 /* ─── Mobile ─── */
                 @media (max-width: 991px) {
+                    .hero-container {
+                        padding-top: 130px !important;
+                        padding-bottom: 220px !important;
+                    }
                     .explore-more-trigger {
-                        transform: scale(0.55) !important;
-                        bottom: 15px !important;
-                        right: 60px !important;
-                        left: auto !important;
+                        position: absolute !important;
+                        transform: translateX(-50%) scale(0.65) !important;
+                        bottom: 30px !important;
+                        left: 50% !important;
+                        right: auto !important;
                     }
                     .capabilities-container {
                         margin-top: 50px !important;
                         padding-top: 10px !important;
                     }
                     .tcs-hero-wrapper {
-                        height: 100vh !important;
+                        height: auto !important;
                         min-height: 100vh !important;
                         align-items: center !important;
                     }
