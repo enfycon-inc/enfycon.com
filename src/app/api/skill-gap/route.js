@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { generateGroqResponse } from "@/libs/ai/groq";
 import { logToolUsage } from "@/libs/db/logger";
 
 const SYSTEM_PROMPT = `
@@ -26,21 +26,10 @@ export async function POST(request) {
       return NextResponse.json({ error: "Please provide both roles." }, { status: 400 });
     }
 
-    if (!process.env.GEMINI_API_KEY) {
-      return NextResponse.json({ error: "Gemini API key is missing." }, { status: 500 });
-    }
+    const userPrompt = `CURRENT ROLE: ${currentRole}\nTARGET ROLE: ${targetRole}`;
 
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
-
-    const prompt = `${SYSTEM_PROMPT}\n\nCURRENT ROLE: ${currentRole}\nTARGET ROLE: ${targetRole}`;
-
-    console.log(`🚀 Generating Skill Gap roadmap via Gemini...`);
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const responseText = response.text().replace(/```json/g, "").replace(/```/g, "").trim();
-    
-    const analysis = JSON.parse(responseText);
+    console.log(`🚀 Generating Skill Gap roadmap via Groq...`);
+    const analysis = await generateGroqResponse(SYSTEM_PROMPT, userPrompt, true);
     
     logToolUsage("SkillGapAnalyzer", { currentRole, targetRole });
 

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { generateGroqResponse } from "@/libs/ai/groq";
 import { logToolUsage } from "@/libs/db/logger";
 
 const SYSTEM_PROMPT = `
@@ -28,21 +28,10 @@ export async function POST(request) {
       );
     }
 
-    if (!process.env.GEMINI_API_KEY) {
-      return NextResponse.json({ error: "Gemini API key is missing." }, { status: 500 });
-    }
+    const userPrompt = `Resume Text to Analyze:\n---\n${text.substring(0, 6000)}\n---`;
 
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
-
-    const prompt = `${SYSTEM_PROMPT}\n\nResume Text to Analyze:\n---\n${text.substring(0, 6000)}\n---`;
-
-    console.log("🚀 Starting Gemini Analysis for resume...");
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const responseText = response.text().replace(/```json/g, "").replace(/```/g, "").trim();
-    
-    const analysis = JSON.parse(responseText);
+    console.log("🚀 Starting Groq Analysis for resume...");
+    const analysis = await generateGroqResponse(SYSTEM_PROMPT, userPrompt, true);
     
     // Log usage to Google Sheets
     logToolUsage("ResumeAnalyzer", { resumeLength: text.length, score: analysis.score });

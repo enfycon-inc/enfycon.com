@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { generateGroqResponse } from "@/libs/ai/groq";
 import { logToolUsage } from "@/libs/db/logger";
 
 const SYSTEM_PROMPT = `
@@ -25,21 +25,10 @@ export async function POST(request) {
       return NextResponse.json({ error: "Insufficient text provided." }, { status: 400 });
     }
 
-    if (!process.env.GEMINI_API_KEY) {
-      return NextResponse.json({ error: "Gemini API key is missing." }, { status: 500 });
-    }
+    const userPrompt = `RESUME:\n---\n${resumeText.substring(0, 5000)}\n---\n\nJOB DESCRIPTION:\n---\n${jdText.substring(0, 5000)}\n---`;
 
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
-
-    const prompt = `${SYSTEM_PROMPT}\n\nRESUME:\n---\n${resumeText.substring(0, 5000)}\n---\n\nJOB DESCRIPTION:\n---\n${jdText.substring(0, 5000)}\n---`;
-
-    console.log("🚀 Starting Gemini Match analysis for Fit Score...");
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const responseText = response.text().replace(/```json/g, "").replace(/```/g, "").trim();
-    
-    const analysis = JSON.parse(responseText);
+    console.log("🚀 Starting Groq Match analysis for Fit Score...");
+    const analysis = await generateGroqResponse(SYSTEM_PROMPT, userPrompt, true);
     
     logToolUsage("FitScore", { matchScore: analysis.matchScore });
 

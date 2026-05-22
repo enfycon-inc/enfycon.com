@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { generateGroqResponse } from "@/libs/ai/groq";
 import { logToolUsage } from "@/libs/db/logger";
 
 const SYSTEM_PROMPT = `
@@ -28,32 +28,19 @@ export async function POST(request) {
   try {
     const { action, role, transcript } = await request.json();
 
-    if (!process.env.GEMINI_API_KEY) {
-      return NextResponse.json({ error: "Gemini API key is missing." }, { status: 500 });
-    }
-
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
-
     if (action === "generate") {
-      const prompt = `${SYSTEM_PROMPT}\n\nRole: ${role}\nAction: generate questions.`;
-      console.log(`🚀 Generating interview questions via Gemini...`);
-      const result = await model.generateContent(prompt);
-      const response = await result.response;
-      const text = response.text().replace(/```json/g, "").replace(/```/g, "").trim();
-      const analysis = JSON.parse(text);
+      const userPrompt = `Role: ${role}\nAction: generate questions.`;
+      console.log(`🚀 Generating interview questions via Groq...`);
+      const analysis = await generateGroqResponse(SYSTEM_PROMPT, userPrompt, true);
       
       logToolUsage("InterviewSimulator_Generate", { role });
       return NextResponse.json({ questions: analysis.questions || [] });
     }
 
     if (action === "evaluate") {
-      const prompt = `${SYSTEM_PROMPT}\n\nRole: ${role}\nAction: evaluate responses.\n\nTranscript: ${JSON.stringify(transcript)}`;
-      console.log(`🚀 Evaluating interview performance via Gemini...`);
-      const result = await model.generateContent(prompt);
-      const response = await result.response;
-      const text = response.text().replace(/```json/g, "").replace(/```/g, "").trim();
-      const analysis = JSON.parse(text);
+      const userPrompt = `Role: ${role}\nAction: evaluate responses.\n\nTranscript: ${JSON.stringify(transcript)}`;
+      console.log(`🚀 Evaluating interview performance via Groq...`);
+      const analysis = await generateGroqResponse(SYSTEM_PROMPT, userPrompt, true);
       
       logToolUsage("InterviewSimulator_Evaluate", { role, score: analysis.overallScore });
       return NextResponse.json(analysis);
