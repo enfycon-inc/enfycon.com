@@ -3,6 +3,7 @@ import Link from "next/link";
 import IconFeatureGrid from "@/components/shared/sections/IconFeatureGrid";
 import ProductUseCaseSection from "@/components/sections/products/ProductUseCaseSection";
 import EnfysyncDemoForm from "@/components/sections/products/EnfysyncDemoForm";
+import IvaakDemoForm from "@/components/sections/products/IvaakDemoForm";
 
 const ProductDetailsPrimary = ({ option }) => {
     // const [isHovering, setIsHovering] = useState(false);
@@ -39,8 +40,8 @@ const ProductDetailsPrimary = ({ option }) => {
                                         desc && <p className="mb-4 text-lg">{desc}</p>
                                     )}
                                     
-                                    {/* Request Demo Button for enfysync */}
-                                    {currentItem.id === "enfysync" && (
+                                    {/* Request Demo Button for enfysync / ivaak-ai */}
+                                    {(currentItem.id === "enfysync" || currentItem.id === "ivaak-ai") && (
                                         <div className="mt-4">
                                             <a href="#demo-form" className="tj-btn-primary">
                                                 Request Demo <i className="tji-arrow-right"></i>
@@ -87,6 +88,9 @@ const ProductDetailsPrimary = ({ option }) => {
 
             {/* Enfysync Demo Form */}
             {currentItem.id === "enfysync" && <EnfysyncDemoForm />}
+
+            {/* Ivaak Demo Form */}
+            {currentItem.id === "ivaak-ai" && <IvaakDemoForm />}
 
             {/* CTA & Navigation - Containerized */}
             <div className="container section-gap-bottom mt-5">

@@ -29,6 +29,10 @@ const TurnstileWidget = ({ siteKey, theme = "light", size = "normal" }) => {
             appearance: "always",
             "response-field": true,
             "response-field-name": "cf-turnstile-response",
+            "error-callback": (error) => {
+                console.warn("[Cloudflare Turnstile] Caught error:", error);
+                return true; // Return true to indicate the error is handled and prevent bubbling as uncaught exception
+            }
         });
     }, [siteKey, theme, size]);
 
