@@ -109,7 +109,18 @@ export async function POST(request) {
       );
     }
 
-    // ── 4. Supabase QA Cache lookup ──────────────────────────────────────────
+    // ── 4. Try local knowledge base before doing external database/API calls ───
+    const localAnswer = getLocalAnswer(lowerMessage);
+    if (localAnswer) {
+      inMemoryCache.set(lowerMessage, localAnswer);
+      saveToQACache(userMessage, localAnswer);
+      return new Response(
+        createSimulatedStream(localAnswer),
+        { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8" } }
+      );
+    }
+
+    // ── 5. Supabase QA Cache lookup ──────────────────────────────────────────
     try {
       const { data: cachedRows } = await supabase
         .from("qa_cache")
@@ -129,7 +140,7 @@ export async function POST(request) {
       // Supabase down — continue
     }
 
-    // ── 5. Vector Search (RAG) ──────────────────────────────────────────────
+    // ── 6. Vector Search (RAG) ──────────────────────────────────────────────
     let knowledgeContext = "";
     try {
       // Step A: Embed the user's question
@@ -162,17 +173,6 @@ export async function POST(request) {
       knowledgeContext = getFallbackContext(lowerMessage);
     }
 
-    // ── 6. Try local knowledge base before hitting Gemini ───────────────────
-    const localAnswer = getLocalAnswer(lowerMessage);
-    if (localAnswer) {
-      inMemoryCache.set(lowerMessage, localAnswer);
-      saveToQACache(userMessage, localAnswer);
-      return new Response(
-        createSimulatedStream(localAnswer),
-        { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8" } }
-      );
-    }
-
     // ── 7. Gemini 2.0 Flash (fast, reliable) ────────────────────────────────
     const isIndia = userCountry === "+91";
     const regionalContact = isIndia
@@ -182,7 +182,7 @@ export async function POST(request) {
     const apiKey = process.env.CHATBOT_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({
-      model: "gemini-2.0-flash",
+      model: "gemini-3.5-flash",
       generationConfig: { temperature: 0.25, maxOutputTokens: 600 },
       systemInstruction: `You are the "Enfycon Guide", a sophisticated Enterprise AI Assistant.
 PERSONA & LOGIC:
@@ -206,10 +206,9 @@ ${knowledgeContext.substring(0, 4000)}
 CONTACT: ${regionalContact}`
     });
 
-    let history = request.body ? [] : [];
+    let history = [];
     try {
-      const { messages: allMessages } = await request.clone().json();
-      history = allMessages.slice(0, -1).map(m => ({
+      history = messages.slice(0, -1).map(m => ({
         role: m.role === "user" ? "user" : "model",
         parts: [{ text: m.content }]
       }));

@@ -293,10 +293,26 @@ const ChatBot = () => {
         .eq("session_id", canonicalSessionId)
         .order("created_at", { ascending: true });
       if (history && history.length > 0) {
-        setMessages(history.map(msg => ({
-          role: msg.role === "human_agent" ? "assistant" : msg.role,
-          content: msg.content
-        })));
+        setMessages(history.map(msg => {
+          let content = msg.content;
+          if (content && typeof content === 'string') {
+            const trimmed = content.trim();
+            if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+              try {
+                const parsed = JSON.parse(trimmed);
+                if (parsed && typeof parsed.content === 'string') {
+                  content = parsed.content;
+                }
+              } catch (_) {
+                // Ignore parsing errors and keep original
+              }
+            }
+          }
+          return {
+            role: msg.role === "human_agent" ? "assistant" : msg.role,
+            content: content
+          };
+        }));
       }
     };
 
