@@ -35,6 +35,11 @@ export async function GET(request) {
             try {
                 // 2. Fetch and Scrape the page
                 const response = await fetch(url);
+                if (!response.ok) {
+                    console.warn(`[Indexer] Skipping page (status ${response.status}): ${url}`);
+                    results.push({ url, status: "skipped", reason: `HTTP status ${response.status}` });
+                    continue;
+                }
                 const html = await response.text();
                 const $ = cheerio.load(html);
 

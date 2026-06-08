@@ -25,6 +25,10 @@ function createSimulatedStream(text) {
 
 // ─── Save answer to Supabase QA cache (fire-and-forget) ───────────────────────
 function saveToQACache(question, answer) {
+  if (!answer || answer.startsWith("ERROR") || answer.toLowerCase().includes("generativeai error") || answer.toLowerCase().includes("api key not found") || answer.toLowerCase().includes("status 404") || answer.toLowerCase().includes("status 429")) {
+    console.warn("[QA Cache] Skipped saving error response to cache");
+    return;
+  }
   supabase.from("qa_cache").insert([{ question, answer }])
     .then(({ error }) => { if (error) console.error("QA cache save error:", error.message); });
 }
@@ -140,13 +144,24 @@ export async function POST(request) {
       // Supabase down — continue
     }
 
-    // ── 6. Vector Search (RAG) ──────────────────────────────────────────────
+    // ── 6. Vector Search (RAG) & Company Knowledge ──────────────────────────
     let knowledgeContext = "";
+    let companyFacts = "";
+    
+    // Step A: Load core company facts from database
     try {
-      // Step A: Embed the user's question
-      const queryEmbedding = await generateEmbedding(userMessage);
+      const { data: legacyData } = await supabase.from("company_knowledge").select("*");
+      if (legacyData && legacyData.length > 0) {
+        companyFacts = "CORE COMPANY FACTS:\n" + legacyData.map(r => `• ${r.topic}: ${r.content}`).join("\n");
+      }
+    } catch (err) {
+      console.warn("Failed to load company_knowledge:", err.message);
+    }
 
-      // Step B: Query Supabase for most relevant content chunks
+    // Step B: Query vector search for matching sitemap chunks
+    let matchedContext = "";
+    try {
+      const queryEmbedding = await generateEmbedding(userMessage);
       const { data: matchedChunks, error: searchError } = await supabase.rpc("match_site_indices", {
         query_embedding: queryEmbedding,
         match_threshold: 0.5,
@@ -156,35 +171,33 @@ export async function POST(request) {
       if (searchError) throw searchError;
 
       if (matchedChunks && matchedChunks.length > 0) {
-        knowledgeContext = matchedChunks
+        matchedContext = "RELEVANT SITE PAGES:\n" + matchedChunks
           .map(chunk => `[Source: ${chunk.url}]\n${chunk.content}`)
           .join("\n\n---\n\n");
-      } else {
-        // Fallback to existing company_knowledge if vector search yields nothing
-        const { data: legacyData } = await supabase.from("company_knowledge").select("*");
-        if (legacyData && legacyData.length > 0) {
-          knowledgeContext = legacyData.map(r => `${r.topic}: ${r.content}`).join("\n");
-        } else {
-          knowledgeContext = getFallbackContext(lowerMessage);
-        }
       }
     } catch (err) {
-      console.warn("Vector search failed, using fallback:", err.message);
+      console.warn("Vector search failed:", err.message);
+    }
+
+    // Step C: Combine contexts
+    if (companyFacts || matchedContext) {
+      knowledgeContext = [companyFacts, matchedContext].filter(Boolean).join("\n\n");
+    } else {
       knowledgeContext = getFallbackContext(lowerMessage);
     }
 
-    // ── 7. Gemini 2.0 Flash (fast, reliable) ────────────────────────────────
+    // ── 7. Groq Chat Streaming (Llama 3.3 70B - fast, reliable) ─────────────
     const isIndia = userCountry === "+91";
     const regionalContact = isIndia
       ? "India Office: N4/345, IRC Village, Bhubaneswar, Odisha 751015. Phone: +91 674 351 3070, Email: odc@enfycon.com"
       : "US HQ: 3921 Long Prairie Road, Building 5, Flower Mound, TX 75028. Phone: +1 201.201.7078, Email: office@enfycon.com";
 
-    const apiKey = process.env.CHATBOT_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({
-      model: "gemini-3.5-flash",
-      generationConfig: { temperature: 0.25, maxOutputTokens: 600 },
-      systemInstruction: `You are the "Enfycon Guide", a sophisticated Enterprise AI Assistant.
+    const groqApiKey = (process.env.GROQ_API_KEY || "").trim();
+    if (!groqApiKey) {
+      throw new Error("GROQ_API_KEY is not configured in environment variables.");
+    }
+
+    const systemInstruction = `You are the "Enfycon Guide", a sophisticated Enterprise AI Assistant.
 PERSONA & LOGIC:
 1. You act as the professional face of enfycon.com.
 2. If asked a general logical or mathematical question (e.g., "4+5"), answer it concisely then pivot back to Enfycon's services. Example: "The answer is 9. Speaking of numbers, Enfycon helps enterprises optimize their ROI through AI transformation. How can I assist you with our solutions today?"
@@ -203,44 +216,88 @@ CONSTRAINTS:
 
 COMPANY KNOWLEDGE:
 ${knowledgeContext.substring(0, 4000)}
-CONTACT: ${regionalContact}`
-    });
+CONTACT: ${regionalContact}`;
 
     let history = [];
     try {
+      // Map message history to OpenAI/Groq message format
       history = messages.slice(0, -1).map(m => ({
-        role: m.role === "user" ? "user" : "model",
-        parts: [{ text: m.content }]
+        role: m.role === "user" ? "user" : "assistant",
+        content: m.content
       }));
-      while (history.length > 0 && history[0].role !== "user") history.shift();
     } catch (_) {
       history = [];
     }
 
-    const chat = model.startChat({ history });
-    const result = await chat.sendMessageStream(userMessage);
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${groqApiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "llama-3.3-70b-versatile",
+        messages: [
+          { role: "system", content: systemInstruction },
+          ...history,
+          { role: "user", content: userMessage }
+        ],
+        temperature: 0.25,
+        max_tokens: 600,
+        stream: true
+      }),
+    });
 
+    if (!response.ok) {
+      const errText = await response.text().catch(() => "");
+      throw new Error(`Groq API responded with status ${response.status}: ${errText}`);
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
     let fullResponse = "";
+
     const stream = new ReadableStream({
       async start(controller) {
         const encoder = new TextEncoder();
         try {
-          for await (const chunk of result.stream) {
-            const text = chunk.text();
-            if (text) {
-              const cleaned = text.replace(/\*\*/g, "").replace(/###/g, "");
-              fullResponse += cleaned;
-              controller.enqueue(encoder.encode(cleaned));
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split("\n");
+            buffer = lines.pop(); // Save partial line to buffer
+
+            for (const line of lines) {
+              const cleanedLine = line.trim();
+              if (!cleanedLine) continue;
+              if (cleanedLine === "data: [DONE]") continue;
+
+              if (cleanedLine.startsWith("data: ")) {
+                try {
+                  const data = JSON.parse(cleanedLine.slice(6));
+                  const text = data.choices[0]?.delta?.content || "";
+                  if (text) {
+                    const cleanedText = text.replace(/\*\*/g, "").replace(/###/g, "");
+                    fullResponse += cleanedText;
+                    controller.enqueue(encoder.encode(cleanedText));
+                  }
+                } catch (e) {
+                  // Ignore partial parsing errors
+                }
+              }
             }
           }
+          
           if (fullResponse.trim()) {
             inMemoryCache.set(lowerMessage, fullResponse);
             saveToQACache(userMessage, fullResponse);
           }
           controller.close();
         } catch (streamErr) {
-          console.error("Stream error:", streamErr.message);
-          // Send a graceful fallback inside the stream instead of crashing
+          console.error("Groq Stream error:", streamErr.message);
           const fallback = "Enfycon provides AI solutions, GCC Enablement, and IT Staffing. For detailed help, please email office@enfycon.com or call +1 201.201.7078.";
           controller.enqueue(encoder.encode(fallback));
           controller.close();
