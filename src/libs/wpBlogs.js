@@ -7,10 +7,15 @@ const PUBLIC_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.enfyco
 const WORDPRESS_ASSET_PREFIXES = ["/wp-content/", "/wp-includes/", "/wp-json/", "/graphql"];
 const WORDPRESS_HOSTNAME = new URL(WORDPRESS_SITE_URL).hostname;
 
-async function fetchAPI(query, { variables, revalidate = 60, next = {} } = {}) {
-  const headers = { "Content-Type": "application/json" };
+async function fetchAPI(query, { variables, revalidate = 60, next = {}, suppressLog = false } = {}) {
+  const headers = { 
+    "Content-Type": "application/json"
+  };
+  if (typeof window === "undefined") {
+    headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+  }
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 2000); // 2 seconds timeout
+  const timeoutId = setTimeout(() => controller.abort(), 15000); // 15 seconds timeout
 
   try {
     const res = await fetch(API_URL, {
@@ -27,26 +32,35 @@ async function fetchAPI(query, { variables, revalidate = 60, next = {} } = {}) {
     clearTimeout(timeoutId);
 
     if (!res.ok) {
-      console.error(`API Error: ${res.status} ${res.statusText}`);
+      if (!suppressLog) {
+        console.error(`API Error: ${res.status} ${res.statusText}`);
+      }
       throw new Error(`Failed to fetch API: ${res.status}`);
     }
 
     const contentType = res.headers.get("content-type");
     if (!contentType || !contentType.includes("application/json")) {
       const text = await res.text();
-      console.error(`API Error: Received non-JSON response from ${API_URL}`);
+      if (!suppressLog) {
+        console.error(`API Error: Received non-JSON response from ${API_URL}`);
+      }
       throw new Error(`API returned non-JSON response`);
     }
 
     const json = await res.json();
     if (json.errors) {
-      console.error("GraphQL Errors:", json.errors);
-      throw new Error("Failed to fetch API");
+      if (!suppressLog) {
+        console.error("GraphQL Errors:", json.errors);
+      }
+      const errorMsg = json.errors.map((e) => e.message).join(", ");
+      throw new Error(`Failed to fetch API: ${errorMsg}`);
     }
     return json.data;
   } catch (error) {
     clearTimeout(timeoutId);
-    console.error("Fetch API Internal Error:", error);
+    if (!suppressLog) {
+      console.error("Fetch API Internal Error:", error);
+    }
     throw error;
   }
 }
@@ -401,9 +415,7 @@ export async function getAllBlogs(categoryName = null, limit = 20) {
 }
 
 export async function getBlogBySlug(slug) {
-  try {
-    const data = await fetchAPI(
-      `
+  const queryWithSeo = `
       query PostBySlug($id: ID!) {
         post(id: $id, idType: SLUG) {
           id
@@ -466,11 +478,62 @@ export async function getBlogBySlug(slug) {
           }
         }
       }
-    `,
-      {
-        variables: { id: slug },
+  `;
+
+  const queryWithoutSeo = `
+      query PostBySlug($id: ID!) {
+        post(id: $id, idType: SLUG) {
+          id
+          title
+          slug
+          date
+          commentCount
+          content
+          excerpt
+          featuredImage {
+            node {
+              sourceUrl
+            }
+          }
+          author {
+            node {
+              name
+              slug
+              avatar {
+                url
+              }
+              description
+            }
+          }
+          categories {
+            nodes {
+              name
+              slug
+            }
+          }
+          tags {
+            nodes {
+              name
+              slug
+            }
+          }
+        }
       }
-    );
+  `;
+
+  try {
+    let data = null;
+    try {
+      data = await fetchAPI(queryWithSeo, { variables: { id: slug }, suppressLog: true });
+    } catch (error) {
+      const errorMessage = error?.message || String(error);
+      if (errorMessage.includes("seo") || errorMessage.includes("Cannot query field")) {
+        console.warn("[wpBlogs] SEO schema fields not supported by WordPress WPGraphQL. Retrying query without SEO fields...");
+        data = await fetchAPI(queryWithoutSeo, { variables: { id: slug } });
+      } else {
+        throw error;
+      }
+    }
 
     if (!data?.post) return null;
 
