@@ -1,6 +1,5 @@
 import React from "react";
 import getALlServices from "@/libs/getALlServices";
-import { getAllBlogs } from "@/libs/wpBlogs";
 import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import ApproachSection from "@/components/sections/services/cyber/ApproachSection";
 import ProductUseCaseSection from "@/components/sections/products/ProductUseCaseSection";
@@ -55,8 +54,6 @@ const ModernServiceTemplate = async ({ serviceSlug }) => {
         title: faq.question,
         desc: faq.answer
     }));
-
-    const blogs = await getAllBlogs(categoryId);
 
     return (
         <div className="cyber-security-wrapper">

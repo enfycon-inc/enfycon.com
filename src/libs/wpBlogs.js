@@ -9,6 +9,8 @@ const WORDPRESS_HOSTNAME = new URL(WORDPRESS_SITE_URL).hostname;
 
 async function fetchAPI(query, { variables, revalidate = 60, next = {} } = {}) {
   const headers = { "Content-Type": "application/json" };
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 2000); // 2 seconds timeout
 
   try {
     const res = await fetch(API_URL, {
@@ -19,8 +21,10 @@ async function fetchAPI(query, { variables, revalidate = 60, next = {} } = {}) {
         variables,
       }),
       next: { revalidate, ...next },
-      // cache: "no-store", // Disabled to allow ISR
+      signal: controller.signal
     });
+
+    clearTimeout(timeoutId);
 
     if (!res.ok) {
       console.error(`API Error: ${res.status} ${res.statusText}`);
@@ -41,6 +45,7 @@ async function fetchAPI(query, { variables, revalidate = 60, next = {} } = {}) {
     }
     return json.data;
   } catch (error) {
+    clearTimeout(timeoutId);
     console.error("Fetch API Internal Error:", error);
     throw error;
   }
@@ -299,95 +304,100 @@ export async function getSitemapPosts() {
 }
 
 export async function getAllBlogs(categoryName = null, limit = 20) {
-  const safeLimit = Number.isFinite(Number(limit))
-    ? Math.max(1, Math.min(1000, Number(limit)))
-    : 20;
-  const query = categoryName
-    ? `
-    query AllPosts($categoryName: String, $first: Int!) {
-      posts(first: $first, where: { orderby: { field: DATE, order: DESC }, categoryName: $categoryName }) {
-        nodes {
-          id
-          title
-          slug
-          date
-          excerpt
-          featuredImage {
-            node {
-              sourceUrl
+  try {
+    const safeLimit = Number.isFinite(Number(limit))
+      ? Math.max(1, Math.min(1000, Number(limit)))
+      : 20;
+    const query = categoryName
+      ? `
+      query AllPosts($categoryName: String, $first: Int!) {
+        posts(first: $first, where: { orderby: { field: DATE, order: DESC }, categoryName: $categoryName }) {
+          nodes {
+            id
+            title
+            slug
+            date
+            excerpt
+            featuredImage {
+              node {
+                sourceUrl
+              }
             }
-          }
-          author {
-            node {
-              name
-              slug
+            author {
+              node {
+                name
+                slug
+              }
             }
-          }
-          categories {
-            nodes {
-              name
-              slug
-            }
-          }
-        }
-      }
-    }
-    `
-    : `
-    query AllPosts($first: Int!) {
-      posts(first: $first, where: { orderby: { field: DATE, order: DESC } }) {
-        nodes {
-          id
-          title
-          slug
-          date
-          excerpt
-          featuredImage {
-            node {
-              sourceUrl
-            }
-          }
-          author {
-            node {
-              name
-              slug
-            }
-          }
-          categories {
-            nodes {
-              name
-              slug
+            categories {
+              nodes {
+                name
+                slug
+              }
             }
           }
         }
       }
-    }
-    `;
+      `
+      : `
+      query AllPosts($first: Int!) {
+        posts(first: $first, where: { orderby: { field: DATE, order: DESC } }) {
+          nodes {
+            id
+            title
+            slug
+            date
+            excerpt
+            featuredImage {
+              node {
+                sourceUrl
+              }
+            }
+            author {
+              node {
+                name
+                slug
+              }
+            }
+            categories {
+              nodes {
+                name
+                slug
+              }
+            }
+          }
+        }
+      }
+      `;
 
-  const data = await fetchAPI(query, {
-    variables: categoryName ? { categoryName, first: safeLimit } : { first: safeLimit },
-  });
+    const data = await fetchAPI(query, {
+      variables: categoryName ? { categoryName, first: safeLimit } : { first: safeLimit },
+    });
 
-  const posts = data?.posts?.nodes;
+    const posts = data?.posts?.nodes;
 
-  return (
-    posts?.map((post) => {
-      const date = new Date(post.date);
-      return {
-        id: post.slug,
-        featuredImage: post.featuredImage?.node?.sourceUrl || null,
-        title: post.title || "",
-        desc: normalizeWordPressContentLinks(post.excerpt) || "",
-        author: post.author?.node?.name || "enfycon",
-        authorSlug: post.author?.node?.slug || "enfycon",
-        day: date.getDate(),
-        month: date.toLocaleString("en-US", { month: "short" }),
-        year: date.getFullYear(),
-        category: post.categories?.nodes[0]?.name || "Technology",
-        categorySlug: post.categories?.nodes[0]?.slug || "technology",
-      };
-    }) || []
-  );
+    return (
+      posts?.map((post) => {
+        const date = new Date(post.date);
+        return {
+          id: post.slug,
+          featuredImage: post.featuredImage?.node?.sourceUrl || null,
+          title: post.title || "",
+          desc: normalizeWordPressContentLinks(post.excerpt) || "",
+          author: post.author?.node?.name || "enfycon",
+          authorSlug: post.author?.node?.slug || "enfycon",
+          day: date.getDate(),
+          month: date.toLocaleString("en-US", { month: "short" }),
+          year: date.getFullYear(),
+          category: post.categories?.nodes[0]?.name || "Technology",
+          categorySlug: post.categories?.nodes[0]?.slug || "technology",
+        };
+      }) || []
+    );
+  } catch (error) {
+    console.error("Error in getAllBlogs (falling back to empty list):", error);
+    return [];
+  }
 }
 
 export async function getBlogBySlug(slug) {
