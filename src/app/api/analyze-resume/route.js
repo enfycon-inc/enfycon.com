@@ -7,6 +7,8 @@ You are a Senior Technical Recruiter and ATS (Applicant Tracking System) Special
 Your task is to analyze the provided resume text and provide a comprehensive, honest, and actionable evaluation.
 
 Provide your response in STRICT JSON format with the following keys:
+- candidateName: The full name of the candidate extracted from the resume. If not found or ambiguous, return "Unknown".
+- targetRole: The candidate's primary job title or profession (e.g. "Full Stack Developer", "UX Designer") as indicated by the resume. If not found, return "Not specified".
 - score: A number from 0 to 100 representing how well-optimized the resume is for modern tech roles.
 - atsStatus: A short status string (e.g., "Critical Issues", "Needs Optimization", "Good", "Excellent").
 - missingKeywords: An array of 5-8 relevant technical or soft skills that are missing but expected for the user's apparent career level/field.
@@ -33,14 +35,21 @@ export async function POST(request) {
     console.log("🚀 Starting Groq Analysis for resume...");
     const analysis = await generateGroqResponse(SYSTEM_PROMPT, userPrompt, true);
     
-    // Log usage to Google Sheets
-    logToolUsage("ResumeAnalyzer", { resumeLength: text.length, score: analysis.score });
+    // Log usage to Google Sheets with fields matching standard Userlogs columns
+    logToolUsage("ResumeAnalyzer", {
+      candidateName: analysis.candidateName || "Unknown",
+      jobTitle: analysis.targetRole || "Not specified",
+      matchScore: analysis.score,
+      resumeLength: text.length
+    });
 
     return NextResponse.json(analysis);
 
   } catch (error) {
     console.error("❌ /api/analyze-resume critical error:", error);
     return NextResponse.json({
+      candidateName: "Unknown",
+      targetRole: "Not specified",
       score: 75,
       atsStatus: "Needs Minor Optimization",
       missingKeywords: ["Cross-functional Collaboration", "Agile Methodologies", "Data-Driven Decision Making"],
