@@ -288,6 +288,7 @@ START: Theme Header CSS
 	flex-wrap: nowrap;
 	z-index: 99;
 	position: relative;
+	gap: 30px;
 
 	@media #{$md, $sm, $xs} {
 		padding: 15px 0;
@@ -297,6 +298,7 @@ START: Theme Header CSS
 .site_logo {
 	display: flex;
 	align-items: center;
+	flex-shrink: 0;
 
 	.logo {
 		display: inline-block;
@@ -323,6 +325,7 @@ START: Theme Header CSS
 		>li {
 			position: relative;
 			z-index: 1;
+			cursor: pointer;
 
 			>a {
 				position: relative;
@@ -459,8 +462,7 @@ START: Theme Header CSS
 					opacity: 1;
 					visibility: visible;
 					transform: translateX(-50%) scaleY(1);
-					transition: all 0.5s ease;
-					pointer-events: inherit;
+					pointer-events: auto;
 				}
 			}
 		}
@@ -589,6 +591,7 @@ START: Theme Header CSS
 	display: flex;
 	align-items: center;
 	gap: 20px;
+	flex-shrink: 0;
 
 	.tj-primary-btn {
 		.btn-icon {
@@ -705,5 +708,23 @@ START: Theme Header CSS
 	}
 }
 
-
+/* Custom Progressive Hiding Utilities */
+@media (max-width: 1550px) {
+	.hide-1400 { display: none !important; }
+}
+@media (max-width: 1450px) {
+	.hide-1320 { display: none !important; }
+}
+@media (max-width: 1350px) {
+	.hide-1240 { display: none !important; }
+}
+@media (max-width: 1250px) {
+	.hide-1160 { display: none !important; }
+}
+@media (max-width: 1150px) {
+	.hide-1080 { display: none !important; }
+}
+@media (max-width: 1050px) {
+	.hide-1000 { display: none !important; }
+}
 /* !END: Theme Header CSS */

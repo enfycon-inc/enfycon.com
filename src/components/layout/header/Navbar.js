@@ -202,7 +202,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* GCC Solutions */}
-					<li className={`has-dropdown ${gccNav?.isActive ? "current-menu-ancestor" : ""}`}>
+					<li className={`has-dropdown hide-1000 ${gccNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={gccNav?.path ? gccNav?.path : "#"}>
 							{gccNav?.name}
 						</Link>
@@ -237,7 +237,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* Company */}
-					<li className={`has-dropdown ${companyNav?.isActive ? "current-menu-ancestor" : ""}`}>
+					<li className={`has-dropdown hide-1080 ${companyNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={companyNav?.path ? companyNav?.path : "#"}>
 							{companyNav?.name ? companyNav?.name : "Company"}
 						</Link>
@@ -267,7 +267,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* Blogs */}
-					<li className={`${blogsNav?.isActive ? "current-menu-ancestor" : ""}`}>
+					<li className={`hide-1160 ${blogsNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={blogsNav?.path ? blogsNav?.path : "/blogs"}>
 							{blogsNav?.name ? blogsNav?.name : "Blogs"}
 						</Link>
@@ -275,7 +275,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 
 
 					{/* Career */}
-					<li className={`has-dropdown ${careerNav?.isActive ? "current-menu-ancestor" : ""}`}>
+					<li className={`has-dropdown hide-1240 ${careerNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={careerNav?.path ? careerNav?.path : "#"}>
 							{careerNav?.name}
 						</Link>
@@ -324,7 +324,6 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 							</li>
 						</ul>
 					</li>
-
 
 				</ul>
 			</nav>
