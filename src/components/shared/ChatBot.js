@@ -139,6 +139,7 @@ const ChatBot = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [sessionId, setSessionId] = useState("");
+  const [isInitialized, setIsInitialized] = useState(false);
   const [userInfo, setUserInfo] = useState({ name: "", email: "" });
   const [guestForm, setGuestForm] = useState({ name: "", email: "", phone: "", countryCode: "+91" });
   const [guestFormError, setGuestFormError] = useState("");
@@ -157,24 +158,8 @@ const ChatBot = () => {
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef(null);
 
-  // 1. Initial Load & Visibility + Mobile Detection + CSS injection
+  // 1. Initial Load & Visibility + Mobile Detection + CSS injection (Safe for page load - no trackers)
   useEffect(() => {
-    // ─── INITIALIZE SESSION ID ───
-    let sid = localStorage.getItem("enfycon_chat_session");
-    if (!sid) {
-      sid = crypto.randomUUID();
-      localStorage.setItem("enfycon_chat_session", sid);
-    }
-    setSessionId(sid);
-
-    // ─── SYNC SESSION WITH DB (Safety First) ───
-    if (sid) {
-      supabase.from("chat_sessions").upsert([{ id: sid }], { onConflict: 'id' })
-        .then(({ error }) => {
-          if (error) console.error("Session sync error:", error);
-        });
-    }
-
     const checkMobile = () => {
       const mobile = window.innerWidth < 600;
       setIsMobile(mobile);
@@ -183,7 +168,7 @@ const ChatBot = () => {
     checkMobile();
     window.addEventListener('resize', checkMobile);
 
-    // Auto-open logic: Open after 5s if never closed by user
+    // Auto-open logic: Open after 3s if never closed by user
     const hasBeenClosed = sessionStorage.getItem("enfycon_chat_closed");
     const autoOpenTimer = setTimeout(() => {
       setIsVisible(true);
@@ -218,10 +203,12 @@ const ChatBot = () => {
     };
   }, []);
 
-  // 2. Session Management + Two-Layer Identity
+  // 2. Session Management + Two-Layer Identity (Deferred until opened)
   // Layer 1: device_id  → WHO IS THIS DEVICE  (cookie + localStorage, 1 year)
   // Layer 2: email      → WHO IS THIS PERSON  (Supabase, permanent)
   useEffect(() => {
+    if (!isOpen || isInitialized) return;
+
     const deviceId   = getOrCreateDeviceId();
     const savedName  = localStorage.getItem("enfycon_user_name")  || "";
     const savedEmail = localStorage.getItem("enfycon_user_email") || "";
@@ -320,7 +307,8 @@ const ChatBot = () => {
     };
 
     initSession();
-  }, []);
+    setIsInitialized(true);
+  }, [isOpen, isInitialized]);
 
   const suggestedQuestions = [
     "What services do we provide?",
