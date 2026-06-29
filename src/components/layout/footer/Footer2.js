@@ -166,6 +166,9 @@ const Footer2 = () => {
 											<Link href="/privacy-policy">Privacy Policy</Link>
 										</li>
 										<li>
+											<Link href="/cookie-policy">Cookie Policy</Link>
+										</li>
+										<li>
 											<Link href="/terms-and-conditions">Terms & Condition</Link>
 										</li>
 										<li>

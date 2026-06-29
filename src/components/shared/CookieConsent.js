@@ -56,6 +56,29 @@ const CookieConsent = () => {
         }
     }, []);
 
+    useEffect(() => {
+        window.showCookieConsent = () => {
+            setIsVisible(true);
+            setShowCustomize(true);
+        };
+        return () => {
+            if (typeof window !== "undefined") {
+                delete window.showCookieConsent;
+            }
+        };
+    }, []);
+
+    const updateGoogleConsent = (prefs) => {
+        if (typeof window !== "undefined" && window.gtag) {
+            window.gtag('consent', 'update', {
+                'analytics_storage': prefs.analytics ? 'granted' : 'denied',
+                'ad_storage': prefs.advertisement ? 'granted' : 'denied',
+                'ad_user_data': prefs.advertisement ? 'granted' : 'denied',
+                'ad_personalization': prefs.advertisement ? 'granted' : 'denied'
+            });
+        }
+    };
+
     const handleAcceptAll = () => {
         const allAccepted = {
             necessary: true,
@@ -68,6 +91,7 @@ const CookieConsent = () => {
         localStorage.setItem("cookie_consent", "accepted");
         localStorage.setItem("cookie_preferences", JSON.stringify(allAccepted));
         localStorage.setItem("cookie_consent_timestamp", Date.now().toString());
+        updateGoogleConsent(allAccepted);
         setIsVisible(false);
     };
 
@@ -75,6 +99,7 @@ const CookieConsent = () => {
         localStorage.setItem("cookie_consent", "custom");
         localStorage.setItem("cookie_preferences", JSON.stringify(preferences));
         localStorage.setItem("cookie_consent_timestamp", Date.now().toString());
+        updateGoogleConsent(preferences);
         setIsVisible(false);
     };
 

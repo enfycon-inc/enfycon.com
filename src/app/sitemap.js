@@ -73,6 +73,7 @@ export default async function sitemap() {
         "/our-culture",
         "/philosophy",
         "/privacy-policy",
+        "/cookie-policy",
         "/terms-and-conditions",
         "/team",
         "/global-capability-center",

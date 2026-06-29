@@ -81,6 +81,32 @@ export default function RootLayout({ children }) {
 						style={{ display: "none", visibility: "hidden" }}
 					></iframe>
 				</noscript>
+				<Script id="google-consent-mode" strategy="beforeInteractive">
+					{`
+						window.dataLayer = window.dataLayer || [];
+						function gtag(){dataLayer.push(arguments);}
+						
+						let analyticsConsent = 'denied';
+						let adConsent = 'denied';
+						
+						try {
+							const storedConsent = localStorage.getItem("cookie_preferences");
+							if (storedConsent) {
+								const prefs = JSON.parse(storedConsent);
+								analyticsConsent = prefs.analytics ? 'granted' : 'denied';
+								adConsent = prefs.advertisement ? 'granted' : 'denied';
+							}
+						} catch (e) {}
+						
+						gtag('consent', 'default', {
+							'analytics_storage': analyticsConsent,
+							'ad_storage': adConsent,
+							'ad_user_data': adConsent,
+							'ad_personalization': adConsent,
+							'wait_for_update': 500
+						});
+					`}
+				</Script>
 				<Script src="https://www.googletagmanager.com/gtag/js?id=G-PQDYP5GKH0" strategy="afterInteractive" />
 				<Script id="google-analytics" strategy="afterInteractive">
 					{`
