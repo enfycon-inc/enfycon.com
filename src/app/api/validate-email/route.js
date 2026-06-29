@@ -89,7 +89,18 @@ export async function POST(request) {
 
     // ── 6. MX Record check (server-side DNS lookup) ───────────────────────────
     try {
-      const mxRecords = await dns.resolveMx(domain);
+      const dnsTimeout = new Promise((resolve) => setTimeout(() => resolve("timeout"), 800));
+      const result = await Promise.race([
+        dns.resolveMx(domain),
+        dnsTimeout
+      ]);
+
+      if (result === "timeout") {
+        console.warn(`[validate-email] DNS resolveMx timed out for domain: ${domain}. Assuming valid.`);
+        return NextResponse.json({ valid: true });
+      }
+
+      const mxRecords = result;
       if (!mxRecords || mxRecords.length === 0) {
         return NextResponse.json({
           valid: false,

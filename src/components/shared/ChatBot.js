@@ -144,6 +144,9 @@ const ChatBot = () => {
   const [guestFormError, setGuestFormError] = useState("");
   const [emailError, setEmailError] = useState("");
   const [emailChecking, setEmailChecking] = useState(false);
+  const [lastCheckedEmail, setLastCheckedEmail] = useState("");
+  const [isEmailVerified, setIsEmailVerified] = useState(false);
+  const validationPromiseRef = useRef(null);
   const [messages, setMessages] = useState([
     { 
       role: "assistant", 
@@ -327,27 +330,58 @@ const ChatBot = () => {
 
   // ── Server-side email validation ────────────────────────────────────────────
   const validateEmailWithServer = async (email) => {
-    setEmailError("");
-    if (!email || email.length < 5) return false;
-    setEmailChecking(true);
-    try {
-      const res = await fetch("/api/validate-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim() })
-      });
-      const data = await res.json();
-      if (!data.valid) {
-        setEmailError(data.reason || "Please enter a valid email address.");
-        return false;
-      }
-      setEmailError("");
-      return true;
-    } catch (_) {
-      return true; // allow through on network error
-    } finally {
-      setEmailChecking(false);
+    const trimmed = email.trim();
+    if (!trimmed || trimmed.length < 5) return false;
+
+    // Check local regex format first to avoid useless API calls
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setEmailError("Please enter a valid email address.");
+      setIsEmailVerified(false);
+      return false;
     }
+
+    // Return cached value if email was already verified successfully
+    if (trimmed === lastCheckedEmail && isEmailVerified) {
+      return true;
+    }
+
+    // Deduplicate concurrent active requests for the exact same email
+    if (validationPromiseRef.current && validationPromiseRef.current.email === trimmed) {
+      return validationPromiseRef.current.promise;
+    }
+
+    setEmailError("");
+    setEmailChecking(true);
+
+    const promise = (async () => {
+      try {
+        const res = await fetch("/api/validate-email", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: trimmed })
+        });
+        const data = await res.json();
+        if (!data.valid) {
+          setEmailError(data.reason || "Please enter a valid email address.");
+          setIsEmailVerified(false);
+          return false;
+        }
+        setEmailError("");
+        setLastCheckedEmail(trimmed);
+        setIsEmailVerified(true);
+        return true;
+      } catch (_) {
+        setLastCheckedEmail(trimmed);
+        setIsEmailVerified(true);
+        return true; // allow through on network error
+      } finally {
+        setEmailChecking(false);
+        validationPromiseRef.current = null;
+      }
+    })();
+
+    validationPromiseRef.current = { email: trimmed, promise };
+    return promise;
   };
 
   const handleGuestFormSubmit = async () => {
@@ -377,29 +411,26 @@ const ChatBot = () => {
       return;
     }
 
-    // Save lead after 1.5s verification animation
-    setTimeout(async () => {
-      const name = guestForm.name.trim();
-      const email = guestForm.email.trim().toLowerCase();
-      const deviceId = getOrCreateDeviceId();
-      const fullPhone = guestForm.phone ? `${guestForm.countryCode}${guestForm.phone}` : "";
+    const name = guestForm.name.trim();
+    const email = guestForm.email.trim().toLowerCase();
+    const deviceId = getOrCreateDeviceId();
+    const fullPhone = guestForm.phone ? `${guestForm.countryCode}${guestForm.phone}` : "";
 
-      localStorage.setItem("enfycon_user_name", name);
-      localStorage.setItem("enfycon_user_email", email);
-      setUserInfo({ name, email });
+    localStorage.setItem("enfycon_user_name", name);
+    localStorage.setItem("enfycon_user_email", email);
+    setUserInfo({ name, email });
 
-      try {
-        await supabase.from("chat_leads").upsert(
-          [{ email, name, session_id: sessionId, device_id: deviceId, phone: fullPhone }],
-          { onConflict: "email" }
-        );
-      } catch (e) {
-        console.error("Lead save error:", e);
-      }
+    try {
+      await supabase.from("chat_leads").upsert(
+        [{ email, name, session_id: sessionId, device_id: deviceId, phone: fullPhone }],
+        { onConflict: "email" }
+      );
+    } catch (e) {
+      console.error("Lead save error:", e);
+    }
 
-      setIsVerifying(false);
-      setView("chat");
-    }, 1200);
+    setIsVerifying(false);
+    setView("chat");
   };
 
   const handleSend = async (customInput = null) => {
@@ -726,7 +757,11 @@ const ChatBot = () => {
                               className="enfycon-input"
                               placeholder="e.g. rahul@company.com"
                               value={guestForm.email}
-                              onChange={e => { setGuestForm(f => ({ ...f, email: e.target.value })); setEmailError(''); }}
+                              onChange={e => {
+                                setGuestForm(f => ({ ...f, email: e.target.value }));
+                                setEmailError('');
+                                setIsEmailVerified(false);
+                              }}
                                  onBlur={e => { if (e.target.value.includes('@') && e.target.value.includes('.')) validateEmailWithServer(e.target.value); }}
                               onKeyDown={e => e.key === 'Enter' && handleGuestFormSubmit()}
                               style={{ width: '100%', padding: '12px 14px', border: emailError ? '1px solid #ef4444' : '1px solid #e2e8f0', borderRadius: '10px', fontSize: isMobile ? '16px' : '14px', outline: 'none', boxSizing: 'border-box', color: '#1e293b', transition: 'border-color 0.2s' }}
