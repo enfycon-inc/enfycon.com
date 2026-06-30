@@ -126,7 +126,7 @@ const CookieConsent = () => {
 
                         <h2>Customize Consent Preferences</h2>
                         <p>
-                            We use cookies to improve your browsing experience. By continuing to use our site, you consent to our use of cookies. You can also adjust your cookie preferences by clicking "Cookie Options". For more information, please see our <Link href="/cookie-policy">Cookie policy</Link>
+                            We use cookies to improve your browsing experience. By continuing to use our site, you consent to our use of cookies. You can also adjust your cookie preferences by clicking "Cookie Options". For more information, please see our <Link href="/cookie-policy">Cookie Policy</Link>
                         </p>
 
                         <div className="cookie-options">
@@ -224,7 +224,7 @@ const CookieConsent = () => {
                             {/* Others */}
                             <div className="cookie-option-item">
                                 <div className="option-header">
-                                    <h3>Others Cookies</h3>
+                                    <h3>Other Cookies</h3>
                                     <div className="toggle-wrapper">
                                         <span>{preferences.others ? 'Active' : 'Inactive'}</span>
                                         <label className="toggle-switch">
@@ -273,7 +273,7 @@ const CookieConsent = () => {
 
                     {/* Description */}
                     <p>
-                        When you visit our website, it might store or access information on your browser, typically in the form of cookies. This data may include details about you, your preferences, or your device, and is mainly used to ensure the site functions as expected. While this information doesn't usually identify you personally, it can provide a more tailored browsing experience. We value your privacy, so you have the option to reject certain cookies. However, disabling some cookies could affect your experience and limit the services we can offer. For further details, please review our updated Cookie policy. <Link href="/cookie-policy">Cookie policy</Link>
+                        When you visit our website, it might store or access information on your browser, typically in the form of cookies. This data may include details about you, your preferences, or your device, and is mainly used to ensure the site functions as expected. While this information doesn't usually identify you personally, it can provide a more tailored browsing experience. We value your privacy, so you have the option to reject certain cookies. However, disabling some cookies could affect your experience and limit the services we can offer. For further details, please review our updated Cookie Policy. <Link href="/cookie-policy">Cookie Policy</Link>
                     </p>
 
                     {/* Buttons */}

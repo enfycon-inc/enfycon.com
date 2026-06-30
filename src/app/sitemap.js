@@ -82,7 +82,6 @@ export default async function sitemap() {
         "/code-of-ethics",
         "/site-map",
         "/publications",
-        "/our-culture/life-at-enfycon",
         "/tools",
         "/tools/resume-analyzer",
         "/tools/candidate-fit-score",

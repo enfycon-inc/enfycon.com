@@ -35,8 +35,8 @@ export async function generateBatchEmbeddings(texts, maxRetries = 3) {
 }
 
 export async function generateGeminiResponse(systemPrompt, userPrompt, jsonMode = true) {
-    if (!process.env.GEMINI_API_KEY) {
-        throw new Error("GEMINI_API_KEY is not configured in environment variables.");
+    if (!apiKey) {
+        throw new Error("Gemini API key is not configured in environment variables.");
     }
 
     try {

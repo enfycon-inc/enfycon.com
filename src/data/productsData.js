@@ -1236,7 +1236,7 @@ export const productsData = [
         ],
         cta: {
             title: "Ready To Transform Your Customer Conversations?",
-            desc: "Book a personalised demo and see iVaak AI voice agents in action — tailored to your industry, your team and your goals.",
+            desc: "Book a personalized demo and see iVaak AI voice agents in action — tailored to your industry, your team and your goals.",
             buttonText: "Book A Demo",
             buttonLink: "/contact-us"
         }

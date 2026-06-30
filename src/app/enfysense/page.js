@@ -87,7 +87,7 @@ export default function EnfySensePage() {
           </div>
           <p style={{ color: '#92400e', fontSize: '14px', lineHeight: 1.7, margin: 0 }}>
             This application is intended strictly for professional productivity monitoring. 
-            Employees are advised <strong>not to save or do any personal stuff</strong> on monitored systems, 
+            Employees are advised <strong>not to store personal files or conduct personal activities</strong> on monitored systems, 
             as activity is tracked for organizational efficiency and performance assessment.
           </p>
         </div>

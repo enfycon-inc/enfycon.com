@@ -47,7 +47,7 @@ export const footerData = {
         { label: "Feedback", link: "#" },
         { label: "Career", link: "/career" },
         // { label: "Recruitment Fraud Alert", link: "#" },
-        { label: "Privacy Policy", link: "/terms-and-conditions" },
+        { label: "Privacy Policy", link: "/privacy-policy" },
         // { label: "Cookie Policy", link: "/terms-and-conditions" },
         { label: "Terms of use", link: "/terms-and-conditions" },
         // { label: "Disclaimer", link: "#" },

@@ -169,7 +169,7 @@ const Footer2 = () => {
 											<Link href="/cookie-policy">Cookie Policy</Link>
 										</li>
 										<li>
-											<Link href="/terms-and-conditions">Terms & Condition</Link>
+											<Link href="/terms-and-conditions">Terms & Conditions</Link>
 										</li>
 										<li>
 											<Link href="/site-map">Site Map</Link>

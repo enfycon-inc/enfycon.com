@@ -723,7 +723,7 @@ const ChatBot = () => {
                         <div style={{ textAlign: 'center' }}>
                           <div style={{ fontSize: '22px', marginBottom: '3px' }}>👋</div>
                           <div style={{ fontWeight: '700', fontSize: '15px', color: '#1e293b', marginBottom: '2px' }}>Before we begin</div>
-                          <div style={{ fontSize: '12px', color: '#64748b' }}>Let us know who you are to personalise your experience.</div>
+                          <div style={{ fontSize: '12px', color: '#64748b' }}>Let us know who you are to personalize your experience.</div>
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                           <div>
