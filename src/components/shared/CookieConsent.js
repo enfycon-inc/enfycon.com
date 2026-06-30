@@ -28,9 +28,30 @@ const CookieConsent = () => {
 
     const CONSENT_EXPIRY_DAYS = 30;
 
+    const loadGoogleAnalytics = () => {
+        if (typeof window === "undefined" || document.getElementById("ga-script-loaded")) return;
+
+        const script = document.createElement("script");
+        script.id = "ga-script-loaded";
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-PQDYP5GKH0";
+        script.async = true;
+        document.head.appendChild(script);
+
+        const initScript = document.createElement("script");
+        initScript.id = "ga-init-script";
+        initScript.innerHTML = `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-PQDYP5GKH0');
+        `;
+        document.head.appendChild(initScript);
+    };
+
     useEffect(() => {
         const consent = localStorage.getItem("cookie_consent");
         const storedTimestamp = localStorage.getItem("cookie_consent_timestamp");
+        const storedPrefs = localStorage.getItem("cookie_preferences");
 
         let isExpired = false;
         if (storedTimestamp) {
@@ -39,6 +60,17 @@ const CookieConsent = () => {
             const daysDiff = (now - storedTime) / (1000 * 60 * 60 * 24);
             if (daysDiff > CONSENT_EXPIRY_DAYS) {
                 isExpired = true;
+            }
+        }
+
+        if (consent && !isExpired && storedPrefs) {
+            try {
+                const prefs = JSON.parse(storedPrefs);
+                if (prefs.analytics) {
+                    loadGoogleAnalytics();
+                }
+            } catch (e) {
+                console.error("Error reading stored preferences:", e);
             }
         }
 
@@ -92,6 +124,7 @@ const CookieConsent = () => {
         localStorage.setItem("cookie_preferences", JSON.stringify(allAccepted));
         localStorage.setItem("cookie_consent_timestamp", Date.now().toString());
         updateGoogleConsent(allAccepted);
+        loadGoogleAnalytics();
         setIsVisible(false);
     };
 
@@ -100,6 +133,9 @@ const CookieConsent = () => {
         localStorage.setItem("cookie_preferences", JSON.stringify(preferences));
         localStorage.setItem("cookie_consent_timestamp", Date.now().toString());
         updateGoogleConsent(preferences);
+        if (preferences.analytics) {
+            loadGoogleAnalytics();
+        }
         setIsVisible(false);
     };
 
