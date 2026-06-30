@@ -138,8 +138,8 @@ const Contact2 = () => {
 									<div className="location-tooltip">
 										<span>Regional office:</span>
 										<p>Unit No. 308 & 309, Jains Sadguru Image's Capital Park, Madhapur, Hyderabad 500084, India.</p>
-										<Link href="mailto:hydrabad@enfycon.com">
-											M: hydrabad@enfycon.com
+										<Link href="mailto:hyderabad@enfycon.com">
+											M: hyderabad@enfycon.com
 										</Link>
 									</div>
 								</div>
