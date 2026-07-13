@@ -5,7 +5,7 @@ const genAI = new GoogleGenerativeAI(apiKey);
 
 export async function generateEmbedding(text) {
     try {
-        const model = genAI.getGenerativeModel({ model: "gemini-embedding-001" });
+        const model = genAI.getGenerativeModel({ model: "text-embedding-004" });
         const result = await model.embedContent({ content: { role: "user", parts: [{ text: text }] }, outputDimensionality: 768 });
         return result.embedding.values;
     } catch (error) {
@@ -17,7 +17,7 @@ export async function generateEmbedding(text) {
 export async function generateBatchEmbeddings(texts, maxRetries = 3) {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
         try {
-            const model = genAI.getGenerativeModel({ model: "gemini-embedding-001" });
+            const model = genAI.getGenerativeModel({ model: "text-embedding-004" });
             const result = await model.batchEmbedContents({
                 requests: texts.map((t) => ({ content: { role: "user", parts: [{ text: t }] }, outputDimensionality: 768 })),
             });
@@ -41,7 +41,7 @@ export async function generateGeminiResponse(systemPrompt, userPrompt, jsonMode 
 
     try {
         const model = genAI.getGenerativeModel({ 
-            model: "gemini-3.5-flash",
+            model: "gemini-1.5-flash",
             generationConfig: {
                 responseMimeType: jsonMode ? "application/json" : "text/plain",
             }

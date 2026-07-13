@@ -5,8 +5,17 @@ import { getFallbackContext } from "@/data/chatbotFallback";
 import { generateEmbedding } from "@/libs/gemini";
 
 
-// ─── In-memory QA cache (lives for server lifetime) ───────────────────────────
+// ─── In-memory QA cache (lives for server lifetime, max 500 items) ─────────────
 const inMemoryCache = new Map();
+const MAX_CACHE_SIZE = 500;
+
+function setCache(key, value) {
+  if (inMemoryCache.size >= MAX_CACHE_SIZE) {
+    const firstKey = inMemoryCache.keys().next().value;
+    inMemoryCache.delete(firstKey);
+  }
+  inMemoryCache.set(key, value);
+}
 
 // ─── Simulated word-by-word stream ────────────────────────────────────────────
 function createSimulatedStream(text) {
@@ -116,7 +125,7 @@ export async function POST(request) {
     // ── 4. Try local knowledge base before doing external database/API calls ───
     const localAnswer = getLocalAnswer(lowerMessage);
     if (localAnswer) {
-      inMemoryCache.set(lowerMessage, localAnswer);
+      setCache(lowerMessage, localAnswer);
       saveToQACache(userMessage, localAnswer);
       return new Response(
         createSimulatedStream(localAnswer),
@@ -134,7 +143,7 @@ export async function POST(request) {
 
       if (cachedRows && cachedRows.length > 0 && cachedRows[0].answer) {
         const cached = cachedRows[0].answer;
-        inMemoryCache.set(lowerMessage, cached);
+        setCache(lowerMessage, cached);
         return new Response(
           createSimulatedStream(cached),
           { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8" } }
@@ -144,39 +153,36 @@ export async function POST(request) {
       // Supabase down — continue
     }
 
-    // ── 6. Vector Search (RAG) & Company Knowledge ──────────────────────────
+    // ── 6. Vector Search (RAG) & Company Knowledge (Parallelized) ───────────
     let knowledgeContext = "";
     let companyFacts = "";
-    
-    // Step A: Load core company facts from database
-    try {
-      const { data: legacyData } = await supabase.from("company_knowledge").select("*");
-      if (legacyData && legacyData.length > 0) {
-        companyFacts = "CORE COMPANY FACTS:\n" + legacyData.map(r => `• ${r.topic}: ${r.content}`).join("\n");
-      }
-    } catch (err) {
-      console.warn("Failed to load company_knowledge:", err.message);
-    }
-
-    // Step B: Query vector search for matching sitemap chunks
     let matchedContext = "";
+
     try {
-      const queryEmbedding = await generateEmbedding(userMessage);
-      const { data: matchedChunks, error: searchError } = await supabase.rpc("match_site_indices", {
-        query_embedding: queryEmbedding,
-        match_threshold: 0.5,
-        match_count: 5
-      });
+      const [knowledgeResponse, embedding] = await Promise.all([
+        supabase.from("company_knowledge").select("*"),
+        generateEmbedding(userMessage)
+      ]);
 
-      if (searchError) throw searchError;
+      if (knowledgeResponse.data && knowledgeResponse.data.length > 0) {
+        companyFacts = "CORE COMPANY FACTS:\n" + knowledgeResponse.data.map(r => `• ${r.topic}: ${r.content}`).join("\n");
+      }
 
-      if (matchedChunks && matchedChunks.length > 0) {
-        matchedContext = "RELEVANT SITE PAGES:\n" + matchedChunks
-          .map(chunk => `[Source: ${chunk.url}]\n${chunk.content}`)
-          .join("\n\n---\n\n");
+      if (embedding) {
+        const { data: matchedChunks, error: searchError } = await supabase.rpc("match_site_indices", {
+          query_embedding: embedding,
+          match_threshold: 0.5,
+          match_count: 5
+        });
+
+        if (!searchError && matchedChunks && matchedChunks.length > 0) {
+          matchedContext = "RELEVANT SITE PAGES:\n" + matchedChunks
+            .map(chunk => `[Source: ${chunk.url}]\n${chunk.content}`)
+            .join("\n\n---\n\n");
+        }
       }
     } catch (err) {
-      console.warn("Vector search failed:", err.message);
+      console.warn("Parallel knowledge retrieval failed:", err.message);
     }
 
     // Step C: Combine contexts
@@ -292,7 +298,7 @@ CONTACT: ${regionalContact}`;
           }
           
           if (fullResponse.trim()) {
-            inMemoryCache.set(lowerMessage, fullResponse);
+            setCache(lowerMessage, fullResponse);
             saveToQACache(userMessage, fullResponse);
           }
           controller.close();

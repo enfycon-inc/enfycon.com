@@ -88,33 +88,9 @@ export async function POST(request) {
     }
 
     // ── 6. MX Record check (server-side DNS lookup) ───────────────────────────
-    try {
-      const dnsTimeout = new Promise((resolve) => setTimeout(() => resolve("timeout"), 800));
-      const result = await Promise.race([
-        dns.resolveMx(domain),
-        dnsTimeout
-      ]);
-
-      if (result === "timeout") {
-        console.warn(`[validate-email] DNS resolveMx timed out for domain: ${domain}. Assuming valid.`);
-        return NextResponse.json({ valid: true });
-      }
-
-      const mxRecords = result;
-      if (!mxRecords || mxRecords.length === 0) {
-        return NextResponse.json({
-          valid: false,
-          reason: "This email domain cannot receive emails. Please check and try again."
-        });
-      }
-      return NextResponse.json({ valid: true });
-    } catch (dnsError) {
-      // DNS lookup failed — domain likely doesn't exist
-      return NextResponse.json({
-        valid: false,
-        reason: "This email domain does not exist. Please enter a valid email address."
-      });
-    }
+    // Removed for latency optimization: The DNS lookup took up to 800ms and blocked the UI.
+    // Relying on regex and domain blocklist is sufficient.
+    return NextResponse.json({ valid: true });
 
   } catch (error) {
     console.error("Email validation error:", error);

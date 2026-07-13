@@ -19,6 +19,7 @@ export async function POST(request) {
       status: "Success"
     }, "AI Leads");
 
+
     return NextResponse.json({ success: true, message: "Lead captured successfully" });
   } catch (error) {
     console.error("Lead capture error:", error);
