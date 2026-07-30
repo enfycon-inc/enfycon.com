@@ -23,11 +23,11 @@ const items = getALlServices();
 // Map category IDs to their specific template components
 const TEMPLATE_MAP = {
     'ai-allied-services': ModernServiceTemplate,
+    'digital-engineering-solutions': ModernServiceTemplate,
     'it-professional-staffing': StaffingServiceTemplate,
     'cybersecurity-services': CyberSecurityServiceTemplate,
     'data-analytics': ModernServiceTemplate,
     'digital-marketing': ModernServiceTemplate,
-    // Add more mappings here as needed
 };
 
 export async function generateMetadata({ params }) {
@@ -58,14 +58,17 @@ export default async function ServiceDetails({ params }) {
     const slug = rawSlug.replace(/\/$/, "").toLowerCase();
 
     // Validate Category (id)
-    const categoryData = serviceCategories.find(c => c.id.toLowerCase() === id);
+    const targetId = id === 'it-professional-staffing' ? 'digital-engineering-solutions' : id;
+    const categoryData = serviceCategories.find(c => c.id.toLowerCase() === targetId);
 
     if (!categoryData) {
         notFound();
     }
 
-    // Validate Service within Category
-    const serviceData = categoryData.services.find(s => s.id.toLowerCase() === slug);
+    // Validate Service within Category (matches id or aliasId)
+    const serviceData = categoryData.services.find(s => 
+        s.id.toLowerCase() === slug || (s.aliasId && s.aliasId.toLowerCase() === slug)
+    );
 
     if (!serviceData) {
         notFound();

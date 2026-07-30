@@ -2,15 +2,15 @@ import siteConfig from "@/config/siteConfig";
 
 export const footerData = {
     socialLinks: [
-        { icon: "fa-brands fa-linkedin-in", link: siteConfig.socialLinks.linkedin },
-        { icon: "fa-brands fa-facebook-f", link: siteConfig.socialLinks.facebook },
-        { icon: "fa-brands fa-x-twitter", link: siteConfig.socialLinks.twitter },
-        { icon: "fa-brands fa-youtube", link: siteConfig.socialLinks.youtube },
-        { icon: "fa-brands fa-instagram", link: siteConfig.socialLinks.instagram },
+        { name: "LinkedIn", icon: "fa-brands fa-linkedin-in", link: siteConfig.socialLinks.linkedin },
+        { name: "Facebook", icon: "fa-brands fa-facebook-f", link: siteConfig.socialLinks.facebook },
+        { name: "Twitter", icon: "fa-brands fa-x-twitter", link: siteConfig.socialLinks.twitter },
+        { name: "YouTube", icon: "fa-brands fa-youtube", link: siteConfig.socialLinks.youtube },
+        { name: "Instagram", icon: "fa-brands fa-instagram", link: siteConfig.socialLinks.instagram },
     ],
     services: [
+        { label: "Digital Engineering Solutions", link: "/services/digital-engineering-solutions" },
         { label: "AI & Allied Services", link: "/services/ai-allied-services" },
-        { label: "IT Professional Staffing", link: "/services/it-professional-staffing" },
         { label: "Data & Analytics", link: "/services/data-analytics" },
         { label: "Cybersecurity Services", link: "/services/cybersecurity-services" },
         { label: "Digital Marketing Services", link: "/services/digital-marketing" },

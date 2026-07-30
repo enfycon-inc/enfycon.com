@@ -35,6 +35,7 @@ export const getBlogCategoryForEntity = (entityType, entityId) => {
             'ai-allied-services': 'ai-agentic-solutions',
             'data-analytics': 'trends-insights-research',
             'cybersecurity-services': 'industry-use-cases-case-studies', // or trends
+            'digital-engineering-solutions': 'trends-insights-research',
             'it-professional-staffing': 'trends-insights-research', // general
         };
 

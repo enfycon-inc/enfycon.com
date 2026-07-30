@@ -50,7 +50,7 @@ export default function OurCulture() {
 							backgroundColor="linear-gradient(to right,  #CF43DB, #F188FA)"
 						/>
 
-						<SplitImageQuote data={{ image: "/images/culture/group.jpeg", title: "More than just work, we build meaningful connections", icon: "fa-light fa-users" }} />
+						<SplitImageQuote data={{ image: "/images/culture/enfycon-event-team.jpg", title: "More than just work, we build meaningful connections", icon: "fa-light fa-users" }} />
 						{/* Enfycon Life Section */}
 						<EnfyconLife />
 						<ImpactSection

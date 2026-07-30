@@ -96,32 +96,32 @@
 		"id": 3,
 		"name": "Services",
 		"path": "/services",
-		"overview": "From AI enablement to IT professional staffing, discover how enfycon accelerates your business with cutting-edge enterprise services.",
+		"overview": "From AI enablement to digital engineering solutions, discover how enfycon accelerates your business with cutting-edge enterprise services.",
 		"ctaText": "Explore All Services",
 		"ctaLink": "/services",
 		"submenu": [
 			{
 				"id": 1,
-				"name": "IT Professional Staffing",
-				"path": "/services/it-professional-staffing",
+				"name": "Digital Engineering Solutions",
+				"path": "/services/digital-engineering-solutions",
 				"items": [
 					{
 						"id": 1,
-						"name": "Technology Hiring Solutions",
-						"icon": "tji-service-1",
-						"path": "/services/it-professional-staffing/us-it-staffing"
+						"name": "Technology Digital Engineering Solutions",
+						"icon": "fa-light fa-laptop-code",
+						"path": "/services/digital-engineering-solutions/technology-digital-engineering"
 					},
 					{
 						"id": 2,
-						"name": "Domestic IT Staffing",
-						"icon": "tji-service-2",
-						"path": "/services/it-professional-staffing/domestic-it-staffing"
+						"name": "Regional Digital Engineering",
+						"icon": "fa-light fa-city",
+						"path": "/services/digital-engineering-solutions/regional-digital-engineering"
 					},
 					{
 						"id": 3,
-						"name": "Offshore Dedicated Teams",
-						"icon": "tji-service-3",
-						"path": "/services/it-professional-staffing/offshore-dedicated-teams"
+						"name": "Global Capability Centers (GCC)",
+						"icon": "fa-light fa-globe",
+						"path": "/services/digital-engineering-solutions/global-capability-centers"
 					}
 				]
 			},

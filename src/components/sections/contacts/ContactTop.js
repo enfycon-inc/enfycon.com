@@ -10,7 +10,7 @@ const ContactTop = () => {
 							<span className="sub-title wow fadeInUp" data-wow-delay=".1s">
 								<i className="tji-box"></i>Contact info
 							</span>
-							<h2 className="sec-title title-anim">
+							<h2 className="sec-title">
 								<span>Reach</span> Out to Us
 							</h2>
 						</div>

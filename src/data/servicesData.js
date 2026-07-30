@@ -1,4 +1,4 @@
-export const serviceCategories = [
+const rawServiceCategories = [
 
     {
         id: "ai-allied-services",
@@ -293,6 +293,247 @@ export const serviceCategories = [
                 iconName: "tji-customer",
             },
         ],
+    },
+    {
+        id: "digital-engineering-solutions",
+        name: "Digital Engineering Solutions",
+        title: "Digital Engineering Solutions",
+        metaTitle: "Digital Engineering Solutions & Enterprise Software | enfycon",
+        metaDescription: "Accelerate your digital transformation with enfycon's Digital Engineering Solutions. Application modernization, product engineering, cloud, and Global Capability Centers.",
+        desc: "Empowering enterprises to design, develop, integrate, and scale modern digital platforms using industry-leading technologies and engineering best practices.",
+        img: "/images/service/it-staffing-banner.png",
+        img4: "/images/service/it-staffing-banner.png",
+        services: [
+            {
+                id: "technology-digital-engineering",
+                aliasId: "us-it-staffing",
+                title: "Technology Digital Engineering Solutions",
+                metaTitle: "Technology Digital Engineering Solutions | Enterprise Software Engineering | enfycon",
+                metaDescription: "Empower your enterprise with enfycon's Digital Engineering Solutions. We design, modernize, and scale cloud-native applications, enterprise platforms, and digital products.",
+                keywords: ["Digital Engineering Solutions", "Software Engineering", "Cloud Modernization", "Product Engineering", "Enterprise Application Development", "DevOps", "API Integration", "Legacy Modernization"],
+                desc: "In today's rapidly evolving digital landscape, organizations need engineering partners who can build, modernize, and optimize technology solutions that drive innovation and business growth.",
+                catchyTitle: "Engineering Digital Solutions That Accelerate Business Transformation",
+                overview: "In today's rapidly evolving digital landscape, organizations need engineering partners who can build, modernize, and optimize technology solutions that drive innovation and business growth. enfycon's Digital Engineering Solutions help enterprises design, develop, integrate, and scale modern digital platforms using industry-leading technologies and engineering best practices.\n\nFrom cloud-native applications and enterprise platforms to legacy modernization and digital product development, we deliver engineering excellence that enables organizations to innovate faster and operate more efficiently.\n\nEngineering Excellence for Modern Enterprises\nDigital transformation requires more than implementing new technologies—it demands strong engineering capabilities that can rapidly adapt to changing business needs.\n\nAt enfycon, our Digital Engineering Solutions combine deep technical expertise, agile methodologies, and global delivery capabilities to help organizations accelerate product innovation, modernize enterprise applications, and build scalable digital ecosystems. Whether you're developing next-generation digital products, migrating to the cloud, modernizing legacy applications, or expanding engineering capabilities through dedicated teams, our engineering professionals work as an extension of your organization to deliver measurable business outcomes. Our collaborative delivery model ensures faster execution, improved quality, and long-term technology success while aligning with your existing engineering practices, governance, and business objectives.",
+                challenges: [
+                    { title: "Legacy Application Modernization", desc: "Many organizations continue to rely on aging systems that limit scalability, increase maintenance costs, and slow innovation. We modernize legacy applications into secure, cloud-ready, and high-performance digital platforms.", icon: "fa-regular fa-rotate-right" },
+                    { title: "Accelerating Product Development", desc: "Businesses often struggle to launch products quickly due to limited engineering bandwidth and evolving technology requirements. Our engineering teams help accelerate product development while maintaining quality and delivery excellence.", icon: "fa-regular fa-rocket" },
+                    { title: "Cloud Transformation", desc: "Migrating to modern cloud platforms requires specialized engineering expertise and careful planning. We help organizations successfully adopt cloud-native architectures that improve scalability, resilience, and operational efficiency.", icon: "fa-regular fa-cloud-arrow-up" },
+                    { title: "Engineering Capacity & Scalability", desc: "Rapid business growth often demands additional engineering capabilities. We provide flexible engineering engagement models that enable organizations to scale delivery teams based on project requirements.", icon: "fa-regular fa-users-gear" },
+                    { title: "Technology Integration", desc: "Modern enterprises operate across multiple platforms and business systems. We develop secure APIs and integration frameworks that create connected digital ecosystems.", icon: "fa-regular fa-network-wired" },
+                    { title: "Quality & Delivery Excellence", desc: "Delivering reliable software requires robust engineering processes, automation, and continuous quality assurance. Our engineering teams implement industry best practices throughout the software lifecycle.", icon: "fa-regular fa-shield-check" }
+                ],
+                keyBenefits: [
+                    {
+                        title: "Accelerated Digital Transformation",
+                        icon: "fa-regular fa-bolt",
+                        items: [
+                            "Build and modernize digital solutions faster with experienced engineering professionals."
+                        ]
+                    },
+                    {
+                        title: "Engineering Excellence",
+                        icon: "fa-regular fa-code-branch",
+                        items: [
+                            "Deliver secure, scalable, and enterprise-grade applications built on modern architectures."
+                        ]
+                    },
+                    {
+                        title: "Faster Time-to-Market",
+                        icon: "fa-regular fa-stopwatch",
+                        items: [
+                            "Accelerate product development through agile engineering and streamlined delivery processes."
+                        ]
+                    },
+                    {
+                        title: "Scalable Delivery Models",
+                        icon: "fa-regular fa-chart-line",
+                        items: [
+                            "Expand engineering capabilities through dedicated teams, GCCs, and Offshore Development Centers."
+                        ]
+                    },
+                    {
+                        title: "Enterprise Security",
+                        icon: "fa-regular fa-shield-check",
+                        items: [
+                            "Implement secure development practices, governance, and compliance throughout the engineering lifecycle."
+                        ]
+                    },
+                    {
+                        title: "Long-Term Technology Partnership",
+                        icon: "fa-regular fa-handshake",
+                        items: [
+                            "Collaborate with a trusted engineering partner focused on continuous innovation and business growth."
+                        ]
+                    }
+                ],
+                whyUsItems: [
+                    { title: "Enterprise Application Development", desc: "Custom scalable solutions built using cutting-edge frameworks and microservices architectures.", icon: "fa-regular fa-laptop-code" },
+                    { title: "Cloud & Platform Engineering", desc: "Designing resilient cloud-native environments and DevOps automation for continuous delivery.", icon: "fa-regular fa-cloud-arrow-up" },
+                    { title: "Legacy Modernization", desc: "Refactoring and re-architecting legacy codebases into modern high-performance cloud apps.", icon: "fa-regular fa-rotate-right" },
+                    { title: "Quality Engineering & Test Automation", desc: "Comprehensive automated QA frameworks ensuring security, speed, and zero-defect software.", icon: "fa-regular fa-bug-slash" },
+                    { title: "API & Systems Integration", desc: "Seamless data flow across complex enterprise systems with secure, high-throughput APIs.", icon: "fa-regular fa-network-wired" },
+                    { title: "Global Delivery Excellence", desc: "Extending internal engineering capacity with onshore, regional, and GCC enablement models.", icon: "fa-regular fa-globe" }
+                ],
+                faqs: [
+                    { question: "What Digital Engineering services does enfycon provide?", answer: "We offer application development, product engineering, cloud engineering, DevOps, platform engineering, quality engineering, legacy modernization, API integration, and engineering consulting services." },
+                    { question: "Do you provide dedicated engineering teams?", answer: "Yes. We offer dedicated engineering teams, extended engineering teams, project-based delivery, Offshore Development Centers (ODCs), and Global Capability Center (GCC) enablement models." },
+                    { question: "Which industries do you support?", answer: "We serve Banking & Financial Services, Government & Civic Services, Healthcare, Manufacturing, Logistics, Retail, Technology, and Professional Services." },
+                    { question: "How do you ensure engineering quality?", answer: "Our teams follow agile methodologies, DevSecOps practices, automated testing, secure coding standards, continuous integration, and enterprise governance frameworks." },
+                    { question: "Can enfycon support enterprise modernization initiatives?", answer: "Absolutely. We help organizations modernize legacy systems, migrate to cloud-native architectures, develop digital products, and optimize enterprise technology platforms." }
+                ],
+                img4: "/images/service/us-it-staffing.png",
+                iconName: "tji-service-1",
+            },
+            {
+                id: "regional-digital-engineering",
+                aliasId: "domestic-it-staffing",
+                title: "Regional Digital Engineering",
+                metaTitle: "Regional Digital Engineering Services | Enterprise Software Engineering | enfycon",
+                metaDescription: "Accelerate digital transformation with enfycon's Regional Digital Engineering services. Access experienced engineering teams for software development, cloud engineering, DevOps, product engineering, application modernization, and enterprise technology solutions.",
+                keywords: ["Regional Digital Engineering", "Local Tech Engineering", "Software Engineering", "On-site Developers", "Hybrid Workforce", "Cloud Engineering", "DevOps"],
+                desc: "Accelerate your digital initiatives with enfycon's Regional Digital Engineering Solutions. We help organizations build, expand, and strengthen their engineering capabilities by providing regionally aligned engineering teams.",
+                catchyTitle: "Empowering Regional Innovation Through Local Engineering Excellence",
+                overview: "Accelerate your digital initiatives with enfycon's Regional Digital Engineering Solutions. We help organizations build, expand, and strengthen their engineering capabilities by providing regionally aligned engineering teams that understand local business environments, regulatory requirements, and market dynamics while delivering enterprise-grade digital solutions.\n\nRegional Engineering Expertise, Global Standards\nAt enfycon, we believe successful digital transformation is driven by engineering teams that combine technical excellence with regional knowledge. Our Regional Digital Engineering services enable organizations to leverage experienced software engineers, cloud specialists, DevOps professionals, quality engineers, data experts, and solution architects who work closely with your business and integrate seamlessly into your delivery ecosystem.\n\nRegional engineering teams offer significant advantages, including closer collaboration, faster communication, alignment with regional business practices, and improved responsiveness throughout the software development lifecycle. Through our engineering delivery model, organizations gain access to dedicated professionals capable of supporting application development, cloud modernization, product engineering, enterprise integration, and digital transformation initiatives while maintaining high standards of quality, governance, and security.",
+                challenges: [
+                    { title: "Regional Engineering Capacity", desc: "Organizations often need to expand engineering capabilities quickly while maintaining collaboration, consistency, and delivery quality across regional operations.", icon: "fa-regular fa-users" },
+                    { title: "Specialized Technology Expertise", desc: "Access experienced professionals across cloud engineering, software development, DevOps, data engineering, cybersecurity, quality engineering, and enterprise platforms.", icon: "fa-regular fa-laptop-code" },
+                    { title: "Digital Transformation Execution", desc: "Many enterprises require engineering support to modernize legacy applications, build digital products, and accelerate cloud adoption without disrupting existing operations.", icon: "fa-regular fa-chart-network" },
+                    { title: "Scalable Engineering Delivery", desc: "As projects grow, organizations need flexible engineering capabilities that can scale with changing business priorities while maintaining governance and operational efficiency.", icon: "fa-regular fa-sliders" },
+                    { title: "Regulatory & Regional Compliance", desc: "Navigating regional data protection laws, industry regulations, and local compliance standards requires localized engineering knowledge.", icon: "fa-regular fa-gavel" },
+                    { title: "Hybrid & On-Site Alignment", desc: "Seamlessly coordinating engineering workflows between remote, hybrid, and local on-site infrastructure without delivery friction.", icon: "fa-regular fa-building-user" }
+                ],
+                keyBenefits: [
+                    {
+                        title: "Regional Engineering Expertise",
+                        icon: "fa-regular fa-map-location-dot",
+                        items: [
+                            "Engineers with strong regional market understanding",
+                            "Familiarity with local business environments",
+                            "Faster collaboration and decision-making"
+                        ]
+                    },
+                    {
+                        title: "Business & Cultural Alignment",
+                        icon: "fa-regular fa-handshake",
+                        items: [
+                            "Regional communication and collaboration",
+                            "Better alignment with customer and business expectations",
+                            "Stronger long-term engineering partnerships"
+                        ]
+                    },
+                    {
+                        title: "Improved Collaboration",
+                        icon: "fa-regular fa-comments",
+                        items: [
+                            "Support for hybrid and on-site engagement models",
+                            "Real-time collaboration during regional business hours",
+                            "Faster issue resolution and project coordination"
+                        ]
+                    },
+                    {
+                        title: "Enterprise Engineering Excellence",
+                        icon: "fa-regular fa-award",
+                        items: [
+                            "Agile engineering methodologies",
+                            "Secure software development practices",
+                            "Enterprise governance and quality assurance",
+                            "Continuous delivery and DevOps integration"
+                        ]
+                    }
+                ],
+                whyUsItems: [
+                    { title: "Regional Engineering Expertise", desc: "Deep understanding of local markets, regulatory frameworks, and enterprise standards.", icon: "fa-regular fa-city" },
+                    { title: "Multidisciplinary Engineering Teams", desc: "Cross-functional specialists across software engineering, cloud, DevOps, and data.", icon: "fa-regular fa-users-gear" },
+                    { title: "Flexible Engagement Models", desc: "Adapt delivery capacity based on your evolving project demands and timelines.", icon: "fa-regular fa-sliders" },
+                    { title: "Enterprise Delivery Governance", desc: "Rigorous QA, continuous monitoring, and security controls across all regional projects.", icon: "fa-regular fa-shield-check" },
+                    { title: "Seamless Collaboration", desc: "Integration into your internal engineering workflows, tools, and daily standups.", icon: "fa-regular fa-handshake-simple" },
+                    { title: "Powered by OCAC", desc: "Strategic backing and operational standards driving excellence in regional tech execution.", icon: "fa-regular fa-star" }
+                ],
+                faqs: [
+                    { question: "What is Regional Digital Engineering?", answer: "Regional Digital Engineering provides organizations with locally aligned engineering teams that design, develop, modernize, and support digital solutions while working closely with regional business operations." },
+                    { question: "What engineering capabilities do you provide?", answer: "Our expertise includes software engineering, product engineering, cloud engineering, DevOps, quality engineering, platform engineering, data engineering, enterprise integration, and solution architecture." },
+                    { question: "Can engineering teams work with our existing organization?", answer: "Yes. Our engineering professionals integrate seamlessly with your internal teams, delivery processes, development tools, and governance frameworks." },
+                    { question: "Which industries do you support?", answer: "We serve Banking & Financial Services, Government & Civic Services, Healthcare, Manufacturing, Logistics, Retail, Technology, and Professional Services." },
+                    { question: "Can your engineering teams support both hybrid and on-site projects?", answer: "Yes. Depending on project requirements, our regional engineering teams can support on-site, hybrid, or remote engagement models." }
+                ],
+                img4: "/images/service/domestic-it-staffing.png",
+                iconName: "tji-service-2",
+            },
+            {
+                id: "global-capability-centers",
+                aliasId: "offshore-dedicated-teams",
+                title: "Global Capability Centers (GCC)",
+                metaTitle: "Global Capability Center (GCC) Solutions | GCC Enablement Services | enfycon",
+                metaDescription: "Build and scale high-performing Global Capability Centers with enfycon. Our GCC solutions include strategy, center establishment, Digital Engineering, Product Engineering, governance, operations, and enterprise transformation to accelerate global business growth.",
+                keywords: ["Global Capability Center", "GCC Solutions", "GCC Enablement", "Offshore Development Center", "Product Engineering", "Digital Engineering", "Global Delivery"],
+                desc: "Accelerate innovation and global business growth with enfycon's Global Capability Center (GCC) Solutions. We help organizations establish, operate, and scale world-class capability centers.",
+                catchyTitle: "Build High-Performance Global Capability Centers with enfycon",
+                overview: "Accelerate innovation and global business growth with enfycon's Global Capability Center (GCC) Solutions. We help organizations establish, operate, and scale world-class capability centers that become strategic extensions of their global business operations.\n\nFrom engineering and product development to shared services and digital transformation, our GCC solutions provide the governance, infrastructure, and operational excellence required to build sustainable, high-performing global organizations.\n\nStrategic Global Capability Centers for Sustainable Growth\nToday's Global Capability Centers are more than offshore delivery hubs—they are innovation engines that enable enterprises to accelerate product development, strengthen digital transformation, and improve operational efficiency.\n\nAt enfycon, we partner with organizations to establish dedicated GCCs tailored to their business objectives. We provide end-to-end support, including strategy, center setup, operational governance, engineering enablement, infrastructure planning, compliance, and continuous optimization.\n\nWhether you're launching your first GCC or expanding an existing global operation, our proven delivery framework ensures seamless integration with your business while enabling long-term scalability, innovation, and operational excellence.",
+                challenges: [
+                    { title: "Global Expansion Complexity", desc: "Expanding operations across international markets requires strategic planning, governance, infrastructure, and operational expertise to ensure long-term success.", icon: "fa-regular fa-globe" },
+                    { title: "Operational Governance", desc: "Organizations require standardized processes, performance management, compliance frameworks, and governance models to maintain consistency across global operations.", icon: "fa-regular fa-sitemap" },
+                    { title: "Engineering & Innovation Enablement", desc: "Modern GCCs need specialized engineering capabilities to support digital transformation, product engineering, cloud technologies, AI, and enterprise platforms.", icon: "fa-regular fa-lightbulb" },
+                    { title: "Scalable Business Operations", desc: "As organizations grow, GCCs must evolve to support new business functions, increased delivery capacity, and future expansion without disrupting ongoing operations.", icon: "fa-regular fa-chart-line-up" },
+                    { title: "Cross-Border Data Security", desc: "Ensuring strict data protection, intellectual property security, and regulatory compliance across global delivery hubs.", icon: "fa-regular fa-shield-check" },
+                    { title: "Talent Attraction & Retention", desc: "Building high-performance global engineering teams with continuous career growth and enterprise cultural alignment.", icon: "fa-regular fa-user-check" }
+                ],
+                keyBenefits: [
+                    {
+                        title: "Strategic Global Presence",
+                        icon: "fa-regular fa-earth-americas",
+                        items: [
+                            "Expand operations with confidence",
+                            "Establish dedicated capability centers",
+                            "Strengthen global business continuity"
+                        ]
+                    },
+                    {
+                        title: "Operational Excellence",
+                        icon: "fa-regular fa-bullseye",
+                        items: [
+                            "Enterprise governance frameworks",
+                            "Standardized operating procedures",
+                            "Continuous performance optimization"
+                        ]
+                    },
+                    {
+                        title: "Innovation & Engineering",
+                        icon: "fa-regular fa-microchip",
+                        items: [
+                            "Digital Engineering capabilities",
+                            "Product Engineering support",
+                            "Technology Centers of Excellence"
+                        ]
+                    },
+                    {
+                        title: "Scalable Growth",
+                        icon: "fa-regular fa-diagram-project",
+                        items: [
+                            "Flexible expansion models",
+                            "Multi-functional capability centers",
+                            "Long-term operational sustainability"
+                        ]
+                    }
+                ],
+                whyUsItems: [
+                    { title: "End-to-End GCC Enablement", desc: "From strategy and planning to establishment, operations, and continuous optimization.", icon: "fa-regular fa-rocket" },
+                    { title: "Global Delivery Expertise", desc: "Extensive experience supporting enterprises across multiple industries and global markets.", icon: "fa-regular fa-globe" },
+                    { title: "Enterprise Governance", desc: "Robust operational models, compliance frameworks, and performance management practices.", icon: "fa-regular fa-shield-check" },
+                    { title: "Engineering Excellence", desc: "Support for Digital Engineering, Product Engineering, Cloud Engineering, AI, Data, and Enterprise Platforms.", icon: "fa-regular fa-code-branch" },
+                    { title: "Long-Term Partnership", desc: "We build Global Capability Centers designed for sustainable business growth and continuous innovation.", icon: "fa-regular fa-handshake" },
+                    { title: "Operational & Cost Efficiency", desc: "Optimizing global talent, infrastructure, and delivery workflows to maximize ROI and business scalability.", icon: "fa-regular fa-chart-line-up" }
+                ],
+                faqs: [
+                    { question: "What is a Global Capability Center (GCC)?", answer: "A GCC is a strategically managed global center that supports engineering, product development, technology operations, shared services, and business transformation while operating as an integrated extension of the enterprise." },
+                    { question: "What GCC services does enfycon provide?", answer: "We offer GCC strategy, center establishment, operational governance, Digital Engineering, Product Engineering, infrastructure planning, technology enablement, and ongoing optimization." },
+                    { question: "Can enfycon establish a GCC from the ground up?", answer: "Yes. We provide end-to-end GCC Enablement—from location strategy and operating model design to infrastructure, governance, engineering support, and operational management." },
+                    { question: "Which industries do you support?", answer: "We support Banking & Financial Services, Government & Civic Services, Healthcare, Manufacturing, Retail, Logistics, Technology, and Professional Services." },
+                    { question: "How does enfycon ensure long-term GCC success?", answer: "Through standardized governance, agile operating models, engineering excellence, continuous optimization, performance monitoring, and strategic business alignment." }
+                ],
+                img4: "/images/service/offshore-dedicated-teams.png",
+                iconName: "tji-service-3",
+            }
+        ]
     },
     {
         id: "it-professional-staffing",
@@ -1681,4 +1922,7 @@ export const serviceCategories = [
             }
         ]
     }
-]
+];
+
+export const serviceCategories = rawServiceCategories.filter(s => s.id !== "it-professional-staffing");
+export const servicesData = serviceCategories;

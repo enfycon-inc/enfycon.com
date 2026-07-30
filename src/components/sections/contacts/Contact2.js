@@ -155,7 +155,7 @@ const Contact2 = () => {
 								<span className="sub-title text-white">
 									<i className="tji-box"></i>Get in Touch
 								</span>
-								<h2 className="sec-title title-anim">
+								<h2 className="sec-title">
 									Drop Us a <span>Line.</span>
 								</h2>
 							</div>

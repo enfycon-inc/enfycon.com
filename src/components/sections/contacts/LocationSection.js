@@ -25,11 +25,18 @@ const locations = [
         image: "/images/locations/delaware.png",
     },
     {
-        title: "Bhubaneswar(ODC), India",
+        title: "Bhubaneswar, India",
         address: "N4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015",
         phone: "+91 6743513070",
         email: "odc@enfycon.com",
         image: "/images/locations/bhubaneswar.jpg",
+    },
+    {
+        title: "Visakhapatnam, India",
+        address: "Hill No 2 , Plot C2, IT PARK Rushikonda, Visakhapatnam 530048",
+        phone: "",
+        email: "vizag@enfycon.com",
+        image: "/images/locations/visakhapatnam.jpg",
     },
     {
         title: "Hyderabad, India",
@@ -95,7 +102,7 @@ const LocationSection = ({ id }) => {
                 {/* India Locations */}
                 <div className="row row-gap-4 justify-content-center">
                     {locations.slice(3).map((loc, index) => (
-                        <div key={index} className="col-lg-5 col-md-6">
+                        <div key={index} className="col-lg-4 col-md-6">
                             <div className="location-card wow fadeInUp" data-wow-delay={`${0.1 * (index + 1)}s`}>
                                 <div className="location-image">
                                     <Image

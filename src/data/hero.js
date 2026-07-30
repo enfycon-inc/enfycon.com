@@ -24,16 +24,16 @@ export const heroSlides = [
         slug: "cybersecurity-services"
     },
     {
-        subtitle: "Talent Acquisition",
+        subtitle: "Digital Engineering",
         title: (
             <>
-                Technology Hiring Solutions
+                Digital Engineering Solutions
             </>
         ),
-        desc: "Providing exceptional technology hiring solutions for both US and domestic markets to meet your workforce needs.",
+        desc: "Engineering excellence to design, develop, modernize, and scale enterprise digital platforms and GCC operations.",
         img: "/images/hero/it-stuffing.jpg",
         thumbImg: "/images/hero/it-staffing_80x80.jpg",
-        slug: "it-professional-staffing"
+        slug: "digital-engineering-solutions"
     },
 
 ];

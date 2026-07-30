@@ -17,22 +17,24 @@ const EnfyconLife = () => {
                     {/* Large image - Left */}
                     <div className="enfycon-life__image-item enfycon-life__image-item--large wow fadeIn" data-wow-delay="0.2s">
                         <Image
-                            src="/images/culture/enfylife3.jpeg"
-                            alt="Team collaboration at Enfycon"
-                            width={600}
-                            height={400}
+                            src="/images/culture/enfycon-office-celebration.jpg"
+                            alt="Enfycon office team celebration"
+                            width={800}
+                            height={533}
                             className="enfycon-life__image"
+                            style={{ objectFit: "cover", objectPosition: "center 20%" }}
                         />
                     </div>
 
                     {/* Medium image - Center Bottom */}
                     <div className="enfycon-life__image-item enfycon-life__image-item--medium wow fadeIn" data-wow-delay="0.3s">
                         <Image
-                            src="/images/culture/enfylife1.jpeg"
-                            alt="Enfycon culture moment"
-                            width={400}
+                            src="/images/culture/enfycon-event-cheer.jpg"
+                            alt="Enfycon team cheer celebration"
+                            width={500}
                             height={350}
                             className="enfycon-life__image"
+                            style={{ objectFit: "cover", objectPosition: "center 20%" }}
                         />
                     </div>
 

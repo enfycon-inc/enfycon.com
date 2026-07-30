@@ -2,7 +2,7 @@ import Footer2 from "@/components/layout/footer/Footer2";
 import Header from "@/components/layout/header/Header";
 import Cta from "@/components/sections/cta/Cta";
 import HeroInner from "@/components/sections/hero/HeroInner";
-import Team1 from "@/components/sections/teams/Team1";
+import TabbedLeadershipTeam from "@/components/sections/teams/TabbedLeadershipTeam";
 import BackToTop from "@/components/shared/others/BackToTop";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
@@ -16,8 +16,8 @@ export default function Team() {
 				<div id="smooth-content">
 					<main>
 						<HeaderSpace />
-						<HeroInner title={"Team"} text={"Team"} />
-						<Team1 type={2} />
+						<HeroInner title={"Leadership & Team"} text={"Leadership Team"} />
+						<TabbedLeadershipTeam />
 						<Cta />
 					</main>
 					<Footer2 />

@@ -26,10 +26,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
     const { id: rawId } = await params;
     const id = rawId.replace(/\/$/, "").toLowerCase();
-    let category = serviceCategories.find(c => c.id.toLowerCase() === id);
+    const targetId = id === 'it-professional-staffing' ? 'digital-engineering-solutions' : id;
+    let category = serviceCategories.find(c => c.id.toLowerCase() === targetId);
 
     if (!category) {
-        const service = getALlServices().find(s => s.id.toLowerCase() === id);
+        const service = getALlServices().find(s => s.id.toLowerCase() === id || (s.aliasId && s.aliasId.toLowerCase() === id));
         if (service) {
             category = serviceCategories.find(c => c.id === service.categoryId);
         }
@@ -45,18 +46,17 @@ export async function generateMetadata({ params }) {
     return constructMetadata({
         title: category.metaTitle || `${category.name} - Services - enfycon`,
         description: category.metaDescription || category.desc || "Discover our specialized services.",
-        // You might want to map specific images if available in category data
-        // image: category.img4 
     });
 }
 
 export default async function ServiceCategoryPage({ params }) {
     const { id: rawId } = await params;
     const id = rawId.replace(/\/$/, "").toLowerCase();
-    const category = serviceCategories.find(c => c.id.toLowerCase() === id);
+    const targetId = id === 'it-professional-staffing' ? 'digital-engineering-solutions' : id;
+    const category = serviceCategories.find(c => c.id.toLowerCase() === targetId);
 
     if (!category) {
-        const service = getALlServices().find(s => s.id.toLowerCase() === id);
+        const service = getALlServices().find(s => s.id.toLowerCase() === id || (s.aliasId && s.aliasId.toLowerCase() === id));
         if (service) {
             redirect(`/services/${service.categoryId}/${service.id}`);
         }

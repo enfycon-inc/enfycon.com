@@ -391,21 +391,21 @@ export const IT_STAFFING_SCHEMA = [
     "offers": [
       {
         "@type": "Offer",
-        "name": "US IT Staffing",
-        "description": "Technology hiring solutions for the US market — contract, contract-to-hire, and full-time placements.",
-        "url": "https://www.enfycon.com/services/it-professional-staffing/us-it-staffing"
+        "name": "Technology Digital Engineering Solutions",
+        "description": "Technology Digital Engineering Solutions — modernizing legacy applications and cloud-native development.",
+        "url": "https://www.enfycon.com/services/digital-engineering-solutions/technology-digital-engineering"
       },
       {
         "@type": "Offer",
-        "name": "Domestic IT Staffing",
-        "description": "IT staffing solutions for the domestic Indian market.",
-        "url": "https://www.enfycon.com/services/it-professional-staffing/domestic-it-staffing"
+        "name": "Regional Digital Engineering",
+        "description": "Regional Digital Engineering solutions aligned with local enterprise operations.",
+        "url": "https://www.enfycon.com/services/digital-engineering-solutions/regional-digital-engineering"
       },
       {
         "@type": "Offer",
-        "name": "Offshore Dedicated Teams",
-        "description": "Build dedicated offshore technology teams integrated with your global operations.",
-        "url": "https://www.enfycon.com/services/it-professional-staffing/offshore-dedicated-teams"
+        "name": "Global Capability Centers (GCC)",
+        "description": "Build high-performance Global Capability Centers integrated with global operations.",
+        "url": "https://www.enfycon.com/services/digital-engineering-solutions/global-capability-centers"
       }
     ]
   },
@@ -963,6 +963,7 @@ export const PUBLICATIONS_PAGE_SCHEMA = [
  */
 export function getServiceSchema(id) {
   switch (id) {
+    case "digital-engineering-solutions":
     case "it-professional-staffing":
       return IT_STAFFING_SCHEMA;
     case "ai-allied-services":
