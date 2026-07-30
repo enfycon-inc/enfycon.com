@@ -11,7 +11,7 @@ export const ORGANIZATION_SCHEMA = {
     "height": 100
   },
   "image": "https://www.enfycon.com/images/logos/logo-large.webp",
-  "description": "enfycon is a global technology and talent partner specializing in AI-driven digital transformation, IT professional staffing, cybersecurity, GCC setup, and enterprise solutions.",
+  "description": "enfycon is a global technology and talent partner specializing in AI-driven digital transformation, Digital Engineering Solutions, cybersecurity, GCC setup, and enterprise solutions.",
   "foundingDate": "2004",
   "numberOfEmployees": {
     "@type": "QuantitativeValue",
@@ -37,8 +37,17 @@ export const ORGANIZATION_SCHEMA = {
     },
     {
       "@type": "PostalAddress",
+      "streetAddress": "Hill No 2, Plot C2, IT PARK Rushikonda",
+      "addressLocality": "Visakhapatnam",
+      "addressRegion": "Andhra Pradesh",
+      "postalCode": "530048",
+      "addressCountry": "IN"
+    },
+    {
+      "@type": "PostalAddress",
       "streetAddress": "Unit No. 308 & 309, Jains Sadguru Image's Capital Park, Madhapur",
       "addressLocality": "Hyderabad",
+      "addressRegion": "Telangana",
       "postalCode": "500084",
       "addressCountry": "IN"
     }
@@ -66,7 +75,7 @@ export const ORGANIZATION_SCHEMA = {
   "areaServed": ["United States", "India", "United Arab Emirates"],
   "knowsAbout": [
     "Artificial Intelligence",
-    "IT Staffing",
+    "Digital Engineering",
     "Global Capability Centers",
     "Cybersecurity",
     "Digital Transformation",
@@ -77,7 +86,7 @@ export const ORGANIZATION_SCHEMA = {
     "@type": "OfferCatalog",
     "name": "enfycon Services",
     "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "IT Professional Staffing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Digital Engineering Solutions" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Professional AI Services" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Global Capability Center Setup" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cybersecurity Services" } },
@@ -92,8 +101,8 @@ export const HOMEPAGE_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/#webpage",
     "url": "https://www.enfycon.com/",
-    "name": "enfycon | Enterprise AI, Cybersecurity & IT Staffing Solutions",
-    "description": "enfycon accelerates your digital future with AI-driven innovation, IT staffing, cybersecurity, and GCC setup solutions for enterprises worldwide.",
+    "name": "enfycon | Enterprise AI, Cybersecurity & Digital Engineering Solutions",
+    "description": "enfycon accelerates your digital future with AI-driven innovation, Digital Engineering Solutions, cybersecurity, and GCC setup solutions for enterprises worldwide.",
     "isPartOf": { "@id": "https://www.enfycon.com/#website" },
     "about": { "@id": "https://www.enfycon.com/#organization" },
     "breadcrumb": {
@@ -113,7 +122,7 @@ export const HOMEPAGE_SCHEMA = [
         "name": "What services does enfycon Inc offer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "enfycon Inc is a global technology and talent partner specializing in AI-driven digital transformation. Our services include IT Professional Staffing, Custom Professional AI Services, Data & Analytics, Cybersecurity Services, Digital Marketing, and Global Capability Center (GCC) setup in India."
+          "text": "enfycon Inc is a global technology and talent partner specializing in AI-driven digital transformation. Our services include Digital Engineering Solutions, Custom Professional AI Services, Data & Analytics, Cybersecurity Services, Digital Marketing, and Global Capability Center (GCC) setup in India."
         }
       },
       {
@@ -176,7 +185,7 @@ export const ABOUT_PAGE_SCHEMA = [
         "name": "What is enfycon and what does the company do?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "enfycon is a global technology and talent partner founded in 2004, with offices in the USA, India, and UAE. We help enterprises accelerate their digital future through AI-driven solutions, IT professional staffing, cybersecurity, data analytics, digital marketing, and Global Capability Center (GCC) setup in India."
+          "text": "enfycon is a global technology and talent partner founded in 2004, with offices in the USA, India, and UAE. We help enterprises accelerate their digital future through AI-driven solutions, Digital Engineering Solutions, cybersecurity, data analytics, digital marketing, and Global Capability Center (GCC) setup in India."
         }
       },
       {
@@ -346,7 +355,7 @@ export const WEBSITE_SCHEMA = {
   "@id": "https://www.enfycon.com/#website",
   "url": "https://www.enfycon.com",
   "name": "enfycon",
-  "description": "Enterprise AI, Cybersecurity & IT Staffing Solutions",
+  "description": "Enterprise AI, Cybersecurity & Digital Engineering Solutions",
   "publisher": { "@id": "https://www.enfycon.com/#organization" },
   "potentialAction": {
     "@type": "SearchAction",
@@ -359,9 +368,23 @@ export const WEBSITE_SCHEMA = {
   "inLanguage": "en-US"
 };
 
+export const SITE_NAVIGATION_SCHEMA = {
+  "@type": "ItemList",
+  "@id": "https://www.enfycon.com/#site-navigation",
+  "name": "Primary Site Navigation",
+  "itemListElement": [
+    { "@type": "SiteNavigationElement", "position": 1, "name": "About Us", "url": "https://www.enfycon.com/about" },
+    { "@type": "SiteNavigationElement", "position": 2, "name": "Services", "url": "https://www.enfycon.com/services" },
+    { "@type": "SiteNavigationElement", "position": 3, "name": "Global Capability Center", "url": "https://www.enfycon.com/global-capability-center" },
+    { "@type": "SiteNavigationElement", "position": 4, "name": "Leadership & Team", "url": "https://www.enfycon.com/team" },
+    { "@type": "SiteNavigationElement", "position": 5, "name": "Our Culture", "url": "https://www.enfycon.com/our-culture" },
+    { "@type": "SiteNavigationElement", "position": 6, "name": "Contact Us", "url": "https://www.enfycon.com/contact-us" }
+  ]
+};
+
 export const GLOBAL_SCHEMA = {
   "@context": "https://schema.org",
-  "@graph": [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA]
+  "@graph": [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, SITE_NAVIGATION_SCHEMA]
 };
 
 export const IT_STAFFING_SCHEMA = [
@@ -722,8 +745,8 @@ export const SERVICES_PAGE_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/services/#webpage",
     "url": "https://www.enfycon.com/services",
-    "name": "AI, Staffing, Data & Cybersecurity Solutions | enfycon Services",
-    "description": "Discover the range of services enfycon offers to empower your business with cutting-edge technology — AI, IT staffing, cybersecurity, data analytics, and digital marketing.",
+    "name": "AI, Digital Engineering, Data & Cybersecurity Solutions | enfycon Services",
+    "description": "Discover the range of services enfycon offers to empower your business with cutting-edge technology — AI, Digital Engineering Solutions, cybersecurity, data analytics, and digital marketing.",
     "isPartOf": { "@id": "https://www.enfycon.com/#website" },
     "breadcrumb": {
       "@type": "BreadcrumbList",
@@ -741,7 +764,7 @@ export const SERVICES_PAGE_SCHEMA = [
         "name": "What core services does enfycon offer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "enfycon offers six core service lines: IT Professional Staffing (US and domestic talent placement), Custom Professional AI Services (agentic AI, ML, and AI-first platforms), Cybersecurity Services (threat detection, compliance), Data & Analytics (engineering, BI, predictive modeling), Digital Marketing (SEO, PPC, content), and Global Capability Center (GCC) setup & operations in India."
+          "text": "enfycon offers six core service lines: Digital Engineering Solutions (cloud, enterprise modernization, and platform development), Custom Professional AI Services (agentic AI, ML, and AI-first platforms), Cybersecurity Services (threat detection, compliance), Data & Analytics (engineering, BI, predictive modeling), Digital Marketing (SEO, PPC, content), and Global Capability Center (GCC) setup & operations in India."
         }
       },
       {
@@ -923,7 +946,7 @@ export const PUBLICATIONS_PAGE_SCHEMA = [
     "@id": "https://www.enfycon.com/publications/#webpage",
     "url": "https://www.enfycon.com/publications",
     "name": "Publications | enfycon",
-    "description": "Explore enfycon's latest blogs, white papers, newsletters, and case studies on AI, digital transformation, IT staffing, and enterprise technology.",
+    "description": "Explore enfycon's latest blogs, white papers, newsletters, and case studies on AI, digital transformation, Digital Engineering Solutions, and enterprise technology.",
     "isPartOf": { "@id": "https://www.enfycon.com/#website" },
     "breadcrumb": {
       "@type": "BreadcrumbList",
@@ -941,7 +964,7 @@ export const PUBLICATIONS_PAGE_SCHEMA = [
         "name": "What publications does enfycon produce?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "enfycon publishes a variety of thought leadership content including blog articles on AI, cybersecurity, IT staffing, and enterprise technology trends; white papers on GCC setup and digital transformation strategies; quarterly newsletters; and detailed case studies showcasing client success stories across industries."
+          "text": "enfycon publishes a variety of thought leadership content including blog articles on AI, cybersecurity, Digital Engineering Solutions, and enterprise technology trends; white papers on GCC setup and digital transformation strategies; quarterly newsletters; and detailed case studies showcasing client success stories across industries."
         }
       },
       {
@@ -1033,7 +1056,7 @@ export function generateIndustrySchema(industry) {
           "name": `What technology and AI solutions does enfycon offer for the ${industry.title} industry?`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `enfycon delivers purpose-built technology solutions for the ${industry.title} sector, including AI-driven automation, IT staffing, cybersecurity, data analytics, and digital transformation consulting. Our sector experts design solutions that address the specific compliance, operational, and competitive challenges unique to the ${industry.title} industry.`
+            "text": `enfycon delivers purpose-built technology solutions for the ${industry.title} sector, including AI-driven automation, Digital Engineering Solutions, cybersecurity, data analytics, and digital transformation consulting. Our sector experts design solutions that address the specific compliance, operational, and competitive challenges unique to the ${industry.title} industry.`
           }
         },
         {
@@ -1055,7 +1078,7 @@ export const CONTACT_PAGE_SCHEMA = [
     "@id": "https://www.enfycon.com/contact-us/#webpage",
     "url": "https://www.enfycon.com/contact-us",
     "name": "Contact enfycon | Get Expert IT & AI Consultation",
-    "description": "Get in touch with enfycon. Our global presence ensures local excellence in delivering top-notch AI, cybersecurity, and staffing solutions.",
+    "description": "Get in touch with enfycon. Our global presence ensures local excellence in delivering top-notch AI, cybersecurity, and Digital Engineering Solutions.",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -1116,7 +1139,7 @@ export const CAREER_PAGE_SCHEMA = [
     "@id": "https://www.enfycon.com/career/#webpage",
     "url": "https://www.enfycon.com/career",
     "name": "Careers at enfycon | Join Our Global Team",
-    "description": "Build the future with enfycon. Explore open positions in US IT staffing, AI, engineering, and design.",
+    "description": "Build the future with enfycon. Explore open positions in AI, Digital Engineering Solutions, technology, and design.",
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [

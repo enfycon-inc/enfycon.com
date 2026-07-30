@@ -39,7 +39,7 @@ const GccHero = () => {
           </h1>
 
           <p className="gcc-hero-desc">
-            enfycon is a globally recognized provider of Enterprise AI, Cybersecurity, and IT Staffing solutions.
+            enfycon is a globally recognized provider of Enterprise AI, Cybersecurity, and Digital Engineering Solutions.
             Headquartered in Flower Mound, Texas, USA — we help multinational companies establish and scale their
             Global Capability Centers with speed, control, and cost efficiency.
           </p>

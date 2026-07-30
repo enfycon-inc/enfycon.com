@@ -1,6 +1,6 @@
 export function constructMetadata({
     title = "Empowering Business with Technology | enfycon",
-    description = "Empowering businesses with cutting-edge AI, robust cybersecurity, and expert IT staffing solutions. Partner with enfycon for digital transformation.",
+    description = "Empowering businesses with cutting-edge AI, robust cybersecurity, and Digital Engineering Solutions. Partner with enfycon for digital transformation.",
     image = "/images/og-image.jpg", // Make sure to add a default OG image to your public folder
     icons = "/favicon.ico",
     noIndex = false,
@@ -48,7 +48,19 @@ export function constructMetadata({
     };
 }
 
-const BASE_KEYWORDS = ["enfycon", "Business Technology", "IT Solutions", "Digital Transformation", "Consulting", "Software Development"];
+const BASE_KEYWORDS = [
+    "enfycon",
+    "enfycon Inc",
+    "enfycon India",
+    "Digital Engineering",
+    "Enterprise AI Solutions",
+    "Cybersecurity",
+    "Global Capability Centers",
+    "Flower Mound TX Software Company",
+    "Visakhapatnam IT Park Rushikonda",
+    "Bhubaneswar Tech Hub",
+    "Hyderabad Tech Center"
+];
 
 function extractKeywords(text) {
     if (!text) return BASE_KEYWORDS;

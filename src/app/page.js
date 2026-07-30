@@ -22,8 +22,8 @@ import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { HOMEPAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = {
-	title: "Enterprise AI, Cybersecurity & IT Staffing Solutions | enfycon",
-	description: "Empowering businesses with cutting-edge AI, robust cybersecurity, and expert IT staffing solutions. Partner with enfycon for digital transformation.",
+	title: "Enterprise AI, Cybersecurity & Digital Engineering Solutions | enfycon",
+	description: "Empowering businesses with cutting-edge AI, robust cybersecurity, and Digital Engineering Solutions. Partner with enfycon for digital transformation.",
 };
 
 export default async function Home() {

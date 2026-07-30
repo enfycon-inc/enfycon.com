@@ -94,12 +94,24 @@ export default async function sitemap() {
         "/tools/resume-vs-jd-match",
         "/tools/offer-acceptance-predictor",
         "/tools/passive-candidate-finder",
-    ].map((route) => ({
+    ];
+
+    const primarySitelinkRoutes = new Set([
+        "/about",
+        "/services",
+        "/global-capability-center",
+        "/career",
+        "/our-culture",
+        "/contact-us",
+        "/team"
+    ]);
+
+    const staticRouteObjects = staticRoutes.map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date(),
-        changeFrequency: route === "" ? "daily" : "monthly",
-        priority: route === "" ? 1.0 : 0.8,
+        changeFrequency: route === "" ? "daily" : (primarySitelinkRoutes.has(route) ? "weekly" : "monthly"),
+        priority: route === "" ? 1.0 : (primarySitelinkRoutes.has(route) ? 0.9 : 0.7),
     }));
 
-    return [...staticRoutes, ...serviceUrls, ...productUrls, ...industryUrls, ...blogUrls];
+    return [...staticRouteObjects, ...serviceUrls, ...productUrls, ...industryUrls, ...blogUrls];
 }

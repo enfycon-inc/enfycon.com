@@ -154,7 +154,7 @@ const HeroSlider = ({ slides }) => {
                                 >
                                     <span className="hero-eyebrow-tag">
                                         <span className="hero-eyebrow-dot" />
-                                        Enterprise · AI · Cybersecurity · Staffing
+                                        Enterprise · AI · Cybersecurity · Digital Engineering Solutions
                                     </span>
                                 </motion.div>
 

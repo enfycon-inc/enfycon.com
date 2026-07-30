@@ -323,7 +323,7 @@ CONTACT: ${regionalContact}`;
     // Try to serve from local knowledge first
     const localFallback = lowerMessage ? getLocalAnswer(lowerMessage) : null;
     const fallbackText = localFallback ||
-      "Enfycon is a global AI & technology company offering GCC Enablement, AI Products, and IT Staffing solutions. For immediate assistance, please contact us at office@enfycon.com or call +1 201.201.7078.";
+      "Enfycon is a global AI & technology company offering GCC Enablement, AI Products, and Digital Engineering Solutions. For immediate assistance, please contact us at office@enfycon.com or call +1 201.201.7078.";
 
     return new Response(
       createSimulatedStream(fallbackText),
