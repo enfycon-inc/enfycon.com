@@ -14,7 +14,7 @@ import { CheckCircle } from "lucide-react";
 import { constructMetadata } from "@/libs/seo";
 
 export const metadata = constructMetadata({
-  title: "AI Skill Gap Analyzer & Career Roadmap | Enfycon Tools",
+  title: "AI Skill Gap Analyzer & Career Roadmap | enfycon Tools",
   description: "Identify missing skills for your dream role and get a personalized learning roadmap. Accelerate your career with Enfycon's AI coaching.",
   canonicalUrl: "https://www.enfycon.com/tools/skill-gap-analyzer",
 });

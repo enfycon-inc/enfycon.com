@@ -10,7 +10,7 @@ import { constructMetadata } from "@/libs/seo";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 
 export const metadata = constructMetadata({
-    title: "AI Intelligence & Business Platforms | enfycon Products",
+    title: "Our Products | enfycon",
     description: "Explore enfycon's suite of AI-powered products including iCognito.ai, iDental.ai, lexGenie.ai, quantfin.ai, PerformanceEdge.ai, and iWac.ai.",
     image: "/images/product/icognito.jpg",
 });

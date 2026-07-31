@@ -13,7 +13,7 @@ import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { CONTACT_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = constructMetadata({
-    title: "Get Expert IT & AI Consultation | enfycon Contact",
+    title: "Contact Us | enfycon",
     description: "Get in touch with enfycon. Our global presence ensures local excellence in delivering top-notch solutions.",
     image: "/images/bg/service-banner.jpg",
 });

@@ -19,14 +19,14 @@ import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import CsrProjects from "@/components/sections/csr/CsrProjects";
 import { csrData } from "@/data/csrData";
-
+import TabbedLeadershipTeam from "@/components/sections/teams/TabbedLeadershipTeam";
 import { constructMetadata } from "@/libs/seo";
 import Services9 from "@/components/sections/services/Services9";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { ABOUT_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = constructMetadata({
-	title: "Leading AI & Technology Consulting Firm | enfycon About",
+	title: "About Us | enfycon",
 	description: "Learn about enfycon, our mission, vision, and the team driving technological excellence.",
 	image: "/images/bg/service-banner.jpg",
 });
@@ -65,7 +65,9 @@ export default function About() {
 						<div className="bg-gray-1">
 							<CsrProjects data={csrData.projects} />
 						</div>
-						{/* <Team1 type={3} id="leadership" /> */}
+						<div id="leadership">
+							<TabbedLeadershipTeam />
+						</div>
 						<LocationSection id="locations" />
 						{/* <Faq2 type={3} /> */}
 

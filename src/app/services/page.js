@@ -13,7 +13,7 @@ import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { SERVICES_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = constructMetadata({
-	title: "AI, Staffing, Data & Cybersecurity Solutions | enfycon Services",
+	title: "Services | enfycon",
 	description: "Discover the range of services enfycon offers to empower your business with cutting-edge technology.",
 	image: "/images/bg/service-banner.jpg",
 });

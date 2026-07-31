@@ -14,7 +14,7 @@ import { CheckCircle } from "lucide-react";
 import { constructMetadata } from "@/libs/seo";
 
 export const metadata = constructMetadata({
-  title: "AI Candidate Fit Score Engine | Enfycon Tools",
+  title: "AI Candidate Fit Score Engine | enfycon Tools",
   description: "Advanced AI matching engine to compare your resume against any job description. Get detailed fit analysis and recommendations.",
   canonicalUrl: "https://www.enfycon.com/tools/candidate-fit-score",
 });

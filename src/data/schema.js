@@ -375,10 +375,9 @@ export const SITE_NAVIGATION_SCHEMA = {
   "itemListElement": [
     { "@type": "SiteNavigationElement", "position": 1, "name": "About Us", "url": "https://www.enfycon.com/about" },
     { "@type": "SiteNavigationElement", "position": 2, "name": "Services", "url": "https://www.enfycon.com/services" },
-    { "@type": "SiteNavigationElement", "position": 3, "name": "Global Capability Center", "url": "https://www.enfycon.com/global-capability-center" },
-    { "@type": "SiteNavigationElement", "position": 4, "name": "Leadership & Team", "url": "https://www.enfycon.com/team" },
-    { "@type": "SiteNavigationElement", "position": 5, "name": "Our Culture", "url": "https://www.enfycon.com/our-culture" },
-    { "@type": "SiteNavigationElement", "position": 6, "name": "Contact Us", "url": "https://www.enfycon.com/contact-us" }
+    { "@type": "SiteNavigationElement", "position": 3, "name": "GCC Solutions", "url": "https://www.enfycon.com/global-capability-center" },
+    { "@type": "SiteNavigationElement", "position": 4, "name": "Our Products", "url": "https://www.enfycon.com/products" },
+    { "@type": "SiteNavigationElement", "position": 5, "name": "Contact Us", "url": "https://www.enfycon.com/contact-us" }
   ]
 };
 

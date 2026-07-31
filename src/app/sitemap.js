@@ -96,21 +96,19 @@ export default async function sitemap() {
         "/tools/passive-candidate-finder",
     ];
 
-    const primarySitelinkRoutes = new Set([
-        "/about",
-        "/services",
-        "/global-capability-center",
-        "/career",
-        "/our-culture",
-        "/contact-us",
-        "/team"
-    ]);
+    const sitelinkPriorities = {
+        "/about": 0.95,
+        "/services": 0.94,
+        "/global-capability-center": 0.93,
+        "/products": 0.92,
+        "/contact-us": 0.91
+    };
 
     const staticRouteObjects = staticRoutes.map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date(),
-        changeFrequency: route === "" ? "daily" : (primarySitelinkRoutes.has(route) ? "weekly" : "monthly"),
-        priority: route === "" ? 1.0 : (primarySitelinkRoutes.has(route) ? 0.9 : 0.7),
+        changeFrequency: route === "" ? "daily" : (sitelinkPriorities[route] ? "weekly" : "monthly"),
+        priority: route === "" ? 1.0 : (sitelinkPriorities[route] || 0.7),
     }));
 
     return [...staticRouteObjects, ...serviceUrls, ...productUrls, ...industryUrls, ...blogUrls];

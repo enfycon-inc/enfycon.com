@@ -93,13 +93,14 @@ const TabbedLeadershipTeam = () => {
             <div className="container">
                 {/* Section Header */}
                 <div className="row justify-content-center">
-                    <div className="col-lg-10 text-center">
+                    <div className="col-lg-12 text-center">
                         <div className="sec-heading mb-4">
                             <span className="sub-title">
                                 <i className="tji-box"></i>Our Leadership & Organization
                             </span>
-                            <h2 className="sec-title">
-                                Driving Digital Transformation & <span>Excellence</span> Across Our Organization.
+                            <h2 className="sec-title" style={{ fontSize: "38px", lineHeight: "1.35", marginBottom: "20px" }}>
+                                Driving Digital Transformation & <br className="d-none d-md-block" />
+                                <span>Excellence</span> Across Our Organization
                             </h2>
                         </div>
                     </div>
