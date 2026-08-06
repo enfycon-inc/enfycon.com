@@ -3,6 +3,8 @@ import BlogSidebar from "@/components/shared/sidebar/BlogSidebar";
 import Image from "next/image";
 import Link from "next/link";
 import AuthorCard from "./AuthorCard";
+import { parseMarkdownTablesInHtml } from "@/utils/markdownTableParser";
+
 const BlogDetailsPrimary = ({ post, option, relatedPosts }) => {
 	const { prevId, nextId, isPrevItem, isNextItem } = option || {};
 	const { title, featuredImage, author, day, month, year, commentCount, avatar, content, authorDesc } = post || {};
@@ -21,8 +23,11 @@ const BlogDetailsPrimary = ({ post, option, relatedPosts }) => {
 							{/* Table of Contents */}
 							{(() => {
 								// Process content to extract headings and inject IDs
-								const processContent = (html) => {
-									if (!html) return { processedContent: "", headings: [] };
+								const processContent = (rawHtml) => {
+									if (!rawHtml) return { processedContent: "", headings: [] };
+
+									// Parse any embedded markdown tables first
+									const html = parseMarkdownTablesInHtml(rawHtml);
 
 									const headings = [];
 									const processedContent = html.replace(/<h([2-4])[^>]*>(.*?)<\/h\1>/gi, (match, level, text) => {

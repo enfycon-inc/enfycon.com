@@ -1,5 +1,6 @@
 import siteConfig from "@/config/siteConfig";
 import GET_POSTS_QUERY, { GET_LATEST_POST_QUERY, SITEMAP_QUERY } from "@/libs/blogQueries";
+import { parseMarkdownTablesInHtml } from "@/utils/markdownTableParser";
 
 const API_URL = `${siteConfig.blogApiUrl}/graphql`;
 const WORDPRESS_SITE_URL = siteConfig.blogApiUrl.replace(/\/$/, "");
@@ -168,10 +169,13 @@ export function normalizeWordPressContentLinks(html) {
 export function normalizeWordPressPostNode(node) {
   if (!node) return node;
 
+  const contentWithLinks = normalizeWordPressContentLinks(node.content);
+  const contentWithTables = parseMarkdownTablesInHtml(contentWithLinks);
+
   return {
     ...node,
     excerpt: normalizeWordPressContentLinks(node.excerpt),
-    content: normalizeWordPressContentLinks(node.content),
+    content: contentWithTables,
   };
 }
 

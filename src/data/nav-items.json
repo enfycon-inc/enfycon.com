@@ -44,31 +44,13 @@
 			},
 			{
 				"id": 2,
-				"name": "Partners",
-				"items": [
-					{
-						"id": 1,
-						"name": "Partner Values",
-						"icon": "fa-light fa-hand-holding-heart",
-						"path": "/about#partners"
-					},
-					{
-						"id": 2,
-						"name": "Portfolio",
-						"icon": "fa-light fa-briefcase",
-						"path": "/about#partners"
-					}
-				]
-			},
-			{
-				"id": 3,
 				"name": "Our Leaders",
 				"items": [
 					{
 						"id": 1,
 						"name": "Global Leaders",
 						"icon": "fa-light fa-users",
-						"path": "/about#leadership"
+						"path": "#"
 					}
 				]
 			},
@@ -102,26 +84,26 @@
 		"submenu": [
 			{
 				"id": 1,
-				"name": "Digital Engineering Solutions",
-				"path": "/services/digital-engineering-solutions",
+				"name": "Digital Engineering",
+				"path": "/services/digital-engineering",
 				"items": [
 					{
 						"id": 1,
-						"name": "Technology Digital Engineering Solutions",
+						"name": "Product Engineering",
 						"icon": "fa-light fa-laptop-code",
-						"path": "/services/digital-engineering-solutions/technology-digital-engineering"
+						"path": "/services/digital-engineering/product-engineering"
 					},
 					{
 						"id": 2,
-						"name": "Regional Digital Engineering",
-						"icon": "fa-light fa-city",
-						"path": "/services/digital-engineering-solutions/regional-digital-engineering"
+						"name": "Core Engineering",
+						"icon": "fa-light fa-cloud-arrow-up",
+						"path": "/services/digital-engineering/core-engineering"
 					},
 					{
 						"id": 3,
-						"name": "Global Capability Centers (GCC)",
-						"icon": "fa-light fa-globe",
-						"path": "/services/digital-engineering-solutions/global-capability-centers"
+						"name": "Global Engineering",
+						"icon": "fa-light fa-globe-americas",
+						"path": "/services/digital-engineering/global-engineering"
 					}
 				]
 			},
@@ -243,15 +225,15 @@
 		"submenu": [
 			{
 				"id": 1,
-				"name": "Banking",
-				"icon": "fa-light fa-landmark",
-				"path": "/industries/banking"
+				"name": "Banking & Financial Services",
+				"icon": "fa-light fa-landmark-dome",
+				"path": "/industries/banking-financial-services"
 			},
 			{
 				"id": 2,
-				"name": "Finance",
-				"icon": "fa-light fa-chart-line",
-				"path": "/industries/finance"
+				"name": "Human Capital Management (HCM)",
+				"icon": "fa-light fa-users-gear",
+				"path": "/industries/human-capital-management"
 			},
 			{
 				"id": 3,
@@ -264,12 +246,6 @@
 				"name": "Government & Civic Services",
 				"icon": "fa-light fa-landmark",
 				"path": "/industries/government"
-			},
-			{
-				"id": 5,
-				"name": "Human Resource",
-				"icon": "fa-light fa-users",
-				"path": "/industries/human-resource"
 			},
 			{
 				"id": 6,

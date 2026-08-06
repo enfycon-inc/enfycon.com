@@ -25,7 +25,30 @@ const nextConfig = {
 				? { exclude: ["error", "warn"] }
 				: false,
 	},
+	async redirects() {
+		return [
+			{
+				source: "/industries/banking",
+				destination: "/industries/banking-financial-services",
+				permanent: true,
+			},
+			{
+				source: "/industries/finance",
+				destination: "/industries/banking-financial-services",
+				permanent: true,
+			},
+			{
+				source: "/industries/human-resource",
+				destination: "/industries/human-capital-management",
+				permanent: true,
+			},
+			{
+				source: "/services/digital-engineering-solutions",
+				destination: "/services/digital-engineering",
+				permanent: true,
+			},
+		];
+	},
 };
-
 
 module.exports = nextConfig;

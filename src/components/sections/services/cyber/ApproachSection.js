@@ -16,10 +16,10 @@ const ApproachSection = ({ approach }) => {
                         </div>
                     </div>
                 </div>
-                <div className="row justify-content-center">
+                <div className="row justify-content-center g-4">
                     {items?.map((item, index) => (
-                        <div className="col-lg-4 col-md-6 mb-4 mb-lg-0" key={index}>
-                            <div className="approach-card text-center">
+                        <div className="col-lg-4 col-md-6" key={index}>
+                            <div className="approach-card text-center h-100 p-4">
                                 <div className="icon-box mb-4">
                                     <i className={`icon ${item.icon}`}></i>
                                 </div>

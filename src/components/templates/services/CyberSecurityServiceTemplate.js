@@ -9,7 +9,10 @@ import Blogs2 from "@/components/sections/blogs/Blogs2";
 
 const CyberSecurityServiceTemplate = ({ serviceSlug }) => {
     const services = getALlServices();
-    const currentItem = services.find((service) => service.id === serviceSlug);
+    const currentItem = services.find((service) =>
+        service.id.toLowerCase() === serviceSlug.toLowerCase() ||
+        (service.aliasId && service.aliasId.toLowerCase() === serviceSlug.toLowerCase())
+    );
 
     const { title, category, categoryId, img, img4, desc, methodology, approach } = currentItem || {};
 
@@ -69,7 +72,7 @@ const CyberSecurityServiceTemplate = ({ serviceSlug }) => {
             {/* Why Us Section */}
             <WhyUsSection items={currentItem?.whyUsItems} />
 
-      
+
 
             {/* FAQ Section */}
             {mappedFaqs && (

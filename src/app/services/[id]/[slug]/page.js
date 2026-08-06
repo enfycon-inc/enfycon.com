@@ -17,13 +17,15 @@ import StaffingServiceTemplate from "@/components/templates/services/StaffingSer
 import DefaultServiceTemplate from "@/components/templates/services/DefaultServiceTemplate";
 import CyberSecurityServiceTemplate from "@/components/templates/services/CyberSecurityServiceTemplate";
 import ModernServiceTemplate from "@/components/templates/services/ModernServiceTemplate";
+import DigitalEngineeringServiceTemplate from "@/components/templates/services/DigitalEngineeringServiceTemplate";
 
 const items = getALlServices();
 
 // Map category IDs to their specific template components
 const TEMPLATE_MAP = {
     'ai-allied-services': ModernServiceTemplate,
-    'digital-engineering-solutions': ModernServiceTemplate,
+    'digital-engineering': DigitalEngineeringServiceTemplate,
+    'digital-engineering-solutions': DigitalEngineeringServiceTemplate,
     'it-professional-staffing': StaffingServiceTemplate,
     'cybersecurity-services': CyberSecurityServiceTemplate,
     'data-analytics': ModernServiceTemplate,
@@ -57,16 +59,17 @@ export default async function ServiceDetails({ params }) {
     const id = rawId.replace(/\/$/, "").toLowerCase();
     const slug = rawSlug.replace(/\/$/, "").toLowerCase();
 
-    // Validate Category (id)
-    const targetId = id === 'it-professional-staffing' ? 'digital-engineering-solutions' : id;
-    const categoryData = serviceCategories.find(c => c.id.toLowerCase() === targetId);
+    // Validate Category (id matches id or aliasId)
+    const categoryData = serviceCategories.find(c =>
+        c.id.toLowerCase() === id || (c.aliasId && c.aliasId.toLowerCase() === id)
+    );
 
     if (!categoryData) {
         notFound();
     }
 
     // Validate Service within Category (matches id or aliasId)
-    const serviceData = categoryData.services.find(s => 
+    const serviceData = categoryData.services.find(s =>
         s.id.toLowerCase() === slug || (s.aliasId && s.aliasId.toLowerCase() === slug)
     );
 
@@ -74,11 +77,10 @@ export default async function ServiceDetails({ params }) {
         notFound();
     }
 
-    // Select the appropriate template based on the category ID
-    // If no specific template is found, fallback to DefaultServiceTemplate
-    const TemplateComponent = TEMPLATE_MAP[id] || DefaultServiceTemplate;
+    // Select the appropriate template based on the category ID (or aliasId)
+    const TemplateComponent = TEMPLATE_MAP[categoryData.id.toLowerCase()] || TEMPLATE_MAP[id] || DefaultServiceTemplate;
 
-    const blogCategory = getBlogCategoryForEntity('service', id);
+    const blogCategory = getBlogCategoryForEntity('service', categoryData.id);
 
     return (
         <div>
@@ -91,7 +93,7 @@ export default async function ServiceDetails({ params }) {
                     <main>
                         <HeaderSpace />
                         {/* Render the selected template, passing the service slug */}
-                        <TemplateComponent serviceSlug={slug} />
+                        <TemplateComponent serviceSlug={serviceData.id} />
                         <Blogs2
                             categoryName={blogCategory}
                             title="Related Articles"
@@ -116,6 +118,18 @@ export async function generateStaticParams() {
                 id: category.id,
                 slug: service.id
             });
+            if (category.aliasId) {
+                params.push({
+                    id: category.aliasId,
+                    slug: service.id
+                });
+            }
+            if (service.aliasId) {
+                params.push({
+                    id: category.id,
+                    slug: service.aliasId
+                });
+            }
         });
     });
     return params;

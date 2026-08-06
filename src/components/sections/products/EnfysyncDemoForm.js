@@ -95,8 +95,8 @@ ${formData.get("notes")}
     return (
         <section id="demo-form" className="tj-contact-form-section section-gap-bottom mt-5">
             <div className="container">
-                <div className="row justify-content-center">
-                    <div className="col-lg-10">
+                <div className="row">
+                    <div className="col-12">
                         <div className="contact-form-wrapper p-4 p-md-5 wow fadeInUp bg-white shadow-lg rounded-4" style={{ border: '1px solid rgba(0,0,0,0.05)' }} data-wow-delay=".1s">
                             <div className="text-center mb-5">
                                 <h3 className="section-title text-primary mb-3 text-3xl">Request an enfysync Demo</h3>

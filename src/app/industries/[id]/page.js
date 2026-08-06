@@ -35,14 +35,16 @@ import { getBlogCategoryForEntity } from "@/utils/blogCategoryMapping";
 export default async function IndustryDetails({ params }) {
     const { id } = await params;
 
-    // Check using string comparison
-    const isExistItem = items?.find(({ id: id1 }) => id1 === id);
+    // Check using string, aliasId, or aliases comparison
+    const isExistItem = items?.find(({ id: id1, aliasId, aliases }) => 
+        id1 === id || aliasId === id || (aliases && aliases.includes(id))
+    );
 
     if (!isExistItem) {
         notFound();
     }
 
-    const blogCategory = getBlogCategoryForEntity('industry', id);
+    const blogCategory = getBlogCategoryForEntity('industry', isExistItem.id);
 
     const schema = generateIndustrySchema(isExistItem);
 
@@ -56,7 +58,7 @@ export default async function IndustryDetails({ params }) {
                 <div id="smooth-content">
                     <HeaderSpace />
                     <main>
-                        <IndustryDetailsMain currentItemId={id} />
+                        <IndustryDetailsMain currentItemId={isExistItem.id} />
                         <Blogs2
                             categoryName={blogCategory}
                             title="Industry Insights"
@@ -74,5 +76,18 @@ export default async function IndustryDetails({ params }) {
 }
 
 export async function generateStaticParams() {
-    return items?.map(({ id }) => ({ id: id.toString() }));
+    const paramsList = [];
+    items?.forEach(item => {
+        paramsList.push({ id: item.id.toString() });
+        if (item.aliasId) paramsList.push({ id: item.aliasId.toString() });
+        if (item.aliases) {
+            item.aliases.forEach(alias => {
+                paramsList.push({ id: alias.toString() });
+            });
+        }
+    });
+
+    // Remove duplicates
+    const uniqueParams = Array.from(new Set(paramsList.map(p => p.id))).map(id => ({ id }));
+    return uniqueParams;
 }

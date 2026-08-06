@@ -9,7 +9,10 @@ import Blogs2 from "@/components/sections/blogs/Blogs2";
 
 const StaffingServiceTemplate = ({ serviceSlug }) => {
     const services = getALlServices();
-    const currentItem = services.find((service) => service.id === serviceSlug);
+    const currentItem = services.find((service) =>
+        service.id.toLowerCase() === serviceSlug.toLowerCase() ||
+        (service.aliasId && service.aliasId.toLowerCase() === serviceSlug.toLowerCase())
+    );
 
     // Guard clause if service not found
     if (!currentItem) return <div>Service not found</div>;
@@ -111,7 +114,7 @@ const StaffingServiceTemplate = ({ serviceSlug }) => {
             {/* Why Us Section */}
             {whyUsItems && <WhyUsSection items={whyUsItems} />}
 
-          
+
 
             {/* FAQ Section */}
             {mappedFaqs && (

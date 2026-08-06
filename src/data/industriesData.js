@@ -1,199 +1,409 @@
 export const industriesData = [
     {
-        id: "banking",
-        title: "Banking",
-        desc: "Empowering banking institutions with secure digital solutions, modern core banking systems, and innovative fintech platforms for enhanced customer experiences.",
+        id: "banking-financial-services",
+        aliasId: "banking",
+        aliases: ["banking", "finance", "banking-financial-services"],
+        title: "Banking & Financial Services",
+        desc: "Accelerating the future of banking and financial services with AI, data intelligence, secure digital platforms, and modern engineering.",
         image: "/images/industries/banking/digital-banking-transformation.jpg",
-        metaTitle: "Banking Software Solutions & Digital Transformation | enfycon",
-        metaDescription: "Transform banking with enfycon's digital solutions. We specialize in AI-driven fraud detection, core banking modernization, and seamless digital payments.",
-        overviewTitle: "Strategic Banking Transformation",
+        metaTitle: "Banking & Financial Services (BFS) Digital Transformation | enfycon",
+        metaDescription: "Accelerating banking & financial services with AI, secure digital platforms, modern core engineering, RegTech, and data analytics.",
+        overviewTitle: "Intelligent Banking & Financial Services Transformation",
         longDesc: [
-            "The banking sector is undergoing a profound transformation, driven by the dual forces of technological innovation and evolving customer expectations. Traditional institutions are no longer competing just with each other but with agile fintech startups and tech giants that have redefined the standard for digital experiences. To stay ahead, banks must modernize legacy systems, ensuring they are not only secure and compliant but also flexible enough to integrate with an ecosystem of modern financial applications.",
-            "Our comprehensive banking solutions bridge the gap between historical reliability and modern agility. By leveraging enfycon's artificial intelligence for personalized insights and blockchain for secure, transparent transactions, we empower financial institutions to offer seamless, omnichannel experiences. From automated fraud detection that protects assets in real-time to intuitive mobile interfaces that put growing wealth in the palm of a customer's hand, we help you build the bank of the future, today."
+            "The Banking & Financial Services (BFS) industry is rapidly evolving as digital-first customers, fintech innovation, artificial intelligence, and regulatory changes reshape the financial ecosystem. Traditional banking models are being replaced by intelligent, connected, and customer-centric experiences where speed, personalization, security, and compliance define competitive advantage.",
+            "Financial institutions today must modernize legacy infrastructures while ensuring operational resilience, regulatory compliance, and cybersecurity. They also need to leverage AI, automation, cloud computing, and data analytics to deliver personalized financial products, automate decision-making, reduce operational costs, and improve customer satisfaction.",
+            "At enfycon, we partner with banks, fintech organizations, insurance providers, wealth management firms, payment companies, and financial enterprises to build intelligent digital ecosystems. Our AI-powered platforms, cloud-native architectures, advanced analytics, automation solutions, and cybersecurity frameworks help organizations transform their operations while remaining secure, compliant, and future-ready."
         ],
         icon: "fa-regular fa-building-columns",
+        workingModule: {
+            title: "Digital Banking Modernization",
+            desc: "Legacy banking systems often limit innovation, scalability, and customer experience. enfycon modernizes core banking infrastructure using cloud-native technologies, API-first architectures, AI-driven automation, and scalable digital platforms that accelerate innovation while ensuring security and regulatory compliance.",
+            image: "/images/industries/banking/core-banking.jpg"
+        },
         challenges: [
             {
-                title: "Legacy Infrastructure",
-                desc: "Aging core systems are proving to be a major bottleneck, as they are difficult to update and integrate with modern APIs and third-party services. These monolithic architectures result in high maintenance costs and significantly slow down the time-to-market for new digital banking products.",
+                title: "Legacy Banking Infrastructure",
+                desc: "Many financial institutions continue to operate on outdated core banking systems that are expensive to maintain, difficult to integrate, and slow to adapt to changing customer expectations. Legacy architectures restrict innovation and delay digital transformation initiatives.",
                 icon: "fa-regular fa-server"
             },
             {
-                title: "Data Fragmentation",
-                desc: "Customer data is often trapped in isolated silos across different departments, preventing a unified, 360-degree view of the customer's financial journey. This fragmentation makes it nearly impossible to offer personalized services and creates friction in customer interactions.",
+                title: "Data Silos & Limited Customer Insights",
+                desc: "Customer information is often fragmented across multiple banking applications, preventing organizations from developing a complete understanding of customer behavior, financial preferences, and lifetime value.",
                 icon: "fa-regular fa-database"
             },
             {
-                title: "Cybersecurity Risks",
-                desc: "Financial institutions are prime targets for sophisticated cyber threats, ranging from ransomware to phishing attacks, which threaten sensitive financial data and transaction integrity. Ensuring robust security without compromising user experience is a constant and evolving challenge.",
+                title: "Cybersecurity & Fraud Prevention",
+                desc: "Banks and financial organizations face increasing threats from cyberattacks, payment fraud, identity theft, ransomware, and financial crimes. Protecting customer data while maintaining seamless digital experiences requires advanced security strategies.",
                 icon: "fa-regular fa-shield-slash"
             },
             {
                 title: "Regulatory Compliance",
-                desc: "Navigating a complex, ever-evolving landscape of global financial regulations requires constant vigilance and adaptation. Non-compliance can lead to severe penalties, reputational damage, and operational disruptions.",
+                desc: "Financial institutions must continuously comply with evolving regulations including AML, KYC, GDPR, PCI DSS, SOX, Basel III, PSD2, and various regional financial compliance frameworks while maintaining operational efficiency.",
                 icon: "fa-regular fa-gavel"
             },
             {
-                title: "Fintech Competition",
-                desc: "Rising pressure from agile fintech startups, which offer user-friendly digital services and lower fees, is forcing traditional banks to innovate rapidly. To retain market share, banks must match the seamless, digital-first experience provided by these new entrants.",
+                title: "Fintech Disruption",
+                desc: "Digital-native fintech companies are transforming customer expectations through seamless digital experiences, instant payments, AI-powered lending, embedded finance, and personalized financial services, increasing competitive pressure on traditional institutions.",
                 icon: "fa-regular fa-bolt"
             },
             {
-                title: "Customer Retention",
-                desc: "Meeting increasing customer expectations for personalized, seamless, and instant banking experiences is critical for retention. Customers now demand the same level of convenience they experience with big tech companies, and banking services must adapt to stay relevant.",
+                title: "Customer Experience & Retention",
+                desc: "Today's customers expect personalized banking experiences, omnichannel engagement, instant transactions, AI-powered financial recommendations, and secure digital interactions across every touchpoint.",
                 icon: "fa-regular fa-users-viewfinder"
             }
         ],
         benefits: [
             {
-                title: "Enhanced Fraud Detection",
-                desc: "Real-time AI analysis of transaction patterns to detect and prevent fraudulent activities instantly.",
-                icon: "fa-regular fa-shield-check"
-            },
-            {
-                title: "Personalized Banking Experience",
-                desc: "AI-driven insights offer tailored financial advice and product recommendations to customers.",
+                title: "AI-Powered Customer Personalization",
+                desc: "Deliver intelligent financial recommendations, personalized product offerings, customer segmentation, and predictive engagement powered by artificial intelligence.",
                 icon: "fa-regular fa-user-tag"
             },
             {
-                title: "Automated Customer Support",
-                desc: "Intelligent chatbots and virtual assistants from enfycon handle inquiries 24/7, reducing wait times.",
-                icon: "fa-regular fa-headset"
+                title: "Core Banking Modernization",
+                desc: "Transform legacy banking systems into scalable, cloud-native, API-driven platforms that support rapid innovation and seamless digital experiences.",
+                icon: "fa-regular fa-server"
             },
             {
-                title: "Risk Management & Compliance",
-                desc: "Automated regulatory reporting and risk assessment models ensure compliance with evolving laws.",
-                icon: "fa-regular fa-file-contract"
-            },
-            {
-                title: "Optimized Loan Processing",
-                desc: "enfycon's AI algorithms assess creditworthiness faster and more accurately, speeding up loan approvals.",
+                title: "Digital Lending Platforms",
+                desc: "Accelerate loan origination, underwriting, approval workflows, risk assessment, and document processing through intelligent automation.",
                 icon: "fa-regular fa-file-invoice-dollar"
             },
             {
-                title: "Operational Cost Reduction",
-                desc: "Automation of routine tasks reduces manual errors and operational overhead.",
-                icon: "fa-regular fa-chart-line-down"
+                title: "Fraud Detection & Risk Analytics",
+                desc: "Leverage AI, machine learning, and behavioral analytics to identify suspicious activities, prevent fraud, and reduce financial risk in real time.",
+                icon: "fa-regular fa-shield-check"
+            },
+            {
+                title: "Cloud Transformation",
+                desc: "Modernize banking infrastructure using secure cloud technologies that improve scalability, resilience, operational efficiency, and disaster recovery.",
+                icon: "fa-regular fa-cloud"
+            },
+            {
+                title: "Regulatory Technology (RegTech)",
+                desc: "Automate compliance reporting, KYC verification, AML monitoring, audit management, and regulatory documentation with intelligent workflows.",
+                icon: "fa-regular fa-file-contract"
+            },
+            {
+                title: "Data & Advanced Analytics",
+                desc: "Unlock actionable insights using enterprise data platforms, predictive analytics, business intelligence dashboards, and customer intelligence solutions.",
+                icon: "fa-regular fa-chart-line-up"
+            },
+            {
+                title: "Secure Digital Banking",
+                desc: "Build secure mobile banking, internet banking, payment platforms, and omnichannel financial services with enterprise-grade cybersecurity.",
+                icon: "fa-regular fa-lock"
+            },
+            {
+                title: "Open Banking & Financial APIs",
+                desc: "Enable secure open banking integration, third-party fintech connectivity, developer portals, and embedded financial services for ecosystem growth.",
+                icon: "fa-regular fa-network-wired"
+            }
+        ],
+        solutions: [
+            {
+                title: "Core Banking & Digital Platforms",
+                desc: "Modernizing core banking, open banking APIs, digital platforms, and internet & mobile banking solutions.",
+                image: "/images/industries/banking/core-banking.jpg",
+                color: "#00dcd3"
+            },
+            {
+                title: "Digital Lending & Risk Analytics",
+                desc: "Intelligent loan origination, credit risk management, AI fraud detection, and automated underwriting systems.",
+                image: "/images/industries/banking/banking-2.jpg",
+                color: "#ff6b00"
+            },
+            {
+                title: "RegTech, Payments & Wealth Management",
+                desc: "AML/KYC automation, treasury management, payment gateway integration, wealth management, and AI financial chatbots.",
+                image: "/images/industries/banking/digital-payment-hub.jpg",
+                color: "#7462e1"
             }
         ],
         useCases: [
             {
-                title: "Algorithmic Trading",
-                desc: "High-frequency trading algorithms execute trades at optimal prices based on market data.",
-                icon: "fa-regular fa-chart-network"
+                title: "Core Banking & Digital Platforms",
+                desc: "Scalable core banking modernization, mobile banking apps, open banking APIs, and internet banking solutions.",
+                icon: "fa-regular fa-building-columns"
             },
             {
-                title: "Credit Scoring Modeling",
-                desc: "Machine learning models analyze alternative data sources for more inclusive credit scoring.",
-                icon: "fa-regular fa-star-half-stroke"
-            },
-            {
-                title: "KYC/AML Automation",
-                desc: "Computer vision and NLP streamline Know Your Customer and Anti-Money Laundering processes.",
-                icon: "fa-regular fa-id-card"
-            },
-            {
-                title: "Chatbot Banking",
-                desc: "Conversational AI allows users to check balances, transfer funds, and pay bills via chat.",
+                title: "AI-Powered Customer Experience",
+                desc: "Personalized financial recommendations, customer data platforms, and AI chatbots for banking.",
                 icon: "fa-regular fa-comments-dollar"
             },
             {
-                title: "Predictive Analytics",
-                desc: "Forecasting market trends and customer behavior to inform strategic decisions.",
-                icon: "fa-regular fa-crystal-ball"
+                title: "Digital Lending & Credit Risk",
+                desc: "Loan origination platforms, digital lending systems, and automated credit risk assessment.",
+                icon: "fa-regular fa-file-invoice-dollar"
             },
             {
-                title: "Robo-Advisory",
-                desc: "Automated investment management services based on user risk profiles and goals.",
-                icon: "fa-regular fa-robot"
+                title: "Fraud Detection & RegTech",
+                desc: "Real-time fraud detection systems, AML & KYC automation, and regulatory compliance solutions.",
+                icon: "fa-regular fa-shield-check"
+            },
+            {
+                title: "Payments & Treasury Management",
+                desc: "Payment gateway solutions, real-time transaction processing, and automated treasury management.",
+                icon: "fa-regular fa-money-check-dollar"
+            },
+            {
+                title: "Wealth & Investment Management",
+                desc: "Wealth management platforms, investment management systems, and financial analytics platforms.",
+                icon: "fa-regular fa-chart-pie"
             }
         ],
         process: [
             {
                 title: "Discovery & Audit",
-                desc: "We analyze your current infrastructure and identify AI readiness gaps.",
+                desc: "We analyze your current banking architecture, compliance framework, and digital gaps.",
                 icon: "fa-regular fa-magnifying-glass"
             },
             {
-                title: "Strategy Design",
-                desc: "Developing a tailored roadmap for AI integration aligned with business goals.",
+                title: "Strategy & Roadmap",
+                desc: "Developing a tailored roadmap for cloud, AI, RegTech, and core banking modernization.",
                 icon: "fa-regular fa-compass-drafting"
             },
             {
                 title: "Agile Implementation",
-                desc: "Iterative development and deployment of AI solutions with minimal disruption.",
+                desc: "Iterative build and deployment of API-first, cloud-native banking solutions.",
                 icon: "fa-regular fa-code-branch"
             },
             {
-                title: "Knowledge Transfer",
-                desc: "Empowering your team with the skills to manage and utilize new AI tools.",
-                icon: "fa-regular fa-chalkboard-user"
+                title: "Security & Compliance Validation",
+                desc: "Rigorous penetration testing, audit verification, and compliance checks.",
+                icon: "fa-regular fa-shield-check"
             },
             {
                 title: "Optimization & Scale",
-                desc: "Continuous monitoring and refining of models to ensure long-term value.",
+                desc: "Continuous monitoring, AI model tuning, and platform capacity scaling.",
                 icon: "fa-regular fa-chart-line-up"
             },
             {
-                title: "Future Roadmap",
-                desc: "Planning next-gen features to keep your institution ahead of the curve.",
+                title: "Future-Proof Growth",
+                desc: "Ongoing feature expansion and integration of next-gen fintech capabilities.",
                 icon: "fa-regular fa-map-location-dot"
             }
         ],
         edge: [
-            "Secure and Compliant AI Models",
-            "Real-time Data Processing Capabilities",
-            "Seamless Integration with Core Banking Systems",
-            "Customer-Centric Design Philosophy",
-            "Scalable Cloud-Native Architecture"
-        ],
-        workingModule: {
-            title: "Core Banking Modernization",
-            desc: "Legacy systems constrain agility and innovation. We help banks modernize their core infrastructure with enfycon's microservices-based architectures and cloud-native solutions, enabling rapid product launches and seamless third-party integrations.",
-            image: "/images/industries/banking/core-banking.jpg"
-        },
-        solutions: [
-            {
-                title: "Intelligent Lending",
-                desc: "End-to-end automation of the loan lifecycle, from origination to servicing, reducing turnaround times and improving portfolio quality.",
-                image: "/images/industries/banking/banking-2.jpg",
-                color: "#00dcd3" // Cyan
-            },
-            {
-                title: "Digital Payments Hub",
-                desc: "A unified platform for processing real-time payments, cross-border transfers, and digital wallet transactions securely and instantly.",
-                image: "/images/industries/banking/digital-payment-hub.jpg",
-                color: "#ff6b00" // Orange
-            },
-            {
-                title: "Regulatory Tech (RegTech)",
-                desc: "Advanced compliance tools that automate reporting and monitoring, ensuring adherence to global banking regulations with minimal manual effort.",
-                image: "/images/industries/banking/banking-regtech-solutions.jpg",
-                longDesc: [
-                    "Healthcare is experiencing a digital renaissance, moving away from reactive sick care to proactive, preventative wellness management. The integration of electronic health records, telemedicine, and wearable devices has created a connected health ecosystem, but it has also introduced significant interoperability and data privacy challenges. Providers need systems that communicate seamlessly to provide a holistic view of patient health without compromising the security of sensitive medical information.",
-                    "Our digital healthcare solutions are designed to place the patient at the center of the care continuum. We build interoperable platforms that allow data to flow securely between providers, payers, and patients, ensuring that critical information is available exactly when it's needed. From AI-powered diagnostic tools that assist clinicians in early detection to remote monitoring apps that extend care into the home, we deliver technology that improves outcomes, reduces costs, and ultimately saves lives."
-                ],
-                color: "#7462e1" // Purple
-            }
+            "AI-First Digital Transformation",
+            "Secure Cloud-Native Architectures",
+            "Enterprise-Grade Cybersecurity",
+            "Intelligent Automation",
+            "Regulatory Compliance Expertise",
+            "Advanced Data & Analytics",
+            "Scalable Digital Platforms",
+            "Faster Time-to-Market",
+            "Customer-Centric Innovation",
+            "End-to-End Technology Partnership"
         ],
         cta: {
-            title: "Future-Proof Your Banking Operations",
-            desc: "Partner with enfycon to leverage AI for secure, efficient, and customer-first banking solutions.",
+            title: "Building the Future of Banking & Financial Services",
+            desc: "At enfycon, we help banking and financial organizations embrace intelligent transformation through AI, digital engineering, cybersecurity, cloud technologies, automation, and advanced analytics. Together, we create secure, scalable, and customer-centric financial ecosystems that enable sustainable growth.",
             buttonText: "Contact Us",
             buttonLink: "/contact-us"
+        }
+    },
+    {
+        id: "human-capital-management",
+        aliasId: "hcm",
+        aliases: ["human-capital-management", "hcm", "human-resource"],
+        title: "Human Capital Management (HCM)",
+        desc: "Empowering organizations with intelligent Human Capital Management solutions that transform workforce operations, talent acquisition, employee engagement, payroll, and people analytics through AI, automation, and digital innovation.",
+        image: "/images/industries/human-resource.jpg",
+        metaTitle: "Human Capital Management (HCM) Solutions & HR AI | enfycon",
+        metaDescription: "Transform workforce management with enfycon's HCM solutions. AI-powered recruitment, employee lifecycle management, payroll, and people analytics.",
+        overviewTitle: "Building the Workforce of Tomorrow",
+        longDesc: [
+            "Today's organizations recognize that people are their greatest competitive advantage. However, managing a modern workforce has become increasingly complex with hybrid work models, evolving employee expectations, talent shortages, compliance requirements, and the growing need for continuous learning and development.",
+            "Traditional HR systems are no longer sufficient. Organizations require intelligent Human Capital Management (HCM) platforms that connect recruitment, onboarding, payroll, performance management, employee engagement, workforce planning, and analytics into a unified digital ecosystem.",
+            "At enfycon, we help enterprises modernize workforce management through AI-powered HCM solutions, intelligent automation, predictive people analytics, and cloud-based platforms. From hiring the right talent to improving employee experiences and optimizing workforce productivity, our solutions enable organizations to build agile, high-performing, and future-ready workforces."
+        ],
+        icon: "fa-regular fa-users-gear",
+        workingModule: {
+            title: "Workforce Transformation",
+            desc: "Managing employees efficiently requires more than traditional HR software. enfycon delivers AI-powered Human Capital Management platforms that automate HR operations, improve employee experiences, streamline workforce administration, and provide real-time insights that enable smarter people decisions.",
+            image: "/images/industries/human-resource/workforce-modernization.jpg"
         },
-        details: [
+        challenges: [
             {
-                title: "AI-Powered Customer Insights",
-                desc: "Unlock the power of your data to understand customer behavior like never before. Our AI solutions analyze transaction history and interaction patterns to predict needs and personalize offers.",
-                image: "/images/industries/banking/core-banking.jpg"
+                title: "Talent Acquisition",
+                desc: "Organizations face increasing competition for skilled professionals while recruitment processes remain time-consuming and inefficient. Identifying qualified candidates quickly and improving hiring quality are critical for business growth.",
+                icon: "fa-regular fa-user-plus"
             },
             {
-                title: "Seamless Digital Onboarding",
-                desc: "Reduce friction and abandonment rates with fully automated, secure digital verification processes. Enable customers to open accounts in minutes, not days, from anywhere in the world.",
-                image: "/images/industries/banking/digital-banking-transformation.jpg"
+                title: "Employee Engagement & Retention",
+                desc: "Maintaining employee satisfaction, motivation, and retention has become increasingly difficult in hybrid and remote work environments. Organizations need proactive strategies to improve engagement and reduce turnover.",
+                icon: "fa-regular fa-user-check"
+            },
+            {
+                title: "Workforce Planning",
+                desc: "Rapid business changes require organizations to forecast workforce demand, manage succession planning, optimize staffing levels, and prepare future talent pipelines through data-driven planning.",
+                icon: "fa-regular fa-chart-pie"
+            },
+            {
+                title: "Skills Development",
+                desc: "Technology continues to reshape job roles, creating significant skill gaps across industries. Organizations need continuous learning platforms, personalized development programs, and effective reskilling initiatives.",
+                icon: "fa-regular fa-graduation-cap"
+            },
+            {
+                title: "Payroll & Compliance",
+                desc: "Managing payroll, statutory compliance, leave policies, benefits administration, tax regulations, and labor laws across multiple regions increases operational complexity and compliance risks.",
+                icon: "fa-regular fa-file-invoice-dollar"
+            },
+            {
+                title: "Manual HR Processes",
+                desc: "Paper-based workflows, disconnected HR systems, and repetitive administrative tasks reduce productivity and prevent HR teams from focusing on strategic workforce initiatives.",
+                icon: "fa-regular fa-gears"
             }
-        ]
+        ],
+        benefits: [
+            {
+                title: "AI-Powered Talent Acquisition",
+                desc: "Accelerate recruitment with intelligent candidate sourcing, AI resume screening, automated interview scheduling, and predictive hiring analytics.",
+                icon: "fa-regular fa-user-plus"
+            },
+            {
+                title: "Employee Lifecycle Management",
+                desc: "Digitize every stage of the employee journey—from onboarding and development to performance management, career progression, and offboarding.",
+                icon: "fa-regular fa-diagram-nested"
+            },
+            {
+                title: "Workforce Analytics",
+                desc: "Gain real-time insights into workforce performance, productivity, employee engagement, retention risks, hiring effectiveness, and organizational health through advanced dashboards.",
+                icon: "fa-regular fa-chart-line-up"
+            },
+            {
+                title: "Payroll & Workforce Administration",
+                desc: "Automate payroll processing, attendance management, leave administration, benefits, compliance reporting, and employee self-service portals.",
+                icon: "fa-regular fa-calculator"
+            },
+            {
+                title: "Learning & Development",
+                desc: "Deliver personalized learning experiences, competency tracking, certification management, and continuous employee development programs powered by AI recommendations.",
+                icon: "fa-regular fa-graduation-cap"
+            },
+            {
+                title: "Performance Management",
+                desc: "Enable continuous performance reviews, OKRs, goal tracking, feedback systems, competency assessments, and leadership development initiatives.",
+                icon: "fa-regular fa-award"
+            },
+            {
+                title: "Employee Experience Platforms",
+                desc: "Create engaging digital workplaces with employee self-service portals, communication platforms, recognition systems, wellness initiatives, and collaboration tools.",
+                icon: "fa-regular fa-comments"
+            },
+            {
+                title: "Workforce Automation",
+                desc: "Automate HR workflows including approvals, document management, onboarding, policy compliance, and employee support using AI and intelligent automation.",
+                icon: "fa-regular fa-gears"
+            },
+            {
+                title: "Diversity, Equity & Inclusion (DEI)",
+                desc: "Promote inclusive hiring practices, track workforce diversity metrics, and foster equitable career development and pay equity across the organization.",
+                icon: "fa-regular fa-users-rays"
+            }
+        ],
+        solutions: [
+            {
+                title: "Talent Acquisition & Onboarding",
+                desc: "Applicant Tracking Systems (ATS), AI recruitment, digital onboarding, and automated candidate evaluation workflows.",
+                image: "/images/industries/human-resource/ai-powered-recruitment-platform.jpg",
+                color: "#00dcd3"
+            },
+            {
+                title: "Payroll, Attendance & HR Compliance",
+                desc: "Automated payroll processing, leave & attendance management, labor law compliance, and employee self-service portals.",
+                image: "/images/industries/human-resource/employee-engagement-portal.jpg",
+                color: "#ff6b00"
+            },
+            {
+                title: "Learning, Performance & People Analytics",
+                desc: "AI Learning Management Systems (LMS), continuous performance OKRs, succession planning, and predictive workforce analytics.",
+                image: "/images/industries/human-resource/hr-performance-analytics-dashboard.jpg",
+                color: "#7462e1"
+            }
+        ],
+        useCases: [
+            {
+                title: "Talent Acquisition & ATS Systems",
+                desc: "AI candidate sourcing, automated screening, interview scheduling, and applicant tracking platforms.",
+                icon: "fa-regular fa-user-plus"
+            },
+            {
+                title: "AI-Powered Payroll & Compliance",
+                desc: "Automated multi-region payroll processing, tax calculations, and statutory compliance management.",
+                icon: "fa-regular fa-file-invoice-dollar"
+            },
+            {
+                title: "Performance & LMS Platforms",
+                desc: "Goal tracking, continuous performance feedback, competency management, and personalized learning pathways.",
+                icon: "fa-regular fa-graduation-cap"
+            },
+            {
+                title: "Employee Engagement & Experience",
+                desc: "Employee self-service portals, recognition platforms, pulse surveys, and digital workplace tools.",
+                icon: "fa-regular fa-heart"
+            },
+            {
+                title: "Predictive Workforce Analytics",
+                desc: "Turnover risk modeling, productivity forecasting, headcount planning, and organizational health dashboards.",
+                icon: "fa-regular fa-chart-line-up"
+            },
+            {
+                title: "Skills & Succession Planning",
+                desc: "Talent pipeline forecasting, competency gap analysis, and executive succession planning frameworks.",
+                icon: "fa-regular fa-diagram-project"
+            }
+        ],
+        process: [
+            {
+                title: "Discovery & HR Audit",
+                desc: "We analyze your existing workforce workflows, HR software stack, and operational pain points.",
+                icon: "fa-regular fa-magnifying-glass"
+            },
+            {
+                title: "HCM Roadmap Strategy",
+                desc: "Designing a tailored digital HR transformation strategy aligned with your organizational goals.",
+                icon: "fa-regular fa-compass-drafting"
+            },
+            {
+                title: "Platform Integration & Build",
+                desc: "Deploying cloud-native HCM tools, ATS, payroll engines, and AI workforce automation.",
+                icon: "fa-regular fa-code-branch"
+            },
+            {
+                title: "Compliance & Data Validation",
+                desc: "Ensuring multi-regional labor compliance, GDPR/data privacy standards, and seamless migration.",
+                icon: "fa-regular fa-shield-check"
+            },
+            {
+                title: "Employee Training & Adoption",
+                desc: "Enabling HR teams and employees through intuitive portals, training, and change management.",
+                icon: "fa-regular fa-chalkboard-user"
+            },
+            {
+                title: "Continuous Analytics & Scale",
+                desc: "Optimizing people analytics models, expanding automation, and driving continuous workforce performance.",
+                icon: "fa-regular fa-chart-line-up"
+            }
+        ],
+        edge: [
+            "AI-Driven Workforce Intelligence",
+            "End-to-End Human Capital Management",
+            "Intelligent HR Automation",
+            "Cloud-Native HCM Platforms",
+            "Advanced People Analytics",
+            "Secure & Compliant Solutions",
+            "Seamless Enterprise Integration",
+            "Enhanced Employee Experience",
+            "Scalable Workforce Management",
+            "Future-Ready Digital Workplace"
+        ],
+        cta: {
+            title: "Transforming People into Competitive Advantage",
+            desc: "At enfycon, we believe exceptional organizations are built by exceptional people. Our Human Capital Management solutions combine AI, automation, analytics, and digital engineering to simplify HR operations, improve employee experiences, optimize workforce performance, and help organizations create resilient, engaged, and future-ready teams.",
+            buttonText: "Contact Us",
+            buttonLink: "/contact-us"
+        }
     },
     {
         id: "government",
@@ -406,186 +616,7 @@ export const industriesData = [
             }
         ]
     },
-    {
-        id: "finance",
-        title: "Finance",
-        desc: "Transforming financial services with enfycon's intelligent automation, risk management solutions, and next-generation payment systems for the digital economy.",
-        image: "/images/industries/finance/main-hero 1.jpg",
-        metaTitle: "Financial Services Technology & Fintech Solutions | enfycon",
-        metaDescription: "Accelerate financial performance with enfycon. Our solutions include algorithmic trading, risk management analysis, and next-gen payment systems.",
-        overviewTitle: "Accelerating Financial Performance",
-        longDesc: [
-            "In the fast-paced world of financial services, data is the new currency. Investment firms, insurance companies, and capital markets are inundated with information that, if properly harnessed, can unlock unprecedented value. However, the challenge lies in processing this volume of data with speed and accuracy while maintaining strict adherence to regulatory standards. The future of finance belongs to those who can turn raw numbers into actionable intelligence instantly.",
-            "We specialize in creating high-performance financial ecosystems that optimize every asset class and interaction. Our solutions range from algorithmic trading platforms that execute millisecond-decisions to predictive risk models that shelter portfolios from market volatility. By integrating enfycon's advanced analytics and machine learning into the core of your operations, we enable you to anticipate market shifts, customize financial products for every unique client, and drive sustainable growth in a complex global economy."
-        ],
-        icon: "fa-regular fa-money-bill-trend-up",
-        challenges: [
-            {
-                title: "Market Volatility",
-                desc: "Managing risks effectively in an increasingly unpredictable global economic landscape requires real-time insights. Sudden shifts in market conditions can lead to significant losses if not detected and acted upon immediately.",
-                icon: "fa-regular fa-arrow-trend-down"
-            },
-            {
-                title: "Regulatory Complexity",
-                desc: "Keeping pace with changing local and international financial regulations to avoid penalties is a constant burden. Financial institutions must ensure every transaction complies with an ever-expanding set of rules and compliance standards.",
-                icon: "fa-regular fa-gavel"
-            },
-            {
-                title: "Cyber Threats",
-                desc: "Protecting sensitive financial data from sophisticated cyberattacks and fraud is paramount for maintaining trust. As attacks become more advanced, traditional security measures are often insufficient to detect and neutralize threats.",
-                icon: "fa-regular fa-shield-virus"
-            },
-            {
-                title: "Data Silos",
-                desc: "Integrating data from disparate systems to gain a holistic view of financial health is a major operational challenge. Fragmented data leads to inefficiencies, reporting errors, and missed opportunities for strategic analysis.",
-                icon: "fa-regular fa-database"
-            },
-            {
-                title: "Customer Expectations",
-                desc: "Modern consumers demand real-time, personalized financial services available at their fingertips. Failing to meet these high expectations can result in customer churn to more agile, digital-first competitors.",
-                icon: "fa-regular fa-users"
-            },
-            {
-                title: "Legacy Systems",
-                desc: "Modernizing outdated infrastructure without disrupting critical daily operations is a complex and risky endeavor. However, relying on legacy systems limits the ability to innovate and integrate with new financial technologies.",
-                icon: "fa-regular fa-desktop"
-            }
-        ],
-        benefits: [
-            {
-                title: "Data-Driven Decisions",
-                desc: "Leverage advanced analytics to make informed investment and strategic decisions based on comprehensive data. By turning raw data into actionable insights, firms can identify new revenue streams and optimize performance.",
-                icon: "fa-regular fa-chart-line"
-            },
-            {
-                title: "Cost Efficiency",
-                desc: "Automate routine tasks to reduce operational costs and significantly improve profit margins. Automation frees up valuable human resources to focus on high-impact strategic activities.",
-                icon: "fa-regular fa-money-bill-wave"
-            },
-            {
-                title: "Enhanced Security",
-                desc: "Implement AI-driven security protocols to detect and neutralize threats instantly, before they cause damage. Proactive security measures build customer trust and ensure regulatory compliance.",
-                icon: "fa-regular fa-lock"
-            },
-            {
-                title: "Personalized Services",
-                desc: "Offer tailored financial products and advice based on individual customer profiles and behaviors. Personalization increases customer engagement, loyalty, and the lifetime value of the client.",
-                icon: "fa-regular fa-user-gear"
-            },
-            {
-                title: "Risk Mitigation",
-                desc: "Predict and mitigate financial risks with enfycon's high-accuracy modeling tools that analyze vast datasets. This allows firms to anticipate potential downturns and adjust strategies accordingly.",
-                icon: "fa-regular fa-shield-halved"
-            },
-            {
-                title: "Faster Processing",
-                desc: "Speed up transactions, loan approvals, and claims processing with intelligent automation. Faster service delivery leads to higher customer satisfaction and a competitive edge in the market.",
-                icon: "fa-regular fa-stopwatch"
-            }
-        ],
-        useCases: [
-            {
-                title: "Fraud Detection",
-                desc: "Real-time monitoring of millions of transactions to identify and flag suspicious activities immediately. Machine learning models learn from new fraud patterns to constantly improve detection accuracy.",
-                icon: "fa-regular fa-user-secret"
-            },
-            {
-                title: "Algorithmic Trading",
-                desc: "Using AI to execute high-speed trading strategies based on market data analysis in microseconds. These algorithms can exploit market inefficiencies that are impossible for human traders to catch.",
-                icon: "fa-regular fa-microchip"
-            },
-            {
-                title: "Credit Risk Analysis",
-                desc: "Assessing borrower risk profiles with greater accuracy using alternative data sources and history. This leads to more informed lending decisions and reduces the rate of default.",
-                icon: "fa-regular fa-scale-balanced"
-            },
-            {
-                title: "Customer Churn Prediction",
-                desc: "Identifying at-risk customers by analyzing behavior patterns and proactively offering retention incentives. Preventing churn is far more cost-effective than acquiring new customers.",
-                icon: "fa-regular fa-user-xmark"
-            },
-            {
-                title: "Automated Reporting",
-                desc: "Generating regulatory and financial reports automatically to ensure compliance and accuracy. This reduces the time and effort required for reporting cycles and minimizes the risk of human error.",
-                icon: "fa-regular fa-file-contract"
-            },
-            {
-                title: "Virtual Assistants",
-                desc: "Providing 24/7 customer support for account inquiries, transactions, and financial advice. Virtual assistants enhance the customer experience by providing instant, accurate responses at any time.",
-                icon: "fa-regular fa-headset"
-            }
-        ],
-        process: [
-            {
-                title: "Financial Audit",
-                desc: "We perform a comprehensive assessment of your current systems and data capabilities to identify areas for improvement. This audit provides a clear picture of your technological maturity and potential ROI.",
-                icon: "fa-regular fa-magnifying-glass-dollar"
-            },
-            {
-                title: "Strategy Formulation",
-                desc: "Designing a digital transformation roadmap aligned specifically with your financial goals and market position. We prioritize initiatives that deliver the highest value and competitive advantage.",
-                icon: "fa-regular fa-chess"
-            },
-            {
-                title: "Solution Design",
-                desc: "Architecting secure and scalable financial software solutions that are robust enough to handle high transaction volumes. Our designs prioritize security, compliance, and user experience.",
-                icon: "fa-regular fa-pen-ruler"
-            },
-            {
-                title: "Integration & Testing",
-                desc: "Seamlessly integrating new tools with your existing core banking and financial systems. Rigorous testing ensures that all components work together flawlessly and securely.",
-                icon: "fa-regular fa-plug"
-            },
-            {
-                title: "Deployment",
-                desc: "Rolling out solutions with minimal downtime and maximum data integrity to ensure business continuity. We carefully manage the transition to new systems to avoid any service interruptions.",
-                icon: "fa-regular fa-rocket"
-            },
-            {
-                title: "Continuous Support",
-                desc: "Providing ongoing maintenance and updates to ensure peak performance and security against emerging threats. We stay with you to ensure your technology stack evolves with your business.",
-                icon: "fa-regular fa-life-ring"
-            }
-        ],
-        edge: [
-            "Deep Financial Domain Expertise",
-            "Advanced Predictive Analytics",
-            "Bank-Grade Security Standards",
-            "Regulatory Compliance Assurance",
-            "Seamless Legacy Integration"
-        ],
-        workingModule: {
-            title: "Financial Operations & Risk",
-            desc: "Streamlining financial workflows while mitigating risks through enfycon's advanced predictive modeling and automated compliance checks, ensuring stability and growth. We help you build a resilient operational framework that can withstand market volatility.",
-            image: "/images/industries/finance/main-hero.png"
-        },
-        solutions: [
-            {
-                title: "Automated Reporting",
-                desc: "Generating complex financial reports in real-time to satisfy regulatory requirements and internal audits. Our systems ensure accuracy and transparency, reducing the administrative burden on your finance team.",
-                image: "/images/industries/banking/banking-regtech-solutions.jpg",
-                color: "#7462e1"
-            },
-            {
-                title: "Algorithmic Trading",
-                desc: "High-frequency trading strategies powered by AI to maximize returns and minimize latency in execution. Gain a competitive edge in the markets with systems designed for speed and precision.",
-                image: "/images/industries/banking/banking-1.jpg",
-                color: "#00dcd3"
-            },
-            {
-                title: "Fraud Detection",
-                desc: "Real-time identification of suspicious activities to protect assets and maintain customer trust. Our advanced detection engines adapt to new threats instantly, safeguarding your institution.",
-                image: "/images/industries/finance/fraud-detection.png",
-                color: "#ff6b00"
-            }
-        ],
-        cta: {
-            title: "Transform Your Financial Services",
-            desc: "Leverage our expertise to build secure, efficient, and innovative financial solutions.",
-            buttonText: "Contact Us",
-            buttonLink: "/contact-us"
-        }
-    },
+
     {
         id: "healthcare",
         title: "Healthcare",

@@ -121,7 +121,7 @@ const rawServiceCategories = [
                 keyBenefits: [
                     {
                         title: "Seamless Intelligence Integration",
-                        icon: "fa-regular fa-brain-arrow-curve-left",
+                        icon: "fa-solid fa-brain",
                         items: [
                             "Native predictive features.",
                             "Real-time personalization layer.",
@@ -130,7 +130,7 @@ const rawServiceCategories = [
                     },
                     {
                         title: "End-to-End MLOps Maturity",
-                        icon: "fa-regular fa-conveyor-belt-arm",
+                        icon: "fa-solid fa-gears",
                         items: [
                             "Automated model retraining.",
                             "One-click deployment pipelines.",
@@ -139,7 +139,7 @@ const rawServiceCategories = [
                     },
                     {
                         title: "Optimized Compute Costs",
-                        icon: "fa-regular fa-chart-network",
+                        icon: "fa-solid fa-chart-line",
                         items: [
                             "Serverless inference scaling.",
                             "Spot instance utilization.",
@@ -148,7 +148,7 @@ const rawServiceCategories = [
                     },
                     {
                         title: "High-Availability Architecture",
-                        icon: "fa-regular fa-server",
+                        icon: "fa-solid fa-server",
                         items: [
                             "99.9% uptime SLAs.",
                             "Geo-redundant deployment.",
@@ -295,540 +295,519 @@ const rawServiceCategories = [
         ],
     },
     {
-        id: "digital-engineering-solutions",
-        name: "Digital Engineering Solutions",
-        title: "Digital Engineering Solutions",
-        metaTitle: "Digital Engineering Solutions & Enterprise Software | enfycon",
-        metaDescription: "Accelerate your digital transformation with enfycon's Digital Engineering Solutions. Application modernization, product engineering, cloud, and Global Capability Centers.",
+        id: "digital-engineering",
+        aliasId: "digital-engineering-solutions",
+        name: "Digital Engineering",
+        title: "Digital Engineering",
+        metaTitle: "Digital Engineering Services & Enterprise Software | enfycon",
+        metaDescription: "Accelerate your digital transformation with enfycon's Digital Engineering services. Product Engineering, Core Engineering, and Global Engineering.",
         desc: "Empowering enterprises to design, develop, integrate, and scale modern digital platforms using industry-leading technologies and engineering best practices.",
-        img: "/images/service/it-staffing-banner.png",
-        img4: "/images/service/it-staffing-banner.png",
+        img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85",
+        img4: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85",
         services: [
-            {
-                id: "technology-digital-engineering",
-                aliasId: "us-it-staffing",
-                title: "Technology Digital Engineering Solutions",
-                metaTitle: "Technology Digital Engineering Solutions | Enterprise Software Engineering | enfycon",
-                metaDescription: "Empower your enterprise with enfycon's Digital Engineering Solutions. We design, modernize, and scale cloud-native applications, enterprise platforms, and digital products.",
-                keywords: ["Digital Engineering Solutions", "Software Engineering", "Cloud Modernization", "Product Engineering", "Enterprise Application Development", "DevOps", "API Integration", "Legacy Modernization"],
-                desc: "In today's rapidly evolving digital landscape, organizations need engineering partners who can build, modernize, and optimize technology solutions that drive innovation and business growth.",
-                catchyTitle: "Engineering Digital Solutions That Accelerate Business Transformation",
-                overview: "In today's rapidly evolving digital landscape, organizations need engineering partners who can build, modernize, and optimize technology solutions that drive innovation and business growth. enfycon's Digital Engineering Solutions help enterprises design, develop, integrate, and scale modern digital platforms using industry-leading technologies and engineering best practices.\n\nFrom cloud-native applications and enterprise platforms to legacy modernization and digital product development, we deliver engineering excellence that enables organizations to innovate faster and operate more efficiently.\n\nEngineering Excellence for Modern Enterprises\nDigital transformation requires more than implementing new technologies—it demands strong engineering capabilities that can rapidly adapt to changing business needs.\n\nAt enfycon, our Digital Engineering Solutions combine deep technical expertise, agile methodologies, and global delivery capabilities to help organizations accelerate product innovation, modernize enterprise applications, and build scalable digital ecosystems. Whether you're developing next-generation digital products, migrating to the cloud, modernizing legacy applications, or expanding engineering capabilities through dedicated teams, our engineering professionals work as an extension of your organization to deliver measurable business outcomes. Our collaborative delivery model ensures faster execution, improved quality, and long-term technology success while aligning with your existing engineering practices, governance, and business objectives.",
-                challenges: [
-                    { title: "Legacy Application Modernization", desc: "Many organizations continue to rely on aging systems that limit scalability, increase maintenance costs, and slow innovation. We modernize legacy applications into secure, cloud-ready, and high-performance digital platforms.", icon: "fa-regular fa-rotate-right" },
-                    { title: "Accelerating Product Development", desc: "Businesses often struggle to launch products quickly due to limited engineering bandwidth and evolving technology requirements. Our engineering teams help accelerate product development while maintaining quality and delivery excellence.", icon: "fa-regular fa-rocket" },
-                    { title: "Cloud Transformation", desc: "Migrating to modern cloud platforms requires specialized engineering expertise and careful planning. We help organizations successfully adopt cloud-native architectures that improve scalability, resilience, and operational efficiency.", icon: "fa-regular fa-cloud-arrow-up" },
-                    { title: "Engineering Capacity & Scalability", desc: "Rapid business growth often demands additional engineering capabilities. We provide flexible engineering engagement models that enable organizations to scale delivery teams based on project requirements.", icon: "fa-regular fa-users-gear" },
-                    { title: "Technology Integration", desc: "Modern enterprises operate across multiple platforms and business systems. We develop secure APIs and integration frameworks that create connected digital ecosystems.", icon: "fa-regular fa-network-wired" },
-                    { title: "Quality & Delivery Excellence", desc: "Delivering reliable software requires robust engineering processes, automation, and continuous quality assurance. Our engineering teams implement industry best practices throughout the software lifecycle.", icon: "fa-regular fa-shield-check" }
-                ],
-                keyBenefits: [
-                    {
-                        title: "Accelerated Digital Transformation",
-                        icon: "fa-regular fa-bolt",
-                        items: [
-                            "Build and modernize digital solutions faster with experienced engineering professionals."
-                        ]
-                    },
-                    {
-                        title: "Engineering Excellence",
-                        icon: "fa-regular fa-code-branch",
-                        items: [
-                            "Deliver secure, scalable, and enterprise-grade applications built on modern architectures."
-                        ]
-                    },
-                    {
-                        title: "Faster Time-to-Market",
-                        icon: "fa-regular fa-stopwatch",
-                        items: [
-                            "Accelerate product development through agile engineering and streamlined delivery processes."
-                        ]
-                    },
-                    {
-                        title: "Scalable Delivery Models",
-                        icon: "fa-regular fa-chart-line",
-                        items: [
-                            "Expand engineering capabilities through dedicated teams, GCCs, and Offshore Development Centers."
-                        ]
-                    },
-                    {
-                        title: "Enterprise Security",
-                        icon: "fa-regular fa-shield-check",
-                        items: [
-                            "Implement secure development practices, governance, and compliance throughout the engineering lifecycle."
-                        ]
-                    },
-                    {
-                        title: "Long-Term Technology Partnership",
-                        icon: "fa-regular fa-handshake",
-                        items: [
-                            "Collaborate with a trusted engineering partner focused on continuous innovation and business growth."
-                        ]
-                    }
-                ],
-                whyUsItems: [
-                    { title: "Enterprise Application Development", desc: "Custom scalable solutions built using cutting-edge frameworks and microservices architectures.", icon: "fa-regular fa-laptop-code" },
-                    { title: "Cloud & Platform Engineering", desc: "Designing resilient cloud-native environments and DevOps automation for continuous delivery.", icon: "fa-regular fa-cloud-arrow-up" },
-                    { title: "Legacy Modernization", desc: "Refactoring and re-architecting legacy codebases into modern high-performance cloud apps.", icon: "fa-regular fa-rotate-right" },
-                    { title: "Quality Engineering & Test Automation", desc: "Comprehensive automated QA frameworks ensuring security, speed, and zero-defect software.", icon: "fa-regular fa-bug-slash" },
-                    { title: "API & Systems Integration", desc: "Seamless data flow across complex enterprise systems with secure, high-throughput APIs.", icon: "fa-regular fa-network-wired" },
-                    { title: "Global Delivery Excellence", desc: "Extending internal engineering capacity with onshore, regional, and GCC enablement models.", icon: "fa-regular fa-globe" }
-                ],
-                faqs: [
-                    { question: "What Digital Engineering services does enfycon provide?", answer: "We offer application development, product engineering, cloud engineering, DevOps, platform engineering, quality engineering, legacy modernization, API integration, and engineering consulting services." },
-                    { question: "Do you provide dedicated engineering teams?", answer: "Yes. We offer dedicated engineering teams, extended engineering teams, project-based delivery, Offshore Development Centers (ODCs), and Global Capability Center (GCC) enablement models." },
-                    { question: "Which industries do you support?", answer: "We serve Banking & Financial Services, Government & Civic Services, Healthcare, Manufacturing, Logistics, Retail, Technology, and Professional Services." },
-                    { question: "How do you ensure engineering quality?", answer: "Our teams follow agile methodologies, DevSecOps practices, automated testing, secure coding standards, continuous integration, and enterprise governance frameworks." },
-                    { question: "Can enfycon support enterprise modernization initiatives?", answer: "Absolutely. We help organizations modernize legacy systems, migrate to cloud-native architectures, develop digital products, and optimize enterprise technology platforms." }
-                ],
-                img4: "/images/service/us-it-staffing.png",
-                iconName: "tji-service-1",
-            },
-            {
-                id: "regional-digital-engineering",
-                aliasId: "domestic-it-staffing",
-                title: "Regional Digital Engineering",
-                metaTitle: "Regional Digital Engineering Services | Enterprise Software Engineering | enfycon",
-                metaDescription: "Accelerate digital transformation with enfycon's Regional Digital Engineering services. Access experienced engineering teams for software development, cloud engineering, DevOps, product engineering, application modernization, and enterprise technology solutions.",
-                keywords: ["Regional Digital Engineering", "Local Tech Engineering", "Software Engineering", "On-site Developers", "Hybrid Workforce", "Cloud Engineering", "DevOps"],
-                desc: "Accelerate your digital initiatives with enfycon's Regional Digital Engineering Solutions. We help organizations build, expand, and strengthen their engineering capabilities by providing regionally aligned engineering teams.",
-                catchyTitle: "Empowering Regional Innovation Through Local Engineering Excellence",
-                overview: "Accelerate your digital initiatives with enfycon's Regional Digital Engineering Solutions. We help organizations build, expand, and strengthen their engineering capabilities by providing regionally aligned engineering teams that understand local business environments, regulatory requirements, and market dynamics while delivering enterprise-grade digital solutions.\n\nRegional Engineering Expertise, Global Standards\nAt enfycon, we believe successful digital transformation is driven by engineering teams that combine technical excellence with regional knowledge. Our Regional Digital Engineering services enable organizations to leverage experienced software engineers, cloud specialists, DevOps professionals, quality engineers, data experts, and solution architects who work closely with your business and integrate seamlessly into your delivery ecosystem.\n\nRegional engineering teams offer significant advantages, including closer collaboration, faster communication, alignment with regional business practices, and improved responsiveness throughout the software development lifecycle. Through our engineering delivery model, organizations gain access to dedicated professionals capable of supporting application development, cloud modernization, product engineering, enterprise integration, and digital transformation initiatives while maintaining high standards of quality, governance, and security.",
-                challenges: [
-                    { title: "Regional Engineering Capacity", desc: "Organizations often need to expand engineering capabilities quickly while maintaining collaboration, consistency, and delivery quality across regional operations.", icon: "fa-regular fa-users" },
-                    { title: "Specialized Technology Expertise", desc: "Access experienced professionals across cloud engineering, software development, DevOps, data engineering, cybersecurity, quality engineering, and enterprise platforms.", icon: "fa-regular fa-laptop-code" },
-                    { title: "Digital Transformation Execution", desc: "Many enterprises require engineering support to modernize legacy applications, build digital products, and accelerate cloud adoption without disrupting existing operations.", icon: "fa-regular fa-chart-network" },
-                    { title: "Scalable Engineering Delivery", desc: "As projects grow, organizations need flexible engineering capabilities that can scale with changing business priorities while maintaining governance and operational efficiency.", icon: "fa-regular fa-sliders" },
-                    { title: "Regulatory & Regional Compliance", desc: "Navigating regional data protection laws, industry regulations, and local compliance standards requires localized engineering knowledge.", icon: "fa-regular fa-gavel" },
-                    { title: "Hybrid & On-Site Alignment", desc: "Seamlessly coordinating engineering workflows between remote, hybrid, and local on-site infrastructure without delivery friction.", icon: "fa-regular fa-building-user" }
-                ],
-                keyBenefits: [
-                    {
-                        title: "Regional Engineering Expertise",
-                        icon: "fa-regular fa-map-location-dot",
-                        items: [
-                            "Engineers with strong regional market understanding",
-                            "Familiarity with local business environments",
-                            "Faster collaboration and decision-making"
-                        ]
-                    },
-                    {
-                        title: "Business & Cultural Alignment",
-                        icon: "fa-regular fa-handshake",
-                        items: [
-                            "Regional communication and collaboration",
-                            "Better alignment with customer and business expectations",
-                            "Stronger long-term engineering partnerships"
-                        ]
-                    },
-                    {
-                        title: "Improved Collaboration",
-                        icon: "fa-regular fa-comments",
-                        items: [
-                            "Support for hybrid and on-site engagement models",
-                            "Real-time collaboration during regional business hours",
-                            "Faster issue resolution and project coordination"
-                        ]
-                    },
-                    {
-                        title: "Enterprise Engineering Excellence",
-                        icon: "fa-regular fa-award",
-                        items: [
-                            "Agile engineering methodologies",
-                            "Secure software development practices",
-                            "Enterprise governance and quality assurance",
-                            "Continuous delivery and DevOps integration"
-                        ]
-                    }
-                ],
-                whyUsItems: [
-                    { title: "Regional Engineering Expertise", desc: "Deep understanding of local markets, regulatory frameworks, and enterprise standards.", icon: "fa-regular fa-city" },
-                    { title: "Multidisciplinary Engineering Teams", desc: "Cross-functional specialists across software engineering, cloud, DevOps, and data.", icon: "fa-regular fa-users-gear" },
-                    { title: "Flexible Engagement Models", desc: "Adapt delivery capacity based on your evolving project demands and timelines.", icon: "fa-regular fa-sliders" },
-                    { title: "Enterprise Delivery Governance", desc: "Rigorous QA, continuous monitoring, and security controls across all regional projects.", icon: "fa-regular fa-shield-check" },
-                    { title: "Seamless Collaboration", desc: "Integration into your internal engineering workflows, tools, and daily standups.", icon: "fa-regular fa-handshake-simple" },
-                    { title: "Powered by OCAC", desc: "Strategic backing and operational standards driving excellence in regional tech execution.", icon: "fa-regular fa-star" }
-                ],
-                faqs: [
-                    { question: "What is Regional Digital Engineering?", answer: "Regional Digital Engineering provides organizations with locally aligned engineering teams that design, develop, modernize, and support digital solutions while working closely with regional business operations." },
-                    { question: "What engineering capabilities do you provide?", answer: "Our expertise includes software engineering, product engineering, cloud engineering, DevOps, quality engineering, platform engineering, data engineering, enterprise integration, and solution architecture." },
-                    { question: "Can engineering teams work with our existing organization?", answer: "Yes. Our engineering professionals integrate seamlessly with your internal teams, delivery processes, development tools, and governance frameworks." },
-                    { question: "Which industries do you support?", answer: "We serve Banking & Financial Services, Government & Civic Services, Healthcare, Manufacturing, Logistics, Retail, Technology, and Professional Services." },
-                    { question: "Can your engineering teams support both hybrid and on-site projects?", answer: "Yes. Depending on project requirements, our regional engineering teams can support on-site, hybrid, or remote engagement models." }
-                ],
-                img4: "/images/service/domestic-it-staffing.png",
-                iconName: "tji-service-2",
-            },
-            {
-                id: "global-capability-centers",
-                aliasId: "offshore-dedicated-teams",
-                title: "Global Capability Centers (GCC)",
-                metaTitle: "Global Capability Center (GCC) Solutions | GCC Enablement Services | enfycon",
-                metaDescription: "Build and scale high-performing Global Capability Centers with enfycon. Our GCC solutions include strategy, center establishment, Digital Engineering, Product Engineering, governance, operations, and enterprise transformation to accelerate global business growth.",
-                keywords: ["Global Capability Center", "GCC Solutions", "GCC Enablement", "Offshore Development Center", "Product Engineering", "Digital Engineering", "Global Delivery"],
-                desc: "Accelerate innovation and global business growth with enfycon's Global Capability Center (GCC) Solutions. We help organizations establish, operate, and scale world-class capability centers.",
-                catchyTitle: "Build High-Performance Global Capability Centers with enfycon",
-                overview: "Accelerate innovation and global business growth with enfycon's Global Capability Center (GCC) Solutions. We help organizations establish, operate, and scale world-class capability centers that become strategic extensions of their global business operations.\n\nFrom engineering and product development to shared services and digital transformation, our GCC solutions provide the governance, infrastructure, and operational excellence required to build sustainable, high-performing global organizations.\n\nStrategic Global Capability Centers for Sustainable Growth\nToday's Global Capability Centers are more than offshore delivery hubs—they are innovation engines that enable enterprises to accelerate product development, strengthen digital transformation, and improve operational efficiency.\n\nAt enfycon, we partner with organizations to establish dedicated GCCs tailored to their business objectives. We provide end-to-end support, including strategy, center setup, operational governance, engineering enablement, infrastructure planning, compliance, and continuous optimization.\n\nWhether you're launching your first GCC or expanding an existing global operation, our proven delivery framework ensures seamless integration with your business while enabling long-term scalability, innovation, and operational excellence.",
-                challenges: [
-                    { title: "Global Expansion Complexity", desc: "Expanding operations across international markets requires strategic planning, governance, infrastructure, and operational expertise to ensure long-term success.", icon: "fa-regular fa-globe" },
-                    { title: "Operational Governance", desc: "Organizations require standardized processes, performance management, compliance frameworks, and governance models to maintain consistency across global operations.", icon: "fa-regular fa-sitemap" },
-                    { title: "Engineering & Innovation Enablement", desc: "Modern GCCs need specialized engineering capabilities to support digital transformation, product engineering, cloud technologies, AI, and enterprise platforms.", icon: "fa-regular fa-lightbulb" },
-                    { title: "Scalable Business Operations", desc: "As organizations grow, GCCs must evolve to support new business functions, increased delivery capacity, and future expansion without disrupting ongoing operations.", icon: "fa-regular fa-chart-line-up" },
-                    { title: "Cross-Border Data Security", desc: "Ensuring strict data protection, intellectual property security, and regulatory compliance across global delivery hubs.", icon: "fa-regular fa-shield-check" },
-                    { title: "Talent Attraction & Retention", desc: "Building high-performance global engineering teams with continuous career growth and enterprise cultural alignment.", icon: "fa-regular fa-user-check" }
-                ],
-                keyBenefits: [
-                    {
-                        title: "Strategic Global Presence",
-                        icon: "fa-regular fa-earth-americas",
-                        items: [
-                            "Expand operations with confidence",
-                            "Establish dedicated capability centers",
-                            "Strengthen global business continuity"
-                        ]
-                    },
-                    {
-                        title: "Operational Excellence",
-                        icon: "fa-regular fa-bullseye",
-                        items: [
-                            "Enterprise governance frameworks",
-                            "Standardized operating procedures",
-                            "Continuous performance optimization"
-                        ]
-                    },
-                    {
-                        title: "Innovation & Engineering",
-                        icon: "fa-regular fa-microchip",
-                        items: [
-                            "Digital Engineering capabilities",
-                            "Product Engineering support",
-                            "Technology Centers of Excellence"
-                        ]
-                    },
-                    {
-                        title: "Scalable Growth",
-                        icon: "fa-regular fa-diagram-project",
-                        items: [
-                            "Flexible expansion models",
-                            "Multi-functional capability centers",
-                            "Long-term operational sustainability"
-                        ]
-                    }
-                ],
-                whyUsItems: [
-                    { title: "End-to-End GCC Enablement", desc: "From strategy and planning to establishment, operations, and continuous optimization.", icon: "fa-regular fa-rocket" },
-                    { title: "Global Delivery Expertise", desc: "Extensive experience supporting enterprises across multiple industries and global markets.", icon: "fa-regular fa-globe" },
-                    { title: "Enterprise Governance", desc: "Robust operational models, compliance frameworks, and performance management practices.", icon: "fa-regular fa-shield-check" },
-                    { title: "Engineering Excellence", desc: "Support for Digital Engineering, Product Engineering, Cloud Engineering, AI, Data, and Enterprise Platforms.", icon: "fa-regular fa-code-branch" },
-                    { title: "Long-Term Partnership", desc: "We build Global Capability Centers designed for sustainable business growth and continuous innovation.", icon: "fa-regular fa-handshake" },
-                    { title: "Operational & Cost Efficiency", desc: "Optimizing global talent, infrastructure, and delivery workflows to maximize ROI and business scalability.", icon: "fa-regular fa-chart-line-up" }
-                ],
-                faqs: [
-                    { question: "What is a Global Capability Center (GCC)?", answer: "A GCC is a strategically managed global center that supports engineering, product development, technology operations, shared services, and business transformation while operating as an integrated extension of the enterprise." },
-                    { question: "What GCC services does enfycon provide?", answer: "We offer GCC strategy, center establishment, operational governance, Digital Engineering, Product Engineering, infrastructure planning, technology enablement, and ongoing optimization." },
-                    { question: "Can enfycon establish a GCC from the ground up?", answer: "Yes. We provide end-to-end GCC Enablement—from location strategy and operating model design to infrastructure, governance, engineering support, and operational management." },
-                    { question: "Which industries do you support?", answer: "We support Banking & Financial Services, Government & Civic Services, Healthcare, Manufacturing, Retail, Logistics, Technology, and Professional Services." },
-                    { question: "How does enfycon ensure long-term GCC success?", answer: "Through standardized governance, agile operating models, engineering excellence, continuous optimization, performance monitoring, and strategic business alignment." }
-                ],
-                img4: "/images/service/offshore-dedicated-teams.png",
-                iconName: "tji-service-3",
-            }
+                {
+                        id: "product-engineering",
+                        aliasId: "technology-digital-engineering",
+                        title: "Product Engineering",
+                        metaTitle: "Product Engineering Services | Full-Lifecycle Product Development | enfycon",
+                        metaDescription: "Build and scale digital products with enfycon's Product Engineering services — strategy, architecture, MVP development, and full-lifecycle engineering for enterprise-grade products.",
+                        keywords: [
+                                "Product Engineering",
+                                "Product Strategy",
+                                "Product Architecture",
+                                "MVP Development",
+                                "Full-Lifecycle Engineering",
+                                "UX-Informed Engineering",
+                                "Product Modernization",
+                                "Go-to-Market Support"
+                        ],
+                        desc: "Strategy, Architecture, and Delivery, Owned by One Team from Idea to Launch",
+                        catchyTitle: "Strategy, Architecture, and Delivery, Owned by One Team from Idea to Launch",
+                        overview: "Product Engineering is where enfycon takes ownership of a product, not just a set of features. That starts before a line of code is written — with product strategy, market and user validation, and architecture decisions that determine whether the product can actually scale once it has real users — and carries through development, launch, and the iteration that follows.\n\nOne team carries the product through its full lifecycle, which means fewer handoffs, fewer things lost in translation between ‘what was designed’ and ‘what got built,’ and a single point of accountability when priorities shift mid-build.\n\nWe work with organizations at every stage of the product journey — from a rough concept that hasn't been validated yet, to an existing product that needs new capability, to a legacy platform that needs to be re-imagined for where the market has moved. In every case, the same team stays engaged from the first strategy conversation through to the metrics that come in after launch.",
+                        ourServicesList: [
+                                "Product Strategy & Ideation",
+                                "Product Architecture & Technical Design",
+                                "MVP & Full-Cycle Product Development",
+                                "UX-Informed Engineering",
+                                "Product Analytics & Iteration",
+                                "Product Modernization & Re-Platforming",
+                                "Go-to-Market Technical Support",
+                                "Ongoing Product Support & Enhancement"
+                        ],
+                        challenges: [
+                                {
+                                        title: "An Idea That Needs to Become a Real Product Roadmap",
+                                        desc: "We work through product strategy and validation before committing engineering resources, so the build starts from a scoped, de-risked plan rather than a guess.",
+                                        icon: "fa-regular fa-map-location-dot"
+                                },
+                                {
+                                        title: "Architecture Decisions That Will Be Expensive to Reverse Later",
+                                        desc: "Early technical choices — data model, service boundaries, technology stack — are the hardest to undo once a product has real users. We treat that architecture work as its own phase, not a byproduct of the first sprint.",
+                                        icon: "fa-regular fa-diagram-project"
+                                },
+                                {
+                                        title: "A Launch Timeline the Internal Team Can't Hit Alone",
+                                        desc: "Full-lifecycle engineering support, added or scaled to meet a launch date without the business having to build out a permanent team just to hit it.",
+                                        icon: "fa-regular fa-rocket"
+                                },
+                                {
+                                        title: "A Product That Shipped but Now Needs Real Iteration",
+                                        desc: "Post-launch, we stay engaged for the feature work, performance tuning, and platform decisions that come from actual usage data rather than the original spec.",
+                                        icon: "fa-regular fa-arrows-rotate"
+                                },
+                                {
+                                        title: "Design and Engineering Working Out of Sync",
+                                        desc: "When UX decisions and technical build happen in separate silos, products ship with compromises neither side intended. We keep design and engineering in the same room throughout the build.",
+                                        icon: "fa-regular fa-object-group"
+                                },
+                                {
+                                        title: "A Legacy Product That No Longer Fits the Market",
+                                        desc: "Products built for an earlier version of the business often need more than a facelift. We assess what's worth keeping and re-architect the rest around where the product needs to go next.",
+                                        icon: "fa-regular fa-wrench"
+                                }
+                        ],
+                        keyBenefits: [
+                                {
+                                        title: "One Accountable Team, Start to Finish",
+                                        icon: "fa-regular fa-users-gear",
+                                        items: [
+                                                "Strategy, architecture, and build sit under the same roof, so nothing gets lost between phases."
+                                        ]
+                                },
+                                {
+                                        title: "Faster, Better-Informed Launches",
+                                        icon: "fa-regular fa-gauge-max",
+                                        items: [
+                                                "Validation work done up front reduces the amount of rebuilding that typically happens after a product meets real users."
+                                        ]
+                                },
+                                {
+                                        title: "A Partner That Stays Past Launch",
+                                        icon: "fa-regular fa-handshake",
+                                        items: [
+                                                "Continued engineering support for iteration, scaling, and enhancement, rather than a team that disappears once the product ships."
+                                        ]
+                                },
+                                {
+                                        title: "Enterprise-Grade Security & Governance",
+                                        icon: "fa-regular fa-shield-check",
+                                        items: [
+                                                "Agile practices, DevSecOps integration, and robust governance built directly into every sprint — not added on as a final review step."
+                                        ]
+                                },
+                                {
+                                        title: "Flexible Engagement Models",
+                                        icon: "fa-regular fa-sliders",
+                                        items: [
+                                                "Start with a small MVP team and scale into a full product organization as the roadmap grows, without re-negotiating the relationship each time."
+                                        ]
+                                },
+                                {
+                                        title: "Fewer Costly Surprises Later",
+                                        icon: "fa-regular fa-shield-exclamation",
+                                        items: [
+                                                "Architecture decisions stress-tested against future scale up front, rather than discovered as a rebuild six months after launch."
+                                        ]
+                                }
+                        ],
+                        whyUsItems: [
+                                {
+                                        title: "Single Accountable Team",
+                                        desc: "Product strategy and engineering delivered by one accountable team, not separate vendors.",
+                                        icon: "fa-light fa-users-gear"
+                                },
+                                {
+                                        title: "Growth-Oriented Architecture",
+                                        desc: "Architecture decisions made with the product's growth plan in mind from day one.",
+                                        icon: "fa-light fa-diagram-project"
+                                },
+                                {
+                                        title: "End-to-End Execution",
+                                        desc: "Experience taking over products mid-build as well as building from zero.",
+                                        icon: "fa-light fa-rocket"
+                                },
+                                {
+                                        title: "Elastic Delivery Models",
+                                        desc: "Delivery models that scale from an MVP team up to a full product organization.",
+                                        icon: "fa-light fa-chart-line-up"
+                                },
+                                {
+                                        title: "Embedded Security",
+                                        desc: "Security and governance embedded into the build, not bolted on at the end.",
+                                        icon: "fa-light fa-shield-check"
+                                },
+                                {
+                                        title: "Unified Point of Contact",
+                                        desc: "A single point of contact across strategy, design, and engineering.",
+                                        icon: "fa-light fa-headset"
+                                }
+                        ],
+                        faqs: [
+                                {
+                                        question: "Do we need a finished product spec before engaging enfycon?",
+                                        answer: "No. We regularly start at the strategy and validation stage and help shape that spec as part of the engagement."
+                                },
+                                {
+                                        question: "How is Product Engineering different from a typical development project?",
+                                        answer: "A development project usually starts from an agreed spec and builds to it. Product Engineering includes the strategy and architecture work that produces that spec, plus the ongoing iteration after launch — the same team owns the full arc."
+                                },
+                                {
+                                        question: "Can enfycon take over a product that's already partway built?",
+                                        answer: "Yes. We assess the existing architecture and codebase, and continue delivery — or re-architect first, if that's what the product needs."
+                                },
+                                {
+                                        question: "What happens after the product launches?",
+                                        answer: "Most engagements continue into ongoing support, feature development, and performance optimization based on real usage data."
+                                },
+                                {
+                                        question: "How is security handled across the product lifecycle?",
+                                        answer: "DevSecOps practices, secure coding standards, and governance reviews run throughout development — from the first architecture decision through post-launch iteration."
+                                },
+                                {
+                                        question: "Can enfycon support a product across multiple markets or regions?",
+                                        answer: "Yes. Product Engineering engagements regularly extend into multi-region considerations — localization, compliance variation, and infrastructure decisions that differ by market — as part of the same accountable team."
+                                }
+                        ],
+                        img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85",
+                        img4: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85",
+                        iconName: "tji-service-1"
+                },
+                {
+                        id: "core-engineering",
+                        title: "Core Engineering",
+                        metaTitle: "Core Engineering Services | Cloud, Platform & AI Engineering | enfycon",
+                        metaDescription: "enfycon's Core Engineering services combine cloud infrastructure, platform and API engineering, and AI/ML integration into one enterprise-grade technical foundation.",
+                        keywords: [
+                                "Core Engineering",
+                                "Cloud Infrastructure",
+                                "Platform Architecture",
+                                "Microservices Design",
+                                "API Governance",
+                                "AI ML Integration",
+                                "Internal Developer Platforms",
+                                "DevOps Automation",
+                                "Platform Observability"
+                        ],
+                        desc: "Cloud, Platform, and AI — The Foundation Everything Else Is Built On",
+                        catchyTitle: "Cloud, Platform, and AI — The Foundation Everything Else Is Built On",
+                        overview: "Core Engineering covers the technical foundation underneath every product: cloud infrastructure, platform architecture, APIs and microservices, and AI/ML capability, delivered as one connected discipline rather than as separate cloud and platform teams working in isolation. In practice, these are rarely separate problems — an AI feature is only as reliable as the cloud and data foundation underneath it, and a platform is only as useful as the applications that can safely build on it.\n\nOur engineers work inside client delivery pipelines, building infrastructure and platforms that are meant to be reused across teams and applications, not engineered fresh for every new initiative.\n\nThis is the layer most organizations underinvest in until it becomes a problem — a cloud bill that's grown without anyone tracking why, an AI pilot that never made it past the demo, or a set of APIs that only one team knows how to maintain. Core Engineering exists to get ahead of that, building the foundation deliberately instead of reactively.",
+                        ourServicesList: [
+                                "Cloud Infrastructure & Migration",
+                                "Platform Architecture & Microservices Design",
+                                "API Development & Governance",
+                                "AI & Machine Learning Integration",
+                                "Internal Developer Platforms (IDP)",
+                                "DevOps, CI/CD & Automation",
+                                "Cloud Security & Governance",
+                                "Platform Observability & Monitoring"
+                        ],
+                        challenges: [
+                                {
+                                        title: "A Cloud Environment That's Grown Without a Plan",
+                                        desc: "Ad-hoc cloud usage tends to turn into cost overruns and security gaps over time. We assess, restructure, and automate cloud environments so they're intentional rather than accidental.",
+                                        icon: "fa-regular fa-cloud-slash"
+                                },
+                                {
+                                        title: "The Same Capability Getting Rebuilt in Every Project",
+                                        desc: "When authentication, data access, or integration logic keeps getting reimplemented app by app, we extract it into a shared platform service every team can consume instead.",
+                                        icon: "fa-regular fa-cubes-stacked"
+                                },
+                                {
+                                        title: "AI Features That Need to Be More Than a Prototype",
+                                        desc: "Turning a promising AI proof-of-concept into something that runs reliably against production data, with proper monitoring and guardrails, requires the platform and cloud foundation to be solid first — that's the gap we close.",
+                                        icon: "fa-regular fa-microchip-ai"
+                                },
+                                {
+                                        title: "Systems That Don't Talk to Each Other",
+                                        desc: "Fragmented platforms and point-to-point integrations create risk and slow every new initiative down. We build API and integration layers designed to be reused, not patched.",
+                                        icon: "fa-regular fa-network-wired"
+                                },
+                                {
+                                        title: "Infrastructure That Can't Be Explained or Audited",
+                                        desc: "When cloud and platform decisions live only in one engineer's head, every audit and every handover becomes a fire drill. We document and standardize infrastructure as part of building it, not after the fact.",
+                                        icon: "fa-regular fa-file-shield"
+                                },
+                                {
+                                        title: "Data That's Too Fragmented to Support AI",
+                                        desc: "AI and analytics initiatives frequently stall because the underlying data is scattered across systems with no consistent structure. We build the data pipelines and architecture that make AI work possible in the first place.",
+                                        icon: "fa-regular fa-database"
+                                }
+                        ],
+                        keyBenefits: [
+                                {
+                                        title: "New Products Launch Faster",
+                                        icon: "fa-regular fa-rocket-launch",
+                                        items: [
+                                                "Teams build on existing platform and cloud capability instead of re-engineering the same infrastructure for every new initiative."
+                                        ]
+                                },
+                                {
+                                        title: "Cloud Costs and Architecture Under Control",
+                                        icon: "fa-regular fa-scale-balanced",
+                                        items: [
+                                                "Environments built to be monitored and optimized, not just provisioned and left alone."
+                                        ]
+                                },
+                                {
+                                        title: "AI Capability That Survives Contact With Real Data",
+                                        icon: "fa-regular fa-brain-circuit",
+                                        items: [
+                                                "Models and features tested and monitored against production conditions, backed by a platform that's actually ready to support them."
+                                        ]
+                                },
+                                {
+                                        title: "One Set of Standards, Not Five",
+                                        icon: "fa-regular fa-list-check",
+                                        items: [
+                                                "Authentication, data access, and deployment patterns stay consistent across every application built on the platform."
+                                        ]
+                                },
+                                {
+                                        title: "Fewer Surprises in Production",
+                                        icon: "fa-regular fa-eye",
+                                        items: [
+                                                "Observability and monitoring built into the platform from the start, so issues surface early instead of showing up as a client-facing outage."
+                                        ]
+                                },
+                                {
+                                        title: "Infrastructure That's Actually Documented",
+                                        icon: "fa-regular fa-book-sparkles",
+                                        items: [
+                                                "Architecture decisions and platform standards recorded as part of delivery, so audits, handovers, and onboarding don't depend on one person's memory."
+                                        ]
+                                }
+                        ],
+                        whyUsItems: [
+                                {
+                                        title: "Unified Technical Team",
+                                        desc: "Cloud, platform, and AI engineering handled by one team instead of three separate vendors.",
+                                        icon: "fa-light fa-layer-group"
+                                },
+                                {
+                                        title: "Designed for Reuse",
+                                        desc: "Platforms designed for reuse from day one, not retrofitted after the second application shows up.",
+                                        icon: "fa-light fa-cubes"
+                                },
+                                {
+                                        title: "DevSecOps First",
+                                        desc: "DevSecOps and secure coding practices applied from the first sprint.",
+                                        icon: "fa-light fa-shield-halved"
+                                },
+                                {
+                                        title: "Production-Ready AI",
+                                        desc: "Experience taking AI features from prototype to monitored production systems.",
+                                        icon: "fa-light fa-robot"
+                                },
+                                {
+                                        title: "Cost-Governed Cloud",
+                                        desc: "Cloud environments built with cost governance in mind, not just provisioning speed.",
+                                        icon: "fa-light fa-piggy-bank"
+                                },
+                                {
+                                        title: "Data Architecture",
+                                        desc: "Data architecture treated as a first-class part of the platform, not an afterthought.",
+                                        icon: "fa-light fa-database"
+                                }
+                        ],
+                        faqs: [
+                                {
+                                        question: "Why are cloud, platform, and AI engineering grouped into one branch?",
+                                        answer: "Because they're rarely separate problems in practice — AI features depend on solid cloud and data foundations, and platforms are only useful once applications can safely build on them. Treating them as one discipline matches how the work actually gets delivered."
+                                },
+                                {
+                                        question: "Do you work with our existing cloud provider?",
+                                        answer: "Yes — we work across AWS, Azure, and Google Cloud, generally building within whatever provider a client has already standardized on."
+                                },
+                                {
+                                        question: "Can you work with our existing microservices setup rather than starting fresh?",
+                                        answer: "Yes. Most engagements start with an assessment of what's already in place and extend or re-architect it rather than replacing working infrastructure unnecessarily."
+                                },
+                                {
+                                        question: "How is AI work handled differently from typical development?",
+                                        answer: "The build follows the same engineering discipline, with added model evaluation, monitoring, and data-quality checks that don't apply to conventional application code."
+                                },
+                                {
+                                        question: "How do you prevent cloud costs from growing unmanaged over time?",
+                                        answer: "Through ongoing monitoring, automated cost alerts, and periodic architecture reviews built into the engagement, rather than a one-time setup that's never revisited."
+                                },
+                                {
+                                        question: "Do you handle data engineering as part of Core Engineering?",
+                                        answer: "Yes. Data pipelines and architecture are treated as part of the same foundation as cloud and platform work, since AI and analytics features depend directly on how that data is structured and accessed."
+                                }
+                        ],
+                        img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85",
+                        img4: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85",
+                        iconName: "tji-service-2"
+                },
+                {
+                        id: "global-engineering",
+                        aliasId: "onshore-engineering",
+                        title: "Global Engineering",
+                        metaTitle: "Global Engineering Services | US & India Delivery Teams | enfycon",
+                        metaDescription: "enfycon's Global Engineering services deliver dedicated US and India-based teams under one relationship — flexible, scalable engineering capacity wherever you need it.",
+                        keywords: [
+                                "Global Engineering",
+                                "US Delivery Teams",
+                                "India Delivery Teams",
+                                "Dual-Geography Model",
+                                "Blended Engagement",
+                                "Offshore Development Center",
+                                "Extended Team Augmentation",
+                                "GCC Enablement"
+                        ],
+                        desc: "Dedicated US and India delivery teams, managed as one relationship.",
+                        catchyTitle: "Dedicated US and India Delivery Teams, Managed as One Relationship",
+                        overview: "Global Engineering is enfycon's dual-geography delivery model — dedicated engineering teams based in the US and in India, built and managed under a single relationship instead of two separate vendor engagements. Clients get to choose where a given piece of work is best delivered from: US-based teams for work that needs real-time collaboration and close alignment with domestic operations, India-based teams for scaled delivery, extended coverage, and cost efficiency, or a blended model that uses both.\n\nThe two aren't run as competing offerings. They're one delivery framework with two locations, so a client can start with a US team on a sensitive initiative and add India-based capacity for a larger buildout, without re-negotiating a new contract or managing a second vendor relationship to do it.\n\nThis model is built for organizations that have outgrown a single-location staffing approach — where the pace of the roadmap, the size of the initiative, or the need for around-the-clock coverage means one geography alone can't carry the full workload without stretching too thin.",
+                        ourServicesList: [
+                                "Dedicated US Delivery Teams",
+                                "Dedicated India Delivery Teams",
+                                "Blended Onshore-Offshore Engagement Models",
+                                "Extended Team Augmentation",
+                                "Offshore Development Centers (ODC)",
+                                "Engineering Capacity Scaling Across Geographies",
+                                "Global Capability Center (GCC) Enablement",
+                                "Cross-Geography Governance & Reporting"
+                        ],
+                        challenges: [
+                                {
+                                        title: "Engineering Capacity That Needs to Scale Quickly",
+                                        desc: "Dedicated teams — in either geography — can be stood up faster than a full internal hiring cycle, without giving up delivery consistency or governance.",
+                                        icon: "fa-regular fa-bolt"
+                                },
+                                {
+                                        title: "Work That Needs Real-Time, Close Collaboration",
+                                        desc: "Compliance-heavy builds, executive-facing initiatives, and fast-moving launches often need a team on the same clock. US-based delivery covers that need directly.",
+                                        icon: "fa-regular fa-comments"
+                                },
+                                {
+                                        title: "Scaling Delivery Without Scaling Cost Linearly",
+                                        desc: "Larger initiatives, ongoing maintenance, and extended-hours coverage are usually better served by India-based teams, where cost efficiency allows for more sustained capacity.",
+                                        icon: "fa-regular fa-chart-line-down"
+                                },
+                                {
+                                        title: "Managing Two Delivery Models as One Relationship",
+                                        desc: "Clients who need both onshore responsiveness and offshore scale typically end up managing two separate vendors to get it. Global Engineering keeps that under a single point of accountability.",
+                                        icon: "fa-regular fa-handshake"
+                                },
+                                {
+                                        title: "Coverage Gaps Outside Normal Business Hours",
+                                        desc: "Support tickets and release windows that fall outside a single time zone's working hours create delays. A blended US-India model closes that gap without requiring either team to work off-hours.",
+                                        icon: "fa-regular fa-clock"
+                                },
+                                {
+                                        title: "Inconsistent Standards Across Distributed Teams",
+                                        desc: "When onshore and offshore work is sourced from different vendors, quality and process vary by location. We apply the same governance and delivery standards regardless of which geography the work is coming from.",
+                                        icon: "fa-regular fa-shield-check"
+                                }
+                        ],
+                        keyBenefits: [
+                                {
+                                        title: "One Relationship, Two Delivery Options",
+                                        icon: "fa-regular fa-sitemap",
+                                        items: [
+                                                "A single engagement structure that can flex between US and India delivery as the work requires, without a separate procurement process for each."
+                                        ]
+                                },
+                                {
+                                        title: "Coverage That Matches the Work",
+                                        icon: "fa-regular fa-globe",
+                                        items: [
+                                                "Time-sensitive, collaboration-heavy work routed to US teams; scaled, cost-efficient, or extended-hours work routed to India teams."
+                                        ]
+                                },
+                                {
+                                        title: "Consistent Delivery Standards Across Both Geographies",
+                                        icon: "fa-regular fa-shield-check",
+                                        items: [
+                                                "The same governance, security practices, and agile methodology apply whether the team sits in the US or in India."
+                                        ]
+                                },
+                                {
+                                        title: "Flexibility to Scale in Either Direction",
+                                        icon: "fa-regular fa-arrows-maximize",
+                                        items: [
+                                                "Capacity can shift between geographies as project priorities change, without renegotiating the relationship."
+                                        ]
+                                },
+                                {
+                                        title: "Round-the-Clock Delivery Coverage",
+                                        icon: "fa-regular fa-clock-rotate-left",
+                                        items: [
+                                                "A blended US-India model can extend effective working hours on a project, shortening turnaround on time-sensitive builds and support work."
+                                        ]
+                                },
+                                {
+                                        title: "Simplified Vendor Management",
+                                        icon: "fa-regular fa-file-contract",
+                                        items: [
+                                                "One contract, one point of accountability, and one governance framework covering both geographies — instead of reconciling two separate vendor relationships."
+                                        ]
+                                }
+                        ],
+                        whyUsItems: [
+                                {
+                                        title: "Single Relationship",
+                                        desc: "Dedicated delivery teams in both the US and India, managed under one relationship.",
+                                        icon: "fa-light fa-handshake"
+                                },
+                                {
+                                        title: "Optimal Routing",
+                                        desc: "Freedom to route work to whichever geography fits the initiative best.",
+                                        icon: "fa-light fa-route"
+                                },
+                                {
+                                        title: "Consistent Governance",
+                                        desc: "Consistent governance and security standards across every team, regardless of location.",
+                                        icon: "fa-light fa-shield-check"
+                                },
+                                {
+                                        title: "Dynamic Elasticity",
+                                        desc: "Ability to scale capacity up or down in either geography as needs change.",
+                                        icon: "fa-light fa-arrows-maximize"
+                                },
+                                {
+                                        title: "Single Contact Point",
+                                        desc: "A single point of contact across both delivery locations, instead of two vendor relationships.",
+                                        icon: "fa-light fa-user-tie"
+                                },
+                                {
+                                        title: "GCC Gateway",
+                                        desc: "Direct path into GCC enablement for clients wanting a longer-term India presence.",
+                                        icon: "fa-light fa-building-flag"
+                                }
+                        ],
+                        faqs: [
+                                {
+                                        question: "What is Global Engineering, in practical terms?",
+                                        answer: "A single delivery model that gives clients access to dedicated engineering teams in both the US and India, managed under one relationship rather than two separate vendor engagements."
+                                },
+                                {
+                                        question: "Can we use both US and India teams on the same project?",
+                                        answer: "Yes. Many engagements blend both — for example, a US-based team handling a client-facing initiative while an India-based team covers extended build-out or maintenance work."
+                                },
+                                {
+                                        question: "How do you decide which geography a project should use?",
+                                        answer: "It comes down to what the work needs — real-time collaboration and domestic context favor a US team, while scale, cost efficiency, and extended coverage favor an India team. We help clients make that call as part of scoping."
+                                },
+                                {
+                                        question: "Is governance handled differently between the two geographies?",
+                                        answer: "No. The same agile methodology, secure development practices, and governance framework apply across every team, regardless of which geography it's based in."
+                                },
+                                {
+                                        question: "Can we start with one geography and add the other later?",
+                                        answer: "Yes. Most engagements start with one team and expand into the second geography once the relationship and delivery model have proven out."
+                                },
+                                {
+                                        question: "Does Global Engineering include Global Capability Center support?",
+                                        answer: "Yes — for clients looking to establish a longer-term, dedicated presence in India, Global Engineering connects directly into our GCC enablement services, covering strategy, setup, and ongoing operations."
+                                }
+                        ],
+                        img: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85",
+                        img4: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85",
+                        iconName: "tji-service-3"
+                }
         ]
-    },
-    {
-        id: "it-professional-staffing",
-        name: "IT Professional Staffing",
-        title: "IT Professional Staffing",
-        metaTitle: "IT Professional Staffing & Tech Recruitment | enfycon",
-        metaDescription: "Hire top-tier IT talent with enfycon's staffing solutions. We provide US Technology Hiring, Domestic Staffing, and Offshore Dedicated Teams for your digital needs.",
-        desc: "Connect with top-tier IT talent to power your digital transformation. Our staffing solutions provide skilled professionals across all technology domains, ensuring you have the expertise to drive innovation.",
-        img: "/images/service/it-staffing-banner.png",
-        img4: "/images/service/it-staffing-banner.png",
-        services: [
-            {
-                id: "us-it-staffing",
-                title: "Technology Hiring Solutions",
-                metaTitle: "US Technology Hiring Solutions & IT Staffing | enfycon",
-                metaDescription: "Connect with top US tech talent in 24-48 hours. Our Technology Hiring Solutions bridge the skills gap with 50,000+ pre-screened professionals in AI, Cloud, and Engineering.",
-                keywords: ["US IT Staffing", "Technology Hiring", "Tech Recruiters", "IT Staffing Agency", "Software Engineers", "Cloud Architects", "AI Talent", "Contract to Hire", "Technical Staffing", "Silicon Valley Recruiter"],
-                desc: "In the fast-paced US technology landscape, enfycon helps you find the right talent critical to staying ahead. Our Technology Hiring Solutions are designed to bridge the gap between your ambitious projects and the specialized skills required to execute them.",
-                catchyTitle: "Strategic Talent for Digital Excellence",
-                overview: "In today's hyper-competitive US technology landscape, the difference between market leadership and obsolescence often boils down to one critical factor: talent. enfycon's Technology Hiring Solutions service is not just about filling vacancies; it's about strategically augmenting your workforce with high-caliber professionals who can drive innovation. We understand that every project has unique nuances—whether it's legacy modernization, cloud-native development, or AI integration. That’s why we offer a bespoke staffing approach.\n\nFrom Silicon Valley startups to Fortune 500 enterprises on Wall Street, we tap into a hidden market of passive candidates who aren't just looking for a job, but for the right challenge. Our rigorous screening process, which includes technical coding challenges, architectural design interviews, and cultural fit assessments, ensures that every candidate we present is ready to contribute from day one. We handle the complexities of recruitment so you can focus on building world-class products. We specialize in rapid scaling for critical milestones, offering flexible models that adapt to your budget and timeline. Our deep industry knowledge allows us to anticipate market shifts, ensuring your team is equipped with future-proof skills.",
-                challenges: [
-                    { title: "Talent Shortage & Skills Gap", desc: "The demand for specialized skills in AI, Machine Learning, and Cybersecurity far outstrips supply. Organizations often struggle to find candidates who possess both the theoretical knowledge and the practical, production-grade experience required for complex enterprise environments.", icon: "fa-regular fa-users-slash" },
-                    { title: "High Turnover & Retention", desc: "In a candidate-driven market, retaining top talent is a constant battle. High attrition rates disrupt project continuity, lead to significant knowledge loss, and inflate overall recruitment costs, stalling critical roadmap deliverables.", icon: "fa-regular fa-rotate-right" },
-                    { title: "Prolonged Time-to-Hire", desc: "Traditional recruitment cycles can take months, delaying project kickoffs and missing market windows. The administrative burden of screening, interviewing, and negotiating with dozens of candidates diverts valuable engineering leadership time.", icon: "fa-regular fa-clock" }
-                ],
-                keyBenefits: [
-                    {
-                        title: "Rapid Deployment & Speed",
-                        icon: "fa-regular fa-rocket",
-                        items: [
-                            "Candidates in 24-48 hours.",
-                            "Pre-vetted pool of 50k+ pros.",
-                            "Streamlined interview process."
-                        ]
-                    },
-                    {
-                        title: "Niche Technical Expertise",
-                        icon: "fa-regular fa-code-branch",
-                        items: [
-                            "Specialists, not generalists.",
-                            "Expertise in AI, Cloud, & Rust.",
-                            "Hard-to-find skill sets."
-                        ]
-                    },
-                    {
-                        title: "Cost Efficiency & Flexibility",
-                        icon: "fa-regular fa-chart-line",
-                        items: [
-                            "Scale teams up or down.",
-                            "Convert fixed costs to variable.",
-                            "Reduce recruitment overheads."
-                        ]
-                    },
-                    {
-                        title: "Risk Mitigation",
-                        icon: "fa-regular fa-shield-check",
-                        items: [
-                            "Full compliance management.",
-                            "Verified background checks.",
-                            "Contract-to-hire options."
-                        ]
-                    }
-                ],
-                whyUsItems: [
-                    {
-                        title: "Proprietary Talent Network",
-                        desc: "Access to a hidden market of 50,000+ pre-screened professionals across major tech hubs.",
-                        icon: "fa-regular fa-network-wired"
-                    },
-                    {
-                        title: "Strategic Partnership",
-                        desc: "Dedicated account managers who understand your culture and technical needs, acting as partners.",
-                        icon: "fa-regular fa-handshake"
-                    },
-                    {
-                        title: "98% Placement Success",
-                        desc: "Industry-leading success rate with a strong focus on long-term retention and stability.",
-                        icon: "fa-regular fa-star"
-                    },
-                    {
-                        title: "Compliance First Focus",
-                        desc: "Zero-risk hiring with full handling of legal, tax, and visa compliance for every candidate.",
-                        icon: "fa-regular fa-file-contract"
-                    },
-                    {
-                        title: "Technical Vetting Depth",
-                        desc: "Rigorous coding challenges and architectural interviews conducted by extensive domain experts.",
-                        icon: "fa-regular fa-code"
-                    },
-                    {
-                        title: "Rapid Turnaround Time",
-                        desc: "Speed is our currency. We deliver qualified shortlists in 24-48 hours to keep you moving.",
-                        icon: "fa-regular fa-stopwatch"
-                    }
-                ],
-                faqs: [
-                    { question: "How quickly can you provide qualified candidates?", answer: "We typically present a shortlist of fully vetted, qualified candidates within 24-48 hours of receiving your detailed job requirements." },
-                    { question: "What technology domains do you cover?", answer: "We cover the entire IT spectrum, including but not limited to Full Stack Development, Cloud/DevOps, Data Engineering, Cybersecurity, AI/ML, and Enterprise ERP/CRM systems." },
-                    { question: "Do you offer contract-to-hire options?", answer: "Yes, we offer highly flexible engagement models including hourly contracts, contract-to-hire (try before you buy), and direct permanent placement." },
-                    { question: "How do you vet your candidates?", answer: "Our multi-tiered process includes in-depth technical assessments, behavioral interviews, reference checks, and comprehensive background verification to ensure top-tier quality." },
-                    { question: "What is your success rate for long-term placements?", answer: "We pride ourselves on a 98% placement success rate, with a deep focus on cultural fit which significantly reduces early attrition and ensures long-term project stability." }
-                ],
-                img4: "/images/service/us-it-staffing.png",
-                iconName: "tji-service-1",
-            },
-            {
-                id: "domestic-it-staffing",
-                title: "Domestic IT Staffing",
-                metaTitle: "Domestic IT Staffing Services | Local Tech Talent | enfycon",
-                metaDescription: "Build high-performing local teams with enfycon's Domestic IT Staffing. We specialize in finding cultural-fit candidates with niche skills within your region.",
-                keywords: ["Domestic IT Staffing", "Local Tech Talent", "Regional IT Recruitment", "On-site Developers", "Hybrid Workforce", "Staffing Agency Near Me", "Local IT Consultants"],
-                desc: "Empower your local operations with enfycon's robust Domestic IT Staffing services. We understand the nuances of the local market and provide tailored recruitment strategies to find the best talent within your region.",
-                catchyTitle: "Homegrown Talent, World-Class Impact",
-                overview: "enfycon's Domestic IT Staffing solutions are laser-focused on connecting you with the absolute best local talent available in your region. We distinctively believe in the power of proximity and cultural alignment to drive team cohesion. By leveraging our deep, ingrained understanding of the domestic market dynamics, we help you build teams that are not just technically sound, but are communicative, collaborative, and committed to your long-term vision.\n\nLocal hiring brings its own set of advantages—from easier collaboration in hybrid work models to better alignment with local business hours and cultural nuances. We maintain active relationships with local tech communities, universities, and professional groups, giving us access to a rich pipeline of candidates who are often not visible on public job boards. Whether you need to build a core in-house team or staff a temporary project with local consultants, our domestic staffing services ensure you get the right people who fit your ecosystem perfectly.",
-                challenges: [
-                    { title: "Fierce Local Competition", desc: "You are often competing for the same limited talent pool as major local players and tech giants. Standing out as an employer of choice and attracting the best local minds requires a strategic approach.", icon: "fa-regular fa-trophy" },
-                    { title: "Specific Regional Skill Gaps", desc: "Finding specific, high-demand skills within a limited geographical area can be incredibly challenging. Some regions may have a surplus of certain skills while facing a severe drought of others.", icon: "fa-regular fa-map-location-dot" },
-                    { title: "Wage Inflation & Expectations", desc: "Managing rising salary expectations in local markets is difficult. Candidates often have multiple offers, driving up costs. Navigating these negotiations requires deep market intelligence.", icon: "fa-regular fa-money-bill-trend-up" }
-                ],
-                keyBenefits: [
-                    {
-                        title: "Deep Local Market Insight",
-                        icon: "fa-regular fa-magnifying-glass-location",
-                        items: [
-                            "Real-time salary benchmarks.",
-                            "Regional talent heatmaps.",
-                            "Competitor hiring intelligence."
-                        ]
-                    },
-                    {
-                        title: "Cultural & Operational Fit",
-                        icon: "fa-regular fa-users-rays",
-                        items: [
-                            "Aligned communication styles.",
-                            "Shared business values.",
-                            "Higher retention rates."
-                        ]
-                    },
-                    {
-                        title: "Seamless On-site Availability",
-                        icon: "fa-regular fa-building-user",
-                        items: [
-                            "Easy hybrid work setup.",
-                            "Face-to-face collaboration.",
-                            "Instant time-zone alignment."
-                        ]
-                    },
-                    {
-                        title: "Regulatory & Legal Safety",
-                        icon: "fa-regular fa-gavel",
-                        items: [
-                            "Full labor law compliance.",
-                            "Zero liability risks.",
-                            "Managed payroll & insurance."
-                        ]
-                    }
-                ],
-                whyUsItems: [
-                    {
-                        title: "Local Tech Community",
-                        desc: "Deep ties to regional tech hubs, universities, and user groups for exclusive talent access.",
-                        icon: "fa-regular fa-city"
-                    },
-                    {
-                        title: "Tailored Regional Strategy",
-                        desc: "Recruitment plans designed specifically for the unique economic and skills ladscape of your region.",
-                        icon: "fa-regular fa-bullseye-arrow"
-                    },
-                    {
-                        title: "Rapid Local Placement",
-                        desc: "Fast turnaround times for on-site roles, ensuring your operations never skip a beat.",
-                        icon: "fa-regular fa-bolt"
-                    },
-                    {
-                        title: "Compliance Mastery",
-                        desc: "Full handling of state-specific labor laws, taxes, and insurance requirements.",
-                        icon: "fa-regular fa-scale-balanced"
-                    },
-                    {
-                        title: "On-Site Support",
-                        desc: "Ability to facilitate in-person interviews and onboarding for a smoother candidate experience.",
-                        icon: "fa-regular fa-handshake-simple"
-                    },
-                    {
-                        title: "Retention Focused",
-                        desc: "We screen for long-term intent, ensuring candidates are committed to your local mission.",
-                        icon: "fa-regular fa-anchor"
-                    }
-                ],
-                faqs: [
-                    { question: "Do you recruit for remote roles as well?", answer: "Yes, while our focus here is domestic, we support remote, hybrid, and on-site placements depending on your specific operational needs." },
-                    { question: "What is your fee structure?", answer: "We offer competitive, transparent pricing models tailored to the scope, volume, and complexity of your unique hiring needs." },
-                    { question: "How do you ensure local cultural alignment?", answer: "Our local recruiters are deeply embedded in the regional tech scene, allowing them to assess candidates not just for technical skills, but for their ability to thrive within your specific local work culture." },
-                    { question: "Can you help with local payroll and compliance?", answer: "Yes, our domestic staffing services include handling all local payroll, taxes, insurance, and labor law compliance, giving you complete peace of mind." },
-                    { question: "What regions do you cover for domestic staffing?", answer: "We have a broad network across all major technology hubs in the country, with dedicated teams focused on specific regional talent markets." }
-                ],
-                img4: "/images/service/domestic-it-staffing.png",
-                iconName: "tji-service-2",
-            },
-            {
-                id: "offshore-dedicated-teams",
-                title: "Offshore Dedicated Teams",
-                metaTitle: "Offshore Dedicated Development Teams | Remote Engineering | enfycon",
-                metaDescription: "Scale your engineering capacity with enfycon's Offshore Dedicated Teams. Access top global talent, reduce costs by 60%, and accelerate delivery with 24/7 productivity.",
-                keywords: ["Offshore Development Center", "Dedicated Remote Teams", "Offshore Software Development", "Remote Engineering Team", "Global Talent Pool", "Cost Effective Staffing", "ODC Services"],
-                desc: "Accelerate your product development and optimize costs with enfycon's Offshore Dedicated Teams. We build and manage remote teams that function as a seamless extension of your in-house engineering department.",
-                catchyTitle: "Borderless Innovation, Infinite Scale",
-                overview: "enfycon’s Offshore Dedicated Teams service is a strategic game-changer that allows you to scale your engineering capabilities rapidly and cost-effectively without compromising on quality. We set up exclusive, high-performance teams in our state-of-the-art global delivery centers that work solely for you. Unlike traditional outsourcing, these are your teams—they adopt your tools, your methodologies, and your culture.\n\nYou retain full control over product direction, roadmap, and daily task management, while we handle the heavy lifting of recruitment, infrastructure, HR administration, and legal compliance. This model offers the perfect balance of control and flexibility. By tapping into global talent pools, you can accelerate your development cycles, accessing top-tier engineers who might be scarce or prohibitively expensive in your local market. We bridge the distance with rigorous communication protocols and overlapping work hours.",
-                challenges: [
-                    { title: "Communication & Time Zone Barriers", desc: "Managing teams across different time zones and languages can lead to misaligned expectations and delayed feedback loops if not managed with precise protocols.", icon: "fa-regular fa-earth-americas" },
-                    { title: "Remote Quality Control", desc: "Ensuring consistent code quality and adherence to your specific engineering standards can be difficult when the team is not physically present in your office.", icon: "fa-regular fa-bug-slash" },
-                    { title: "Data Security & IP Protection", desc: "Protecting your Intellectual Property and sensitive data in offshore environments is a primary concern. You need a partner with ironclad legal and technical security frameworks.", icon: "fa-regular fa-file-shield" }
-                ],
-                keyBenefits: [
-                    {
-                        title: "Significant Cost Efficiency",
-                        icon: "fa-regular fa-sack-dollar",
-                        items: [
-                            "Save up to 60% on costs.",
-                            "Leverage global arbitration.",
-                            "No overhead infrastructure expenses."
-                        ]
-                    },
-                    {
-                        title: "Access to Global Talent",
-                        icon: "fa-regular fa-globe-pointer",
-                        items: [
-                            "Unlock world-class engineers.",
-                            "Bypass local shortages.",
-                            "On-demand specialized skills."
-                        ]
-                    },
-                    {
-                        title: "Continuous 24/7 Productivity",
-                        icon: "fa-regular fa-sun-cloud",
-                        items: [
-                            "Folow-the-sun workflows.",
-                            "Accelerate release cycles.",
-                            "Round-the-clock support."
-                        ]
-                    },
-                    {
-                        title: "Rapid Scalability",
-                        icon: "fa-regular fa-layer-group",
-                        items: [
-                            "Add engineers in days.",
-                            "Scale down post-launch.",
-                            "Flexible resource allocation."
-                        ]
-                    }
-                ],
-                whyUsItems: [
-                    {
-                        title: "World-Class ODCs",
-                        desc: "State-of-the-art offshore delivery centers equipped with enterprise-grade infrastructure and high-speed connectivity.",
-                        icon: "fa-regular fa-building-columns"
-                    },
-                    {
-                        title: "Guaranteed Overlap",
-                        desc: "Mandatory shared working hours to ensure real-time collaboration and seamless daily stand-ups.",
-                        icon: "fa-regular fa-clock-rotate-left"
-                    },
-                    {
-                        title: "Ironclad Security",
-                        desc: "ISO-certified security protocols, strict NDAs, and secure VPS access to protect your IP at all costs.",
-                        icon: "fa-regular fa-lock-keyhole"
-                    },
-                    {
-                        title: "Cultural Alignment",
-                        desc: "Teams trained in western business culture and Agile methodologies to integrate smoothly with your staff.",
-                        icon: "fa-regular fa-handshake-angle"
-                    },
-                    {
-                        title: "Transparent Management",
-                        desc: "Full visibility into your team's activity with direct access and regular performance reporting.",
-                        icon: "fa-regular fa-chalkboard-user"
-                    },
-                    {
-                        title: "Scalability on Demand",
-                        desc: "Flexibility to add or remove resources quickly as your project requirements evolve.",
-                        icon: "fa-regular fa-layer-group"
-                    }
-                ],
-                faqs: [
-                    { question: "How do you handle time zone differences?", answer: "We structure mandatory overlap hours for meetings and provide clear, asynchronous communication protocols to ensure smooth collaboration." },
-                    { question: "Who manages the team day-to-day?", answer: "You have direct control over the team's tasks and priorities. However, we provide a dedicated project coordinator to handle all administrative and HR management." },
-                    { question: "What security measures do you have in place for offshore teams?", answer: "We implement enterprise-grade security including secure VPS access, multi-factor authentication, and strict physical security in our offshore delivery centers." },
-                    { question: "How do you handle Intellectual Property (IP) protection?", answer: "All offshore contracts are governed by enfycon's ironclad IP protection clauses and NDAs, ensuring that all work produced remains your exclusive property." },
-                    { question: "Can we visit our offshore team in person?", answer: "Absolutely. We encourage and help facilitate on-site visits to unseren delivery centers to foster stronger relationships and deep collaboration." }
-                ],
-                img4: "/images/service/offshore-dedicated-teams.png",
-                iconName: "tji-service-3",
-            },
-        ],
-    },
+},
     {
         id: "data-analytics",
         name: "Data & Analytics",
