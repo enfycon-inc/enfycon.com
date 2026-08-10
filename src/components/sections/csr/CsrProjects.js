@@ -59,6 +59,7 @@ const CsrProjects = ({ data }) => {
                                             src={item.image}
                                             alt={item.title}
                                             fill
+                                            sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, (max-width: 1200px) 33vw, 25vw"
                                         />
                                         <div className="overlay"></div>
                                     </div>

@@ -57,16 +57,17 @@ export default function About() {
 						{/* <About12/> */}
 						{/* <History1 /> */}
 						<Services9 id="history" />
+
+						{/* Leadership Team Section embedded in About page */}
+						<div id="leadership">
+							<TabbedLeadershipTeam />
+						</div>
+
 						<Features3 id="feature3" />
 
-
-						{/* <Testimonials2 type={2} /> */}
 						{/* CSR Section - Gray BG */}
 						<div className="bg-gray-1">
 							<CsrProjects data={csrData.projects} />
-						</div>
-						<div id="leadership">
-							<TabbedLeadershipTeam />
 						</div>
 						<LocationSection id="locations" />
 						{/* <Faq2 type={3} /> */}

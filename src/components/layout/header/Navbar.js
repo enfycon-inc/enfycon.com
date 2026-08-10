@@ -45,6 +45,8 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 			const smoother = ScrollSmoother.get();
 			if (smoother && target) {
 				smoother.scrollTo(target, true, "top 100");
+			} else if (target) {
+				target.scrollIntoView({ behavior: "smooth" });
 			}
 		} else {
 			router.push(href);

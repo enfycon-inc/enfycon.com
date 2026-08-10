@@ -48,9 +48,9 @@
 				"items": [
 					{
 						"id": 1,
-						"name": "Global Leaders",
+						"name": "Leadership Team",
 						"icon": "fa-light fa-users",
-						"path": "#"
+						"path": "/about#leadership"
 					}
 				]
 			},
@@ -444,6 +444,12 @@
 				"name": "CSR Initiatives",
 				"icon": "fa-light fa-earth-americas",
 				"path": "/csr"
+			},
+			{
+				"id": 3,
+				"name": "Leadership Team",
+				"icon": "fa-light fa-users",
+				"path": "/team"
 			}
 		]
 	},

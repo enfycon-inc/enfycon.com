@@ -15,6 +15,7 @@ const Industries6 = dynamic(() => import("@/components/sections/industries/Indus
 const HomePublications = dynamic(() => import("@/components/sections/publications/HomePublications"));
 const Faq2 = dynamic(() => import("@/components/sections/faq/Faq2"));
 import ToolsShowcase from "@/components/sections/tools/ToolsShowcase";
+import TabbedLeadershipTeam from "@/components/sections/teams/TabbedLeadershipTeam";
 import BackToTop from "@/components/shared/others/BackToTop";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import { getAllBlogs } from "@/libs/wpBlogs";
@@ -54,7 +55,7 @@ export default async function Home() {
 						<Products2 />
 						<Process />
 
-						{/* <Team1 /> */}
+						<TabbedLeadershipTeam />
 						{/* <PricingPlan /> */}
 						{/* <PricingPlan /> */}
 						{/* <HomePublications blogs={blogs} /> */}

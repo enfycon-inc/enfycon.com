@@ -15,7 +15,11 @@ export default function Team() {
 				<div id="smooth-content">
 					<main>
 						<HeaderSpace />
-						<HeroInner title={"Leadership & Team"} text={"Leadership Team"} />
+						<HeroInner
+							title={"Leadership & Team"}
+							text={"Driving Innovation, Operational Excellence, and Next-Generation Technology Solutions Globally."}
+							image={"/images/team/enfycon-leadership-official.jpg"}
+						/>
 						<TabbedLeadershipTeam />
 					</main>
 					<Footer2 />
