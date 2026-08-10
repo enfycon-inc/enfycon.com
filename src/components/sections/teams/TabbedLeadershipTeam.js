@@ -168,31 +168,6 @@ const TabbedLeadershipTeam = () => {
                     </div>
                 </div>
 
-                {/* Featured Corporate Leadership Banner Photo */}
-                <div className="row justify-content-center mb-5">
-                    <div className="col-lg-12">
-                        <div
-                            className="rounded-3 overflow-hidden shadow-sm position-relative"
-                            style={{ height: "460px", backgroundColor: "#0d1322", border: "1px solid #cbd5e1" }}
-                        >
-                            <Image
-                                src="/images/team/enfycon-leadership-official.jpg"
-                                alt="enfycon Executive Leadership Team"
-                                fill
-                                sizes="100vw"
-                                style={{ objectFit: "cover", objectPosition: "center center" }}
-                                priority
-                            />
-                            <div
-                                className="position-absolute bottom-0 start-0 w-100 p-3 p-md-4 text-start"
-                                style={{ background: "linear-gradient(to top, rgba(13, 19, 34, 0.92), transparent)" }}
-                            >
-                                <h3 className="h5 text-white fw-bold mb-1">enfycon Executive & Business Leadership Team</h3>
-                                <p className="text-white-50 small mb-0">Empowering enterprise growth, global expansion, and AI-led technology innovation.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
                 {/* Category Navigation Tabs */}
                 <div className="row justify-content-center mb-5">
