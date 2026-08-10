@@ -62,7 +62,6 @@ const teamMembers = [
         categoryName: "Business Leadership",
         name: "Rohit Benedict",
         role: "Senior Vice President",
-        subtitle: "Leadership (Bhubaneswar, India)",
         bio: "Rohit Benedict serves as Senior Vice President, providing senior leadership to enfycon's Bhubaneswar (BBSR) operations and contributing to the organization's broader leadership team.",
         fullBio: "Rohit Benedict serves as Senior Vice President, providing senior leadership to enfycon's Bhubaneswar (BBSR) operations and contributing to the organization's broader leadership team.",
         image: "/images/team/rohit-benedict.jpg",
@@ -74,11 +73,10 @@ const teamMembers = [
         categoryName: "Business Leadership",
         name: "Kishore Akula",
         role: "Vice President",
-        subtitle: "Human Resources",
-        bio: "Kishore Akula serves as Vice President of Human Resources at enfycon, providing senior leadership across the organization's people and HR functions.",
-        fullBio: "Kishore Akula serves as Vice President of Human Resources at enfycon, providing senior leadership across the organization's people and HR functions and contributing to the company's broader leadership team.",
+        bio: "Kishore Akula serves as Vice President at enfycon, providing senior leadership across the organization and contributing to the company's broader leadership team.",
+        fullBio: "Kishore Akula serves as Vice President at enfycon, providing senior leadership across the organization and contributing to the company's broader leadership team.",
         image: "/images/team/kishore-akula.jpg",
-        expertise: ["HR leadership", "Talent acquisition & management", "Employee engagement", "HR policy & compliance"]
+        expertise: ["Executive leadership", "Talent management", "Employee engagement", "Strategic operations"]
     },
     {
         id: 7,
