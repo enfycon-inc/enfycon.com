@@ -1268,7 +1268,7 @@ export function getUnifiedSchema(pageSchema = []) {
   const validArr = inputArr.filter(e => e !== null && e !== undefined);
   const pageEntities = JSON.parse(JSON.stringify(validArr));
 
-  const graphEntities = [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA];
+  const graphEntities = [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, SITE_NAVIGATION_SCHEMA];
 
   // Find the primary WebPage entity to attach FAQs to, if any
   const webPageRef = pageEntities.find(e => e && (e["@type"] === "WebPage" || (Array.isArray(e["@type"]) && e["@type"].includes("WebPage"))));
