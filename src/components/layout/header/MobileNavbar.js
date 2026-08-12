@@ -1,11 +1,14 @@
+"use client";
 import ButtonPrimary from "@/components/shared/buttons/ButtonPrimary";
 import getNavItems from "@/libs/getNavItems";
 import Image from "next/image";
 import Link from "next/link";
 import MobileMenuItem from "./MobileMenuItem";
+import { usePathname } from "next/navigation";
 
 const MobileNavbar = () => {
-	const navItems = getNavItems();
+	const pathname = usePathname();
+	const navItems = getNavItems(pathname);
 	const getNavByName = (name) => navItems.find((item) => item?.name === name);
 	const homeNav = getNavByName("Home");
 	const pagesNav = getNavByName("About us");

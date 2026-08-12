@@ -2,11 +2,11 @@
 
 import React from "react";
 
-const WhyUsSection = ({ items: propItems }) => {
+const WhyUsSection = ({ items: propItems, title = "Why us", subtitle }) => {
     const defaultItems = [
         {
             title: "Experienced Team",
-            desc: "Our team brings unparalleled global experience in aiding governments and businesses to defend against cybercrime and mitigate risks.",
+            desc: "Our team brings unparalleled global experience in aiding enterprise clients to build, scale, and secure modern digital technology ecosystems.",
             icon: "fa-light fa-users-medical" // Approximation
         },
         {
@@ -52,12 +52,20 @@ const WhyUsSection = ({ items: propItems }) => {
     };
 
     return (
-        <section className="tj-why-us-section section-gap">
+        <section
+            className="tj-why-us-section section-gap position-relative"
+            style={{
+                backgroundColor: "#f8fafc", // Soft Light Slate-Gray section background backdrop
+                borderTop: "1px solid #e2e8f0",
+                borderBottom: "1px solid #e2e8f0"
+            }}
+        >
             <div className="container">
                 <div className="row">
                     <div className="col-12">
-                        <div className="sec-heading">
-                            <h2 className="sec-title">Why us</h2>
+                        <div className="sec-heading text-center">
+                            <h2 className="sec-title">{title}</h2>
+                            {subtitle && <p className="text-secondary mx-auto text-center mt-2 mb-4" style={{ fontSize: "16px", maxWidth: "700px", lineHeight: "1.6" }}>{subtitle}</p>}
                         </div>
                     </div>
                 </div>

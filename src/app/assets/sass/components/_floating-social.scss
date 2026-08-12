@@ -58,8 +58,16 @@
 		}
 	}
 
-	&__toggle {
+	&.is-collapsed .social-links {
 		display: none;
+	}
+
+	&.is-open .social-links {
+		display: block;
+	}
+
+	&__toggle {
+		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		width: 40px;

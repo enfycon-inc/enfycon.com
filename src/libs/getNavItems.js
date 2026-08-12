@@ -1,8 +1,7 @@
-
-import navItems from "../data/nav-items.json"
+import navItems from "../data/nav-items.json";
 
 const getNavItems = () => {
-    return navItems ? navItems : []
+    return navItems || [];
 };
 
 export default getNavItems;

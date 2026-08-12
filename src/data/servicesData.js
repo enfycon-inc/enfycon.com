@@ -13,6 +13,7 @@ const rawServiceCategories = [
             {
                 id: "ai-agentic-solutions",
                 title: "AI & Agentic Solutions Service",
+                contextDescription: "Autonomous agent capabilities engineered to automate complex multi-step reasoning, tool execution, and enterprise workflows.",
                 metaTitle: "AI Agentic Solutions & Autonomous Workflows | enfycon",
                 metaDescription: "Deploy autonomous AI agents that reason, act, and automate complex workflows. enfycon specializes in LangChain, AutoGPT, and CrewAI for enterprise-grade agentic systems.",
                 keywords: ["AI Agents", "Agentic AI", "Autonomous Workflows", "LangChain Developers", "AutoGPT Enterprise", "CrewAI Solutions", "Intelligent Automation", "AI Orchestration"],
@@ -30,7 +31,7 @@ const rawServiceCategories = [
                         icon: "fa-regular fa-robot-astromech",
                         items: [
                             "Handle complex, non-linear tasks.",
-                            "Automate cognitive decision making.",
+                            "Automate cognitive decision-making.",
                             "Move beyond rigid RPA constraints."
                         ]
                     },
@@ -38,18 +39,18 @@ const rawServiceCategories = [
                         title: "Reduced Operational Latency",
                         icon: "fa-regular fa-stopwatch",
                         items: [
-                            "Instant 24/7 task execution.",
-                            "Eliminate human processing delays.",
+                            "Enable 24/7 automated task execution.",
+                            "Reduce human processing delays.",
                             "High-throughput parallel processing."
                         ]
                     },
                     {
-                        title: "Scalable Intelligent Agency",
+                        title: "Scalable Intelligent Agents",
                         icon: "fa-regular fa-users-viewfinder",
                         items: [
-                            "Scale agents, not headcount.",
-                            "Handle spikes in demand instantly.",
-                            "Deploy specialized agent swarms."
+                            "Scale intelligent agents without scaling headcount.",
+                            "Handle demand spikes with automated capacity.",
+                            "Deploy specialized agents across complex workflows."
                         ]
                     },
                     {
@@ -107,6 +108,7 @@ const rawServiceCategories = [
             {
                 id: "ai-first-platforms",
                 title: "AI-First Platforms Engineering",
+                contextDescription: "Production-grade MLOps architectures built for continuous training, real-time inference, and resilient cloud AI platform operations.",
                 metaTitle: "AI-First Platform Engineering & MLOps | enfycon",
                 metaDescription: "Build scalable, AI-native platforms with enfycon. We engineer systems with machine learning at the core, featuring automated MLOps, robust data pipelines, and real-time inference.",
                 keywords: ["AI Platform Engineering", "MLOps Services", "AI-Native Architecture", "Scalable Inference", "Machine Learning Platforms", "Cloud AI Solutions", "Data Pipelines"],
@@ -118,6 +120,7 @@ const rawServiceCategories = [
                     { title: "Scalability of Inference", desc: "Serving AI models at scale to thousands of concurrent users requires immense compute power and low-latency architectural design. Managing the cost and performance of high-volume inference is a major engineering hurdle.", icon: "fa-regular fa-gauge-max" },
                     { title: "Model Decay & Drift", desc: "AI models are not 'set and forget'. Changes in real-world data can cause performance to degrade over time (drift). Without rigorous monitoring and automated retraining, AI systems can quickly become liabilities.", icon: "fa-regular fa-wave-pulse" }
                 ],
+                keyBenefitsDescription: "Measurable AI impact, operational efficiency, and platform value across the full lifecycle.",
                 keyBenefits: [
                     {
                         title: "Seamless Intelligence Integration",
@@ -133,8 +136,8 @@ const rawServiceCategories = [
                         icon: "fa-solid fa-gears",
                         items: [
                             "Automated model retraining.",
-                            "One-click deployment pipelines.",
-                            "Full version control for data."
+                            "Streamlined deployment pipelines.",
+                            "Versioned models, data, and experiments."
                         ]
                     },
                     {
@@ -150,9 +153,9 @@ const rawServiceCategories = [
                         title: "High-Availability Architecture",
                         icon: "fa-solid fa-server",
                         items: [
-                            "99.9% uptime SLAs.",
+                            "High-availability service design.",
                             "Geo-redundant deployment.",
-                            "Failover & recovery automation."
+                            "Automated failover and recovery."
                         ]
                     }
                 ],
@@ -201,6 +204,7 @@ const rawServiceCategories = [
             {
                 id: "personalized-customer-engagement",
                 title: "Personalized Customer Engagement",
+                contextDescription: "Real-time journey orchestration engines that deliver hyper-personalized customer interactions and maximize lifetime value.",
                 metaTitle: "AI Personalization Service & Customer Engagement | enfycon",
                 metaDescription: "Drive loyalty and conversion with AI-driven personalization. enfycon builds intelligent engagement systems that adapt to customer intent in real-time.",
                 keywords: ["AI Personalization", "Customer Engagement AI", "Real-Time Personalization", "Customer Journey Orchestration", "Predictive Customer Analytics", "AI Chatbots", "Personalized Marketing"],
@@ -212,12 +216,13 @@ const rawServiceCategories = [
                     { title: "Real-Time Processing at Scale", desc: "Personalization is most effective when it's instantaneous. Analyzing gigabytes of streaming data and serving a personalized offer in under 100ms requires high-performance data architecture.", icon: "fa-regular fa-bolt" },
                     { title: "Privacy & Ethical Concerns", desc: "With increasing regulations like GDPR and CCPA, businesses must balance personalization with privacy. Misusing customer data can lead to legal penalties and catastrophic loss of brand trust.", icon: "fa-regular fa-user-shield" }
                 ],
+                keyBenefitsDescription: "Personalized experiences that improve engagement, conversion, and long-term customer value.",
                 keyBenefits: [
                     {
-                        title: "Dramatically Higher Conversion",
+                        title: "Higher Conversion & Revenue",
                         icon: "fa-regular fa-arrow-trend-up",
                         items: [
-                            "20-30% uplift in sales.",
+                            "Drive measurable conversion and sales uplift.",
                             "Higher average order value.",
                             "Reduced cart abandonment."
                         ]
@@ -235,8 +240,8 @@ const rawServiceCategories = [
                         title: "Empathetic, Scalable Support",
                         icon: "fa-regular fa-headset",
                         items: [
-                            "80% automated resolution.",
-                            "24/7 instant support.",
+                            "Automate routine customer resolution.",
+                            "24/7 automated support.",
                             "Context-aware interactions."
                         ]
                     },
@@ -244,9 +249,9 @@ const rawServiceCategories = [
                         title: "Unified Customer View",
                         icon: "fa-regular fa-id-card-clip",
                         items: [
-                            "360-degree profile sync.",
-                            "Cross-channel consistency.",
-                            "Real-time behavioral tracking."
+                            "Unified customer profiles across channels.",
+                            "Consistent experiences across touchpoints.",
+                            "Real-time behavioral insights."
                         ]
                     }
                 ],
@@ -309,6 +314,7 @@ const rawServiceCategories = [
                         id: "product-engineering",
                         aliasId: "technology-digital-engineering",
                         title: "Product Engineering",
+                        contextDescription: "Full-lifecycle software product engineering capabilities, taking platforms from strategy and MVP build to continuous market scaling.",
                         metaTitle: "Product Engineering Services | Full-Lifecycle Product Development | enfycon",
                         metaDescription: "Build and scale digital products with enfycon's Product Engineering services — strategy, architecture, MVP development, and full-lifecycle engineering for enterprise-grade products.",
                         keywords: [
@@ -475,6 +481,7 @@ const rawServiceCategories = [
                 {
                         id: "core-engineering",
                         title: "Core Engineering",
+                        contextDescription: "Modern platform and cloud infrastructure capabilities designed for high performance, cost governance, and production AI readiness.",
                         metaTitle: "Core Engineering Services | Cloud, Platform & AI Engineering | enfycon",
                         metaDescription: "enfycon's Core Engineering services combine cloud infrastructure, platform and API engineering, and AI/ML integration into one enterprise-grade technical foundation.",
                         keywords: [
@@ -643,6 +650,7 @@ const rawServiceCategories = [
                         id: "global-engineering",
                         aliasId: "onshore-engineering",
                         title: "Global Engineering",
+                        contextDescription: "Dual-geography delivery capacity combining US strategic presence and India engineering scale under one accountable partnership.",
                         metaTitle: "Global Engineering Services | US & India Delivery Teams | enfycon",
                         metaDescription: "enfycon's Global Engineering services deliver dedicated US and India-based teams under one relationship — flexible, scalable engineering capacity wherever you need it.",
                         keywords: [
@@ -821,6 +829,7 @@ const rawServiceCategories = [
             {
                 id: "enterprise-modernization",
                 title: "Data, Cloud & Enterprise Modernization",
+                contextDescription: "Cloud-native data estate re-platforming and migration frameworks engineered for zero-downtime transition and elastic scalability.",
                 metaTitle: "Enterprise Modernization & Cloud Migration | enfycon",
                 metaDescription: "Modernize legacy systems and migrate to the cloud with enfycon. We specialize in re-platforming, data estate modernization, and building scalable cloud-native architectures.",
                 keywords: ["Enterprise Modernization", "Cloud Migration", "Legacy System Migration", "Data Estate Modernization", "Cloud-Native Architecture", "Mainframe Modernization", "Digital Transformation"],
@@ -915,6 +924,7 @@ const rawServiceCategories = [
             {
                 id: "advanced-analytics",
                 title: "Advanced Analytics & Business Intelligence",
+                contextDescription: "Decision intelligence capabilities transforming raw enterprise data into real-time BI dashboards and predictive business models.",
                 metaTitle: "Advanced Analytics & Business Intelligence Services | enfycon",
                 metaDescription: "Turn data into decisions with enfycon's advanced analytics and BI services. We build predictive models, real-time dashboards, and data storytelling solutions (PowerBI, Tableau, Looker).",
                 keywords: ["Business Intelligence", "Advanced Analytics", "Data Visualization", "Predictive Analytics", "Power BI Consultants", "Tableau Experts", "Data Storytelling", "Decision Intelligence"],
@@ -926,41 +936,42 @@ const rawServiceCategories = [
                     { title: "Low Dashboard Adoption", desc: "Many BI projects fail because dashboards are too complex or irrelevant to business users. Ensuring that insights are actually used to make decisions requires a user-centric design approach.", icon: "fa-regular fa-user-xmark" },
                     { title: "Inaccurate or Siloed Data", desc: "If the underlying data is flawed, the insights will be too. Integrating data from disparate sources while maintaining quality and lineage is a continuous struggle for enterprise analytics.", icon: "fa-regular fa-database-slash" }
                 ],
+                keyBenefitsDescription: "Turn complex data into actionable insights that improve decisions, performance, and business outcomes.",
                 keyBenefits: [
                     {
                         title: "Strategic Decision Support",
                         icon: "fa-regular fa-chess",
                         items: [
                             "Data-backed executive planning.",
-                            "Scenario simulation & 'What-if' models.",
-                            "Eliminate guesswork."
+                            "Scenario simulation & 'what-if' models.",
+                            "Reduce uncertainty in critical decisions."
                         ]
                     },
                     {
                         title: "Real-Time Operational Clarity",
                         icon: "fa-regular fa-eye",
                         items: [
-                            "Live KPI monitoring.",
+                            "Real-time KPI monitoring.",
                             "Instant anomaly detection.",
                             "Proactive bottleneck identification."
                         ]
                     },
                     {
-                        title: "Enhanced ROI on Data",
+                        title: "Maximize Data Value",
                         icon: "fa-regular fa-coins",
                         items: [
-                            "Monetize hidden patterns.",
+                            "Identify high-value patterns.",
                             "Optimize pricing strategies.",
-                            "Stop revenue leakage."
+                            "Reduce revenue leakage."
                         ]
                     },
                     {
-                        title: "Democratized Data Access",
+                        title: "Self-Service Data Access",
                         icon: "fa-regular fa-users-rays",
                         items: [
                             "Self-service BI for all teams.",
                             "Natural language querying.",
-                            "Reduced dependency on IT."
+                            "Reduce dependency on IT for routine analysis."
                         ]
                     }
                 ],
@@ -1009,6 +1020,7 @@ const rawServiceCategories = [
             {
                 id: "data-engineering",
                 title: "Data Engineering & Pipeline Automation",
+                contextDescription: "Automated low-latency ETL/ELT pipeline architectures ensuring high-integrity data flow, DataOps reliability, and real-time streaming.",
                 metaTitle: "Data Engineering & ETL Automation Services | enfycon",
                 metaDescription: "Build robust, scalable data pipelines with enfycon. We specialize in DataOps, ETL automation, and real-time streaming architectures (Spark, Kafka, Flink).",
                 keywords: ["Data Engineering", "ETL Pipelines", "Data Automation", "Apache Spark", "Kafka Streaming", "Data Warehousing", "DataOps", "Big Data Engineering"],
@@ -1113,6 +1125,7 @@ const rawServiceCategories = [
             {
                 id: "security-assessment",
                 title: "Comprehensive Security Assessment",
+                contextDescription: "Deep-dive penetration testing, configuration audits, and risk prioritization frameworks pinpointing critical infrastructure vulnerabilities.",
                 desc: "Conduct thorough security audits and vulnerability assessments with enfycon to identify and mitigate potential threats across your infrastructure.",
                 catchyTitle: "Mastering Your Digital Defense",
                 overview: "In a world of evolving cyber threats, 'good enough' security is equivalent to no security. enfycon’s Comprehensive Security Assessment is a proactive, deep-dive examination of your entire digital ecosystem. We don't just run automated scripts; our elite security researchers perform manual penetration testing, configuration audits, and architectural reviews to find the vulnerabilities that automated tools miss. From web applications and APIs to network edge and cloud configurations, we identify the specific path an attacker would take to compromise your assets.\n\nOur assessment methodology is aligned with global standards like OWASP, NIST, and PTES. We provide you with a prioritized roadmap of remediation actions, categorized by risk level and business impact. We help you understand the 'why' behind every vulnerability, empowering your engineering teams to build more secure systems from the ground up. Whether it's a one-time audit for a new product launch or a recurring quarterly assessment, we provide the critical external perspective needed to maintain a robust security posture. Our goal is to transform your security from a reactive burden into a strategic advantage.",
@@ -1287,6 +1300,7 @@ const rawServiceCategories = [
             {
                 id: "operational-security",
                 title: "Operational Security Guidelines",
+                contextDescription: "Proactive OpSec guidelines and behavioral hardening protocols protecting daily employee workflows and remote operations from threats.",
                 desc: "Implement enfycon's robust operational security protocols and best practices to protect daily business operations from cyber threats.",
                 catchyTitle: "Fortifying Daily Resilience",
                 overview: "Security is not a product; it’s a process. enfycon’s Operational Security (OpSec) Guidelines service focuses on the most vulnerable part of any organization: day-to-day operations and human behavior. We help you build a 'Security-First' culture by developing and implementing comprehensive protocols that govern how data is handled, how systems are accessed, and how incidents are reported. From password policies and multi-factor authentication (MFA) to remote work security and social engineering awareness, we provide the tactical blueprints needed to defend against both external attacks and internal negligence.\n\nOur guidelines are not just documents on a shelf; we help you integrate security into your existing workflows. We provide training for your staff, implement automated policy enforcement tools, and establish clear incident response procedures. By focusing on 'leaky' processes—such as how customer data is shared via email or how developers handle API keys—we close the small gaps that lead to large breaches. Our goal is to make security a seamless, invisible part of your operational excellence, reducing the likelihood of successful attacks by making them too difficult and expensive for adversaries to execute.",
@@ -1417,6 +1431,7 @@ const rawServiceCategories = [
             {
                 id: "regulatory-compliance",
                 title: "Regulatory Compliance",
+                contextDescription: "Technical control blueprints and automated evidence frameworks ensuring continuous compliance with SOC2, HIPAA, GDPR, and PCI-DSS.",
                 desc: "Ensure adherence to industry regulations with enfycon's compliance standards to protect sensitive data and maintain trust.",
                 catchyTitle: "Navigating the Trust Landscape",
                 overview: "In today’s regulated world, compliance is not optional—it’s a prerequisite for doing business. enfycon’s Regulatory Compliance service helps you navigate the complex and ever-changing landscape of global data protection laws and industry-specific standards. Whether you need to meet the stringent requirements of HIPAA for healthcare, SOC2 for service organizations, PCI-DSS for payments, or GDPR/CCPA for general data privacy, we provide the technical and legal expertise to ensure you are fully compliant and audit-ready.\n\nWe don't just provide checklists; we build compliance into your architecture. We help you implement the necessary technical controls—like data encryption, access logging, and residency management—that satisfy regulatory requirements without hindering performance. We assist in the preparation of all required documentation, conduct pre-audit assessments, and act as your bridge to external auditors. By achieving and maintaining compliance, we help you build trust with your customers, partners, and investors, while avoiding the catastrophic fines and legal penalties associated with non-compliance. We provide a 'Continuous Compliance' model that keeps you protected as regulations evolve.",
@@ -1547,6 +1562,7 @@ const rawServiceCategories = [
             {
                 id: "grc-consulting",
                 title: "GRC Consulting",
+                contextDescription: "Strategic governance and enterprise risk frameworks aligning information security investments with C-suite and board objectives.",
                 desc: "Expert Governance, Risk, and Compliance consulting from enfycon to align security practices with business objectives and regulatory requirements.",
                 catchyTitle: "Strategic Risk Mastery",
                 overview: "Effective security is not just about tools; it’s about strategic alignment. enfycon’s Governance, Risk, and Compliance (GRC) Consulting service provides the high-level framework that connects your security activities to your business goals. We help you build a comprehensive strategy that prioritizes risk management, ensures executive oversight, and maintains a sustainable compliance posture. By integrating GRC into your corporate governance, we transform security from a cost center into a resilient foundation for growth.\n\nOur consultants work with your leadership to define your risk appetite, establish clear security policies, and implement governance structures that define roles and responsibilities. We provide quantitative and qualitative risk assessments that help you decide where to invest your security budget for the maximum impact. We help you implement GRC software tools to automate workflows and provide a real-time dashboard for your risk posture. Whether you are dealing with vendor risk management, business continuity planning, or disaster recovery, we provide the high-level guidance needed to navigate a complex risk landscape with confidence.",
@@ -1689,6 +1705,7 @@ const rawServiceCategories = [
             {
                 id: "social-media-marketing",
                 title: "Social Media Marketing",
+                contextDescription: "Data-informed organic community building and social content strategies engineered for high brand engagement and audience growth.",
                 metaTitle: "Engaging Social Media Marketing | enfycon",
                 metaDescription: "Amplify your brand voice and foster community engagement with enfycon's data-driven social media marketing, targeted ad campaigns, and content strategies.",
                 keywords: ["Social Media Marketing", "Brand Awareness", "Community Engagement", "Social Ads", "Influencer Marketing"],
@@ -1700,13 +1717,14 @@ const rawServiceCategories = [
                     { title: "Inconsistent Content Creation", desc: "Maintaining a steady stream of high-quality, engaging, and platform-specific content is resource-intensive.", icon: "fa-regular fa-calendar-xmark" },
                     { title: "Proving Social Media ROI", desc: "Quantifying the effectiveness of social efforts and proving their direct value to revenue generation remains a major hurdle.", icon: "fa-regular fa-chart-line-down" }
                 ],
+                keyBenefitsDescription: "Strategic brand growth and measurable audience impact across every stage of execution.",
                 keyBenefits: [
                     {
                         title: "Brand Awareness & Global Reach",
                         icon: "fa-regular fa-bullhorn",
                         items: [
                             "Expand your digital footprint rapidly",
-                            "Reach precise, untapped demographics",
+                            "Reach targeted, untapped audiences",
                             "Maintain a consistent cross-platform voice"
                         ]
                     },
@@ -1714,7 +1732,7 @@ const rawServiceCategories = [
                         title: "Community Growth & Brand Loyalty",
                         icon: "fa-regular fa-heart",
                         items: [
-                            "Foster meaningful, daily interactions",
+                            "Foster meaningful daily interactions",
                             "Turn casual followers into vocal advocates",
                             "Gather real-time customer feedback"
                         ]
@@ -1723,9 +1741,9 @@ const rawServiceCategories = [
                         title: "Targeted Audience Insights",
                         icon: "fa-regular fa-chart-network",
                         items: [
-                            "Utilize deep social listening tools",
+                            "Leverage social listening and audience insights",
                             "Understand evolving audience sentiment",
-                            "Data-informed content strategies"
+                            "Build data-informed content strategies"
                         ]
                     },
                     {
@@ -1760,6 +1778,7 @@ const rawServiceCategories = [
             {
                 id: "performance-marketing",
                 title: "Performance Marketing",
+                contextDescription: "Precision paid media and conversion rate optimization engines driving measurable ROAS, lowered CAC, and high-intent acquisition.",
                 metaTitle: "Performance Marketing & Paid Media Services | enfycon",
                 metaDescription: "Accelerate your growth with enfycon's performance marketing services. We specialize in data-driven paid search, social media advertising, and conversion rate.",
                 keywords: ["Performance Marketing", "Paid Advertising", "SEM", "PPC", "Social Media Ads"],
@@ -1831,6 +1850,7 @@ const rawServiceCategories = [
             {
                 id: "seo-organic",
                 title: "SEO & Content Strategy",
+                contextDescription: "Technical SEO architectures, E-E-A-T content strategies, and authority building for sustainable long-term organic search dominance.",
                 metaTitle: "Enterprise SEO & Content Marketing | enfycon",
                 metaDescription: "Dominate search engine rankings with enfycon's SEO services. We deliver technical site optimization, content strategy, and authoritative organic growth.",
                 keywords: ["SEO", "Content Strategy", "Organic Growth", "Technical SEO", "Link Building"],

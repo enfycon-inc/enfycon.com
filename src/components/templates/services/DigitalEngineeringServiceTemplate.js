@@ -3,10 +3,11 @@ import getALlServices from "@/libs/getALlServices";
 import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import ApproachSection from "@/components/sections/services/cyber/ApproachSection";
 import ProductUseCaseSection from "@/components/sections/products/ProductUseCaseSection";
+import KeyBenefitsExperimental from "@/components/sections/services/KeyBenefitsExperimental";
 import WhyUsSection from "@/components/sections/services/WhyUsSection";
 import Faq2 from "@/components/sections/faq/Faq2";
 
-const DigitalEngineeringServiceTemplate = async ({ serviceSlug }) => {
+const DigitalEngineeringServiceTemplate = async ({ serviceSlug, isExperimentalKeyBenefits = true }) => {
     const services = getALlServices();
     const currentItem = services.find((service) =>
         service.id.toLowerCase() === serviceSlug.toLowerCase() ||
@@ -25,6 +26,8 @@ const DigitalEngineeringServiceTemplate = async ({ serviceSlug }) => {
         catchyTitle,
         challenges,
         keyBenefits,
+        keyBenefitsDescription,
+        contextDescription,
         whyUsItems,
         faqs,
         category,
@@ -33,9 +36,11 @@ const DigitalEngineeringServiceTemplate = async ({ serviceSlug }) => {
         ourServicesList
     } = currentItem;
 
+    const basePath = "/services";
+
     const breadcrums = [
-        { name: "Services", path: "/services" },
-        { name: category || "Digital Engineering", path: `/services/${categoryId || 'digital-engineering'}` }
+        { name: "Services", path: basePath },
+        { name: category || "Digital Engineering", path: `${basePath}/${categoryId || 'digital-engineering'}` }
     ];
 
     // Data Transformations for Component Compatibility
@@ -47,7 +52,7 @@ const DigitalEngineeringServiceTemplate = async ({ serviceSlug }) => {
         icon: challenge.icon || "fa-light fa-shield-exclamation"
     }));
 
-    // 2. Key Benefits -> ProductUseCaseSection Items (Gradient Cards)
+    // 2. Key Benefits -> ProductUseCaseSection / KeyBenefitsExperimental Items
     const productUseCaseItems = keyBenefits?.map((benefit) => ({
         title: benefit.title,
         icon: benefit.icon || "fa-regular fa-star",
@@ -136,8 +141,6 @@ const DigitalEngineeringServiceTemplate = async ({ serviceSlug }) => {
                                         );
                                     })}
                                 </div>
-
-
                             </div>
                         </div>
                     </div>
@@ -157,16 +160,22 @@ const DigitalEngineeringServiceTemplate = async ({ serviceSlug }) => {
 
             {/* Key Benefits Section */}
             {productUseCaseItems && (
-                <ProductUseCaseSection
-                    title="Key Benefits"
-                    items={productUseCaseItems}
-                />
+                isExperimentalKeyBenefits ? (
+                    <KeyBenefitsExperimental
+                        title="Key Benefits"
+                        subtitle={keyBenefitsDescription}
+                        items={productUseCaseItems}
+                    />
+                ) : (
+                    <ProductUseCaseSection
+                        title="Key Benefits"
+                        items={productUseCaseItems}
+                    />
+                )
             )}
 
-
-
             {/* Why Us Section */}
-            {whyUsItems && <WhyUsSection items={whyUsItems} />}
+            {whyUsItems && <WhyUsSection items={whyUsItems} subtitle={contextDescription} />}
 
             {/* FAQ Section */}
             {mappedFaqs && (

@@ -3,11 +3,11 @@ import getALlServices from "@/libs/getALlServices";
 import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import ApproachSection from "@/components/sections/services/cyber/ApproachSection";
 import ProductUseCaseSection from "@/components/sections/products/ProductUseCaseSection";
+import KeyBenefitsExperimental from "@/components/sections/services/KeyBenefitsExperimental";
 import WhyUsSection from "@/components/sections/services/WhyUsSection";
 import Faq2 from "@/components/sections/faq/Faq2";
-import Blogs2 from "@/components/sections/blogs/Blogs2";
 
-const ModernServiceTemplate = async ({ serviceSlug }) => {
+const ModernServiceTemplate = async ({ serviceSlug, isExperimentalKeyBenefits = true }) => {
     const services = getALlServices();
     const currentItem = services.find((service) =>
         service.id.toLowerCase() === serviceSlug.toLowerCase() ||
@@ -26,15 +26,19 @@ const ModernServiceTemplate = async ({ serviceSlug }) => {
         catchyTitle,
         challenges,
         keyBenefits,
+        keyBenefitsDescription,
+        contextDescription,
         whyUsItems,
         faqs,
         category,
         categoryId
     } = currentItem;
 
+    const basePath = "/services";
+
     const breadcrums = [
-        { name: "Services", path: "/services" },
-        { name: category || "Service Category", path: `/services/${categoryId}` }
+        { name: "Services", path: basePath },
+        { name: category || "Service Category", path: `${basePath}/${categoryId}` }
     ];
 
     // Data Transformations for Component Compatibility
@@ -46,7 +50,7 @@ const ModernServiceTemplate = async ({ serviceSlug }) => {
         icon: challenge.icon || "fa-light fa-shield-exclamation"
     }));
 
-    // 2. Key Benefits -> ProductUseCaseSection Items (Gradient Cards)
+    // 2. Key Benefits -> ProductUseCaseSection / KeyBenefitsExperimental Items
     const productUseCaseItems = keyBenefits?.map((benefit) => ({
         title: benefit.title,
         icon: benefit.icon || "fa-regular fa-star",
@@ -98,10 +102,18 @@ const ModernServiceTemplate = async ({ serviceSlug }) => {
 
             {/* Key Benefits Section */}
             {productUseCaseItems && (
-                <ProductUseCaseSection
-                    title="Key Benefits"
-                    items={productUseCaseItems}
-                />
+                isExperimentalKeyBenefits ? (
+                    <KeyBenefitsExperimental
+                        title="Key Benefits"
+                        subtitle={keyBenefitsDescription}
+                        items={productUseCaseItems}
+                    />
+                ) : (
+                    <ProductUseCaseSection
+                        title="Key Benefits"
+                        items={productUseCaseItems}
+                    />
+                )
             )}
 
             {/* Our Services List Section */}
@@ -113,8 +125,8 @@ const ModernServiceTemplate = async ({ serviceSlug }) => {
                                 Capabilities & Modules
                             </span>
                             <h2 className="title h1 fw-bold text-dark mb-3">Our {title} Services</h2>
-                            <p className="text-muted mx-auto" style={{ maxWidth: "600px", fontSize: "16px" }}>
-                                Comprehensive end-to-end capabilities engineered to scale your digital ecosystem.
+                            <p className="text-muted mx-auto" style={{ maxWidth: "700px", fontSize: "16px" }}>
+                                {contextDescription || "Comprehensive end-to-end capabilities engineered to scale your digital ecosystem."}
                             </p>
                         </div>
                         <div className="row g-4 justify-content-center">
@@ -153,9 +165,7 @@ const ModernServiceTemplate = async ({ serviceSlug }) => {
             )}
 
             {/* Why Us Section */}
-            {whyUsItems && <WhyUsSection items={whyUsItems} />}
-
-
+            {whyUsItems && <WhyUsSection items={whyUsItems} subtitle={contextDescription} />}
 
             {/* FAQ Section */}
             {mappedFaqs && (

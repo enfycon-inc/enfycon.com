@@ -3,30 +3,38 @@ import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import MethodologySection from "@/components/sections/services/cyber/MethodologySection";
 import ApproachSection from "@/components/sections/services/cyber/ApproachSection";
 import ProductUseCaseSection from "@/components/sections/products/ProductUseCaseSection";
+import KeyBenefitsExperimental from "@/components/sections/services/KeyBenefitsExperimental";
 import WhyUsSection from "@/components/sections/services/WhyUsSection";
 import Faq2 from "@/components/sections/faq/Faq2";
-import Blogs2 from "@/components/sections/blogs/Blogs2";
 
-const CyberSecurityServiceTemplate = ({ serviceSlug }) => {
+const CyberSecurityServiceTemplate = ({ serviceSlug, isExperimentalKeyBenefits = true }) => {
     const services = getALlServices();
     const currentItem = services.find((service) =>
         service.id.toLowerCase() === serviceSlug.toLowerCase() ||
         (service.aliasId && service.aliasId.toLowerCase() === serviceSlug.toLowerCase())
     );
 
-    const { title, category, categoryId, img, img4, desc, methodology, approach } = currentItem || {};
+    const { title, category, categoryId, img, img4, desc, methodology, approach, keyBenefits, keyBenefitsDescription, contextDescription } = currentItem || {};
+
+    const basePath = "/services";
 
     const breadcrums = [
-        { name: "Services", path: "/services" },
+        { name: "Services", path: basePath },
     ];
 
     if (category && categoryId) {
-        breadcrums.push({ name: category, path: `/services/${categoryId}` });
+        breadcrums.push({ name: category, path: `${basePath}/${categoryId}` });
     }
 
     const mappedFaqs = currentItem?.faqs?.map(faq => ({
         title: faq.question,
         desc: faq.answer
+    }));
+
+    const productUseCaseItems = keyBenefits?.map((benefit) => ({
+        title: benefit.title,
+        icon: benefit.icon || "fa-regular fa-star",
+        items: benefit.items || [benefit.desc]
     }));
 
     return (
@@ -55,24 +63,31 @@ const CyberSecurityServiceTemplate = ({ serviceSlug }) => {
                     </div>
                 </div>
             </section>
+
             {/* Methodology Section */}
             {methodology && <MethodologySection methodology={methodology} />}
 
             {/* Approaches Section */}
             {approach && <ApproachSection approach={approach} />}
 
-            {/* Key Benefits Section (Product Style - Gradient Cards) */}
-            {currentItem?.keyBenefits && (
-                <ProductUseCaseSection
-                    title="Key Benefits of the Services"
-                    items={currentItem.keyBenefits}
-                />
+            {/* Key Benefits Section */}
+            {keyBenefits && (
+                isExperimentalKeyBenefits ? (
+                    <KeyBenefitsExperimental
+                        title="Key Benefits"
+                        subtitle={keyBenefitsDescription}
+                        items={productUseCaseItems}
+                    />
+                ) : (
+                    <ProductUseCaseSection
+                        title="Key Benefits of the Services"
+                        items={keyBenefits}
+                    />
+                )
             )}
 
             {/* Why Us Section */}
-            <WhyUsSection items={currentItem?.whyUsItems} />
-
-
+            <WhyUsSection items={currentItem?.whyUsItems} subtitle={contextDescription} />
 
             {/* FAQ Section */}
             {mappedFaqs && (
@@ -83,7 +98,6 @@ const CyberSecurityServiceTemplate = ({ serviceSlug }) => {
                     rightTitle="Common Questions"
                 />
             )}
-
         </div>
     );
 };

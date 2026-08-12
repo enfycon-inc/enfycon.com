@@ -3,11 +3,11 @@ import getALlServices from "@/libs/getALlServices";
 import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import ApproachSection from "@/components/sections/services/cyber/ApproachSection";
 import ProductUseCaseSection from "@/components/sections/products/ProductUseCaseSection";
+import KeyBenefitsExperimental from "@/components/sections/services/KeyBenefitsExperimental";
 import WhyUsSection from "@/components/sections/services/WhyUsSection";
 import Faq2 from "@/components/sections/faq/Faq2";
-import Blogs2 from "@/components/sections/blogs/Blogs2";
 
-const StaffingServiceTemplate = ({ serviceSlug }) => {
+const StaffingServiceTemplate = ({ serviceSlug, isExperimentalKeyBenefits = true }) => {
     const services = getALlServices();
     const currentItem = services.find((service) =>
         service.id.toLowerCase() === serviceSlug.toLowerCase() ||
@@ -26,39 +26,35 @@ const StaffingServiceTemplate = ({ serviceSlug }) => {
         catchyTitle,
         challenges,
         keyBenefits,
+        keyBenefitsDescription,
+        contextDescription,
         whyUsItems,
         faqs,
         categoryId
     } = currentItem;
 
+    const basePath = "/services";
+
     const breadcrums = [
-        { name: "Services", path: "/services" },
-        { name: "Digital Engineering Solutions", path: "/services/digital-engineering-solutions" }
+        { name: "Services", path: basePath },
+        { name: "Digital Engineering Solutions", path: `${basePath}/digital-engineering-solutions` }
     ];
 
     // Data Transformations for Component Compatibility
 
     // 1. Challenges -> ApproachSection Items
-    // ApproachSection expects: { title, desc, icon }
     const approachItems = challenges?.map((challenge, idx) => ({
         title: challenge.title,
         desc: challenge.desc,
-        icon: challenge.icon || "fa-light fa-shield-exclamation" // Default icon if missing
+        icon: challenge.icon || "fa-light fa-shield-exclamation"
     }));
 
-    // 2. Key Benefits -> ProductUseCaseSection Items (Gradient Cards)
-    // ProductUseCaseSection expects: { title, icon, items: [string, string] }
-    // Data now includes 'icon' and 'items' (bullets) directly
+    // 2. Key Benefits -> ProductUseCaseSection / KeyBenefitsExperimental Items
     const productUseCaseItems = keyBenefits?.map((benefit, idx) => ({
         title: benefit.title,
         icon: benefit.icon || "fa-regular fa-star",
-        items: benefit.items || [benefit.desc] // Fallback for safety
+        items: benefit.items || [benefit.desc]
     }));
-
-    // 3. Why Enfycon -> WhyUsSection Items
-    // WhyUsSection expects: { title, desc, icon }
-    // Data is now an array of objects which perfectly matches the prop requirement.
-    // We already destructured `whyUsItems` from the service object.
 
     const mappedFaqs = faqs?.map(faq => ({
         title: faq.question,
@@ -74,7 +70,7 @@ const StaffingServiceTemplate = ({ serviceSlug }) => {
                 image={img4 || img}
             />
 
-            {/* Overview Section (Matched to Cyber Security Layout) */}
+            {/* Overview Section */}
             <section className="cyber-security-overview section-gap">
                 <div className="container">
                     <div className="row">
@@ -92,7 +88,7 @@ const StaffingServiceTemplate = ({ serviceSlug }) => {
                 </div>
             </section>
 
-            {/* Challenges Section (Using ApproachSection Layout) */}
+            {/* Challenges Section */}
             {approachItems && (
                 <ApproachSection
                     approach={{
@@ -103,18 +99,24 @@ const StaffingServiceTemplate = ({ serviceSlug }) => {
                 />
             )}
 
-            {/* Key Benefits Section (Using ProductUseCaseSection - Gradient Cards) */}
+            {/* Key Benefits Section */}
             {productUseCaseItems && (
-                <ProductUseCaseSection
-                    title="Key Benefits"
-                    items={productUseCaseItems}
-                />
+                isExperimentalKeyBenefits ? (
+                    <KeyBenefitsExperimental
+                        title="Key Benefits"
+                        subtitle={keyBenefitsDescription}
+                        items={productUseCaseItems}
+                    />
+                ) : (
+                    <ProductUseCaseSection
+                        title="Key Benefits"
+                        items={productUseCaseItems}
+                    />
+                )
             )}
 
             {/* Why Us Section */}
-            {whyUsItems && <WhyUsSection items={whyUsItems} />}
-
-
+            {whyUsItems && <WhyUsSection items={whyUsItems} subtitle={contextDescription} />}
 
             {/* FAQ Section */}
             {mappedFaqs && (

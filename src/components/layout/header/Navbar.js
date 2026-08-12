@@ -13,7 +13,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 	const pathname = usePathname();
 	const router = useRouter();
 	const makeActiveLink = useActiveLink();
-	const navItems = getNavItems();
+	const navItems = getNavItems(pathname);
 	const getActiveNavByName = (name) => {
 		const item = navItems.find((navItem) => navItem?.name === name);
 		return item ? makeActiveLink(item) : null;

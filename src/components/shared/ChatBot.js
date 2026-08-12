@@ -577,26 +577,27 @@ const ChatBot = () => {
                 sessionStorage.setItem("enfycon_chat_closed", "true");
               }
             }}
+            aria-label={isOpen ? "Close chat assistant" : "Open chat assistant"}
             style={{
               position: 'fixed',
               bottom: isMobile ? '20px' : '24px',
-              right: isMobile ? '16px' : '24px',
-              width: isMobile ? '52px' : '60px',
-              height: isMobile ? '52px' : '60px',
+              right: isMobile ? '20px' : '24px',
+              width: isMobile ? '52px' : '58px',
+              height: isMobile ? '52px' : '58px',
               borderRadius: '50%',
               background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
               color: 'white',
-              fontSize: isMobile ? '20px' : '24px',
+              fontSize: isMobile ? '20px' : '22px',
               cursor: 'pointer',
               zIndex: 1000,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 4px 20px rgba(79,70,229,0.5)',
+              boxShadow: '0 4px 16px rgba(79, 70, 229, 0.35)',
               border: 'none'
             }}
           >
-            <i className={`fa-solid ${isOpen ? 'fa-xmark' : 'fa-comment-dots'}`}></i>
+            <i className={`fa-solid ${isOpen ? 'fa-xmark' : 'fa-comment-dots'}`} aria-hidden="true"></i>
           </motion.button>
         )}
       </AnimatePresence>
