@@ -31,39 +31,9 @@ const HeroSlider = ({ slides }) => {
         return () => clearTimeout(timer);
     }, []);
 
-    // GSAP ScrollTrigger Deep Dive Effect
+    // Hero section scroll
     useEffect(() => {
-        let ctx;
-        const timer = setTimeout(() => {
-            if (typeof window === "undefined" || !sectionRef.current) return;
-            ctx = gsap.context(() => {
-                const mm = gsap.matchMedia();
-                mm.add("(min-width: 992px)", () => {
-                    let tl = gsap.timeline({
-                        scrollTrigger: {
-                            trigger: sectionRef.current,
-                            start: "top top",
-                            end: "+=120%",
-                            pin: true,
-                            scrub: 1,
-                        }
-                    });
-
-                    tl.to(textRef.current, {
-                        z: 600,
-                        opacity: 0,
-                        scale: 1.3,
-                        duration: 1,
-                        ease: "power1.inOut"
-                    }, 0);
-                });
-            }, sectionRef);
-        }, 500);
-
-        return () => {
-            clearTimeout(timer);
-            if (ctx) ctx.revert();
-        };
+        // Smooth natural scroll without GSAP pin spacer overlapping
     }, []);
 
     // Holographic Spotlight Track

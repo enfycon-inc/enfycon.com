@@ -150,7 +150,7 @@ const Footer2 = () => {
 							<div className="copyright-content-area d-flex flex-wrap justify-content-between align-items-center">
 								<div className="copyright-text">
 									<p className="mb-0">
-										&copy; {new Date().getFullYear()} <Link href="#" target="_blank"> enfycon</Link>. All Rights Reserved.
+										&copy; {new Date().getFullYear()} <Link href="/">enfycon</Link>. All Rights Reserved.
 									</p>
 								</div>
 								<div className="social-icons">

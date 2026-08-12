@@ -428,7 +428,7 @@
 	{
 		"id": 7,
 		"name": "Company",
-		"path": "#",
+		"path": "/our-culture",
 		"overview": "Join a culture of continuous innovation and learning. Read about our corporate social responsibilities, careers, and foundational principles.",
 		"ctaText": "Our Culture",
 		"ctaLink": "/our-culture",
