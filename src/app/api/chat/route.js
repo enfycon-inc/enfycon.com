@@ -54,13 +54,13 @@ function getLocalAnswer(lowerMessage) {
 
   // Company basics
   if (/(what is enfycon|what does enfycon|about enfycon|tell me about)/.test(lowerMessage)) {
-    return `Enfycon is a global technology company empowering organizations with AI-driven digital transformation, GCC Enablement, and IT Staffing.
+    return `Enfycon is a global technology company empowering organizations with AI-driven digital transformation, GCC Enablement, and Digital Engineering.
 
 • Headquarters: Flower Mound, Texas, USA
 • Flagship Delivery Center: 40,000 sq. ft. facility in Bhubaneswar, India
-• Additional offices in Hyderabad and Dubai
+• Global Offices: Vizag, Hyderabad, Ohio, Delaware, and UAE
 
-Our solutions span AI products (iCognito, iVaak, Truefix.ai, and more), cybersecurity, and elite technology staffing. Email: office@enfycon.com`;
+Our solutions span AI products (iCognito, iVaak, Truefix.ai, and more), cybersecurity, and digital engineering solutions. Email: office@enfycon.com`;
   }
 
   // CEO / leadership
@@ -70,11 +70,11 @@ Our solutions span AI products (iCognito, iVaak, Truefix.ai, and more), cybersec
 
   // Services generic
   if (/(service|offer|provide|solution|help)/.test(lowerMessage)) {
-    return `Enfycon offers three core service lines:
+    return `Enfycon offers core service lines:
 
 • AI Products & Ecosystem — iCognito.ai, iVaak.ai, Truefix.ai, lexGenie.ai, QuantaFin.ai, PerformEdge.ai, iDental.ai
-• GCC Enablement — End-to-end setup of Global Capability Centers in India
-• IT Staffing — US technology hiring with 24-48h turnaround, offshore teams saving up to 60% in costs
+• GCC Enablement — End-to-end setup of Global Capability Centers in India (Bhubaneswar, Vizag, Hyderabad)
+• Digital Engineering & Data — Enterprise cloud modernization, advanced analytics, cybersecurity, and custom software
 
 Visit enfycon.com or email office@enfycon.com to learn more.`;
   }
@@ -304,7 +304,7 @@ CONTACT: ${regionalContact}`;
           controller.close();
         } catch (streamErr) {
           console.error("Groq Stream error:", streamErr.message);
-          const fallback = "Enfycon provides AI solutions, GCC Enablement, and IT Staffing. For detailed help, please email office@enfycon.com or call +1 201.201.7078.";
+          const fallback = "Enfycon provides AI solutions, GCC Enablement, and Digital Engineering. For detailed help, please email office@enfycon.com or call +1 201.201.7078.";
           controller.enqueue(encoder.encode(fallback));
           controller.close();
         }

@@ -84,31 +84,6 @@
 		"submenu": [
 			{
 				"id": 1,
-				"name": "Digital Engineering",
-				"path": "/services/digital-engineering",
-				"items": [
-					{
-						"id": 1,
-						"name": "Product Engineering",
-						"icon": "fa-light fa-laptop-code",
-						"path": "/services/digital-engineering/product-engineering"
-					},
-					{
-						"id": 2,
-						"name": "Core Engineering",
-						"icon": "fa-light fa-cloud-arrow-up",
-						"path": "/services/digital-engineering/core-engineering"
-					},
-					{
-						"id": 3,
-						"name": "Global Engineering",
-						"icon": "fa-light fa-globe-americas",
-						"path": "/services/digital-engineering/global-engineering"
-					}
-				]
-			},
-			{
-				"id": 2,
 				"name": "Custom Professional AI Services",
 				"path": "/services/ai-allied-services",
 				"items": [
@@ -129,6 +104,31 @@
 						"name": "Personalized Customer Engagement",
 						"icon": "fa-light fa-users-gear",
 						"path": "/services/ai-allied-services/personalized-customer-engagement"
+					}
+				]
+			},
+			{
+				"id": 2,
+				"name": "Digital Engineering",
+				"path": "/services/digital-engineering",
+				"items": [
+					{
+						"id": 1,
+						"name": "Product Engineering",
+						"icon": "fa-light fa-laptop-code",
+						"path": "/services/digital-engineering/product-engineering"
+					},
+					{
+						"id": 2,
+						"name": "Core Engineering",
+						"icon": "fa-light fa-cloud-arrow-up",
+						"path": "/services/digital-engineering/core-engineering"
+					},
+					{
+						"id": 3,
+						"name": "Global Engineering",
+						"icon": "fa-light fa-globe-americas",
+						"path": "/services/digital-engineering/global-engineering"
 					}
 				]
 			},

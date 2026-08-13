@@ -22,7 +22,16 @@ const Services6 = () => {
 							<span className="sub-title">
 								<i className="tji-box"></i>OUR Services
 							</span>
-							<h2 className="sec-title tw:!text-white">
+							<h2
+								className="sec-title"
+								style={{
+									backgroundImage: "linear-gradient(90deg, #8fa1d0 0%, #4361ee 80%, #8fa1d0 100%)",
+									WebkitBackgroundClip: "text",
+									backgroundClip: "text",
+									WebkitTextFillColor: "transparent",
+									color: "transparent"
+								}}
+							>
 								Innovative Solutions for Modern Enterprises
 							</h2>
 						</div>

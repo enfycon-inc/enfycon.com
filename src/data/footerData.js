@@ -9,8 +9,8 @@ export const footerData = {
         { name: "Instagram", icon: "fa-brands fa-instagram", link: siteConfig.socialLinks.instagram },
     ],
     services: [
+        { label: "Custom Professional AI Services", link: "/services/ai-allied-services" },
         { label: "Digital Engineering", link: "/services/digital-engineering" },
-        { label: "AI & Allied Services", link: "/services/ai-allied-services" },
         { label: "Data & Analytics", link: "/services/data-analytics" },
         { label: "Cybersecurity Services", link: "/services/cybersecurity-services" },
         { label: "Digital Marketing Services", link: "/services/digital-marketing" },

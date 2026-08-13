@@ -4,6 +4,7 @@ import crypto from "crypto";
 import { createClient } from "@supabase/supabase-js";
 import { generateBatchEmbeddings } from "@/libs/gemini";
 import sitemap from "@/app/sitemap";
+import { syncCompanyKnowledge } from "../sync-knowledge/route";
 
 // Secure this route with a secret
 const INDEX_SECRET = process.env.REVALIDATE_SECRET || "enfycon-revalidate-secret";
@@ -24,6 +25,15 @@ export async function GET(request) {
     );
 
     try {
+        // 0. Automatically sync company_knowledge database table first
+        try {
+            console.log("[Indexer] Auto-syncing company_knowledge table...");
+            const knowledgeSyncResult = await syncCompanyKnowledge();
+            console.log(`[Indexer] Synced ${knowledgeSyncResult.count} company knowledge items.`);
+        } catch (syncErr) {
+            console.warn("[Indexer] Knowledge sync warning:", syncErr.message);
+        }
+
         // 1. Get all URLs from the dynamic sitemap
         const sitemapEntries = await sitemap();
         const results = [];
