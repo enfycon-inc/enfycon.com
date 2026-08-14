@@ -55,7 +55,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 
 	return (
 		<div className="menu-area d-none d-lg-inline-flex align-items-center">
-			<nav id="mobile-menu" className="mainmenu">
+			<nav id="mobile-menu" className="mainmenu" aria-label="Main Navigation">
 				<ul>
 					{/* About Us */}
 					<li className={`has-dropdown ${aboutNav?.isActive ? "current-menu-ancestor" : ""}`}>

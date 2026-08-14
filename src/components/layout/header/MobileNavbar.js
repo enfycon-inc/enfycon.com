@@ -34,7 +34,7 @@ const MobileNavbar = () => {
 							</span>
 						</span>
 					</Link>
-					<nav className="mean-nav">
+					<nav className="mean-nav" aria-label="Mobile Navigation">
 						<ul>
 							<li>
 								<Link href="/">

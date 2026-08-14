@@ -350,6 +350,65 @@ export const GCC_PAGE_SCHEMA = [
   }
 ];
 
+export const SITE_NAVIGATION_ITEMS = [
+  {
+    "@type": "SiteNavigationElement",
+    "@id": "https://www.enfycon.com/#nav-about",
+    "position": 1,
+    "name": "About Us",
+    "description": "Learn about enfycon's journey, leadership, core values, and vision.",
+    "url": "https://www.enfycon.com/about"
+  },
+  {
+    "@type": "SiteNavigationElement",
+    "@id": "https://www.enfycon.com/#nav-services",
+    "position": 2,
+    "name": "Services",
+    "description": "Enterprise AI, Digital Engineering, Cybersecurity, and Data & Analytics services.",
+    "url": "https://www.enfycon.com/services"
+  },
+  {
+    "@type": "SiteNavigationElement",
+    "@id": "https://www.enfycon.com/#nav-gcc",
+    "position": 3,
+    "name": "GCC Solutions",
+    "description": "Global Capability Center setup and operations management in India.",
+    "url": "https://www.enfycon.com/global-capability-center"
+  },
+  {
+    "@type": "SiteNavigationElement",
+    "@id": "https://www.enfycon.com/#nav-products",
+    "position": 4,
+    "name": "Products",
+    "description": "AI-native enterprise software products including enfysync, iVaak.ai, Truefix.ai, and iCognito.ai.",
+    "url": "https://www.enfycon.com/products"
+  },
+  {
+    "@type": "SiteNavigationElement",
+    "@id": "https://www.enfycon.com/#nav-industries",
+    "position": 5,
+    "name": "Industries",
+    "description": "Bespoke digital solutions for Banking, HCM, Healthcare, Government, Logistics, and Manufacturing.",
+    "url": "https://www.enfycon.com/industries"
+  },
+  {
+    "@type": "SiteNavigationElement",
+    "@id": "https://www.enfycon.com/#nav-blogs",
+    "position": 6,
+    "name": "Blogs & Insights",
+    "description": "Latest thought leadership, articles, and insights on AI and digital transformation.",
+    "url": "https://www.enfycon.com/blogs"
+  },
+  {
+    "@type": "SiteNavigationElement",
+    "@id": "https://www.enfycon.com/#nav-contact",
+    "position": 7,
+    "name": "Contact Us",
+    "description": "Get in touch with enfycon's global team in the USA, India, and UAE.",
+    "url": "https://www.enfycon.com/contact-us"
+  }
+];
+
 export const WEBSITE_SCHEMA = {
   "@type": "WebSite",
   "@id": "https://www.enfycon.com/#website",
@@ -365,6 +424,12 @@ export const WEBSITE_SCHEMA = {
     },
     "query-input": "required name=search_term_string"
   },
+  "hasPart": SITE_NAVIGATION_ITEMS.map(nav => ({
+    "@type": "WebPage",
+    "name": nav.name,
+    "url": nav.url,
+    "description": nav.description
+  })),
   "inLanguage": "en-US"
 };
 
@@ -372,18 +437,12 @@ export const SITE_NAVIGATION_SCHEMA = {
   "@type": "ItemList",
   "@id": "https://www.enfycon.com/#site-navigation",
   "name": "Primary Site Navigation",
-  "itemListElement": [
-    { "@type": "SiteNavigationElement", "position": 1, "name": "About Us", "url": "https://www.enfycon.com/about" },
-    { "@type": "SiteNavigationElement", "position": 2, "name": "Services", "url": "https://www.enfycon.com/services" },
-    { "@type": "SiteNavigationElement", "position": 3, "name": "GCC Solutions", "url": "https://www.enfycon.com/global-capability-center" },
-    { "@type": "SiteNavigationElement", "position": 4, "name": "Our Products", "url": "https://www.enfycon.com/products" },
-    { "@type": "SiteNavigationElement", "position": 5, "name": "Contact Us", "url": "https://www.enfycon.com/contact-us" }
-  ]
+  "itemListElement": SITE_NAVIGATION_ITEMS
 };
 
 export const GLOBAL_SCHEMA = {
   "@context": "https://schema.org",
-  "@graph": [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, SITE_NAVIGATION_SCHEMA]
+  "@graph": [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, SITE_NAVIGATION_SCHEMA, ...SITE_NAVIGATION_ITEMS]
 };
 
 export const IT_STAFFING_SCHEMA = [
@@ -1268,7 +1327,7 @@ export function getUnifiedSchema(pageSchema = []) {
   const validArr = inputArr.filter(e => e !== null && e !== undefined);
   const pageEntities = JSON.parse(JSON.stringify(validArr));
 
-  const graphEntities = [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, SITE_NAVIGATION_SCHEMA];
+  const graphEntities = [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, SITE_NAVIGATION_SCHEMA, ...SITE_NAVIGATION_ITEMS];
 
   // Find the primary WebPage entity to attach FAQs to, if any
   const webPageRef = pageEntities.find(e => e && (e["@type"] === "WebPage" || (Array.isArray(e["@type"]) && e["@type"].includes("WebPage"))));

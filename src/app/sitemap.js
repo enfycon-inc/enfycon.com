@@ -101,7 +101,9 @@ export default async function sitemap() {
         "/services": 0.94,
         "/global-capability-center": 0.93,
         "/products": 0.92,
-        "/contact-us": 0.91
+        "/industries": 0.91,
+        "/blogs": 0.89,
+        "/contact-us": 0.88,
     };
 
     const staticRouteObjects = staticRoutes.map((route) => ({
