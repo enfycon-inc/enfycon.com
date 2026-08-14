@@ -20,15 +20,15 @@ export async function logToolUsage(toolName, metadata = {}, targetSheet = "Userl
       ...metadata,
     };
 
-    // We do not wait for the response to prevent slowing down the user's request
-    fetch(GOOGLE_SHEET_WEB_APP_URL, {
+    // Await fetch to ensure serverless functions complete the logging request
+    await fetch(GOOGLE_SHEET_WEB_APP_URL, {
       method: "POST",
       mode: "no-cors", // Required for simple Apps Script web apps without CORS preflight issues
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(payload),
-    }).catch(err => console.error("Background logging failed:", err));
+    });
     
   } catch (error) {
     console.error("Failed to log usage to Google Sheets:", error);
