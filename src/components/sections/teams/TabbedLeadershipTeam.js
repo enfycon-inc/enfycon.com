@@ -56,6 +56,7 @@ const teamMembers = [
     //     image: "/images/team/sudhakar-meriga.jpg",
     //     expertise: ["Technology strategy", "AI roadmap", "Product engineering", "Architecture governance"]
     // },
+    //change
     {
         id: 5,
         category: "business",
