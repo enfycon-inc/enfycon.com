@@ -45,17 +45,17 @@ const teamMembers = [
         image: "/images/team/ashutosh-dash.jpg",
         expertise: ["Corporate strategy", "Business growth", "Global operations", "Innovation leadership", "Strategic partnerships"]
     },
-    {
-        id: 4,
-        category: "executive",
-        categoryName: "Executive Leadership",
-        name: "Sudhakar Meriga",
-        role: "Chief Technology Officer",
-        bio: "Sudhakar Meriga leads enfycon's technology function as Chief Technology Officer, bringing over two decades of relevant experience in technology strategy, enterprise architecture, and AI-led product engineering.",
-        fullBio: "Sudhakar Meriga leads enfycon's technology function as Chief Technology Officer, bringing over two decades of relevant experience in technology strategy, enterprise architecture, and AI-led product engineering to guide the company's technical direction.\n\nExperience: 22+ years of relevant technology industry experience.",
-        image: "/images/team/sudhakar-meriga.jpg",
-        expertise: ["Technology strategy", "AI roadmap", "Product engineering", "Architecture governance"]
-    },
+    // {
+    //     id: 4,
+    //     category: "executive",
+    //     categoryName: "Executive Leadership",
+    //     name: "Sudhakar Meriga",
+    //     role: "Chief Technology Officer",
+    //     bio: "Sudhakar Meriga leads enfycon's technology function as Chief Technology Officer, bringing over two decades of relevant experience in technology strategy, enterprise architecture, and AI-led product engineering.",
+    //     fullBio: "Sudhakar Meriga leads enfycon's technology function as Chief Technology Officer, bringing over two decades of relevant experience in technology strategy, enterprise architecture, and AI-led product engineering to guide the company's technical direction.\n\nExperience: 22+ years of relevant technology industry experience.",
+    //     image: "/images/team/sudhakar-meriga.jpg",
+    //     expertise: ["Technology strategy", "AI roadmap", "Product engineering", "Architecture governance"]
+    // },
     {
         id: 5,
         category: "business",
