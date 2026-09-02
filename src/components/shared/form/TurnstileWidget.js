@@ -27,6 +27,7 @@ const TurnstileWidget = ({ siteKey, theme = "light", size = "normal" }) => {
             theme,
             size,
             appearance: "always",
+            retry: "never",
             "response-field": true,
             "response-field-name": "cf-turnstile-response",
             "error-callback": (error) => {

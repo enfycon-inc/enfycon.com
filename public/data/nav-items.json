@@ -243,15 +243,15 @@
 		"submenu": [
 			{
 				"id": 1,
-				"name": "Banking",
-				"icon": "fa-light fa-landmark",
-				"path": "/industries/banking"
+				"name": "Banking & Financial Services",
+				"icon": "fa-light fa-landmark-dome",
+				"path": "/industries/banking-financial-services"
 			},
 			{
 				"id": 2,
-				"name": "Finance",
-				"icon": "fa-light fa-chart-line",
-				"path": "/industries/finance"
+				"name": "Human Capital Management (HCM)",
+				"icon": "fa-light fa-users-gear",
+				"path": "/industries/human-capital-management"
 			},
 			{
 				"id": 3,
@@ -264,12 +264,6 @@
 				"name": "Government & Civic Services",
 				"icon": "fa-light fa-landmark",
 				"path": "/industries/government"
-			},
-			{
-				"id": 5,
-				"name": "Human Resource",
-				"icon": "fa-light fa-users",
-				"path": "/industries/human-resource"
 			},
 			{
 				"id": 6,

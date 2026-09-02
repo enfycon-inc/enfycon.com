@@ -18,15 +18,15 @@ const IndustriesPage = () => {
                             </h2>
                             <p className="sec-desc mt-3" style={{ maxWidth: "800px", margin: "0 auto" }}>
                                 From banking to supply chain, we deliver cutting-edge technology solutions
-                                tailored to transform industries and drive digital excellence across banking, finance,
-                                healthcare, human resources, legal services, logistics, manufacturing, and supply chain management.
+                                tailored to transform industries and drive digital excellence across banking & financial services,
+                                human capital management, government, healthcare, legal services, logistics, manufacturing, and tourism.
                             </p>
                         </div>
                     </div>
                 </div>
 
                 {/* Industry Cards Grid */}
-                <div className="row row-gap-4">
+                <div className="row row-gap-4 justify-content-center">
                     {industriesData.map((industry, idx) => (
                         <div key={industry.id} className="col-lg-4 col-md-6">
                             <IndustryCard industry={industry} idx={idx} />

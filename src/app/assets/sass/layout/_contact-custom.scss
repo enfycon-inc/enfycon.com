@@ -423,6 +423,16 @@
 
 /* Contact2 Blue Tone */
 .tj-contact-section.contact-blue {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    z-index: 1;
+
+    .bg-shape-1,
+    .bg-shape-2 {
+        display: none !important;
+    }
+
     background:
         radial-gradient(1200px 600px at 10% 12%, rgba(67, 97, 238, 0.24), rgba(2, 8, 40, 0) 60%),
         radial-gradient(900px 500px at 85% 18%, rgba(99, 140, 255, 0.18), rgba(2, 8, 40, 0) 55%),

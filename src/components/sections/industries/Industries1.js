@@ -5,11 +5,14 @@ import { industriesData } from "@/data/industriesData";
 
 const Industries1 = () => {
     const industryConfig = {
+        "banking-financial-services": { color: "#0891B2", icon: "fa-solid fa-building-columns" },
         banking: { color: "#0891B2", icon: "fa-solid fa-building-columns" }, // Teal
         finance: { color: "#10B981", icon: "fa-solid fa-chart-line" }, // Emerald green
+        "human-capital-management": { color: "#EC4899", icon: "fa-solid fa-users-gear" }, // Vibrant pink
+        hcm: { color: "#EC4899", icon: "fa-solid fa-users-gear" },
+        "human-resource": { color: "#EC4899", icon: "fa-solid fa-users" }, // Vibrant pink
         government: { color: "#64748B", icon: "fa-solid fa-landmark" }, // Slate
         healthcare: { color: "#8B5CF6", icon: "fa-solid fa-heart-pulse" }, // Vibrant purple
-        "human-resource": { color: "#EC4899", icon: "fa-solid fa-users" }, // Vibrant pink
         legal: { color: "#1E40AF", icon: "fa-solid fa-scale-balanced" }, // Deep blue
         "supply-chain-logistics": { color: "#F59E0B", icon: "fa-solid fa-truck-fast" }, // Amber
         manufacturing: { color: "#F97316", icon: "fa-solid fa-industry" }, // Vibrant orange
