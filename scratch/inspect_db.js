@@ -12,23 +12,15 @@ envContent.split('\n').forEach(l => {
 const supabase = createClient(url, key);
 
 async function inspect() {
-  const { data: rows, error } = await supabase.from('company_knowledge').select('topic, content');
-  if (error) {
-    console.error('Error fetching company_knowledge:', error);
-  } else {
-    console.log(`Total topics in Supabase company_knowledge: ${rows.length}`);
-    const filtered = rows.filter(r => r.topic.includes('Cybersecurity') || r.topic.includes('Digital Marketing') || r.topic.includes('Data & Analytics'));
-    filtered.forEach(r => {
-      console.log(`Topic: "${r.topic}"`);
-      console.log(`Content: "${r.content}"\n`);
-    });
-  }
+  console.log('--- Testing Anon Key Permissions After Policy Update ---');
+  const { data: leads, count: lCount, error: lErr } = await supabase.from('chat_leads').select('name, email', { count: 'exact' });
+  console.log('chat_leads SELECT:', lErr ? `Blocked (${lErr.message})` : `ALLOWED (Returned ${leads ? leads.length : 0} rows, Total: ${lCount})`);
+  
+  const { data: sess, count: sCount, error: sErr } = await supabase.from('chat_sessions').select('*', { count: 'exact' });
+  console.log('chat_sessions SELECT:', sErr ? `Blocked (${sErr.message})` : `ALLOWED (Returned ${sess ? sess.length : 0} rows, Total: ${sCount})`);
 
-  const { count: sitemapCount } = await supabase.from('site_indices').select('*', { count: 'exact', head: true });
-  console.log(`\nTotal indexed chunks in site_indices: ${sitemapCount}`);
-
-  const { data: truefixChunks } = await supabase.from('site_indices').select('url').ilike('url', '%truefix%');
-  console.log(`Truefix chunks in site_indices:`, (truefixChunks || []).map(c => c.url));
+  const { data: qa, count: qCount, error: qErr } = await supabase.from('qa_cache').select('question', { count: 'exact' });
+  console.log('qa_cache SELECT:', qErr ? `Blocked (${qErr.message})` : `ALLOWED (Returned ${qa ? qa.length : 0} rows, Total: ${qCount})`);
 }
 
 inspect();
