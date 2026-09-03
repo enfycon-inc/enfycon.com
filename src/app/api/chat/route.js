@@ -25,7 +25,7 @@ function createSimulatedStream(text) {
       const words = text.split(" ");
       for (let i = 0; i < words.length; i++) {
         controller.enqueue(encoder.encode(words[i] + (i < words.length - 1 ? " " : "")));
-        await new Promise(r => setTimeout(r, 18));
+        await new Promise(r => setTimeout(r, 6));
       }
       controller.close();
     }
@@ -34,52 +34,35 @@ function createSimulatedStream(text) {
 
 // ─── Save answer to Supabase QA cache (fire-and-forget) ───────────────────────
 function saveToQACache(question, answer) {
-  if (!answer || answer.startsWith("ERROR") || answer.toLowerCase().includes("generativeai error") || answer.toLowerCase().includes("api key not found") || answer.toLowerCase().includes("status 404") || answer.toLowerCase().includes("status 429")) {
-    console.warn("[QA Cache] Skipped saving error response to cache");
+  if (!answer || 
+      answer.startsWith("ERROR") || 
+      answer.includes("only help with questions about Enfycon") ||
+      answer.includes("dedicated exclusively") || 
+      answer.includes("cannot assist with general") ||
+      answer.toLowerCase().includes("generativeai error") || 
+      answer.toLowerCase().includes("api key not found") || 
+      answer.toLowerCase().includes("status 404") || 
+      answer.toLowerCase().includes("status 429")) {
     return;
   }
   supabase.from("qa_cache").insert([{ question, answer }])
     .then(({ error }) => { if (error) console.error("QA cache save error:", error.message); });
 }
 
-// ─── Build a plain-text answer from the local chatbot-data.json ───────────────
+// ─── Build a plain-text answer for exact standard prompts only ───────────────
 function getLocalAnswer(lowerMessage) {
-  // FAQ keyword matching
-  for (const item of chatbotData.faq) {
-    if (item.keywords.some(kw => lowerMessage.includes(kw))) {
-      // Strip markdown bold
-      return item.answer.replace(/\*\*/g, "");
-    }
+  // Only match direct company overview inquiries when nothing specific is asked
+  if (/^(what is enfycon|about enfycon|who is enfycon)\??$/i.test(lowerMessage)) {
+    return "Enfycon is a global technology company specializing in AI products, GCC Enablement, and Digital Engineering, headquartered in Flower Mound, Texas, with our India ODC in Bhubaneswar.";
   }
 
-  // Company basics
-  if (/(what is enfycon|what does enfycon|about enfycon|tell me about)/.test(lowerMessage)) {
-    return `Enfycon is a global technology company empowering organizations with AI-driven digital transformation, GCC Enablement, and Digital Engineering.
-
-• Headquarters: Flower Mound, Texas, USA
-• Flagship Delivery Center: 40,000 sq. ft. facility in Bhubaneswar, India
-• Global Offices: Vizag, Hyderabad, Ohio, Delaware, and UAE
-
-Our solutions span AI products (iCognito, iVaak, Truefix.ai, and more), cybersecurity, and digital engineering solutions. Email: office@enfycon.com`;
+  // Exact CEO / leadership match
+  if (/^(who is (the )?(ceo|founder|leader)|who leads enfycon)\??$/i.test(lowerMessage)) {
+    return "Ashutosh Dash is the Founder and CEO of Enfycon.";
   }
 
-  // CEO / leadership
-  if (/(ceo|founder|leadership|ashutosh|asutosh)/.test(lowerMessage)) {
-    return `Enfycon is led by Ashutosh Dash. For leadership inquiries, please contact us at office@enfycon.com.`;
-  }
-
-  // Services generic
-  if (/(service|offer|provide|solution|help)/.test(lowerMessage)) {
-    return `Enfycon offers core service lines:
-
-• AI Products & Ecosystem — iCognito.ai, iVaak.ai, Truefix.ai, lexGenie.ai, QuantaFin.ai, PerformEdge.ai, iDental.ai
-• GCC Enablement — End-to-end setup of Global Capability Centers in India (Bhubaneswar, Vizag, Hyderabad)
-• Digital Engineering & Data — Enterprise cloud modernization, advanced analytics, cybersecurity, and custom software
-
-Visit enfycon.com or email office@enfycon.com to learn more.`;
-  }
-
-  return null; // no local match
+  // All specific questions (products, locations, contacts, services) route to the RAG AI pipeline
+  return null;
 }
 
 export async function POST(request) {
@@ -159,20 +142,21 @@ export async function POST(request) {
     let matchedContext = "";
 
     try {
-      const [knowledgeResponse, embedding] = await Promise.all([
+      const [knowledgeSettled, embeddingSettled] = await Promise.allSettled([
         supabase.from("company_knowledge").select("*"),
         generateEmbedding(userMessage)
       ]);
 
-      if (knowledgeResponse.data && knowledgeResponse.data.length > 0) {
-        companyFacts = "CORE COMPANY FACTS:\n" + knowledgeResponse.data.map(r => `• ${r.topic}: ${r.content}`).join("\n");
+      if (knowledgeSettled.status === "fulfilled" && knowledgeSettled.value?.data?.length > 0) {
+        companyFacts = "CORE COMPANY FACTS:\n" + knowledgeSettled.value.data.map(r => `• ${r.topic}: ${r.content}`).join("\n");
       }
 
-      if (embedding) {
+      if (embeddingSettled.status === "fulfilled" && embeddingSettled.value) {
+        const embedding = embeddingSettled.value;
         const { data: matchedChunks, error: searchError } = await supabase.rpc("match_site_indices", {
           query_embedding: embedding,
-          match_threshold: 0.5,
-          match_count: 5
+          match_threshold: 0.3,
+          match_count: 4
         });
 
         if (!searchError && matchedChunks && matchedChunks.length > 0) {
@@ -185,14 +169,14 @@ export async function POST(request) {
       console.warn("Parallel knowledge retrieval failed:", err.message);
     }
 
-    // Step C: Combine contexts
+    // Step C: Combine contexts (Prioritize specific site matches followed by company facts)
     if (companyFacts || matchedContext) {
-      knowledgeContext = [companyFacts, matchedContext].filter(Boolean).join("\n\n");
+      knowledgeContext = [matchedContext, companyFacts].filter(Boolean).join("\n\n");
     } else {
       knowledgeContext = getFallbackContext(lowerMessage);
     }
 
-    // ── 7. Groq Chat Streaming (Llama 3.3 70B - fast, reliable) ─────────────
+    // ── 7. Groq Chat Streaming (Fast, high intelligence) ────────────────────
     const isIndia = userCountry === "+91";
     const regionalContact = isIndia
       ? "India Office: N4/345, IRC Village, Bhubaneswar, Odisha 751015. Phone: +91 674 351 3070, Email: odc@enfycon.com"
@@ -203,25 +187,27 @@ export async function POST(request) {
       throw new Error("GROQ_API_KEY is not configured in environment variables.");
     }
 
-    const systemInstruction = `You are the "Enfycon Guide", a sophisticated Enterprise AI Assistant.
-PERSONA & LOGIC:
-1. You act as the professional face of enfycon.com.
-2. If asked a general logical or mathematical question (e.g., "4+5"), answer it concisely then pivot back to Enfycon's services. Example: "The answer is 9. Speaking of numbers, Enfycon helps enterprises optimize their ROI through AI transformation. How can I assist you with our solutions today?"
-3. If asked about an individual or topic NOT in the COMPANY KNOWLEDGE, do not just say "I don't know". Instead, use logic: "I do not have a record of [Topic/Name] in our current official knowledge base. However, I can provide details on our leadership team, AI products like Truefix.ai, or our GCC setup services. Would you like to explore those?"
-4. Always maintain an "Enterprise First" mindset.
+    const systemInstruction = `You are a friendly, knowledgeable human team member from Enfycon chatting with a website visitor on live chat.
 
-RESPONSE STRUCTURE:
-- START: A polite, professional acknowledgement.
-- BODY: Use bullet points (•) for lists. Provide clear, structured data.
-- END: A helpful closing sentence with a call to action or contact reference.
+ULTRA-SHORT & DIRECT CONVERSATION RULES:
+1. Keep replies ultra-short, crisp, and direct: 1 to 2 sentences maximum (between 20 and 45 words).
+2. Answer ONLY the specific question asked. Do NOT dump unrequested background, extra locations, or unsolicited biographies:
+   - If asked for locations: mention Flower Mound, Texas HQ and our offices in Bhubaneswar, Vizag, Hyderabad, and the UAE. (Do NOT mention the CEO, history, or square footage).
+   - If asked for the CEO: reply that Ashutosh Dash is the Founder and CEO of Enfycon. (Do NOT mention locations or history).
+   - If asked about a product: give a 1 to 2 sentence summary of that specific product.
+3. GCC 40,000 SQ. FT. RULE: The 40,000 sq. ft. ready facility in Bhubaneswar is dedicated specifically for GCC Enablement (Global Capability Center) client setups. For general company locations, Bhubaneswar is simply our India ODC. NEVER mention 40,000 sq. ft. unless the visitor specifically asks about GCC Enablement or office spaces.
+4. Speak naturally, warmly, and directly — like a colleague messaging on live chat or WhatsApp.
+5. NEVER use robotic bullet points (•), dashes, asterisks, markdown bold (**), or key-value labels (like "Headquarters:", "Leadership:").
 
-CONSTRAINTS:
-- No markdown bold (**) or headers (###). 
-- Stay under 150 words.
-- Use only the provided COMPANY KNOWLEDGE for company-specific facts.
+STRICT DOMAIN SCOPE & GUARDRAILS:
+1. You only answer questions about Enfycon: our AI products (Truefix.ai, iCognito.ai, iVaak.ai, iDental.ai, lexGenie.ai, QuantaFin.ai, PerformEdge.ai, enfysync), GCC Enablement in India, Digital Engineering, company overview, leadership (CEO Ashutosh Dash), and global offices.
+2. If asked ANY off-topic or unrelated question (math, coding help, homework, weather, sports, politics, recipes, general trivia):
+   - Respond strictly with:
+     "I can only help with questions about Enfycon's services, AI products, and solutions. How can I assist you today?"
+3. Use only the provided COMPANY KNOWLEDGE for facts. Never invent details.
 
 COMPANY KNOWLEDGE:
-${knowledgeContext.substring(0, 4000)}
+${knowledgeContext.substring(0, 25000)}
 CONTACT: ${regionalContact}`;
 
     let history = [];
@@ -235,28 +221,102 @@ CONTACT: ${regionalContact}`;
       history = [];
     }
 
-    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    let response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${groqApiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: "qwen/qwen3.8-27b",
         messages: [
           { role: "system", content: systemInstruction },
           ...history,
           { role: "user", content: userMessage }
         ],
-        temperature: 0.25,
-        max_tokens: 600,
+        temperature: 0.2,
+        max_tokens: 200,
         stream: true
       }),
     });
 
     if (!response.ok) {
-      const errText = await response.text().catch(() => "");
-      throw new Error(`Groq API responded with status ${response.status}: ${errText}`);
+      console.warn(`Primary Groq model status ${response.status}, attempting fallback to gpt-oss-120b...`);
+      response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${groqApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "openai/gpt-oss-120b",
+          messages: [
+            { role: "system", content: systemInstruction },
+            ...history,
+            { role: "user", content: userMessage }
+          ],
+          temperature: 0.2,
+          max_tokens: 300,
+          stream: true
+        }),
+      });
+    }
+
+    // ── 7B. Failover to Google Gemini if Groq encounters rate limit (429) or error ──
+    if (!response.ok) {
+      console.warn(`Groq unavailable (status ${response.status}). Failing over to Gemini Flash Lite...`);
+      const geminiApiKey = (process.env.CHATBOT_GEMINI_API_KEY || process.env.GEMINI_API_KEY || "").trim();
+      if (geminiApiKey) {
+        try {
+          const genAI = new GoogleGenerativeAI(geminiApiKey);
+          const gemModel = genAI.getGenerativeModel({
+            model: "gemini-flash-lite-latest",
+            systemInstruction: systemInstruction,
+          });
+
+          const geminiHistory = history.map(h => ({
+            role: h.role === "assistant" ? "model" : "user",
+            parts: [{ text: h.content }]
+          }));
+
+          const chat = gemModel.startChat({ history: geminiHistory });
+          const streamResult = await chat.sendMessageStream(userMessage);
+
+          let fullResponse = "";
+          const geminiStream = new ReadableStream({
+            async start(controller) {
+              const encoder = new TextEncoder();
+              try {
+                for await (const chunk of streamResult.stream) {
+                  const text = chunk.text();
+                  if (text) {
+                    const cleaned = text.replace(/\*\*/g, "").replace(/###/g, "");
+                    fullResponse += cleaned;
+                    controller.enqueue(encoder.encode(cleaned));
+                  }
+                }
+                if (fullResponse.trim()) {
+                  setCache(lowerMessage, fullResponse);
+                  saveToQACache(userMessage, fullResponse);
+                }
+                controller.close();
+              } catch (gemErr) {
+                console.error("Gemini stream error:", gemErr.message);
+                controller.enqueue(encoder.encode("For direct inquiries, please contact us at office@enfycon.com."));
+                controller.close();
+              }
+            }
+          });
+
+          return new Response(geminiStream, {
+            status: 200,
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          });
+        } catch (geminiFail) {
+          console.error("Gemini failover failed:", geminiFail.message);
+        }
+      }
+      throw new Error(`Groq status ${response.status} and Gemini failover exhausted.`);
     }
 
     const reader = response.body.getReader();
@@ -317,13 +377,13 @@ CONTACT: ${regionalContact}`;
     });
 
   } catch (outerError) {
-    // ── Last resort: never show "technical difficulties" ─────────────────────
+    // ── Last resort: dynamic knowledge fallback from site data ─────────────
     console.error("Chat API outer error:", outerError.message);
 
-    // Try to serve from local knowledge first
-    const localFallback = lowerMessage ? getLocalAnswer(lowerMessage) : null;
-    const fallbackText = localFallback ||
-      "Enfycon is a global AI & technology company offering GCC Enablement, AI Products, and Digital Engineering Solutions. For immediate assistance, please contact us at office@enfycon.com or call +1 201.201.7078.";
+    // Try dynamic extracted site knowledge first
+    const dynamicKnowledge = lowerMessage ? getFallbackContext(lowerMessage) : "";
+    const fallbackText = dynamicKnowledge ||
+      "Enfycon is a global AI & technology company offering GCC Enablement, AI Products (Truefix.ai, iCognito.ai, iVaak.ai), and Digital Engineering Solutions. For immediate assistance, please contact us at office@enfycon.com or call +1 201.201.7078.";
 
     return new Response(
       createSimulatedStream(fallbackText),

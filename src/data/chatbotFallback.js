@@ -43,7 +43,7 @@ export function getDynamicKnowledge() {
     },
     {
       topic: "Global Locations",
-      content: "HQ: Flower Mound, Texas, USA. Vizag Office: IT Park Rushikonda, Visakhapatnam, AP, India. Flagship GCC ODC: Bhubaneswar, Odisha (40,000 sq. ft.). Offices in Hyderabad, Ohio, Delaware, and UAE.",
+      content: "HQ: Flower Mound, Texas, USA. India ODC: Bhubaneswar, Odisha. Offices in Vizag, Hyderabad, Ohio, Delaware, and UAE. Turnkey 40,000 sq. ft. facility dedicated for GCC Enablement clients.",
     },
     {
       topic: "Contact Information",

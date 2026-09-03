@@ -5,7 +5,9 @@
 	"scripts": {
 		"dev": "next dev --turbopack",
 		"build": "next build --turbopack",
-		"start": "next start"
+		"start": "next start",
+		"sync-knowledge": "node scripts/syncKnowledge.js",
+		"postbuild": "node scripts/syncKnowledge.js --production-only"
 	},
 	"browserslist": [
 		">0.3%",

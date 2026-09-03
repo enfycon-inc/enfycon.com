@@ -1,7 +1,7 @@
 {
   "company_info": {
     "name": "enfycon",
-    "mission": "Empowering global organizations through AI-driven digital transformation, GCC enablement, and strategic IT staffing.",
+    "mission": "Empowering global organizations through AI-driven digital transformation, GCC enablement, and Digital Engineering.",
     "locations": [
       {
         "city": "Flower Mound",
@@ -11,7 +11,7 @@
       {
         "city": "Bhubaneswar",
         "country": "India",
-        "type": "Flagship 40,000 sq. ft. Facility"
+        "type": "India Offshore Development Center (ODC)"
       },
       {
         "city": "Hyderabad",

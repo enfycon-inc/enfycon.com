@@ -25,7 +25,7 @@ export function getFormattedCompanyKnowledge() {
         "enfycon operates global office locations across North America and India:\n" +
         "• Texas HQ (USA): 3921 Long Prairie Road, Building 5, Flower Mound, TX 75208 | Phone: +1 201.201.7878 | Email: texas@enfycon.com / office@enfycon.com\n" +
         "• Vizag Office (India): Hill No 2, Plot C2, IT PARK Rushikonda, Visakhapatnam, Andhra Pradesh 530048 | Phone: +91 6372770193 | Email: vizag@enfycon.com\n" +
-        "• Bhubaneswar Flagship GCC ODC (India): N4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015 (40,000 sq. ft. ready facility) | Phone: +91 6372770193 | Email: odc@enfycon.com\n" +
+        "• Bhubaneswar ODC (India): N4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015 | Phone: +91 6372770193 | Email: odc@enfycon.com\n" +
         "• Hyderabad Office (India): Unit 308 & 309, Jains Sadguru Capital Park, Madhapur, Hyderabad, Telangana 500084 | Phone: +91 6372770193 | Email: hyderabad@enfycon.com\n" +
         "• Ohio Office (USA): 6500 Emerald Parkway, Suite 100, Dublin, OH 43016 | Phone: +1 216.888.3007 | Email: ohio@enfycon.com\n" +
         "• Delaware Office (USA): 112 Capitol Trail, Suite A33, Newark, DE 19711 | Phone: +1 302.273.1130 | Email: delaware@enfycon.com\n" +
