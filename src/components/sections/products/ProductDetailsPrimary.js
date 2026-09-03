@@ -1,13 +1,10 @@
-// import { useState } from "react";
 import Link from "next/link";
 import IconFeatureGrid from "@/components/shared/sections/IconFeatureGrid";
-import ProductUseCaseSection from "@/components/sections/products/ProductUseCaseSection";
+import ProductUseCaseSection2 from "@/components/sections/products/ProductUseCaseSection2";
 import EnfysyncDemoForm from "@/components/sections/products/EnfysyncDemoForm";
 import IvaakDemoForm from "@/components/sections/products/IvaakDemoForm";
 
 const ProductDetailsPrimary = ({ option }) => {
-    // const [isHovering, setIsHovering] = useState(false);
-
     const {
         currentItem,
         items,
@@ -20,7 +17,7 @@ const ProductDetailsPrimary = ({ option }) => {
     const { title, desc, longDesc, tagline } = currentItem || {};
 
     return (
-        <section className="tj-service-area" id="product-details">
+        <section className="tj-service-area product-details-v2-area" id="product-details">
 
             {/* Product Description - Containerized */}
             <div className="container section-gap-top mb-0">
@@ -28,16 +25,16 @@ const ProductDetailsPrimary = ({ option }) => {
                     <div className="col-lg-12">
                         <div className="post-details-wrapper py-5">
                             {currentItem.overviewTitle && (
-                                <h3 className="section-title text-primary mb-4 text-3xl">{currentItem.overviewTitle}</h3>
+                                <h3 className="section-title text-navy mb-4 text-3xl">{currentItem.overviewTitle}</h3>
                             )}
                             <div className="blog-text">
                                 <div className="service-section wow fadeInUp" data-wow-delay=".3s">
                                     {longDesc ? (
                                         longDesc.map((text, i) => (
-                                            <p key={i} className="mb-4 text-lg">{text}</p>
+                                            <p key={i} className="overview-lead-text mb-4 text-lg">{text}</p>
                                         ))
                                     ) : (
-                                        desc && <p className="mb-4 text-lg">{desc}</p>
+                                        desc && <p className="overview-lead-text mb-4 text-lg">{desc}</p>
                                     )}
                                     
                                     {/* Request Demo Button for enfysync / ivaak-ai */}
@@ -55,36 +52,43 @@ const ProductDetailsPrimary = ({ option }) => {
                 </div>
             </div>
 
-            {/* Key Benefits Section - Full Width (Gray Background) */}
+            {/* Key Benefits Section - Soft Cool Gray Background */}
             {currentItem.benefits && (
                 <IconFeatureGrid
                     title="Key Benefits"
                     items={currentItem.benefits}
-                    sectionClass="product-benefits-section  py-5"
-                    cardClass="gradient-border-card"
+                    sectionClass="product-benefits-section bg-gray-1 py-5 border-top border-bottom border-color-subtle"
+                    cardClass="enterprise-unified-card"
                 />
             )}
 
-            {/* Transforms Section - How it Transforms Your Practice */}
+            {/* Transforms Section - Clean White Background */}
             {currentItem.transforms && (
                 <IconFeatureGrid
                     title="How It Transforms Your Practice"
                     items={currentItem.transforms}
-                    sectionClass="product-transforms-section bg-gray-1  py-5"
+                    sectionClass="product-transforms-section py-5"
+                    cardClass="enterprise-unified-card"
                 />
             )}
 
-            {/* How It Works Section - Full Width (White Background) */}
+            {/* How It Works Section - Soft Cool Gray Background */}
             {currentItem.howItWorks && (
                 <IconFeatureGrid
                     title="How It Works"
                     items={currentItem.howItWorks}
-                    sectionClass="product-how-it-works-section   py-5"
+                    sectionClass="product-how-it-works-section bg-gray-1 py-5 border-top border-bottom border-color-subtle"
+                    cardClass="enterprise-unified-card"
                 />
             )}
 
-            {/* Use Cases Section - Gradient Cards */}
-            <ProductUseCaseSection items={currentItem.useCases} />
+            {/* Classical B2B Use Cases Section */}
+            <ProductUseCaseSection2
+                items={currentItem.useCases}
+                productTitle={currentItem.title}
+                tagline={currentItem.tagline}
+                productId={currentItem.id}
+            />
 
             {/* Enfysync Demo Form */}
             {currentItem.id === "enfysync" && <EnfysyncDemoForm />}
