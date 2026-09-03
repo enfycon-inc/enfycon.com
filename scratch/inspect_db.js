@@ -12,12 +12,16 @@ envContent.split('\n').forEach(l => {
 const supabase = createClient(url, key);
 
 async function inspect() {
-  const { data: topics, error } = await supabase.from('company_knowledge').select('topic');
+  const { data: rows, error } = await supabase.from('company_knowledge').select('topic, content');
   if (error) {
     console.error('Error fetching company_knowledge:', error);
   } else {
-    console.log(`Total topics in Supabase company_knowledge: ${topics.length}`);
-    topics.forEach(t => console.log(' -', t.topic));
+    console.log(`Total topics in Supabase company_knowledge: ${rows.length}`);
+    const filtered = rows.filter(r => r.topic.includes('Cybersecurity') || r.topic.includes('Digital Marketing') || r.topic.includes('Data & Analytics'));
+    filtered.forEach(r => {
+      console.log(`Topic: "${r.topic}"`);
+      console.log(`Content: "${r.content}"\n`);
+    });
   }
 
   const { count: sitemapCount } = await supabase.from('site_indices').select('*', { count: 'exact', head: true });

@@ -67,23 +67,25 @@ export function getFormattedCompanyKnowledge() {
   // 3. Services Categories & Offerings (Dynamic from serviceCategories)
   if (Array.isArray(serviceCategories)) {
     serviceCategories.forEach((category) => {
-      const catName = category.title || category.id;
-      const desc = category.description || "";
+      const catName = category.title || category.name || category.id;
+      const desc = category.desc || category.description || category.metaDescription || "";
       const subServicesList = Array.isArray(category.services)
-        ? category.services.map((s) => s.title).join("; ")
+        ? category.services.map((s) => s.title || s.name).filter(Boolean).join("; ")
         : "";
 
       knowledge.push({
         topic: `Service Category: ${catName}`,
-        content: `enfycon ${catName}: ${desc} Key Offerings: ${subServicesList}. URL: https://www.enfycon.com/services/${category.id}`,
+        content: `enfycon ${catName}: ${desc}${subServicesList ? ` Key Offerings: ${subServicesList}.` : ""} URL: https://www.enfycon.com/services/${category.id}`,
       });
 
       if (Array.isArray(category.services)) {
         category.services.forEach((sub) => {
-          if (sub.title && sub.desc) {
+          const subTitle = sub.title || sub.name;
+          const subDesc = sub.desc || sub.description || sub.overview || sub.contextDescription || "";
+          if (subTitle && subDesc) {
             knowledge.push({
-              topic: `Service Offering: ${sub.title}`,
-              content: `${sub.title} (under ${catName}): ${sub.desc}`,
+              topic: `Service Offering: ${subTitle}`,
+              content: `${subTitle} (under ${catName}): ${subDesc}`,
             });
           }
         });

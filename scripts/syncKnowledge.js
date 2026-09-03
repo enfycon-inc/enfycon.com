@@ -106,13 +106,16 @@ function buildKnowledgeItems() {
   const products = safeRequireData('src/data/productsData.js', 'productsData');
   if (Array.isArray(products)) {
     products.forEach(p => {
-      const parts = [
-        `${p.title} (${p.badge || 'AI Solution'}): ${p.description || ''}`,
-        p.features ? `Key Capabilities: ${p.features.slice(0, 4).join(', ')}` : null,
-        p.stats ? `Impact: ${p.stats.map(s => `${s.value} ${s.label}`).join(', ')}` : null,
-        `Learn more at: https://www.enfycon.com${p.link || ''}`
-      ].filter(Boolean);
-      items.push({ topic: `Product: ${p.title}`, content: parts.join('\n') });
+      const title = p.title || p.id;
+      const desc = p.desc || (Array.isArray(p.longDesc) ? p.longDesc[0] : '');
+      const tagline = p.tagline ? ` (${p.tagline})` : '';
+      const keyBenefits = Array.isArray(p.benefits)
+        ? ' Key Benefits: ' + p.benefits.map(b => b.title).join(', ') + '.'
+        : '';
+      items.push({
+        topic: `Product: ${title}`,
+        content: `${title}${tagline}: ${desc}${keyBenefits} URL: https://www.enfycon.com/products/${p.id}`
+      });
     });
   }
 
@@ -120,16 +123,27 @@ function buildKnowledgeItems() {
   const serviceCategories = safeRequireData('src/data/servicesData.js', 'serviceCategories');
   if (Array.isArray(serviceCategories)) {
     serviceCategories.forEach(cat => {
+      const catName = cat.title || cat.name || cat.id;
+      const desc = cat.desc || cat.description || cat.metaDescription || '';
+      const subServicesList = Array.isArray(cat.services)
+        ? cat.services.map(s => s.title || s.name).filter(Boolean).join(', ')
+        : '';
+
       items.push({
-        topic: `Service Category: ${cat.title}`,
-        content: `${cat.title}: ${cat.description || ''} Key offerings include: ${(cat.services || []).map(s => s.name).join(', ')}.`
+        topic: `Service Category: ${catName}`,
+        content: `enfycon ${catName}: ${desc}${subServicesList ? ` Key Offerings: ${subServicesList}.` : ''} URL: https://www.enfycon.com/services/${cat.id}`
       });
+
       if (Array.isArray(cat.services)) {
         cat.services.forEach(s => {
-          items.push({
-            topic: `Service Offering: ${s.name}`,
-            content: `${s.name} (Under ${cat.title}): ${s.description || ''} Features: ${(s.features || []).join(', ')}.`
-          });
+          const sTitle = s.title || s.name;
+          const sDesc = s.desc || s.description || s.overview || s.contextDescription || '';
+          if (sTitle && sDesc) {
+            items.push({
+              topic: `Service Offering: ${sTitle}`,
+              content: `${sTitle} (Under ${catName}): ${sDesc}`
+            });
+          }
         });
       }
     });
@@ -139,9 +153,11 @@ function buildKnowledgeItems() {
   const industries = safeRequireData('src/data/industriesData.js', 'industriesData');
   if (Array.isArray(industries)) {
     industries.forEach(ind => {
+      const title = ind.title || ind.id;
+      const overview = ind.overview?.text || ind.hero?.text || ind.desc || '';
       items.push({
-        topic: `Industry Solution: ${ind.title}`,
-        content: `${ind.title} Solutions: ${ind.desc || ''} Use Cases: ${(ind.useCases || []).map(u => u.title).join(', ')}.`
+        topic: `Industry Solution: ${title}`,
+        content: `enfycon ${title} Solutions: ${overview} URL: https://www.enfycon.com/industries/${ind.id}`
       });
     });
   }
