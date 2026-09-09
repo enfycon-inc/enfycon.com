@@ -254,7 +254,7 @@ export default function CareerPage() {
                                 </div>
 
                                 {/* Flow steps */}
-                                <div style={{ display: 'flex', alignItems: 'stretch', gap: 0, overflowX: 'auto', paddingBottom: 8 }}>
+                                <div className="no-scrollbar" style={{ display: 'flex', alignItems: 'stretch', gap: 0, overflowX: 'auto', paddingBottom: 8, scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}>
                                     {[
                                         {
                                             step: '01',

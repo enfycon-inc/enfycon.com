@@ -1,7 +1,7 @@
 "use client";
-import { memo } from "react";
+import { memo, useState, useEffect } from "react";
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
 import ButtonPrimary from "@/components/shared/buttons/ButtonPrimary";
 import useIsSticky from "@/hooks/useIsSticky";
 import ContactMenu from "./ContactMenu";
@@ -11,10 +11,18 @@ import Navbar from "./Navbar";
 import Search from "@/components/Search/Search";
 
 const Header = ({ isStickyHeader = false }) => {
+	const pathname = usePathname();
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 	const [isContactOpen, setIsContactOpen] = useState(false);
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const isSticky = useIsSticky(isStickyHeader);
+
+	// Automatically close mobile menu and popups when navigating to a new route
+	useEffect(() => {
+		setIsMobileMenuOpen(false);
+		setIsContactOpen(false);
+		setIsSearchOpen(false);
+	}, [pathname]);
 
 	const handleContactTogglerClick = () => {
 		setIsContactOpen(true);

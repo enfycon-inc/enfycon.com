@@ -43,23 +43,23 @@ const InterviewSimulatorPage = () => {
                         <InterviewSimulatorWhy />
 
                         <Faq2 
-                          customTitle="Simulator FAQs"
-                          customFaqs={[
+                          title="Simulator FAQs"
+                          data={[
                             {
-                              question: "How does the AI evaluate my answers?",
-                              answer: "Our AI analyzes your speech patterns, sentiment, and keyword usage against industry-standard 'perfect answers' and behavioral frameworks like the STAR method."
+                              title: "How does the AI evaluate my answers?",
+                              desc: "Our AI analyzes your speech patterns, sentiment, and keyword usage against industry-standard 'perfect answers' and behavioral frameworks like the STAR method."
                             },
                             {
-                              question: "Can I practice for any job role?",
-                              answer: "Yes, you can input any role title. The AI dynamically generates relevant technical and behavioral questions based on current market standards for that specific position."
+                              title: "Can I practice for any job role?",
+                              desc: "Yes, you can input any role title. The AI dynamically generates relevant technical and behavioral questions based on current market standards for that specific position."
                             },
                             {
-                              question: "Is my voice recording saved?",
-                              answer: "No. Your voice is processed in real-time for analysis and is never stored on our servers without your explicit consent."
+                              title: "Is my voice recording saved?",
+                              desc: "No. Your voice is processed in real-time for analysis and is never stored on our servers without your explicit consent."
                             },
                             {
-                              question: "What is a Confidence Score?",
-                              answer: "It is a metric derived from your tone, pace, and the lack of filler words, indicating how self-assured you sound during the interview."
+                              title: "What is a Confidence Score?",
+                              desc: "It is a metric derived from your tone, pace, and the lack of filler words, indicating how self-assured you sound during the interview."
                             }
                           ]}
                         />

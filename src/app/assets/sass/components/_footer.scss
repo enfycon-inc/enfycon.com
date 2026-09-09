@@ -502,8 +502,13 @@ START: Theme Footer CSS
 			padding: 0;
 			list-style: none;
 			display: flex;
+			flex-wrap: wrap;
 			align-items: center;
 			justify-content: center;
+
+			@media #{$sm, $xs} {
+				row-gap: 8px;
+			}
 
 			li {
 				position: relative;
@@ -520,8 +525,16 @@ START: Theme Footer CSS
 					top: 50%;
 					inset-inline-end: 0;
 					transform: translateY(-50%);
+
+					@media #{$xs} {
+						display: none;
+					}
 				}
-			
+
+				@media #{$xs} {
+					margin-inline-end: 8px;
+					padding-inline-end: 8px;
+				}
 
 				a {
 					font-size: 15px;
@@ -568,6 +581,10 @@ START: Theme Footer CSS
 .tj-footer-section {
 	&.footer-2 {
 		background-color: #050A1E; // Dark navy background
+		border-top: none !important;
+		margin-top: -1px;
+		position: relative;
+		z-index: 1;
 		padding-top: 50px;
 		border-radius: 0;
 		color: var(--tj-color-common-white);
@@ -749,6 +766,13 @@ START: Theme Footer CSS
 				
 				border-top: none;
 				padding: 25px 0;
+
+				@media #{$md, $sm, $xs} {
+					padding: 20px 0 95px;
+					flex-direction: column;
+					gap: 15px;
+					text-align: center;
+				}
 
 				.social-icons {
 					@media #{$md, $sm, $xs} {

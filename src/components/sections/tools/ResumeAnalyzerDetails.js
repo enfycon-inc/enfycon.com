@@ -55,31 +55,37 @@ const ResumeAnalyzerDetails = () => {
       category: "Content Quality",
       icon: <FileText size={24} />,
       color: "#3b82f6",
-      items: ["ATS parsing rate", "Repetition of words", "Grammar & spelling accuracy", "Quantified achievements"]
+      items: ["ATS parsing rate", "Repetition of words", "Grammar & spelling accuracy", "Content depth & clarity"]
     },
     {
       category: "Format & Structure",
       icon: <Layout size={24} />,
       color: "#6366f1",
-      items: ["File format & size", "Resume length", "Bullet point clarity"]
+      items: ["File format & size", "Resume length", "Bullet point clarity", "Margin & spacing consistency"]
     },
     {
       category: "Skills Optimization",
       icon: <Zap size={24} />,
       color: "#a855f7",
-      items: ["Relevant hard skills", "Essential soft skills", "Industry-based skill suggestions"]
+      items: ["Relevant hard skills", "Essential soft skills", "Industry-based skill suggestions", "Keyword density & placement"]
     },
     {
       category: "Core Sections Check",
       icon: <Settings size={24} />,
       color: "#22c55e",
-      items: ["Contact information accuracy", "Essential sections presence", "Personal branding & positioning"]
+      items: ["Contact information accuracy", "Essential sections presence", "Personal branding & positioning", "Professional profile links"]
     },
     {
       category: "Style & Presentation",
       icon: <Award size={24} />,
       color: "#f97316",
       items: ["Resume design quality", "Professional email usage", "Active voice usage", "Avoidance of buzzwords & clichés"]
+    },
+    {
+      category: "Experience & Impact",
+      icon: <TrendingUp size={24} />,
+      color: "#06b6d4",
+      items: ["Action verb strength", "Quantified metrics & ROI", "Career progression timeline", "Role-relevant accomplishments"]
     }
   ];
 

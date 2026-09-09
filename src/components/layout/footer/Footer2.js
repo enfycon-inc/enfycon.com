@@ -161,7 +161,7 @@ const Footer2 = () => {
 									))}
 								</div>
 								<div className="copyright-menu">
-									<ul className="d-flex list-unstyled m-0 gap-3 align-items-center">
+									<ul className="d-flex flex-wrap justify-content-center justify-content-lg-end list-unstyled m-0 gap-3 row-gap-2 align-items-center">
 										<li>
 											<Link href="/privacy-policy">Privacy Policy</Link>
 										</li>

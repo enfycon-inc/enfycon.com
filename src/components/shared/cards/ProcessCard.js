@@ -9,7 +9,7 @@ const ProcessCard = ({ processSingle, idx }) => {
 			data-wow-delay={makeWowDelay(idx, 0.3)}
 		>
 			<div className="process-step">
-				<span>{modifyNumber(idx + 1)}</span>
+				<span>{modifyNumber(id || idx + 1)}</span>
 			</div>
 			<div className="process-content">
 				<h4 className="title">{title}</h4>

@@ -4,26 +4,22 @@ import ButtonPrimary from "@/components/shared/buttons/ButtonPrimary";
 import IndustryCard6 from "@/components/shared/cards/IndustryCard6";
 import { industriesData } from "@/data/industriesData";
 import { useCallback, useEffect, useState } from "react";
-import { Pagination } from "swiper/modules";
+import { Pagination, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 const Industries6 = () => {
 	const industries = industriesData || [];
 	const initialDesktopIndex = 0;
-	const initialMobileSlide = 0;
 	const [currentIndex, setCurrentIndex] = useState(initialDesktopIndex);
-	const [isMobile, setIsMobile] = useState(false);
 	const handleCurrentIndex = useCallback(idx => {
 		setCurrentIndex(idx);
 	}, []);
 
 	useEffect(() => {
 		if (typeof window === "undefined") return;
-		const media = window.matchMedia("(max-width: 767px)");
+		const media = window.matchMedia("(max-width: 991px)");
 		const update = () => {
-			const nextIsMobile = media.matches;
-			setIsMobile(nextIsMobile);
-			if (!nextIsMobile) {
+			if (!media.matches) {
 				setCurrentIndex(initialDesktopIndex);
 			}
 		};
@@ -79,23 +75,31 @@ const Industries6 = () => {
 							data-wow-delay="0.6s"
 						>
 							<Swiper
-								slidesPerView={1.15}
-								spaceBetween={14}
-								centeredSlides={true}
+								slidesPerView={1}
+								spaceBetween={16}
+								centeredSlides={false}
+								loop={true}
 								speed={600}
-								initialSlide={initialMobileSlide}
-								pagination={{ clickable: true }}
-								onSlideChange={swiper => {
-									if (!isMobile) return;
-									handleCurrentIndex(swiper.activeIndex);
+								autoplay={{
+									delay: 3200,
+									disableOnInteraction: false,
+									pauseOnMouseEnter: true,
 								}}
+								pagination={{
+									clickable: true,
+								}}
+								grabCursor={true}
 								breakpoints={{
 									576: {
-										slidesPerView: 1.25,
-										spaceBetween: 16,
+										slidesPerView: 1.3,
+										spaceBetween: 18,
+									},
+									768: {
+										slidesPerView: 2,
+										spaceBetween: 20,
 									},
 								}}
-								modules={[Pagination]}
+								modules={[Pagination, Autoplay]}
 								className="h6-project-swiper__container"
 							>
 								{industries.map((industry, idx) => (
@@ -103,8 +107,7 @@ const Industries6 = () => {
 										<IndustryCard6
 											industry={industry}
 											idx={idx}
-											currentIndex={currentIndex}
-											handleCurrentIndex={handleCurrentIndex}
+											isSwiper={true}
 										/>
 									</SwiperSlide>
 								))}

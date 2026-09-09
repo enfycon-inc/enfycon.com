@@ -479,3 +479,25 @@
 img {
 	height: auto;
 }
+
+.no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+/* iOS Safari auto-zoom prevention: inputs must be >= 16px on mobile to prevent sudden viewport zoom on focus */
+@media screen and (max-width: 768px) {
+	input[type="text"],
+	input[type="email"],
+	input[type="tel"],
+	input[type="password"],
+	input[type="number"],
+	input[type="search"],
+	textarea,
+	select {
+		font-size: 16px !important;
+	}
+}

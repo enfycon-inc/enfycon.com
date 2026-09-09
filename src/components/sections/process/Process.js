@@ -1,7 +1,7 @@
 "use client";
 import ButtonPrimary from "@/components/shared/buttons/ButtonPrimary";
 import ProcessCard from "@/components/shared/cards/ProcessCard";
-import { Pagination } from "swiper/modules";
+import { Pagination, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 const Process = () => {
@@ -66,8 +66,15 @@ const Process = () => {
 								slidesPerView={1.15}
 								spaceBetween={16}
 								centeredSlides={true}
-								loop={true}
+								rewind={true}
+								slideToClickedSlide={true}
+								grabCursor={true}
 								speed={600}
+								autoplay={{
+									delay: 4000,
+									disableOnInteraction: false,
+									pauseOnMouseEnter: true,
+								}}
 								pagination={{
 									el: ".process-pagination",
 									clickable: true,
@@ -82,7 +89,7 @@ const Process = () => {
 										spaceBetween: 20,
 									},
 								}}
-								modules={[Pagination]}
+								modules={[Pagination, Autoplay]}
 								className="process-slider"
 							>
 								{process?.length

@@ -16,9 +16,6 @@ const Products2 = () => {
 		link: `/products/${product.id}`
 	}));
 
-	// Duplicate for slider loop effect
-	const duplicatedProducts = [...products, ...products];
-
 	return (
 		<section className="tj-project-section-2 section-gap">
 			<div className="container">
@@ -77,9 +74,9 @@ const Products2 = () => {
 								modules={[Pagination, Autoplay]}
 								className="project-slider"
 							>
-								{duplicatedProducts?.length
-									? duplicatedProducts?.map((product, idx) => (
-										<SwiperSlide key={idx}>
+								{products?.length
+									? products.map((product, idx) => (
+										<SwiperSlide key={product.id || idx}>
 											<PortfolioCard2 portfolio={product} />
 										</SwiperSlide>
 									))

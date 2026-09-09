@@ -423,6 +423,24 @@ const HeroSlider = ({ slides }) => {
                 user-select: none !important;
                 pointer-events: none !important;
             }
+            @media (max-width: 768px) {
+                .hero-eyebrow-tag {
+                    font-size: 0.72rem;
+                    letter-spacing: 1px;
+                    padding: 6px 14px;
+                    max-width: 100%;
+                    white-space: normal;
+                }
+            }
+            @media (max-width: 480px) {
+                .hero-eyebrow-tag {
+                    font-size: 0.65rem;
+                    letter-spacing: 0.5px;
+                    padding: 5px 12px;
+                    gap: 6px;
+                    line-height: 1.3;
+                }
+            }
             /* Hidden Selection Color for the whole hero wrapper - total protection */
             .tcs-hero-wrapper ::selection {
                 background: transparent !important;

@@ -423,10 +423,11 @@
 
 /* Contact2 Blue Tone */
 .tj-contact-section.contact-blue {
+    background-color: #060c1d !important;
     border-bottom: none !important;
-    margin-bottom: 0 !important;
+    margin-bottom: -2px !important;
     position: relative;
-    z-index: 1;
+    z-index: 2;
 
     .bg-shape-1,
     .bg-shape-2 {

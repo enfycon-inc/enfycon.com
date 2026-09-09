@@ -39,6 +39,12 @@ START: Working process CSS
 		}
 		.working-process-swiper .swiper-slide {
 			height: auto;
+			cursor: pointer;
+		}
+		.working-process-swiper .process-item {
+			height: 100%;
+			max-width: 100%;
+			cursor: pointer;
 		}
 	}
 }

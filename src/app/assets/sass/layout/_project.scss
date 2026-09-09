@@ -355,6 +355,40 @@ START: Project CSS
 }
 
 // tj-project-section-2
+.tj-project-section-2 {
+	.swiper-pagination-area {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: nowrap;
+		margin-top: 35px;
+		gap: 6px;
+		line-height: normal;
+
+		@media #{$sm, $xs} {
+			margin-top: 25px;
+			gap: 5px;
+		}
+
+		.swiper-pagination-bullet {
+			width: 8px;
+			height: 8px;
+			border-radius: 4px;
+			background-color: var(--tj-color-theme-primary);
+			opacity: 0.25;
+			margin: 0 !important;
+			transition: all 0.3s ease;
+			cursor: pointer;
+
+			&-active {
+				width: 28px;
+				opacity: 1;
+				border-radius: 4px;
+			}
+		}
+	}
+}
+
 .project-slider {
 	.project-item {
 		position: relative;
