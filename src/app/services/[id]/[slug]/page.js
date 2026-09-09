@@ -18,6 +18,7 @@ import DefaultServiceTemplate from "@/components/templates/services/DefaultServi
 import CyberSecurityServiceTemplate from "@/components/templates/services/CyberSecurityServiceTemplate";
 import ModernServiceTemplate from "@/components/templates/services/ModernServiceTemplate";
 import DigitalEngineeringServiceTemplate from "@/components/templates/services/DigitalEngineeringServiceTemplate";
+import ResourceAugmentationTemplate from "@/components/templates/services/ResourceAugmentationTemplate";
 
 const items = getALlServices();
 
@@ -77,8 +78,23 @@ export default async function ServiceDetails({ params }) {
         notFound();
     }
 
+    const isResourceAugmentation =
+        slug === "resource-augmentation" ||
+        slug === "global-engineering" ||
+        serviceData.id === "resource-augmentation" ||
+        serviceData.aliasId === "global-engineering" ||
+        slug === "onshore-engineering" ||
+        slug === "us-technology-resource-augmentation" ||
+        slug === "domestic-resource-augmentation" ||
+        slug === "offshore-dedicated-resources" ||
+        slug === "us-it-staffing" ||
+        slug === "domestic-it-staffing" ||
+        slug === "offshore-dedicated-teams";
+
     // Select the appropriate template based on the category ID (or aliasId)
-    const TemplateComponent = TEMPLATE_MAP[categoryData.id.toLowerCase()] || TEMPLATE_MAP[id] || DefaultServiceTemplate;
+    const TemplateComponent = isResourceAugmentation
+        ? ResourceAugmentationTemplate
+        : (TEMPLATE_MAP[categoryData.id.toLowerCase()] || TEMPLATE_MAP[id] || DefaultServiceTemplate);
 
     const blogCategory = getBlogCategoryForEntity('service', categoryData.id);
 

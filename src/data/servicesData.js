@@ -305,7 +305,7 @@ const rawServiceCategories = [
         name: "Digital Engineering",
         title: "Digital Engineering",
         metaTitle: "Digital Engineering Services & Enterprise Software | enfycon",
-        metaDescription: "Accelerate your digital transformation with enfycon's Digital Engineering services. Product Engineering, Core Engineering, and Global Engineering.",
+        metaDescription: "Accelerate your digital transformation with enfycon's Digital Engineering services. Product Engineering, Core Engineering, and Resource Augmentation.",
         desc: "Empowering enterprises to design, develop, integrate, and scale modern digital platforms using industry-leading technologies and engineering best practices.",
         img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85",
         img4: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85",
@@ -647,171 +647,275 @@ const rawServiceCategories = [
                         iconName: "tji-service-2"
                 },
                 {
-                        id: "global-engineering",
-                        aliasId: "onshore-engineering",
-                        title: "Global Engineering",
-                        contextDescription: "Dual-geography delivery capacity combining US strategic presence and India engineering scale under one accountable partnership.",
-                        metaTitle: "Global Engineering Services | US & India Delivery Teams | enfycon",
-                        metaDescription: "enfycon's Global Engineering services deliver dedicated US and India-based teams under one relationship — flexible, scalable engineering capacity wherever you need it.",
+                        id: "resource-augmentation",
+                        aliasId: "global-engineering",
+                        title: "Resource Augmentation",
+                        shortTitle: "Resource Augmentation",
+                        contextDescription: "Extend your team with specialized technology professionals, increase delivery capacity, and scale your workforce without unnecessary hiring complexity.",
+                        metaTitle: "Resource Augmentation & Staffing Services | enfycon",
+                        metaDescription: "Extend your team with enfycon's flexible Resource Augmentation services: US Technology Hiring (24-48h deployment), Domestic Staffing, and Offshore Dedicated Teams.",
                         keywords: [
-                                "Global Engineering",
-                                "US Delivery Teams",
-                                "India Delivery Teams",
-                                "Dual-Geography Model",
-                                "Blended Engagement",
-                                "Offshore Development Center",
-                                "Extended Team Augmentation",
-                                "GCC Enablement"
+                                "Resource Augmentation",
+                                "IT Staffing Services",
+                                "US Technology Resource Augmentation",
+                                "Domestic Resource Augmentation",
+                                "Offshore Dedicated Resources",
+                                "Software Engineering Staffing",
+                                "Cloud DevOps Specialists",
+                                "AI ML Engineers",
+                                "Contract to Hire",
+                                "Team Augmentation"
                         ],
-                        desc: "Dedicated US and India delivery teams, managed as one relationship.",
-                        catchyTitle: "Dedicated US and India Delivery Teams, Managed as One Relationship",
-                        overview: "Global Engineering is enfycon's dual-geography delivery model — dedicated engineering teams based in the US and in India, built and managed under a single relationship instead of two separate vendor engagements. Clients get to choose where a given piece of work is best delivered from: US-based teams for work that needs real-time collaboration and close alignment with domestic operations, India-based teams for scaled delivery, extended coverage, and cost efficiency, or a blended model that uses both.\n\nThe two aren't run as competing offerings. They're one delivery framework with two locations, so a client can start with a US team on a sensitive initiative and add India-based capacity for a larger buildout, without re-negotiating a new contract or managing a second vendor relationship to do it.\n\nThis model is built for organizations that have outgrown a single-location staffing approach — where the pace of the roadmap, the size of the initiative, or the need for around-the-clock coverage means one geography alone can't carry the full workload without stretching too thin.",
+                        desc: "Extend Your Team. Add the Right Resources. Accelerate Delivery.",
+                        catchyTitle: "Extend Your Team. Add the Right Resources. Accelerate Delivery.",
+                        overview: "Business requirements don't always fit into a fixed hiring plan.\n\nA project may need additional developers today, a cloud specialist next month, and an entire engineering team for the next phase. Resource Augmentation gives you the flexibility to add skilled professionals exactly when your business needs them.\n\nEnfycon helps organizations access experienced technology professionals who can integrate with existing teams, processes, tools, and delivery models.\n\nFrom individual specialists to dedicated teams, our resource augmentation and staffing solutions help you close skill gaps, increase delivery capacity, and scale your workforce without unnecessary hiring complexity.\n\nTraditional staffing services can help organizations find talent, but resource augmentation goes further by focusing on how those resources integrate into your existing team and delivery structure. Add the expertise you need. When you need it. Whether you need one specialist or an entire technical team, Enfycon helps you build the right resource structure around your project requirements.",
                         ourServicesList: [
-                                "Dedicated US Delivery Teams",
-                                "Dedicated India Delivery Teams",
-                                "Blended Onshore-Offshore Engagement Models",
-                                "Extended Team Augmentation",
-                                "Offshore Development Centers (ODC)",
-                                "Engineering Capacity Scaling Across Geographies",
-                                "Global Capability Center (GCC) Enablement",
-                                "Cross-Geography Governance & Reporting"
+                                "US Technology Resource Augmentation",
+                                "Domestic Resource Augmentation",
+                                "Offshore Dedicated Engineering Teams",
+                                "Contract, Contract-to-Hire & Direct Placement",
+                                "24–48 Hour Rapid Talent Shortlists",
+                                "Enterprise Full-Stack & Cloud Engineering",
+                                "Autonomous AI & ML Specialist Deployment",
+                                "Turnkey Offshore Operations & Compliance"
+                        ],
+                        models: [
+                                {
+                                        id: "us-technology-resource-augmentation",
+                                        aliasId: "us-it-staffing",
+                                        number: "01",
+                                        title: "US Technology Resource Augmentation",
+                                        tagline: "Specialized Talent. Faster Deployment.",
+                                        description: "Access experienced technology professionals across high-demand technology domains. Enfycon supports resource requirements across Software Engineering, Cloud & DevOps, AI & Machine Learning, Data Engineering, Cybersecurity, and Enterprise Systems. Our flexible engagement models support contract, contract-to-hire, and permanent technology requirements.",
+                                        bestFor: "Organizations that need specialized technical resources without extending lengthy traditional recruitment cycles.",
+                                        items: [
+                                                "Software Engineering",
+                                                "Cloud & DevOps",
+                                                "AI & Machine Learning",
+                                                "Data Engineering",
+                                                "Cybersecurity",
+                                                "Enterprise Systems"
+                                        ],
+                                        icon: "fa-regular fa-bolt",
+                                        image: "/images/service/us-it-staffing.png",
+                                        route: "/services/digital-engineering/resource-augmentation/us-technology-resource-augmentation"
+                                },
+                                {
+                                        id: "domestic-resource-augmentation",
+                                        aliasId: "domestic-it-staffing",
+                                        number: "02",
+                                        title: "Domestic Resource Augmentation",
+                                        tagline: "Local Resources. Seamless Collaboration.",
+                                        description: "Expand your existing team with skilled technology professionals who can work across on-site, hybrid, and remote environments. Our domestic resource solutions focus on technical capability as well as cultural and operational alignment, helping augmented professionals integrate naturally with your existing workforce.",
+                                        bestFor: "Organizations that need additional local technology resources while maintaining operational and cultural alignment.",
+                                        items: [
+                                                "Temporary resource gaps",
+                                                "Project-based requirements",
+                                                "Specialized skill requirements",
+                                                "Increased development capacity",
+                                                "Local technology hiring needs"
+                                        ],
+                                        icon: "fa-regular fa-users",
+                                        image: "/images/service/domestic-it-staffing.png",
+                                        route: "/services/digital-engineering/resource-augmentation/domestic-resource-augmentation"
+                                },
+                                {
+                                        id: "offshore-dedicated-resources",
+                                        aliasId: "offshore-dedicated-teams",
+                                        number: "03",
+                                        title: "Offshore Dedicated Resources",
+                                        tagline: "Global Talent. Dedicated Capacity.",
+                                        description: "When your project requires more than individual resources, Enfycon can help build dedicated offshore teams that function as an extension of your existing engineering organization. This model combines resource augmentation, dedicated staffing, and global talent access to help organizations scale engineering capacity around their delivery roadmap.",
+                                        bestFor: "Organizations looking to build scalable engineering capacity without establishing an entirely new internal operation.",
+                                        clientControls: [
+                                                "Product direction",
+                                                "Roadmaps",
+                                                "Priorities",
+                                                "Sprint planning",
+                                                "Daily tasks"
+                                        ],
+                                        enfyconSupports: [
+                                                "Recruitment",
+                                                "Infrastructure",
+                                                "HR administration",
+                                                "Legal compliance",
+                                                "Team operations"
+                                        ],
+                                        icon: "fa-regular fa-globe",
+                                        image: "/images/service/offshore-dedicated-teams.png",
+                                        route: "/services/digital-engineering/resource-augmentation/offshore-dedicated-resources"
+                                }
+                        ],
+                        comparison: {
+                                traditional: {
+                                        title: "Traditional Staffing",
+                                        steps: ["Identify", "Recruit", "Interview", "Hire", "Onboard"],
+                                        focus: "Traditional staffing typically focuses on filling an open permanent position."
+                                },
+                                augmentation: {
+                                        title: "Resource Augmentation",
+                                        steps: ["Identify Need", "Find Resources", "Evaluate", "Deploy", "Scale"],
+                                        focus: "Resource augmentation focuses on adding immediate capability to an existing team."
+                                },
+                                summary: "The difference is flexibility. Instead of building your workforce only around permanent positions, you can build capacity around your business requirements, project timelines, and technical needs."
+                        },
+                        frameworkSteps: [
+                                {
+                                        step: "01",
+                                        title: "UNDERSTAND",
+                                        desc: "We understand your project, technical requirements, existing team, and resource gap."
+                                },
+                                {
+                                        step: "02",
+                                        title: "DEFINE",
+                                        desc: "We identify the skills, experience, roles, and number of resources required."
+                                },
+                                {
+                                        step: "03",
+                                        title: "IDENTIFY",
+                                        desc: "We source professionals from relevant technology talent pools."
+                                },
+                                {
+                                        step: "04",
+                                        title: "VET",
+                                        desc: "Resources are evaluated for technical capability, experience, and organizational fit."
+                                },
+                                {
+                                        step: "05",
+                                        title: "DEPLOY",
+                                        desc: "Selected resources integrate with your existing teams, tools, and workflows."
+                                },
+                                {
+                                        step: "06",
+                                        title: "SCALE",
+                                        desc: "Increase, reduce, or reshape your resource capacity as project requirements evolve."
+                                }
                         ],
                         challenges: [
                                 {
-                                        title: "Engineering Capacity That Needs to Scale Quickly",
-                                        desc: "Dedicated teams — in either geography — can be stood up faster than a full internal hiring cycle, without giving up delivery consistency or governance.",
-                                        icon: "fa-regular fa-bolt"
-                                },
-                                {
-                                        title: "Work That Needs Real-Time, Close Collaboration",
-                                        desc: "Compliance-heavy builds, executive-facing initiatives, and fast-moving launches often need a team on the same clock. US-based delivery covers that need directly.",
-                                        icon: "fa-regular fa-comments"
-                                },
-                                {
-                                        title: "Scaling Delivery Without Scaling Cost Linearly",
-                                        desc: "Larger initiatives, ongoing maintenance, and extended-hours coverage are usually better served by India-based teams, where cost efficiency allows for more sustained capacity.",
-                                        icon: "fa-regular fa-chart-line-down"
-                                },
-                                {
-                                        title: "Managing Two Delivery Models as One Relationship",
-                                        desc: "Clients who need both onshore responsiveness and offshore scale typically end up managing two separate vendors to get it. Global Engineering keeps that under a single point of accountability.",
-                                        icon: "fa-regular fa-handshake"
-                                },
-                                {
-                                        title: "Coverage Gaps Outside Normal Business Hours",
-                                        desc: "Support tickets and release windows that fall outside a single time zone's working hours create delays. A blended US-India model closes that gap without requiring either team to work off-hours.",
+                                        title: "Delayed Project Timelines",
+                                        desc: "Waiting months to hire the right person pushes delivery milestones back and puts deliverables at risk.",
                                         icon: "fa-regular fa-clock"
                                 },
                                 {
-                                        title: "Inconsistent Standards Across Distributed Teams",
-                                        desc: "When onshore and offshore work is sourced from different vendors, quality and process vary by location. We apply the same governance and delivery standards regardless of which geography the work is coming from.",
-                                        icon: "fa-regular fa-shield-check"
+                                        title: "Missed Business Opportunities",
+                                        desc: "Without fast access to talent, market windows close before your product reaches users.",
+                                        icon: "fa-regular fa-briefcase"
+                                },
+                                {
+                                        title: "Overloaded Internal Teams",
+                                        desc: "Core developers burn out trying to cover too many roles, reducing output quality and retention.",
+                                        icon: "fa-regular fa-users-slash"
+                                },
+                                {
+                                        title: "Specialized Skill Gaps",
+                                        desc: "High-demand domains like AI/ML, Cloud, and Cybersecurity are difficult to find quickly via standard recruiting.",
+                                        icon: "fa-regular fa-puzzle-piece"
+                                },
+                                {
+                                        title: "Increased Recruitment Costs",
+                                        desc: "Agency fees, advertising, and lengthy interview rounds run up costs without guaranteed results.",
+                                        icon: "fa-regular fa-money-bill-trend-up"
+                                },
+                                {
+                                        title: "Slower Product Development",
+                                        desc: "Development velocity stalls, leaving competitive advantages on the table while waiting for headcount approvals.",
+                                        icon: "fa-regular fa-hourglass-end"
                                 }
                         ],
+                        keyBenefitsDescription: "When Should You Consider Resource Augmentation? Resource augmentation is particularly valuable when business priorities shift faster than traditional hiring permits.",
                         keyBenefits: [
                                 {
-                                        title: "One Relationship, Two Delivery Options",
-                                        icon: "fa-regular fa-sitemap",
-                                        items: [
-                                                "A single engagement structure that can flex between US and India delivery as the work requires, without a separate procurement process for each."
-                                        ]
+                                        title: "Need Specialized Expertise",
+                                        icon: "fa-regular fa-brain-circuit",
+                                        items: ["Your internal team doesn't have the technical skills required for a specific initiative."]
                                 },
                                 {
-                                        title: "Coverage That Matches the Work",
-                                        icon: "fa-regular fa-globe",
-                                        items: [
-                                                "Time-sensitive, collaboration-heavy work routed to US teams; scaled, cost-efficient, or extended-hours work routed to India teams."
-                                        ]
+                                        title: "Have a Temporary Resource Gap",
+                                        icon: "fa-regular fa-user-plus",
+                                        items: ["You need additional developers, engineers, analysts, or specialists for a particular project or delivery phase."]
                                 },
                                 {
-                                        title: "Consistent Delivery Standards Across Both Geographies",
+                                        title: "Need to Accelerate Development",
+                                        icon: "fa-regular fa-rocket",
+                                        items: ["Your existing team has the capability but not enough bandwidth to meet the roadmap."]
+                                },
+                                {
+                                        title: "Scaling a Technology Initiative",
+                                        icon: "fa-regular fa-chart-line-up",
+                                        items: ["A new product, migration, modernization, or transformation initiative requires additional technical resources."]
+                                },
+                                {
+                                        title: "Want Workforce Flexibility",
+                                        icon: "fa-regular fa-sliders",
+                                        items: ["You need the ability to increase or reduce technical capacity as business requirements change."]
+                                },
+                                {
+                                        title: "Reduce Recruitment Overhead & Risk",
                                         icon: "fa-regular fa-shield-check",
-                                        items: [
-                                                "The same governance, security practices, and agile methodology apply whether the team sits in the US or in India."
-                                        ]
-                                },
-                                {
-                                        title: "Flexibility to Scale in Either Direction",
-                                        icon: "fa-regular fa-arrows-maximize",
-                                        items: [
-                                                "Capacity can shift between geographies as project priorities change, without renegotiating the relationship."
-                                        ]
-                                },
-                                {
-                                        title: "Round-the-Clock Delivery Coverage",
-                                        icon: "fa-regular fa-clock-rotate-left",
-                                        items: [
-                                                "A blended US-India model can extend effective working hours on a project, shortening turnaround on time-sensitive builds and support work."
-                                        ]
-                                },
-                                {
-                                        title: "Simplified Vendor Management",
-                                        icon: "fa-regular fa-file-contract",
-                                        items: [
-                                                "One contract, one point of accountability, and one governance framework covering both geographies — instead of reconciling two separate vendor relationships."
-                                        ]
+                                        items: ["Eliminate lengthy recruitment cycles, agency placement fees, and hiring risks with pre-vetted professionals ready to deploy."]
                                 }
                         ],
                         whyUsItems: [
                                 {
-                                        title: "Single Relationship",
-                                        desc: "Dedicated delivery teams in both the US and India, managed under one relationship.",
-                                        icon: "fa-light fa-handshake"
+                                        title: "Specialized Technology Resources",
+                                        desc: "Enfycon provides access to professionals across AI/ML, Cloud, Data Engineering, Cybersecurity, Software Development, and other technology domains.",
+                                        icon: "fa-regular fa-microchip"
                                 },
                                 {
-                                        title: "Optimal Routing",
-                                        desc: "Freedom to route work to whichever geography fits the initiative best.",
-                                        icon: "fa-light fa-route"
+                                        title: "Rapid Resource Deployment",
+                                        desc: "For US technology hiring requirements, Enfycon delivers qualified shortlists within 24–48 hours, supported by a pre-vetted pool of 50,000+ professionals.",
+                                        icon: "fa-regular fa-bolt"
                                 },
                                 {
-                                        title: "Consistent Governance",
-                                        desc: "Consistent governance and security standards across every team, regardless of location.",
-                                        icon: "fa-light fa-shield-check"
+                                        title: "Flexible Scaling",
+                                        desc: "Resources can be scaled up or down according to project phases and changing roadmap requirements.",
+                                        icon: "fa-regular fa-chart-simple"
                                 },
                                 {
-                                        title: "Dynamic Elasticity",
-                                        desc: "Ability to scale capacity up or down in either geography as needs change.",
-                                        icon: "fa-light fa-arrows-maximize"
+                                        title: "Technical Evaluation",
+                                        desc: "Our process includes technical assessments, coding challenges, architectural interviews, behavioral assessments, reference checks, and background verification.",
+                                        icon: "fa-regular fa-clipboard-check"
                                 },
                                 {
-                                        title: "Single Contact Point",
-                                        desc: "A single point of contact across both delivery locations, instead of two vendor relationships.",
-                                        icon: "fa-light fa-user-tie"
+                                        title: "Dedicated Support",
+                                        desc: "Dedicated account managers help align resource requirements with your technical stack, culture, and project objectives.",
+                                        icon: "fa-regular fa-headset"
                                 },
                                 {
-                                        title: "GCC Gateway",
-                                        desc: "Direct path into GCC enablement for clients wanting a longer-term India presence.",
-                                        icon: "fa-light fa-building-flag"
+                                        title: "Seamless Team Integration",
+                                        desc: "Augmented professionals integrate directly into your existing agile workflows, tooling, and team culture with complete compliance and IP safety.",
+                                        icon: "fa-regular fa-handshake-simple"
                                 }
                         ],
                         faqs: [
                                 {
-                                        question: "What is Global Engineering, in practical terms?",
-                                        answer: "A single delivery model that gives clients access to dedicated engineering teams in both the US and India, managed under one relationship rather than two separate vendor engagements."
+                                        question: "How does Resource Augmentation differ from traditional staffing?",
+                                        answer: "Traditional staffing typically focuses on filling an open permanent position (Identify → Recruit → Interview → Hire → Onboard). Resource augmentation focuses on adding immediate capability to an existing team (Identify Need → Find Resources → Evaluate → Deploy → Scale), giving you elasticity and speed."
                                 },
                                 {
-                                        question: "Can we use both US and India teams on the same project?",
-                                        answer: "Yes. Many engagements blend both — for example, a US-based team handling a client-facing initiative while an India-based team covers extended build-out or maintenance work."
+                                        question: "How fast can Enfycon deploy technology resources?",
+                                        answer: "For US technology hiring requirements, qualified shortlists are delivered within 24–48 hours, supported by our pre-vetted pool of 50,000+ professionals."
                                 },
                                 {
-                                        question: "How do you decide which geography a project should use?",
-                                        answer: "It comes down to what the work needs — real-time collaboration and domestic context favor a US team, while scale, cost efficiency, and extended coverage favor an India team. We help clients make that call as part of scoping."
+                                        question: "What technology domains does Enfycon support?",
+                                        answer: "We support Software Engineering, Cloud & DevOps, AI & Machine Learning, Data Engineering, Cybersecurity, Enterprise Systems, and niche modern stacks."
                                 },
                                 {
-                                        question: "Is governance handled differently between the two geographies?",
-                                        answer: "No. The same agile methodology, secure development practices, and governance framework apply across every team, regardless of which geography it's based in."
+                                        question: "What engagement models are available for Resource Augmentation?",
+                                        answer: "Our flexible engagement models support contract, contract-to-hire, and permanent technology requirements across on-site, hybrid, and remote setups."
                                 },
                                 {
-                                        question: "Can we start with one geography and add the other later?",
-                                        answer: "Yes. Most engagements start with one team and expand into the second geography once the relationship and delivery model have proven out."
+                                        question: "How does Enfycon ensure the quality of augmented professionals?",
+                                        answer: "Our rigorous evaluation includes technical assessments, coding challenges, architectural interviews, behavioral assessments, reference checks, and background verification."
                                 },
                                 {
-                                        question: "Does Global Engineering include Global Capability Center support?",
-                                        answer: "Yes — for clients looking to establish a longer-term, dedicated presence in India, Global Engineering connects directly into our GCC enablement services, covering strategy, setup, and ongoing operations."
+                                        question: "How do dedicated offshore resources function with our internal team?",
+                                        answer: "Offshore dedicated teams function as a direct extension of your engineering organization. Your organization maintains control over product direction, roadmaps, priorities, sprint planning, and daily tasks, while Enfycon manages recruitment, infrastructure, HR administration, legal compliance, and operations."
                                 }
                         ],
-                        img: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85",
-                        img4: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85",
+                        img: "/images/service/it-staffing-banner.png",
+                        img4: "/images/service/it-staffing-banner.png",
                         iconName: "tji-service-3"
                 }
         ]

@@ -126,9 +126,9 @@
 					},
 					{
 						"id": 3,
-						"name": "Global Engineering",
-						"icon": "fa-light fa-globe-americas",
-						"path": "/services/digital-engineering/global-engineering"
+						"name": "Resource Augmentation",
+						"icon": "fa-light fa-users-gear",
+						"path": "/services/digital-engineering/resource-augmentation"
 					}
 				]
 			},
