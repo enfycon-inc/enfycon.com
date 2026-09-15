@@ -70,9 +70,20 @@ export default async function ServiceDetails({ params }) {
     }
 
     // Validate Service within Category (matches id or aliasId)
-    const serviceData = categoryData.services.find(s =>
+    let serviceData = categoryData.services.find(s =>
         s.id.toLowerCase() === slug || (s.aliasId && s.aliasId.toLowerCase() === slug)
     );
+
+    if (!serviceData && (
+        slug === "us-technology-resource-augmentation" ||
+        slug === "domestic-resource-augmentation" ||
+        slug === "offshore-dedicated-resources" ||
+        slug === "us-it-staffing" ||
+        slug === "domestic-it-staffing" ||
+        slug === "offshore-dedicated-teams"
+    )) {
+        serviceData = categoryData.services.find(s => s.id === "resource-augmentation");
+    }
 
     if (!serviceData) {
         notFound();

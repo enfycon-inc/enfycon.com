@@ -4,6 +4,8 @@ import ApproachSection from "@/components/sections/services/cyber/ApproachSectio
 import KeyBenefitsExperimental from "@/components/sections/services/KeyBenefitsExperimental";
 import WhyUsSection from "@/components/sections/services/WhyUsSection";
 import Faq2 from "@/components/sections/faq/Faq2";
+import ResourceAugmentationModels from "@/components/sections/services/ResourceAugmentationModels";
+import ResourceAugmentationFramework from "@/components/sections/services/ResourceAugmentationFramework";
 import Link from "next/link";
 import getALlServices from "@/libs/getALlServices";
 
@@ -134,111 +136,9 @@ const ResourceAugmentationTemplate = async ({ serviceSlug = "resource-augmentati
                 </div>
             </section>
 
-            {/* Our Resource Augmentation Models Section */}
+            {/* Our Resource Augmentation Models Section - Interactive Movable Focus */}
             {models && models.length > 0 && (
-                <section className="section-gap" style={{ backgroundColor: "#f8fafc", borderTop: "1px solid #e2e8f0", borderBottom: "1px solid #e2e8f0" }}>
-                    <div className="container">
-                        <div className="row mb-5">
-                            <div className="col-lg-8">
-                                <span className="sub-title" style={{ color: "#2563eb", fontWeight: "600", textTransform: "uppercase", letterSpacing: "1px", fontSize: "13px" }}>
-                                    Engagement Models
-                                </span>
-                                <h2 className="title h2 fw-bold text-dark mt-2 mb-3">Our Resource Augmentation Models</h2>
-                                <p className="text-secondary mb-0" style={{ fontSize: "16px", lineHeight: "1.7" }}>
-                                    Whether you need one specialized engineer today or an entire technical organization for your next phase,
-                                    Enfycon builds the right resource structure around your project requirements.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="row g-4">
-                            {models.map((model, idx) => (
-                                <div className="col-lg-4 d-flex" key={model.id || idx}>
-                                    <div
-                                        className="card border-0 shadow-sm rounded-4 p-4 d-flex flex-column w-100 position-relative"
-                                        style={{
-                                            backgroundColor: "#ffffff",
-                                            border: "1px solid #e2e8f0",
-                                            transition: "transform 0.2s ease, box-shadow 0.2s ease"
-                                        }}
-                                    >
-                                        <div className="d-flex justify-content-between align-items-center mb-3">
-                                            <span
-                                                className="fw-bold"
-                                                style={{ color: "#2563eb", fontSize: "20px", letterSpacing: "-0.5px" }}
-                                            >
-                                                {model.number}
-                                            </span>
-                                            <div
-                                                className="rounded-circle d-flex align-items-center justify-content-center"
-                                                style={{ width: "40px", height: "40px", background: "#f1f5f9", color: "#2563eb" }}
-                                            >
-                                                <i className={`${model.icon || 'fa-regular fa-user-gear'} fs-5`}></i>
-                                            </div>
-                                        </div>
-
-                                        <h3 className="h5 fw-bold text-dark mb-1">{model.title}</h3>
-                                        <div className="text-secondary fw-medium mb-3 small" style={{ color: "#2563eb" }}>{model.tagline}</div>
-
-                                        <p className="text-secondary mb-4" style={{ fontSize: "14px", lineHeight: "1.65" }}>
-                                            {model.description}
-                                        </p>
-
-                                        {model.items && (
-                                            <div className="mb-4">
-                                                <div className="fw-semibold text-dark small mb-2" style={{ fontSize: "12px" }}>
-                                                    Supported Capabilities
-                                                </div>
-                                                <div className="d-flex flex-wrap gap-2">
-                                                    {model.items.map((item, i) => (
-                                                        <span
-                                                            key={i}
-                                                            className="badge bg-light text-secondary border px-2 py-1 rounded"
-                                                            style={{ fontSize: "12px", fontWeight: "500" }}
-                                                        >
-                                                            {item}
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        {model.clientControls && (
-                                            <div className="mb-4">
-                                                <div className="fw-semibold text-dark small mb-2" style={{ fontSize: "12px" }}>
-                                                    You Control
-                                                </div>
-                                                <div className="d-flex flex-wrap gap-2">
-                                                    {model.clientControls.map((c, i) => (
-                                                        <span key={i} className="badge bg-light text-secondary border px-2 py-1 rounded" style={{ fontSize: "12px", fontWeight: "500" }}>
-                                                            {c}
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        <div className="mt-auto pt-3 border-top">
-                                            <div className="p-3 rounded-3 mb-3" style={{ backgroundColor: "#f8fafc", borderLeft: "3px solid #2563eb" }}>
-                                                <span className="fw-semibold text-dark d-block small mb-1">Best for:</span>
-                                                <p className="text-secondary mb-0 small" style={{ lineHeight: "1.5" }}>
-                                                    {model.bestFor}
-                                                </p>
-                                            </div>
-
-                                            <Link
-                                                href={`/contact-us?subject=${encodeURIComponent(model.title)}`}
-                                                className="btn btn-outline-primary btn-sm w-100 rounded-3 py-2 fw-semibold"
-                                            >
-                                                Request Resource Profile <i className="fa-solid fa-arrow-right ms-1"></i>
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <ResourceAugmentationModels models={models} />
             )}
 
             {/* Comparison Section: Traditional Staffing vs. Resource Augmentation */}
@@ -356,51 +256,9 @@ const ResourceAugmentationTemplate = async ({ serviceSlug = "resource-augmentati
                 </section>
             )}
 
-            {/* The Enfycon Resource Augmentation Framework (6 Steps) */}
+            {/* The Enfycon Resource Augmentation Framework (6 Steps) - Interactive Horizontal Stepper */}
             {frameworkSteps && (
-                <section className="section-gap" style={{ backgroundColor: "#f8fafc", borderTop: "1px solid #e2e8f0", borderBottom: "1px solid #e2e8f0" }}>
-                    <div className="container">
-                        <div className="row mb-5">
-                            <div className="col-lg-8">
-                                <span className="sub-title" style={{ color: "#2563eb", fontWeight: "600", textTransform: "uppercase", letterSpacing: "1px", fontSize: "13px" }}>
-                                    Delivery Framework
-                                </span>
-                                <h2 className="title h2 fw-bold text-dark mt-2 mb-3">The Enfycon Resource Augmentation Framework</h2>
-                                <p className="text-secondary mb-0" style={{ fontSize: "16px", lineHeight: "1.7" }}>
-                                    A structured 6-stage delivery framework to systematically identify, evaluate, deploy, and scale your technology workforce.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="row g-4">
-                            {frameworkSteps.map((fStep, index) => (
-                                <div className="col-lg-4 col-md-6 d-flex" key={index}>
-                                    <div
-                                        className="p-4 rounded-4 w-100 d-flex flex-column position-relative shadow-sm"
-                                        style={{
-                                            backgroundColor: "#ffffff",
-                                            border: "1px solid #e2e8f0",
-                                            transition: "box-shadow 0.2s ease"
-                                        }}
-                                    >
-                                        <div className="d-flex justify-content-between align-items-center mb-3">
-                                            <span className="fw-bold" style={{ color: "#2563eb", fontSize: "22px", letterSpacing: "-0.5px" }}>
-                                                {fStep.step}
-                                            </span>
-                                            <span className="text-muted small fw-medium" style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                                                Stage {index + 1}
-                                            </span>
-                                        </div>
-                                        <h3 className="h6 fw-bold text-dark mb-2" style={{ fontSize: "16px", letterSpacing: "0.3px" }}>{fStep.title}</h3>
-                                        <p className="text-secondary mb-0" style={{ fontSize: "14px", lineHeight: "1.65" }}>
-                                            {fStep.desc}
-                                        </p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <ResourceAugmentationFramework />
             )}
 
             {/* Challenges Section */}
@@ -423,11 +281,11 @@ const ResourceAugmentationTemplate = async ({ serviceSlug = "resource-augmentati
                 />
             )}
 
-            {/* Why Us Section (What Makes Enfycon Different) */}
+            {/* Why Us Section (What Makes enfycon Different) */}
             {whyUsItems && (
                 <WhyUsSection
                     items={whyUsItems}
-                    title="What Makes Enfycon Different?"
+                    title="What Makes enfycon Different?"
                     subtitle="Our specialized engineering capability, 24-48 hour talent shortlists, and rigorous technical vetting provide unmatched workforce agility."
                 />
             )}

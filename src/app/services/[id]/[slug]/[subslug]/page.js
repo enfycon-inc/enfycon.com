@@ -7,6 +7,17 @@ import Blogs2 from "@/components/sections/blogs/Blogs2";
 import { getBlogCategoryForEntity } from "@/utils/blogCategoryMapping";
 import ResourceAugmentationTemplate from "@/components/templates/services/ResourceAugmentationTemplate";
 
+export const dynamic = "force-dynamic";
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+    return [
+        { id: "digital-engineering", slug: "resource-augmentation", subslug: "us-technology-resource-augmentation" },
+        { id: "digital-engineering", slug: "resource-augmentation", subslug: "domestic-resource-augmentation" },
+        { id: "digital-engineering", slug: "resource-augmentation", subslug: "offshore-dedicated-resources" }
+    ];
+}
+
 export async function generateMetadata({ params }) {
     const { subslug: rawSubslug } = await params;
     const subslug = rawSubslug?.replace(/\/$/, "").toLowerCase();
@@ -18,7 +29,7 @@ export async function generateMetadata({ params }) {
 
     return {
         title: `${modelTitle} | Digital Engineering | enfycon`,
-        description: "Explore Enfycon's Resource Augmentation models designed to scale your technical capacity and accelerate delivery."
+        description: "Explore enfycon's Resource Augmentation models designed to scale your technical capacity and accelerate delivery."
     };
 }
 
