@@ -5,7 +5,9 @@ import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 const BrandSlider1 = ({ className }) => {
-	const brands = getBrands();
+	const rawBrands = getBrands() || [];
+	// Duplicate brands to ensure continuous seamless loop without Swiper loop warning on wide screens
+	const brands = rawBrands.length > 0 ? [...rawBrands, ...rawBrands, ...rawBrands] : [];
 	return (
 		<Swiper
 			slidesPerView="auto"

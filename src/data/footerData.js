@@ -19,7 +19,7 @@ export const footerData = {
         { label: "About Us", link: "/about" },
         { label: "Our Culture", link: "/our-culture" },
         { label: "Social Responsibility", link: "/csr" },
-        { label: "Career", link: "/career" },
+        // { label: "Career", link: "/career" }, // Preserved for upcoming usage
         { label: "Philosophy", link: "/philosophy" },
         { label: "Code of Ethics", link: "/code-of-ethics" },
         { label: "Candidate Awareness Notice", link: "/candidate-awareness-notice" },
@@ -45,7 +45,7 @@ export const footerData = {
     otherLinks: [
         { label: "Contact Us", link: "/contact-us" },
         { label: "Feedback", link: "#" },
-        { label: "Career", link: "/career" },
+        // { label: "Career", link: "/career" }, // Preserved for upcoming usage
         // { label: "Recruitment Fraud Alert", link: "#" },
         { label: "Privacy Policy", link: "/privacy-policy" },
         // { label: "Cookie Policy", link: "/terms-and-conditions" },

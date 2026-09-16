@@ -7,7 +7,11 @@ import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 const Testimonials2 = ({ type }) => {
-	const testimonials = getTestimonials()?.slice(0, 3);
+	const rawTestimonials = getTestimonials() || [];
+	// Duplicate testimonials if fewer than 6 so Swiper loop mode has enough items
+	const testimonials = rawTestimonials.length > 0 && rawTestimonials.length < 6
+		? [...rawTestimonials, ...rawTestimonials]
+		: rawTestimonials;
 
 	return (
 		<section

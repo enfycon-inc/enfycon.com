@@ -27,6 +27,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 	const companyNav = getActiveNavByName("Company");
 	const careerNav = getActiveNavByName("Career");
 	const blogsNav = getActiveNavByName("Blogs");
+	const SHOW_CAREER_NAV = false; // Set to true to re-enable Career in the navbar
 
 	const closeMenu = () => {
 		setIsMenuForcedClosed(true);
@@ -276,56 +277,58 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 
-					{/* Career */}
-					<li className={`has-dropdown hide-1240 ${careerNav?.isActive ? "current-menu-ancestor" : ""}`}>
-						<Link href={careerNav?.path ? careerNav?.path : "#"}>
-							{careerNav?.name}
-						</Link>
-						<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
-							<li>
-								<div className="mega-menu-wrapper mega-menu-interactive">
-									<div className="mega-menu-feature-col">
-										<h3 className="mega-menu-feature-title">{careerNav?.name}</h3>
-										<p className="mega-menu-feature-desc">{careerNav?.overview}</p>
-										<Link href={careerNav?.ctaLink || "#"} className="mega-menu-feature-cta" onClick={(e) => handleScroll(e, careerNav?.ctaLink || "#")}>
-											<span>{careerNav?.ctaText}</span> <i className="fa-regular fa-arrow-right"></i>
-										</Link>
-									</div>
-									<div className="mega-menu-interactive-categories">
-										{careerNav?.submenu?.length ? careerNav?.submenu?.map((category, idx) => (
-											<Link
-												href={category?.path ? category.path : "#"}
-												key={idx}
-												className={`mega-menu-link interactive-cat-link ${activeCareerHover === idx ? "active" : ""}`}
-												onMouseEnter={() => setActiveCareerHover(idx)}
-												onClick={(e) => {
-													if (window.innerWidth <= 991) {
-														e.preventDefault();
-														setActiveCareerHover(idx);
-													} else if (category?.path) {
-														handleScroll(e, category.path);
-													} else {
-														e.preventDefault();
-													}
-												}}
-											>
-												<span className="mega-menu-link-title">{category?.name}</span>
-												<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
+					{/* Career (Hidden for upcoming usage - set SHOW_CAREER_NAV = true to re-enable) */}
+					{SHOW_CAREER_NAV && (
+						<li className={`has-dropdown hide-1240 ${careerNav?.isActive ? "current-menu-ancestor" : ""}`}>
+							<Link href={careerNav?.path ? careerNav?.path : "#"}>
+								{careerNav?.name}
+							</Link>
+							<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
+								<li>
+									<div className="mega-menu-wrapper mega-menu-interactive">
+										<div className="mega-menu-feature-col">
+											<h3 className="mega-menu-feature-title">{careerNav?.name}</h3>
+											<p className="mega-menu-feature-desc">{careerNav?.overview}</p>
+											<Link href={careerNav?.ctaLink || "#"} className="mega-menu-feature-cta" onClick={(e) => handleScroll(e, careerNav?.ctaLink || "#")}>
+												<span>{careerNav?.ctaText}</span> <i className="fa-regular fa-arrow-right"></i>
 											</Link>
-										)) : null}
+										</div>
+										<div className="mega-menu-interactive-categories">
+											{careerNav?.submenu?.length ? careerNav?.submenu?.map((category, idx) => (
+												<Link
+													href={category?.path ? category.path : "#"}
+													key={idx}
+													className={`mega-menu-link interactive-cat-link ${activeCareerHover === idx ? "active" : ""}`}
+													onMouseEnter={() => setActiveCareerHover(idx)}
+													onClick={(e) => {
+														if (window.innerWidth <= 991) {
+															e.preventDefault();
+															setActiveCareerHover(idx);
+														} else if (category?.path) {
+															handleScroll(e, category.path);
+														} else {
+															e.preventDefault();
+														}
+													}}
+												>
+													<span className="mega-menu-link-title">{category?.name}</span>
+													<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
+												</Link>
+											)) : null}
+										</div>
+										<div className="mega-menu-interactive-items">
+											{careerNav?.submenu?.[activeCareerHover]?.items?.map((item, idx2) => (
+												<Link key={idx2} href={item?.path ? item?.path : "/"} className="mega-menu-link interactive-item-link" onClick={(e) => handleScroll(e, item?.path)}>
+													<span className="mega-menu-link-title">{item?.name}</span>
+													<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
+												</Link>
+											))}
+										</div>
 									</div>
-									<div className="mega-menu-interactive-items">
-										{careerNav?.submenu?.[activeCareerHover]?.items?.map((item, idx2) => (
-											<Link key={idx2} href={item?.path ? item?.path : "/"} className="mega-menu-link interactive-item-link" onClick={(e) => handleScroll(e, item?.path)}>
-												<span className="mega-menu-link-title">{item?.name}</span>
-												<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
-											</Link>
-										))}
-									</div>
-								</div>
-							</li>
-						</ul>
-					</li>
+								</li>
+							</ul>
+						</li>
+					)}
 
 				</ul>
 			</nav>
