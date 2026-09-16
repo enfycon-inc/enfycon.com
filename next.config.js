@@ -47,6 +47,21 @@ const nextConfig = {
 				destination: "/services/digital-engineering",
 				permanent: true,
 			},
+			{
+				source: "/career4",
+				destination: "/career",
+				permanent: false,
+			},
+			{
+				source: "/career3",
+				destination: "/career",
+				permanent: false,
+			},
+			{
+				source: "/career2",
+				destination: "/career",
+				permanent: false,
+			},
 		];
 	},
 };

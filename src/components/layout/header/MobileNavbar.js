@@ -19,7 +19,7 @@ const MobileNavbar = () => {
 	const companyNav = getNavByName("Company");
 	const careerNav = getNavByName("Career");
 	const blogsNav = getNavByName("Blogs");
-	const SHOW_CAREER_NAV = false; // Set to true to re-enable Career in the mobile menu
+	const SHOW_CAREER_NAV = true; // Enabled for /career4 live Ceipal ATS portal
 	return (
 		<div className="hamburger_menu">
 			<div className="mobile_menu mean-container">
@@ -154,31 +154,15 @@ const MobileNavbar = () => {
 									{blogsNav?.name ? blogsNav?.name : "Blogs"}
 								</Link>
 							</li>
-							{/* Career (Hidden for upcoming usage - set SHOW_CAREER_NAV = true to re-enable) */}
+							{/* Career */}
 							{SHOW_CAREER_NAV && (
-								<MobileMenuItem
-									text={careerNav?.name ? careerNav?.name : "Career"}
-									url={careerNav?.path ? careerNav?.path : "/career"}
-									submenuClass={"mega-menu-service"}
-								>
-									{careerNav?.submenu?.length
-										? careerNav?.submenu?.map((section) => 
-											section?.items?.map((item, idx) => (
-												<li key={idx}>
-													<Link
-														className="mega-menu-service-single"
-														href={item?.path ? item?.path : "/"}
-													>
-														<span className="mega-menu-service-title">
-															{item?.name}
-														</span>{" "}
-													</Link>
-												</li>
-											))
-										)
-										: ""}
-								</MobileMenuItem>
+								<li>
+									<Link href="/career">
+										Career
+									</Link>
+								</li>
 							)}
+
 
 						</ul>
 					</nav>

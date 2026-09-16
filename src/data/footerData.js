@@ -19,7 +19,7 @@ export const footerData = {
         { label: "About Us", link: "/about" },
         { label: "Our Culture", link: "/our-culture" },
         { label: "Social Responsibility", link: "/csr" },
-        // { label: "Career", link: "/career" }, // Preserved for upcoming usage
+        { label: "Careers", link: "/career" },
         { label: "Philosophy", link: "/philosophy" },
         { label: "Code of Ethics", link: "/code-of-ethics" },
         { label: "Candidate Awareness Notice", link: "/candidate-awareness-notice" },
