@@ -25,21 +25,10 @@ export default function JobDetailView({
 
   const cleanJobCode = job.cleanJobCode || (job.jobCode || "").replace(/\s+/g, "") || job.id;
   const newTabUrl = `/career/${cleanJobCode}`;
-  const printUrl = `/career/${cleanJobCode}/print`;
 
   const handleApplyClick = () => {
     if (onApply) {
       onApply(job);
-    }
-  };
-
-  const handlePrint = () => {
-    if (typeof window !== "undefined") {
-      window.open(
-        printUrl,
-        `PrintJob_${cleanJobCode}`,
-        "width=880,height=920,top=50,left=100,scrollbars=yes,status=no,toolbar=no"
-      );
     }
   };
 
@@ -318,26 +307,6 @@ export default function JobDetailView({
                   >
                     Apply
                   </button>
-
-                  <button
-                    onClick={handlePrint}
-                    title="Print Job Specification"
-                    style={{
-                      width: "36px",
-                      height: "36px",
-                      borderRadius: "6px",
-                      border: "1px solid #cbd5e1",
-                      backgroundColor: "#ffffff",
-                      color: "#475569",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      cursor: "pointer",
-                      fontSize: "15px",
-                    }}
-                  >
-                    <i className="fa-regular fa-print"></i>
-                  </button>
                 </div>
               </div>
 
@@ -406,7 +375,7 @@ export default function JobDetailView({
                     }}
                   >
                     <i className="fa-regular fa-location-dot" style={{ color: "#64748b" }}></i>
-                    <span>{job.isRemote ? "Remote Job - Yes" : (job.city || job.location)}</span>
+                    <span>{job.isRemote ? "Remote" : (job.city || job.location)}</span>
                   </div>
 
                   <div
@@ -580,7 +549,7 @@ export default function JobDetailView({
                     City
                   </div>
                   <div style={{ fontSize: "13.5px", color: "#0f172a", fontWeight: 500 }}>
-                    {job.isRemote ? "Remote Job - Yes" : (job.city || job.location)}
+                    {job.isRemote ? "Remote" : (job.city || job.location)}
                   </div>
                 </div>
 

@@ -120,7 +120,7 @@ export default function PrintClient({ job }) {
             <tr>
               <td className="col-label">City</td>
               <td className="col-val">
-                {job.isRemote ? "Remote Job - Yes" : (job.city || job.location || "Remote")}
+                {job.isRemote ? "Remote" : (job.city || job.location || "Remote")}
               </td>
             </tr>
 

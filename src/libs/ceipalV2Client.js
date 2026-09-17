@@ -180,7 +180,7 @@ export function normalizeCeipalJob(raw) {
     title: raw.position_title || "Technical Professional",
     location: locationStr,
     country: raw.country || "Global",
-    city: raw.primary_city || (isRemote ? "Remote Job - Yes" : ""),
+    city: raw.primary_city && !raw.primary_city.toLowerCase().includes("remote") ? raw.primary_city.trim() : "",
     state: raw.primary_state || "",
     isRemote: isRemote,
     jobType: raw.job_type || raw.employment_type || "Contract / Full Time",
@@ -248,11 +248,19 @@ async function refreshCeipalJobsFromApi() {
     const locationSet = new Set();
     normalized.forEach((j) => {
       if (j.country) locationSet.add(j.country);
-      if (j.state) locationSet.add(`${j.state}, ${j.country}`);
-      if (j.city) locationSet.add(`${j.city}, ${j.state || j.country}`);
+      if (j.state && !j.isRemote) locationSet.add(`${j.state}, ${j.country}`);
+      if (j.city && !j.isRemote && !j.city.toLowerCase().includes("remote")) {
+        locationSet.add(`${j.city}, ${j.state || j.country}`);
+      }
     });
 
-    const distinctLocations = ["All Locations", "Remote", ...Array.from(locationSet).sort()];
+    const distinctLocations = [
+      "All Locations",
+      "Remote",
+      ...Array.from(locationSet)
+        .filter((loc) => !loc.toLowerCase().includes("remote"))
+        .sort(),
+    ];
 
     const refreshedData = {
       totalCount: page1Data.count || normalized.length,

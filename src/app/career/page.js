@@ -89,11 +89,16 @@ const PERKS = [
 
 import fallbackData from "@/data/fallbackCeipalJobs.json";
 
+const sanitizeLocations = (locList) => {
+  if (!Array.isArray(locList)) return ["All Locations"];
+  return locList.filter(
+    (loc) => typeof loc === "string" && !loc.toLowerCase().includes("remote job")
+  );
+};
+
 export default function CareerPage() {
   const initialJobs = Array.isArray(fallbackData?.jobs) ? fallbackData.jobs : [];
-  const initialLocations = Array.isArray(fallbackData?.locations) && fallbackData.locations.length > 0
-    ? fallbackData.locations
-    : ["All Locations"];
+  const initialLocations = sanitizeLocations(fallbackData?.locations);
 
   const [allJobs, setAllJobs] = useState(initialJobs);
   const [locations, setLocations] = useState(initialLocations);
@@ -120,7 +125,7 @@ export default function CareerPage() {
       if (data.success && Array.isArray(data.jobs) && data.jobs.length > 0) {
         setAllJobs(data.jobs);
         if (Array.isArray(data.locations) && data.locations.length > 0) {
-          setLocations(data.locations);
+          setLocations(sanitizeLocations(data.locations));
         }
       }
     } catch (err) {
