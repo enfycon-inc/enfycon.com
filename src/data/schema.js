@@ -1198,6 +1198,14 @@ export const CAREER_PAGE_SCHEMA = [
     "url": "https://www.enfycon.com/career",
     "name": "Careers at enfycon | Join Our Global Team",
     "description": "Build the future with enfycon. Explore open positions in AI, Digital Engineering Solutions, technology, and design.",
+    "inLanguage": "en-US",
+    "audience": {
+      "@type": "Audience",
+      "geographicArea": {
+        "@type": "Country",
+        "name": "United States"
+      }
+    },
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -1376,28 +1384,93 @@ export function getUnifiedSchema(pageSchema = []) {
 
 /**
  * Generates schema markup for a job posting page.
- * @param {Object} job - The job data object from careerData
+ * Fully Google for Jobs compliant:
+ * - Uses job.cleanJobCode for canonical URL (not job.id)
+ * - Real datePosted from job.created
+ * - validThrough = 90 days from datePosted
+ * - jobLocationType: TELECOMMUTE for remote roles
+ * - applicantLocationRequirements for US jobs
+ * - directApply: true (in-page form)
+ * - identifier block with job code
+ * - HTML-stripped plain-text description
+ *
+ * @param {Object} job - The job data object from Ceipal API
  * @returns {Object} The unified schema object
  */
 export function generateJobSchema(job) {
   if (!job) return getUnifiedSchema([]);
 
-  const url = `https://www.enfycon.com/career/${job.id}`;
+  // Use cleanJobCode for canonical SEO URL
+  const cleanCode = job.cleanJobCode || (job.jobCode || "").replace(/\s+/g, "") || job.id;
+  const url = `https://www.enfycon.com/career/${cleanCode}`;
+
+  // Use real posting date from API, fall back to today
+  const rawDate = job.created || job.datePosted;
+  let datePosted;
+  try {
+    datePosted = rawDate
+      ? new Date(rawDate).toISOString().split("T")[0]
+      : new Date().toISOString().split("T")[0];
+  } catch {
+    datePosted = new Date().toISOString().split("T")[0];
+  }
+
+  // validThrough = 90 days from datePosted
+  const validDate = new Date(datePosted);
+  validDate.setDate(validDate.getDate() + 90);
+  const validThrough = validDate.toISOString().split("T")[0];
+
+  // Detect remote
+  const locLower = (job.location || "").toLowerCase();
+  const isRemote = job.isRemote || locLower.includes("remote");
+
+  // Map Ceipal jobType → Google for Jobs employmentType enum
+  const typeLower = (job.jobType || "").toLowerCase();
+  let employmentType = "CONTRACTOR";
+  if (typeLower.includes("full")) employmentType = "FULL_TIME";
+  else if (typeLower.includes("part")) employmentType = "PART_TIME";
+  else if (typeLower.includes("temp")) employmentType = "TEMPORARY";
+  else if (typeLower.includes("intern")) employmentType = "INTERN";
+
+  // Strip HTML tags from description for clean plain-text
+  const cleanDesc = (job.rawDescription || job.summary || `Exciting opportunity for a ${job.title} at enfycon.`)
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Skills list for schema
+  const skillsList = Array.isArray(job.skills) && job.skills.length > 0
+    ? job.skills.join(", ")
+    : "";
+
+  // Location details
+  const isUS = !locLower.includes("india") && !locLower.includes("bhubaneswar") && !locLower.includes("hyderabad");
+  const city = isRemote ? "Remote" : (job.city || (isUS ? "Flower Mound" : job.location));
+  const region = isUS ? "TX" : "IN";
+  const country = isUS ? "US" : "IN";
 
   return getUnifiedSchema([
     {
       "@type": "WebPage",
       "@id": `${url}/#webpage`,
       "url": url,
-      "name": `${job.title} | Careers at enfycon`,
-      "description": job.desc || `Apply for the ${job.title} position at enfycon.`,
+      "name": `${job.title} (${job.jobCode}) | Careers at enfycon`,
+      "description": cleanDesc.slice(0, 300),
+      "inLanguage": "en-US",
       "isPartOf": { "@id": "https://www.enfycon.com/#website" },
+      "audience": {
+        "@type": "Audience",
+        "geographicArea": {
+          "@type": "Country",
+          "name": "United States"
+        }
+      },
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
           { "@type": "ListItem", "position": 2, "name": "Careers", "item": "https://www.enfycon.com/career" },
-          { "@type": "ListItem", "position": 3, "name": job.title, "item": url }
+          { "@type": "ListItem", "position": 3, "name": `${job.title} (${job.jobCode})`, "item": url }
         ]
       }
     },
@@ -1405,34 +1478,52 @@ export function generateJobSchema(job) {
       "@type": "JobPosting",
       "@id": `${url}/#jobposting`,
       "title": job.title,
-      "description": job.desc || `Exciting opportunity for a ${job.title} at enfycon.`,
-      "datePosted": new Date().toISOString().split("T")[0],
-      "employmentType": job.type === "Full-Time" ? "FULL_TIME" : job.type === "Part-Time" ? "PART_TIME" : "CONTRACTOR",
+      "description": cleanDesc,
+      "datePosted": datePosted,
+      "validThrough": validThrough,
+      "directApply": true,
+      "employmentType": employmentType,
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "enfycon",
+        "value": job.jobCode || cleanCode,
+      },
       "hiringOrganization": {
         "@type": "Organization",
         "name": "enfycon Inc",
         "sameAs": "https://www.enfycon.com",
         "logo": "https://www.enfycon.com/images/logos/logo-large.webp"
       },
-      "jobLocation": {
-        "@type": "Place",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": job.location?.includes("Bhubaneswar") ? "Bhubaneswar" : job.location?.includes("Hyderabad") ? "Hyderabad" : "Flower Mound",
-          "addressRegion": job.location?.includes("India") || job.location?.includes("Bhubaneswar") || job.location?.includes("Hyderabad") ? "IN" : "TX",
-          "addressCountry": job.location?.includes("India") || job.location?.includes("Bhubaneswar") || job.location?.includes("Hyderabad") ? "IN" : "US"
-        }
-      },
-      "skills": job.skills?.join(", ") || "",
-      "qualifications": job.qualification || "",
-      "estimatedSalary": {
-        "@type": "MonetaryAmountDistribution",
-        "name": "base",
-        "currency": "USD",
-        "duration": "P1Y",
-        "percentile10": "40000",
-        "percentile90": "120000"
-      }
+      ...(isRemote
+        ? {
+            "jobLocationType": "TELECOMMUTE",
+            "applicantLocationRequirements": {
+              "@type": "Country",
+              "name": "United States"
+            },
+            "jobLocation": {
+              "@type": "Place",
+              "address": {
+                "@type": "PostalAddress",
+                "addressCountry": "US"
+              }
+            }
+          }
+        : {
+            "jobLocation": {
+              "@type": "Place",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": city,
+                "addressRegion": region,
+                "addressCountry": country
+              }
+            }
+          }
+      ),
+      ...(skillsList && { "skills": skillsList }),
+      ...(job.qualification && { "qualifications": job.qualification }),
+      "url": url,
     },
     {
       "@type": "FAQPage",
@@ -1442,21 +1533,24 @@ export function generateJobSchema(job) {
           "name": `What is the interview process for the ${job.title} position at enfycon?`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `The hiring process for the ${job.title} role at enfycon includes: (1) Application review, (2) an HR screening call to discuss your background and expectations, (3) a technical or skills-based interview specific to the ${job.title} role, (4) a final interview with the hiring team, and (5) an offer discussion. The process typically takes 1-2 weeks end-to-end.`
+            "text": `The hiring process for the ${job.title} role at enfycon includes: (1) Application review, (2) an HR screening call to discuss your background and expectations, (3) a technical or skills-based interview specific to the ${job.title} role, (4) a final interview with the hiring team, and (5) an offer discussion. The process typically takes 1–2 weeks end-to-end.`
           }
         },
         {
           "@type": "Question",
-          "name": `What skills and qualifications are required for the ${job.title} role?`,
+          "name": `What skills are required for the ${job.title} role at enfycon?`,
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `The ${job.title} position at enfycon requires relevant experience and demonstrated expertise in the core competencies of the role. Specific qualifications, required skills, and preferred experience are detailed in the job description above. enfycon values both technical proficiency and a collaborative, growth-oriented mindset.`
+            "text": skillsList
+              ? `The ${job.title} position at enfycon requires expertise in: ${skillsList}. enfycon values both technical proficiency and a collaborative, growth-oriented mindset.`
+              : `The ${job.title} position at enfycon requires relevant experience and demonstrated expertise in the core competencies of the role. Specific qualifications and preferred experience are detailed in the job description.`
           }
         }
       ]
     }
   ]);
 }
+
 
 /**
  * Generates full schema markup for a sub-service page.

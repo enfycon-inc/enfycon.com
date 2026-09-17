@@ -2,6 +2,7 @@ import { getAllBlogs, getSitemapPosts } from "@/libs/wpBlogs";
 import { serviceCategories } from "@/data/servicesData";
 import { productsData } from "@/data/productsData";
 import { industriesData } from "@/data/industriesData";
+import { getLiveCeipalJobs } from "@/libs/ceipalV2Client";
 
 export const revalidate = 3600;
 
@@ -59,7 +60,31 @@ export default async function sitemap() {
         priority: 0.8,
     }));
 
-    // 5. Static Routes
+    // 5. Dynamic Job Listing URLs — fetch live jobs from Ceipal directly (works at build time and runtime)
+    let jobUrls = [];
+    try {
+        const jobsData = await getLiveCeipalJobs();
+        const jobs = Array.isArray(jobsData?.jobs) ? jobsData.jobs : [];
+        jobUrls = jobs
+            .filter(job => job && (job.cleanJobCode || job.jobCode || job.id))
+            .map((job) => {
+                const code = job.cleanJobCode || (job.jobCode || "").replace(/\s+/g, "") || job.id;
+                const lastMod = job.created ? new Date(job.created) : new Date();
+                return {
+                    url: `${baseUrl}/career/${code}`,
+                    lastModified: lastMod,
+                    changeFrequency: "weekly",
+                    priority: 0.85,
+                };
+            });
+        if (jobUrls.length > 0) {
+            console.log(`[Sitemap] Added ${jobUrls.length} live job URLs from Ceipal.`);
+        }
+    } catch (error) {
+        console.warn("[Sitemap] Could not fetch live job listings for sitemap:", error?.message || error);
+    }
+
+    // 6. Static Routes
     const staticRoutes = [
         "",
         "/about",
@@ -101,17 +126,25 @@ export default async function sitemap() {
         "/services": 0.94,
         "/global-capability-center": 0.93,
         "/products": 0.92,
+        "/career": 0.92,         // Career is a key conversion page — high priority
         "/industries": 0.91,
         "/blogs": 0.89,
         "/contact-us": 0.88,
     };
 
+    const sitelinkFrequencies = {
+        "/career": "daily",      // Jobs change daily — crawl frequently
+        "": "daily",
+        "/blogs": "weekly",
+    };
+
     const staticRouteObjects = staticRoutes.map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date(),
-        changeFrequency: route === "" ? "daily" : (sitelinkPriorities[route] ? "weekly" : "monthly"),
+        changeFrequency: sitelinkFrequencies[route] || (sitelinkPriorities[route] ? "weekly" : "monthly"),
         priority: route === "" ? 1.0 : (sitelinkPriorities[route] || 0.7),
     }));
 
-    return [...staticRouteObjects, ...serviceUrls, ...productUrls, ...industryUrls, ...blogUrls];
+    return [...staticRouteObjects, ...serviceUrls, ...productUrls, ...industryUrls, ...blogUrls, ...jobUrls];
 }
+

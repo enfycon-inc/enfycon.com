@@ -82,29 +82,38 @@ export async function GET(request) {
       });
     }
 
+    const isAll = searchParams.get("all") === "true";
+
     // Pagination
     const totalMatched = filtered.length;
     const totalPages = Math.ceil(totalMatched / limit) || 1;
     const startIndex = (page - 1) * limit;
-    const paginatedJobs = filtered.slice(startIndex, startIndex + limit);
+    const paginatedJobs = isAll ? filtered : filtered.slice(startIndex, startIndex + limit);
 
-    return NextResponse.json({
-      success: true,
-      totalMatched,
-      page,
-      totalPages,
-      limit,
-      sortBy,
-      locations: data.locations,
-      syncedAt: data.syncedAt,
-      jobs: paginatedJobs,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        totalMatched,
+        page: isAll ? 1 : page,
+        totalPages: isAll ? 1 : totalPages,
+        limit: isAll ? totalMatched : limit,
+        sortBy,
+        locations: data.locations,
+        syncedAt: data.syncedAt,
+        jobs: paginatedJobs,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=900",
+        },
+      }
+    );
   } catch (error) {
     console.error("Career Jobs API Error:", error);
     return NextResponse.json(
       {
         success: false,
-        message: error.message || "Failed to load live Ceipal jobs",
+        message: error.message || "Failed to load active career openings",
       },
       { status: 500 }
     );

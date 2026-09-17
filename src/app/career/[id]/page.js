@@ -1,28 +1,87 @@
-import { OPEN_POSITIONS } from "@/data/careerData";
-import { generateDynamicMetadata } from "@/libs/seo";
-import JobDetailClient from "./JobDetailClient";
-import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import React from "react";
+import Header from "@/components/layout/header/Header";
+import Footer2 from "@/components/layout/footer/Footer2";
+import BackToTop from "@/components/shared/others/BackToTop";
+import HeaderSpace from "@/components/shared/others/HeaderSpace";
+import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
+import { getJobByIdOrCode } from "@/libs/ceipalV2Client";
+import { constructMetadata } from "@/libs/seo";
 import { generateJobSchema } from "@/data/schema";
+import JobDetailClient from "./JobDetailClient";
 
 export async function generateMetadata({ params }) {
-    return generateDynamicMetadata({
-        params,
-        items: OPEN_POSITIONS,
-        resourceName: "Job",
-        idParamName: "id"
+  const resolvedParams = await params;
+  const id = resolvedParams?.id;
+  const job = await getJobByIdOrCode(id);
+
+  if (!job) {
+    return constructMetadata({
+      title: "Job Opening | Careers at enfycon",
+      description: "Explore enterprise technology and global consulting opportunities with enfycon. Browse live US IT staffing and contract roles.",
+      noIndex: false,
     });
+  }
+
+  const cleanCode = job.cleanJobCode || (job.jobCode || "").replace(/\s+/g, "") || job.id;
+  const canonicalUrl = `https://www.enfycon.com/career/${cleanCode}`;
+
+  // Build keyword list from job data — skills, title words, location, type
+  const jobKeywords = [
+    job.title,
+    ...(Array.isArray(job.skills) ? job.skills.slice(0, 8) : []),
+    job.jobType,
+    job.location,
+    "IT staffing",
+    "contract job",
+    "enfycon careers",
+    `${job.title} job`,
+    `${job.title} contract`,
+  ].filter(Boolean);
+
+  // Strip HTML for a clean meta description
+  const rawDesc = (job.rawDescription || job.summary || "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 155);
+
+  const description = rawDesc ||
+    `Apply for ${job.title} (${job.jobCode}) at enfycon. Location: ${job.location}. Type: ${job.jobType}. Submit your profile directly to enfycon HR.`;
+
+  return constructMetadata({
+    title: `${job.title} (${job.jobCode}) | enfycon Careers`,
+    description,
+    canonicalUrl,
+    ogType: "website",
+    ogLocale: "en_US",
+    keywords: jobKeywords,
+  });
 }
 
 export default async function JobDetailPage({ params }) {
-    const { id } = await params;
-    const job = OPEN_POSITIONS.find(j => j.id === id);
-    const schema = generateJobSchema(job);
+  const resolvedParams = await params;
+  const id = resolvedParams?.id;
+  const job = await getJobByIdOrCode(id);
 
-    return (
-        <>
-            <SchemaMarkup schema={schema} />
-            <JobDetailClient job={job} />
-        </>
-    );
+  // Generate full JSON-LD for Google for Jobs
+  const jobSchema = generateJobSchema(job);
+
+  return (
+    <div>
+      {/* Inject JSON-LD structured data into <head> via Next.js script tag */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema) }}
+      />
+      <Header />
+      <HeaderSpace />
+      <main>
+        <JobDetailClient job={job} />
+      </main>
+      <Footer2 />
+      <BackToTop />
+      <ClientWrapper />
+    </div>
+  );
 }
 

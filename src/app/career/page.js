@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useTransition } from "react";
+import React, { useState, useEffect, useTransition, useMemo } from "react";
 import Image from "next/image";
 import Header from "@/components/layout/header/Header";
 import Footer2 from "@/components/layout/footer/Footer2";
@@ -8,6 +8,8 @@ import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { CAREER_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
+import JobDetailView from "@/components/sections/careers/JobDetailView";
+import CeipalApplyModal from "@/components/sections/careers/CeipalApplyModal";
 
 const SORT_OPTIONS = [
   { value: "recent", label: "Most Recent (Newest First)" },
@@ -23,8 +25,8 @@ const APPLICATION_STEPS = [
   {
     step: "01",
     icon: "📝",
-    title: "Ceipal ATS Submission",
-    desc: "Submit your resume directly to our Ceipal portal for instant requisition tracking.",
+    title: "Application Submission",
+    desc: "Submit your resume directly to our talent acquisition portal for instant review.",
     color: "#3b82f6",
     bg: "rgba(59,130,246,0.12)",
   },
@@ -70,7 +72,7 @@ const PERKS = [
   },
   {
     icon: "⚡",
-    title: "Live Ceipal ATS Tracking",
+    title: "Active Candidate Tracking",
     desc: "Real-time candidate transparency with automated status updates at every stage.",
   },
   {
@@ -85,84 +87,223 @@ const PERKS = [
   },
 ];
 
+import fallbackData from "@/data/fallbackCeipalJobs.json";
+
 export default function CareerPage() {
-  const [jobs, setJobs] = useState([]);
-  const [locations, setLocations] = useState(["All Locations"]);
-  const [totalMatched, setTotalMatched] = useState(0);
+  const initialJobs = Array.isArray(fallbackData?.jobs) ? fallbackData.jobs : [];
+  const initialLocations = Array.isArray(fallbackData?.locations) && fallbackData.locations.length > 0
+    ? fallbackData.locations
+    : ["All Locations"];
+
+  const [allJobs, setAllJobs] = useState(initialJobs);
+  const [locations, setLocations] = useState(initialLocations);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
   const [selectedLocation, setSelectedLocation] = useState("All Locations");
   const [selectedSort, setSelectedSort] = useState("recent");
   const [searchQuery, setSearchQuery] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
-  const [selectedApplyJob, setSelectedApplyJob] = useState(null);
-  const [isPending, startTransition] = useTransition();
+  const [isLoading, setIsLoading] = useState(initialJobs.length === 0);
+  const [loadError, setLoadError] = useState(false);
 
-  const fetchJobs = async (page = 1, loc = selectedLocation, sort = selectedSort, query = searchQuery) => {
-    setIsLoading(true);
+  // Modal & Application States
+  const [selectedJob, setSelectedJob] = useState(null);
+  const [showApplyModal, setShowApplyModal] = useState(false);
+
+  const loadAllJobs = async (retries = 2) => {
+    if (allJobs.length === 0) {
+      setIsLoading(true);
+    }
+    setLoadError(false);
     try {
-      const params = new URLSearchParams();
-      params.set("page", page.toString());
-      params.set("limit", "15");
-      params.set("sort", sort);
-      if (loc && loc !== "All Locations") params.set("location", loc);
-      if (query) params.set("q", query);
-
-      const res = await fetch(`/api/career/jobs?${params.toString()}`);
+      const res = await fetch("/api/career/jobs?all=true");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      if (data.success) {
-        setJobs(data.jobs || []);
-        setTotalMatched(data.totalMatched || 0);
-        setCurrentPage(data.page || 1);
-        setTotalPages(data.totalPages || 1);
-        if (data.locations && data.locations.length > 0) {
+      if (data.success && Array.isArray(data.jobs) && data.jobs.length > 0) {
+        setAllJobs(data.jobs);
+        if (Array.isArray(data.locations) && data.locations.length > 0) {
           setLocations(data.locations);
         }
       }
     } catch (err) {
-      console.error("Failed to load live Ceipal jobs:", err);
+      console.warn("[Career] Failed to fetch openings:", err.message);
+      if (retries > 0) {
+        setTimeout(() => loadAllJobs(retries - 1), 1000);
+        return;
+      }
+      if (allJobs.length === 0) {
+        setLoadError(true);
+      }
     } finally {
       setIsLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchJobs(1, "All Locations", "recent", "");
+    loadAllJobs(2);
   }, []);
 
+  // Filter & Sort All Jobs Instantly (0ms latency, safe null handling)
+  const filteredJobs = useMemo(() => {
+    if (!Array.isArray(allJobs)) return [];
+    let result = [...allJobs];
+
+    // 1. Location filter
+    if (selectedLocation && selectedLocation !== "All Locations") {
+      if (selectedLocation === "Remote") {
+        result = result.filter(
+          (j) => j?.isRemote || (j?.location || "").toLowerCase().includes("remote")
+        );
+      } else {
+        const locLower = selectedLocation.toLowerCase();
+        result = result.filter((j) => (j?.location || "").toLowerCase().includes(locLower));
+      }
+    }
+
+    // 2. Search query filter
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      result = result.filter(
+        (j) =>
+          (j?.title || "").toLowerCase().includes(q) ||
+          (j?.jobCode || "").toLowerCase().includes(q) ||
+          (j?.summary || "").toLowerCase().includes(q) ||
+          (j?.location || "").toLowerCase().includes(q) ||
+          (Array.isArray(j?.skills) && j.skills.some((s) => String(s).toLowerCase().includes(q)))
+      );
+    }
+
+    // 3. Sorting
+    if (selectedSort === "recent") {
+      result.sort((a, b) => {
+        const timeA = Number(a?.dateTimestamp) || 0;
+        const timeB = Number(b?.dateTimestamp) || 0;
+        if (timeB !== timeA) return timeB - timeA;
+        const codeA = parseInt(String(a?.jobCode || "").replace(/\D/g, "") || "0", 10);
+        const codeB = parseInt(String(b?.jobCode || "").replace(/\D/g, "") || "0", 10);
+        return codeB - codeA;
+      });
+    } else if (selectedSort === "oldest") {
+      result.sort((a, b) => {
+        const timeA = Number(a?.dateTimestamp) || 0;
+        const timeB = Number(b?.dateTimestamp) || 0;
+        if (timeA !== timeB) return timeA - timeB;
+        const codeA = parseInt(String(a?.jobCode || "").replace(/\D/g, "") || "0", 10);
+        const codeB = parseInt(String(b?.jobCode || "").replace(/\D/g, "") || "0", 10);
+        return codeA - codeB;
+      });
+    } else if (selectedSort === "a-z") {
+      result.sort((a, b) => String(a?.title || "").localeCompare(String(b?.title || "")));
+    } else if (selectedSort === "z-a") {
+      result.sort((a, b) => String(b?.title || "").localeCompare(String(a?.title || "")));
+    } else if (selectedSort === "code-desc") {
+      result.sort((a, b) => {
+        const codeA = parseInt(String(a?.jobCode || "").replace(/\D/g, "") || "0", 10);
+        const codeB = parseInt(String(b?.jobCode || "").replace(/\D/g, "") || "0", 10);
+        return codeB - codeA;
+      });
+    } else if (selectedSort === "code-asc") {
+      result.sort((a, b) => {
+        const codeA = parseInt(String(a?.jobCode || "").replace(/\D/g, "") || "0", 10);
+        const codeB = parseInt(String(b?.jobCode || "").replace(/\D/g, "") || "0", 10);
+        return codeA - codeB;
+      });
+    } else if (selectedSort === "contract") {
+      result.sort((a, b) => {
+        const aC = (a?.jobType || "").toLowerCase().includes("contract") ? 1 : 0;
+        const bC = (b?.jobType || "").toLowerCase().includes("contract") ? 1 : 0;
+        return bC - aC;
+      });
+    } else if (selectedSort === "fulltime") {
+      result.sort((a, b) => {
+        const aF = (a?.jobType || "").toLowerCase().includes("full") ? 1 : 0;
+        const bF = (b?.jobType || "").toLowerCase().includes("full") ? 1 : 0;
+        return bF - aF;
+      });
+    }
+
+    return result;
+  }, [allJobs, selectedLocation, searchQuery, selectedSort]);
+
+  const PAGE_SIZE = 15;
+  const totalMatched = filteredJobs.length;
+  const totalPages = Math.max(1, Math.ceil(totalMatched / PAGE_SIZE));
+  const jobs = useMemo(() => {
+    const start = (currentPage - 1) * PAGE_SIZE;
+    return filteredJobs.slice(start, start + PAGE_SIZE);
+  }, [filteredJobs, currentPage]);
+
+  // Handle incoming hash anchor to smoothly scroll and highlight the exact job card
+  useEffect(() => {
+    if (typeof window === "undefined" || !filteredJobs.length) return;
+    const hash = window.location.hash;
+    if (hash && (hash.startsWith("#job-") || hash.startsWith("#JPC-"))) {
+      const targetCode = hash
+        .replace("#job-", "")
+        .replace("#", "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+
+      const foundIdx = filteredJobs.findIndex((j) => {
+        const c1 = (j?.cleanJobCode || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const c2 = (j?.jobCode || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const c3 = String(j?.id || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        return c1 === targetCode || c2 === targetCode || c3 === targetCode;
+      });
+
+      if (foundIdx !== -1) {
+        const targetPage = Math.floor(foundIdx / PAGE_SIZE) + 1;
+        if (targetPage !== currentPage) {
+          setCurrentPage(targetPage);
+        }
+        setTimeout(() => {
+          const el =
+            document.getElementById(`job-${targetCode}`) ||
+            document.getElementById(hash.slice(1));
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            el.style.transition = "all 0.4s ease";
+            el.style.borderColor = "#2563eb";
+            el.style.boxShadow =
+              "0 0 0 4px rgba(37, 99, 235, 0.25), 0 20px 30px -10px rgba(37,99,235,0.18)";
+            setTimeout(() => {
+              el.style.borderColor = "";
+              el.style.boxShadow = "";
+            }, 3000);
+          }
+        }, 200);
+      }
+    }
+  }, [filteredJobs, currentPage]);
+
   const handleSearchChange = (e) => {
-    const val = e.target.value;
-    setSearchQuery(val);
+    setSearchQuery(e.target.value);
     setCurrentPage(1);
-    startTransition(() => {
-      fetchJobs(1, selectedLocation, selectedSort, val);
-    });
   };
 
   const handleLocationChange = (e) => {
-    const loc = e.target.value;
-    setSelectedLocation(loc);
+    setSelectedLocation(e.target.value);
     setCurrentPage(1);
-    fetchJobs(1, loc, selectedSort, searchQuery);
   };
 
   const handleSortChange = (e) => {
-    const sort = e.target.value;
-    setSelectedSort(sort);
+    setSelectedSort(e.target.value);
     setCurrentPage(1);
-    fetchJobs(1, selectedLocation, sort, searchQuery);
   };
 
   const handleQuickLocationFilter = (loc) => {
     setSelectedLocation(loc);
     setCurrentPage(1);
-    fetchJobs(1, loc, selectedSort, searchQuery);
+  };
+
+  const handleResetFilters = () => {
+    setSelectedLocation("All Locations");
+    setSelectedSort("recent");
+    setSearchQuery("");
+    setCurrentPage(1);
   };
 
   const handlePageChange = (newPage) => {
     if (newPage < 1 || newPage > totalPages) return;
     setCurrentPage(newPage);
-    fetchJobs(newPage, selectedLocation, selectedSort, searchQuery);
     const el = document.getElementById("openings-section");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -170,6 +311,23 @@ export default function CareerPage() {
   const scrollToOpenings = () => {
     const el = document.getElementById("openings-section");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // Open modal in View Details mode
+  const handleOpenViewDetails = (job) => {
+    setSelectedJob(job);
+    setShowApplyModal(false);
+  };
+
+  // Open modal directly in Apply mode
+  const handleOpenApplyModal = (job) => {
+    setSelectedJob(job);
+    setShowApplyModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedJob(null);
+    setShowApplyModal(false);
   };
 
   return (
@@ -267,7 +425,7 @@ export default function CareerPage() {
                     }}
                   />
                   <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", color: "#38bdf8", textTransform: "uppercase" }}>
-                    Live Ceipal ATS Pipeline • Direct Hiring
+                    Live Talent Network • Direct Hiring
                   </span>
                 </div>
 
@@ -333,7 +491,7 @@ export default function CareerPage() {
                     }}
                   >
                     <div style={{ fontSize: "24px", fontWeight: 800, color: "#38bdf8", lineHeight: 1 }}>1,699+</div>
-                    <div style={{ fontSize: "11px", color: "#94a3b8", marginTop: "4px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Ceipal Postings</div>
+                    <div style={{ fontSize: "11px", color: "#94a3b8", marginTop: "4px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Open Requisitions</div>
                   </div>
 
                   <div
@@ -347,7 +505,7 @@ export default function CareerPage() {
                     }}
                   >
                     <div style={{ fontSize: "24px", fontWeight: 800, color: "#c084fc", lineHeight: 1 }}>100</div>
-                    <div style={{ fontSize: "11px", color: "#94a3b8", marginTop: "4px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Active Index</div>
+                    <div style={{ fontSize: "11px", color: "#94a3b8", marginTop: "4px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Active Roles</div>
                   </div>
 
                   <div
@@ -361,7 +519,7 @@ export default function CareerPage() {
                     }}
                   >
                     <div style={{ fontSize: "24px", fontWeight: 800, color: "#34d399", lineHeight: 1 }}>100%</div>
-                    <div style={{ fontSize: "11px", color: "#94a3b8", marginTop: "4px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Direct Sync</div>
+                    <div style={{ fontSize: "11px", color: "#94a3b8", marginTop: "4px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Direct Review</div>
                   </div>
                 </div>
 
@@ -395,10 +553,8 @@ export default function CareerPage() {
                     Explore Open Roles <i className="fa-regular fa-arrow-down" style={{ fontSize: "13px" }}></i>
                   </button>
 
-                  <a
-                    href="https://candidateportal.ceipal.com/submit-resume/hCYekOP14ojTuiMdfaH-fzJDLUsreqXCIKIMksQd1hE/UZj0hKsGWNKQvtShpms7MtS1-1q3Eay3pu10Fy87tdE"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    onClick={() => handleOpenApplyModal({ title: "General Talent Pool / Open Consideration", jobCode: "GEN-POOL", summary: "General candidate profile submission for upcoming US and Global positions." })}
                     style={{
                       background: "rgba(255,255,255,0.08)",
                       border: "1px solid rgba(255,255,255,0.2)",
@@ -407,7 +563,7 @@ export default function CareerPage() {
                       fontSize: "15px",
                       padding: "14px 26px",
                       borderRadius: "999px",
-                      textDecoration: "none",
+                      cursor: "pointer",
                       display: "inline-flex",
                       alignItems: "center",
                       gap: "8px",
@@ -418,7 +574,7 @@ export default function CareerPage() {
                     onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.08)")}
                   >
                     Submit Resume ↗
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -473,8 +629,8 @@ export default function CareerPage() {
                 >
                   <div style={{ fontSize: "22px" }}>🚀</div>
                   <div>
-                    <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#ffffff" }}>Ceipal ATS Sync</div>
-                    <div style={{ fontSize: "11px", color: "#94a3b8" }}>Real-time Candidate Pipeline</div>
+                    <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#ffffff" }}>Enfycon Talent Hub</div>
+                    <div style={{ fontSize: "11px", color: "#94a3b8" }}>Direct Candidate Pipeline</div>
                   </div>
                 </div>
 
@@ -535,7 +691,7 @@ export default function CareerPage() {
                 What Happens After You Apply?
               </h2>
               <p style={{ fontSize: "15.5px", color: "#64748b", maxWidth: "560px", margin: "0 auto" }}>
-                Here is how your application progresses through our enterprise Ceipal ATS system — from submission to offer.
+                Here is how your application progresses through our talent acquisition team — from submission to offer.
               </p>
             </div>
 
@@ -652,7 +808,7 @@ export default function CareerPage() {
               }}
             >
               <span style={{ fontSize: "13.5px", color: "#64748b" }}>
-                ⏱️ <strong style={{ color: "#0f172a" }}>Average Response SLA:</strong> Ceipal requisitions are reviewed within{" "}
+                ⏱️ <strong style={{ color: "#0f172a" }}>Average Response SLA:</strong> Candidate requisitions are reviewed within{" "}
                 <strong style={{ color: "#0284c7" }}>24–48 hours</strong> by Enfycon staffing specialists.
               </span>
             </div>
@@ -741,7 +897,7 @@ export default function CareerPage() {
             <div style={{ marginBottom: "28px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "16px" }}>
               <div>
                 <span style={{ fontSize: "12px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#0284c7", display: "block", marginBottom: "6px" }}>
-                  Active Ceipal Database
+                  Opportunities
                 </span>
                 <h2
                   style={{
@@ -828,7 +984,7 @@ export default function CareerPage() {
                     <button
                       onClick={() => {
                         setSearchQuery("");
-                        fetchJobs(1, selectedLocation, selectedSort, "");
+                        setCurrentPage(1);
                       }}
                       style={{
                         position: "absolute",
@@ -998,24 +1154,9 @@ export default function CareerPage() {
                     transition: "all 0.15s ease",
                   }}
                 >
-                  🇺🇸 United States
+                  United States
                 </button>
-                <button
-                  onClick={() => handleQuickLocationFilter("India")}
-                  style={{
-                    padding: "5px 12px",
-                    borderRadius: "20px",
-                    fontSize: "12px",
-                    fontWeight: 600,
-                    border: selectedLocation === "India" ? "1px solid #0284c7" : "1px solid #cbd5e1",
-                    background: selectedLocation === "India" ? "#f0f9ff" : "#ffffff",
-                    color: selectedLocation === "India" ? "#0284c7" : "#475569",
-                    cursor: "pointer",
-                    transition: "all 0.15s ease",
-                  }}
-                >
-                  🇮🇳 India
-                </button>
+
               </div>
             </div>
 
@@ -1035,6 +1176,39 @@ export default function CareerPage() {
                   />
                 ))}
               </div>
+            ) : loadError && allJobs.length === 0 ? (
+              <div
+                style={{
+                  textAlign: "center",
+                  padding: "70px 20px",
+                  borderRadius: "20px",
+                  background: "#fef2f2",
+                  border: "1px dashed #f87171",
+                }}
+              >
+                <div style={{ fontSize: "36px", marginBottom: "12px" }}>⚠️</div>
+                <h3 style={{ fontSize: "19px", color: "#991b1b", fontWeight: 700, marginBottom: "8px" }}>
+                  Unable to connect to career feed
+                </h3>
+                <p style={{ color: "#7f1d1d", fontSize: "14px", maxWidth: "460px", margin: "0 auto 20px", lineHeight: 1.6 }}>
+                  Our live job listings feed encountered a momentary network delay. Please click below to reload the available positions.
+                </p>
+                <button
+                  onClick={() => loadAllJobs(2)}
+                  style={{
+                    padding: "10px 24px",
+                    borderRadius: "8px",
+                    background: "#dc2626",
+                    color: "#fff",
+                    border: "none",
+                    cursor: "pointer",
+                    fontSize: "14px",
+                    fontWeight: 600,
+                  }}
+                >
+                  ↻ Reload Openings
+                </button>
+              </div>
             ) : jobs.length === 0 ? (
               <div
                 style={{
@@ -1053,12 +1227,7 @@ export default function CareerPage() {
                   No active roles match your current search or location filter. Try clearing your filters to view all openings.
                 </p>
                 <button
-                  onClick={() => {
-                    setSelectedLocation("All Locations");
-                    setSelectedSort("recent");
-                    setSearchQuery("");
-                    fetchJobs(1, "All Locations", "recent", "");
-                  }}
+                  onClick={handleResetFilters}
                   style={{
                     padding: "11px 26px",
                     borderRadius: "8px",
@@ -1078,6 +1247,7 @@ export default function CareerPage() {
                 {jobs.map((job) => (
                   <div
                     key={job.id}
+                    id={`job-${(job.cleanJobCode || job.jobCode || "").toLowerCase().replace(/[^a-z0-9]/g, "")}`}
                     style={{
                       backgroundColor: "#ffffff",
                       border: "1px solid #e2e8f0",
@@ -1090,6 +1260,7 @@ export default function CareerPage() {
                       boxShadow: "0 2px 6px rgba(0, 0, 0, 0.03)",
                       transition: "all 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
                       position: "relative",
+                      scrollMarginTop: "120px",
                     }}
                     className="job-card-elevated"
                     onMouseEnter={(e) => {
@@ -1179,8 +1350,9 @@ export default function CareerPage() {
                           )}
                         </div>
 
-                        {/* Title */}
+                        {/* Title (Opens in-page Job Details Modal) */}
                         <h3
+                          onClick={() => handleOpenViewDetails(job)}
                           style={{
                             fontSize: "20px",
                             fontWeight: 700,
@@ -1188,25 +1360,31 @@ export default function CareerPage() {
                             margin: "0 0 8px 0",
                             letterSpacing: "-0.015em",
                             lineHeight: 1.3,
+                            cursor: "pointer",
+                            transition: "color 0.15s ease",
                           }}
+                          onMouseEnter={(e) => (e.currentTarget.style.color = "#0284c7")}
+                          onMouseLeave={(e) => (e.currentTarget.style.color = "#0f172a")}
                         >
                           {job.title}
                         </h3>
 
-                        {/* Summary */}
-                        <p
-                          style={{
-                            fontSize: "14px",
-                            color: "#475569",
-                            lineHeight: 1.6,
-                            margin: "0 0 14px 0",
-                            maxWidth: "840px",
-                          }}
-                        >
-                          {job.summary}
-                        </p>
+                        {/* Summary snippet */}
+                        {job.summary && (
+                          <p
+                            style={{
+                              fontSize: "14px",
+                              color: "#475569",
+                              lineHeight: 1.6,
+                              margin: "0 0 14px 0",
+                              maxWidth: "840px",
+                            }}
+                          >
+                            {job.summary}
+                          </p>
+                        )}
 
-                        {/* Metadata */}
+                        {/* Metadata: Location & Date */}
                         <div
                           style={{
                             display: "flex",
@@ -1233,10 +1411,10 @@ export default function CareerPage() {
                           )}
                         </div>
 
-                        {/* Skills */}
+                        {/* Skills Badges (Show first 6 skills + '+X more' opening full details) */}
                         {job.skills && job.skills.length > 0 && (
-                          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-                            {job.skills.map((skill, sIdx) => (
+                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px" }}>
+                            {job.skills.slice(0, 6).map((skill, sIdx) => (
                               <span
                                 key={sIdx}
                                 style={{
@@ -1252,15 +1430,47 @@ export default function CareerPage() {
                                 {skill}
                               </span>
                             ))}
+
+                            {job.skills.length > 6 && (
+                              <button
+                                onClick={() => handleOpenViewDetails(job)}
+                                title="View all skills in full job details"
+                                style={{
+                                  fontSize: "11.5px",
+                                  color: "#2563eb",
+                                  background: "#eff6ff",
+                                  border: "1px solid #bfdbfe",
+                                  padding: "3px 9px",
+                                  borderRadius: "6px",
+                                  fontWeight: 600,
+                                  cursor: "pointer",
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: "3px",
+                                  transition: "all 0.15s ease",
+                                }}
+                                onMouseEnter={(e) => {
+                                  e.currentTarget.style.backgroundColor = "#dbeafe";
+                                  e.currentTarget.style.borderColor = "#93c5fd";
+                                }}
+                                onMouseLeave={(e) => {
+                                  e.currentTarget.style.backgroundColor = "#eff6ff";
+                                  e.currentTarget.style.borderColor = "#bfdbfe";
+                                }}
+                              >
+                                <span>+{job.skills.length - 6} more</span>
+                                <i className="fa-regular fa-arrow-up-right" style={{ fontSize: "10px" }}></i>
+                              </button>
+                            )}
                           </div>
                         )}
                       </div>
                     </div>
 
-                    {/* Right Column: Apply Button */}
-                    <div style={{ flexShrink: 0 }}>
+                    {/* Right Column: Single Clean Apply Button (Opens in-page Job Details Modal) */}
+                    <div style={{ flexShrink: 0 }} className="job-action-buttons">
                       <button
-                        onClick={() => setSelectedApplyJob(job)}
+                        onClick={() => handleOpenViewDetails(job)}
                         style={{
                           background: "linear-gradient(135deg, #0284c7 0%, #2563eb 100%)",
                           color: "#ffffff",
@@ -1270,22 +1480,22 @@ export default function CareerPage() {
                           fontSize: "14.5px",
                           fontWeight: 700,
                           cursor: "pointer",
-                          boxShadow: "0 4px 14px rgba(37,99,235,0.28)",
+                          boxShadow: "0 4px 12px rgba(37,99,235,0.25)",
                           display: "inline-flex",
                           alignItems: "center",
                           gap: "8px",
                           transition: "all 0.2s ease",
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.boxShadow = "0 6px 20px rgba(37,99,235,0.45)";
+                          e.currentTarget.style.boxShadow = "0 6px 18px rgba(37,99,235,0.4)";
                           e.currentTarget.style.transform = "translateY(-1px)";
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.boxShadow = "0 4px 14px rgba(37,99,235,0.28)";
+                          e.currentTarget.style.boxShadow = "0 4px 12px rgba(37,99,235,0.25)";
                           e.currentTarget.style.transform = "translateY(0)";
                         }}
                       >
-                        Apply Now <i className="fa-regular fa-arrow-right" style={{ fontSize: "12px" }}></i>
+                        Apply Now <i className="fa-regular fa-arrow-right" style={{ fontSize: "11px" }}></i>
                       </button>
                     </div>
                   </div>
@@ -1344,7 +1554,7 @@ export default function CareerPage() {
               </div>
             )}
 
-            {/* Ceipal Talent Pool Banner */}
+            {/* Enfycon Talent Community Banner */}
             <div
               style={{
                 marginTop: "60px",
@@ -1363,20 +1573,18 @@ export default function CareerPage() {
             >
               <div style={{ maxWidth: "680px" }}>
                 <div style={{ display: "inline-block", fontSize: "12px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#38bdf8", marginBottom: "8px" }}>
-                  Talent Community
+                  Enfycon Talent Community
                 </div>
                 <h3 style={{ margin: "0 0 8px 0", fontSize: "22px", fontWeight: 800, color: "#ffffff" }}>
                   Don&apos;t see the exact position for your skillset?
                 </h3>
                 <p style={{ margin: 0, fontSize: "14.5px", color: "#94a3b8", lineHeight: 1.6 }}>
-                  Submit your resume directly to our global Ceipal candidate database. When a role matching your background opens up, our recruitment directors will get in touch.
+                  Submit your resume directly to our global talent community. When an engineering or recruitment role matching your background opens up, our talent directors will get in touch.
                 </p>
               </div>
 
-              <a
-                href="https://candidateportal.ceipal.com/submit-resume/hCYekOP14ojTuiMdfaH-fzJDLUsreqXCIKIMksQd1hE/UZj0hKsGWNKQvtShpms7MtS1-1q3Eay3pu10Fy87tdE"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                onClick={() => handleOpenApplyModal({ title: "General Talent Pool / Open Consideration", jobCode: "GEN-POOL", summary: "General candidate profile submission for upcoming US and Global positions." })}
                 style={{
                   background: "#ffffff",
                   color: "#0f172a",
@@ -1384,7 +1592,8 @@ export default function CareerPage() {
                   borderRadius: "10px",
                   fontSize: "14.5px",
                   fontWeight: 700,
-                  textDecoration: "none",
+                  border: "none",
+                  cursor: "pointer",
                   boxShadow: "0 4px 15px rgba(255,255,255,0.2)",
                   display: "inline-flex",
                   alignItems: "center",
@@ -1401,117 +1610,65 @@ export default function CareerPage() {
                 }}
               >
                 <i className="fa-regular fa-file-arrow-up"></i> Submit General Resume ↗
-              </a>
+              </button>
             </div>
 
           </div>
         </section>
       </main>
 
-      {/* Modal Embedding Ceipal's Direct Job-Specific Application Portal */}
-      {selectedApplyJob && (
+      {/* ── 5. JOB DETAILS MODAL (PORTAL 2-COLUMN VIEW) ── */}
+      {selectedJob && !showApplyModal && (
         <div
           style={{
             position: "fixed",
             inset: 0,
             zIndex: 99999,
-            backgroundColor: "rgba(15, 23, 42, 0.7)",
-            backdropFilter: "blur(6px)",
+            backgroundColor: "rgba(15, 23, 42, 0.78)",
+            backdropFilter: "blur(8px)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             padding: "20px",
+            overflowY: "auto",
           }}
-          onClick={() => setSelectedApplyJob(null)}
+          onClick={handleCloseModal}
         >
           <div
             style={{
               backgroundColor: "#ffffff",
-              borderRadius: "18px",
+              borderRadius: "20px",
               width: "100%",
-              maxWidth: "960px",
+              maxWidth: "1040px",
               height: "90vh",
-              boxShadow: "0 25px 60px -12px rgba(0, 0, 0, 0.35)",
+              maxHeight: "90vh",
+              boxShadow: "0 25px 60px -12px rgba(0, 0, 0, 0.45)",
               display: "flex",
               flexDirection: "column",
               overflow: "hidden",
               border: "1px solid #e2e8f0",
+              animation: "modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div
-              style={{
-                padding: "16px 24px",
-                borderBottom: "1px solid #e2e8f0",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                background: "#f8fafc",
-              }}
-            >
-              <div>
-                <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#0284c7", fontFamily: "monospace" }}>
-                  {selectedApplyJob.jobCode}
-                </span>
-                <h3 style={{ margin: "2px 0 0 0", fontSize: "18px", fontWeight: 700, color: "#0f172a" }}>
-                  Apply for {selectedApplyJob.title}
-                </h3>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <a
-                  href={selectedApplyJob.applyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    fontSize: "13px",
-                    color: "#0284c7",
-                    textDecoration: "none",
-                    fontWeight: 600,
-                    padding: "6px 12px",
-                    borderRadius: "6px",
-                    background: "#f0f9ff",
-                    border: "1px solid #bae6fd",
-                  }}
-                >
-                  Open in New Tab ↗
-                </a>
-
-                <button
-                  onClick={() => setSelectedApplyJob(null)}
-                  style={{
-                    background: "#ffffff",
-                    border: "1px solid #e2e8f0",
-                    borderRadius: "50%",
-                    width: "32px",
-                    height: "32px",
-                    color: "#64748b",
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "14px",
-                  }}
-                >
-                  ✕
-                </button>
-              </div>
-            </div>
-
-            {/* Embedded Direct Ceipal Job-Specific Application Form */}
-            <div style={{ flex: 1, position: "relative" }}>
-              <iframe
-                src={selectedApplyJob.applyUrl}
-                title={`Apply for ${selectedApplyJob.title}`}
-                width="100%"
-                height="100%"
-                style={{ border: "none", width: "100%", height: "100%" }}
-              />
-            </div>
+            <JobDetailView
+              job={selectedJob}
+              onApply={() => setShowApplyModal(true)}
+              onClose={handleCloseModal}
+            />
           </div>
         </div>
       )}
+
+      {/* ── 6. EXACT CEIPAL STYLE EASY APPLY MODAL ── */}
+      <CeipalApplyModal
+        job={selectedJob}
+        isOpen={showApplyModal}
+        onClose={() => {
+          setShowApplyModal(false);
+          setSelectedJob(null);
+        }}
+      />
 
       <BackToTop />
       <Footer2 />
@@ -1535,14 +1692,29 @@ export default function CareerPage() {
             flex-direction: column !important;
             align-items: flex-start !important;
           }
-          .job-card-elevated > div:last-child {
-            width: 100%;
-            margin-top: 10px;
+          .job-action-buttons {
+            width: 100% !important;
+            flex-direction: row !important;
+            margin-top: 14px;
           }
-          .job-card-elevated button {
-            width: 100%;
-            justify-content: center;
+          .job-action-buttons button {
+            flex: 1;
           }
+        }
+        @media (max-width: 640px) {
+          .modal-form-grid {
+            grid-template-columns: 1fr !important;
+          }
+          .job-action-buttons {
+            flex-direction: column !important;
+          }
+        }
+        @keyframes modalSlideUp {
+          from { opacity: 0; transform: translateY(20px) scale(0.98); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes spin {
+          to { transform: rotate(360deg); }
         }
         @keyframes pulseGlow {
           0%, 100% { transform: scale(1); opacity: 1; }

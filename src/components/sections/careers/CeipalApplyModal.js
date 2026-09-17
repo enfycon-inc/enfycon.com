@@ -1,0 +1,779 @@
+"use client";
+import React, { useState } from "react";
+
+/**
+ * CeipalApplyModal Component
+ * Recreates the exact "Easy Apply" modal from Ceipal Candidate Portal:
+ * - 3-column responsive input grid
+ * - All standard ATS fields (Email, First/Middle/Last Name, Contact Number, Address, Country, State, City, Zip, Work Auth, Job Title)
+ * - Resume file uploader with blue "Upload" button and file status
+ * - Terms & Conditions checkbox and collapsible blue accordion panel
+ * - Direct submission to Enfycon HR API with validation
+ * - 100% Enfycon branding, zero Ceipal logos or login redirects
+ */
+export default function CeipalApplyModal({ job, isOpen, onClose }) {
+  const [formData, setFormData] = useState({
+    email: "",
+    firstName: "",
+    middleName: "",
+    lastName: "",
+    contactNumber: "",
+    address: "",
+    country: "United States",
+    state: "",
+    city: "",
+    zipCode: "",
+    workAuthorization: "",
+    jobTitle: job?.title || "",
+    agreeTerms: true,
+  });
+
+  const [resumeFile, setResumeFile] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [showTermsPanel, setShowTermsPanel] = useState(false);
+
+  if (!isOpen || !job) return null;
+
+  const handleInputChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+    if (submitError) setSubmitError("");
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 10 * 1024 * 1024) {
+        setSubmitError("File size exceeds 10MB limit. Please upload a smaller file.");
+        return;
+      }
+      setResumeFile(file);
+      if (submitError) setSubmitError("");
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitError("");
+
+    // Client-side validations matching Ceipal
+    if (!formData.email || !formData.email.includes("@")) {
+      setSubmitError("Please provide a valid Email address.");
+      return;
+    }
+    if (!formData.firstName.trim()) {
+      setSubmitError("First Name is required.");
+      return;
+    }
+    if (!formData.lastName.trim()) {
+      setSubmitError("Last Name is required.");
+      return;
+    }
+    if (!formData.contactNumber.trim()) {
+      setSubmitError("Contact Number is required.");
+      return;
+    }
+    if (!formData.city.trim()) {
+      setSubmitError("City is required.");
+      return;
+    }
+    if (!formData.workAuthorization) {
+      setSubmitError("Please select your Work Authorization status.");
+      return;
+    }
+    if (!resumeFile) {
+      setSubmitError("Please upload your resume file (.pdf, .doc, .docx).");
+      return;
+    }
+    if (!formData.agreeTerms) {
+      setSubmitError("Please accept the terms and conditions to proceed.");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const data = new FormData();
+      const fullName = [formData.firstName, formData.middleName, formData.lastName]
+        .filter(Boolean)
+        .join(" ");
+
+      data.append("name", fullName);
+      data.append("firstName", formData.firstName);
+      data.append("middleName", formData.middleName);
+      data.append("lastName", formData.lastName);
+      data.append("email", formData.email);
+      data.append("phone", formData.contactNumber);
+      data.append("address", formData.address);
+      data.append("country", formData.country);
+      data.append("state", formData.state);
+      data.append("city", formData.city);
+      data.append("location", `${formData.city}${formData.state ? `, ${formData.state}` : ""}, ${formData.country}`);
+      data.append("zipCode", formData.zipCode);
+      data.append("workAuthorization", formData.workAuthorization);
+      data.append("position", formData.jobTitle || job.title);
+      data.append("jobCode", job.jobCode);
+      data.append("jobId", job.id);
+      data.append("resume", resumeFile);
+
+      const res = await fetch("/api/career/apply", {
+        method: "POST",
+        body: data,
+      });
+
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || json.message || "Failed to submit application.");
+      }
+
+      setSubmitSuccess(true);
+    } catch (err) {
+      setSubmitError(err.message || "An unexpected error occurred. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleClose = () => {
+    setSubmitSuccess(false);
+    setSubmitError("");
+    onClose();
+  };
+
+  return (
+    <div className="ceipal-modal-backdrop" onClick={(e) => e.target === e.currentTarget && handleClose()}>
+      <div className="ceipal-modal-container">
+        {/* ── Modal Header ── */}
+        <div className="ceipal-modal-header">
+          <h3 className="ceipal-modal-title">
+            Apply for {job.jobCode} - {job.title}
+          </h3>
+          <button
+            type="button"
+            className="ceipal-modal-close"
+            onClick={handleClose}
+            aria-label="Close dialog"
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* ── Modal Body ── */}
+        <div className="ceipal-modal-body">
+          {submitSuccess ? (
+            <div className="ceipal-success-box">
+              <div className="ceipal-success-icon">✓</div>
+              <h4>Application Submitted Successfully!</h4>
+              <p>
+                Thank you for applying for <strong>{job.title}</strong> ({job.jobCode}) at Enfycon.
+                Our talent acquisition team has received your profile and will review it shortly.
+              </p>
+              <button type="button" className="ceipal-btn-apply" onClick={handleClose}>
+                Done
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit}>
+              {submitError && (
+                <div className="ceipal-error-alert">
+                  <i className="fa-solid fa-circle-exclamation"></i>
+                  <span>{submitError}</span>
+                </div>
+              )}
+
+              {/* 3-Column Responsive Grid matching Ceipal */}
+              <div className="ceipal-form-grid">
+                {/* Row 1 */}
+                <div className="ceipal-field-group">
+                  <label>
+                    Email <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="Email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>
+                    First Name <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="firstName"
+                    required
+                    placeholder="First Name"
+                    value={formData.firstName}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>Middle Name</label>
+                  <input
+                    type="text"
+                    name="middleName"
+                    placeholder="Middle Name"
+                    value={formData.middleName}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                {/* Row 2 */}
+                <div className="ceipal-field-group">
+                  <label>
+                    Last Name <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="lastName"
+                    required
+                    placeholder="Last Name"
+                    value={formData.lastName}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>
+                    Contact Number <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    name="contactNumber"
+                    required
+                    placeholder="Contact Number"
+                    value={formData.contactNumber}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>Address</label>
+                  <input
+                    type="text"
+                    name="address"
+                    placeholder="Address"
+                    value={formData.address}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                {/* Row 3 */}
+                <div className="ceipal-field-group">
+                  <label>Country</label>
+                  <select name="country" value={formData.country} onChange={handleInputChange}>
+                    <option value="United States">United States</option>
+                    <option value="India">India</option>
+                    <option value="Canada">Canada</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Australia">Australia</option>
+                    <option value="United Arab Emirates">United Arab Emirates</option>
+                    <option value="Singapore">Singapore</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>State</label>
+                  <input
+                    type="text"
+                    name="state"
+                    placeholder="State / Province"
+                    value={formData.state}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>
+                    City <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="city"
+                    required
+                    placeholder="City"
+                    value={formData.city}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                {/* Row 4 */}
+                <div className="ceipal-field-group">
+                  <label>Zip Code</label>
+                  <input
+                    type="text"
+                    name="zipCode"
+                    placeholder="Zip Code"
+                    value={formData.zipCode}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>
+                    Work Authorization <span className="req-star">*</span>
+                  </label>
+                  <select
+                    name="workAuthorization"
+                    required
+                    value={formData.workAuthorization}
+                    onChange={handleInputChange}
+                  >
+                    <option value="">Select</option>
+                    <option value="US Citizen">US Citizen</option>
+                    <option value="Green Card">Green Card / Permanent Resident</option>
+                    <option value="H-1B">H-1B Visa</option>
+                    <option value="C2C">C2C (Corp-to-Corp)</option>
+                    <option value="W2">W2</option>
+                    <option value="EAD">EAD (Employment Authorization Document)</option>
+                    <option value="OPT / CPT">OPT / CPT (F-1)</option>
+                    <option value="TN Visa">TN Visa</option>
+                    <option value="Other">Other Authorized Status</option>
+                  </select>
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>
+                    Job Title <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="jobTitle"
+                    required
+                    placeholder="Job Title"
+                    value={formData.jobTitle || job.title}
+                    onChange={handleInputChange}
+                  />
+                </div>
+              </div>
+
+              {/* Resume Upload Section */}
+              <div className="ceipal-upload-section">
+                <label className="ceipal-upload-label">
+                  Resume <span className="req-star">*</span>
+                </label>
+                <div className="ceipal-upload-wrapper">
+                  <label htmlFor="ceipal-file-input" className="ceipal-btn-upload">
+                    <i className="fa-solid fa-arrow-up-from-bracket"></i>
+                    <span>Upload</span>
+                  </label>
+                  <input
+                    id="ceipal-file-input"
+                    type="file"
+                    accept=".pdf,.doc,.docx,.rtf,.odt"
+                    required
+                    onChange={handleFileChange}
+                    style={{ display: "none" }}
+                  />
+                  <span className="ceipal-file-name">
+                    {resumeFile ? resumeFile.name : "No file chosen"}
+                  </span>
+                </div>
+                <div className="ceipal-file-types">
+                  Supported formats: .pdf, .doc, .docx (Max 10MB)
+                </div>
+              </div>
+
+              {/* Terms Checkbox */}
+              <div className="ceipal-terms-checkbox">
+                <label>
+                  <input
+                    type="checkbox"
+                    name="agreeTerms"
+                    checked={formData.agreeTerms}
+                    onChange={handleInputChange}
+                  />
+                  <span>I agree to the terms and conditions</span>
+                </label>
+              </div>
+
+              {/* Terms Accordion Banner */}
+              <div className="ceipal-terms-accordion">
+                <button
+                  type="button"
+                  className="ceipal-accordion-toggle"
+                  onClick={() => setShowTermsPanel(!showTermsPanel)}
+                >
+                  <span>Terms and Conditions</span>
+                  <span className={`accordion-chevron ${showTermsPanel ? "open" : ""}`}>
+                    {showTermsPanel ? "▲" : "▼"}
+                  </span>
+                </button>
+
+                {showTermsPanel && (
+                  <div className="ceipal-accordion-content">
+                    <p>
+                      By submitting this application, you authorize Enfycon Inc. and its recruitment
+                      representatives to process your personal data and resume for evaluating your
+                      suitability for employment and client project opportunities. Your information
+                      is protected in accordance with Enfycon’s Privacy Policy and will never be
+                      shared with unauthorized third parties without your prior consent.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* ── Modal Footer ── */}
+              <div className="ceipal-modal-footer">
+                <button
+                  type="submit"
+                  className="ceipal-btn-apply"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Applying..." : "Apply"}
+                </button>
+
+                <button
+                  type="button"
+                  className="ceipal-btn-cancel"
+                  onClick={handleClose}
+                  disabled={isSubmitting}
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+
+      {/* ── Ceipal Styling System ── */}
+      <style jsx>{`
+        .ceipal-modal-backdrop {
+          position: fixed;
+          inset: 0;
+          background-color: rgba(15, 23, 42, 0.65);
+          backdrop-filter: blur(4px);
+          z-index: 10000;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 16px;
+          animation: fadeIn 0.15s ease-out;
+        }
+
+        .ceipal-modal-container {
+          background: #ffffff;
+          border-radius: 12px;
+          width: 100%;
+          max-width: 880px;
+          max-height: 92vh;
+          display: flex;
+          flex-direction: column;
+          box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35);
+          overflow: hidden;
+          font-family: inherit;
+          animation: slideUp 0.15s ease-out;
+        }
+
+        .ceipal-modal-header {
+          padding: 16px 24px;
+          border-bottom: 1px solid #e2e8f0;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          background: #ffffff;
+        }
+
+        .ceipal-modal-title {
+          font-size: 17px;
+          font-weight: 700;
+          color: #0f172a;
+          margin: 0;
+          letter-spacing: -0.01em;
+        }
+
+        .ceipal-modal-close {
+          background: transparent;
+          border: none;
+          color: #64748b;
+          font-size: 18px;
+          cursor: pointer;
+          width: 32px;
+          height: 32px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 6px;
+          transition: background 0.15s, color 0.15s;
+        }
+
+        .ceipal-modal-close:hover {
+          background: #f1f5f9;
+          color: #0f172a;
+        }
+
+        .ceipal-modal-body {
+          padding: 24px;
+          overflow-y: auto;
+          flex: 1;
+        }
+
+        .ceipal-form-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px 20px;
+        }
+
+        @media (max-width: 768px) {
+          .ceipal-form-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        .ceipal-field-group {
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+        }
+
+        .ceipal-field-group label {
+          font-size: 12.5px;
+          font-weight: 600;
+          color: #334155;
+        }
+
+        .req-star {
+          color: #ef4444;
+          font-weight: 700;
+        }
+
+        .ceipal-field-group input,
+        .ceipal-field-group select {
+          height: 38px;
+          padding: 6px 12px;
+          border: 1px solid #cbd5e1;
+          border-radius: 6px;
+          font-size: 13px;
+          color: #0f172a;
+          background: #ffffff;
+          outline: none;
+          transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .ceipal-field-group input:focus,
+        .ceipal-field-group select:focus {
+          border-color: #2563eb;
+          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+        }
+
+        .ceipal-upload-section {
+          margin-top: 18px;
+        }
+
+        .ceipal-upload-label {
+          display: block;
+          font-size: 12.5px;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 6px;
+        }
+
+        .ceipal-upload-wrapper {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .ceipal-btn-upload {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          background: #2563eb;
+          color: #ffffff;
+          font-size: 13px;
+          font-weight: 600;
+          padding: 8px 18px;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: background 0.15s;
+        }
+
+        .ceipal-btn-upload:hover {
+          background: #1d4ed8;
+        }
+
+        .ceipal-file-name {
+          font-size: 13px;
+          color: #475569;
+        }
+
+        .ceipal-file-types {
+          font-size: 11px;
+          color: #94a3b8;
+          margin-top: 4px;
+        }
+
+        .ceipal-terms-checkbox {
+          margin-top: 18px;
+        }
+
+        .ceipal-terms-checkbox label {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 13px;
+          color: #334155;
+          cursor: pointer;
+          user-select: none;
+        }
+
+        .ceipal-terms-accordion {
+          margin-top: 14px;
+          border: 1px solid #bfdbfe;
+          background: #eff6ff;
+          border-radius: 8px;
+          overflow: hidden;
+        }
+
+        .ceipal-accordion-toggle {
+          width: 100%;
+          background: transparent;
+          border: none;
+          padding: 10px 16px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          color: #1d4ed8;
+          font-size: 13px;
+          font-weight: 700;
+          cursor: pointer;
+          text-align: left;
+        }
+
+        .accordion-chevron {
+          font-size: 10px;
+          transition: transform 0.2s;
+        }
+
+        .ceipal-accordion-content {
+          padding: 12px 16px;
+          background: #ffffff;
+          border-top: 1px solid #bfdbfe;
+          font-size: 12px;
+          color: #475569;
+          line-height: 1.6;
+        }
+
+        .ceipal-modal-footer {
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+          gap: 12px;
+          margin-top: 24px;
+          padding-top: 16px;
+          border-top: 1px solid #f1f5f9;
+        }
+
+        .ceipal-btn-apply {
+          background: #2563eb;
+          color: #ffffff;
+          border: none;
+          padding: 8px 24px;
+          border-radius: 6px;
+          font-size: 13.5px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: background 0.15s;
+        }
+
+        .ceipal-btn-apply:hover {
+          background: #1d4ed8;
+        }
+
+        .ceipal-btn-cancel {
+          background: #ffffff;
+          color: #475569;
+          border: 1px solid #cbd5e1;
+          padding: 8px 20px;
+          border-radius: 6px;
+          font-size: 13.5px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: background 0.15s;
+        }
+
+        .ceipal-btn-cancel:hover {
+          background: #f8fafc;
+        }
+
+        .ceipal-error-alert {
+          background: #fef2f2;
+          border: 1px solid #fecaca;
+          color: #b91c1c;
+          padding: 10px 14px;
+          border-radius: 6px;
+          font-size: 13px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 16px;
+        }
+
+        .ceipal-success-box {
+          text-align: center;
+          padding: 40px 20px;
+        }
+
+        .ceipal-success-icon {
+          width: 54px;
+          height: 54px;
+          border-radius: 50%;
+          background: #dcfce7;
+          color: #15803d;
+          font-size: 26px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto 16px;
+        }
+
+        .ceipal-success-box h4 {
+          font-size: 19px;
+          font-weight: 800;
+          color: #0f172a;
+          margin: 0 0 8px;
+        }
+
+        .ceipal-success-box p {
+          font-size: 13.5px;
+          color: #475569;
+          max-width: 440px;
+          margin: 0 auto 20px;
+          line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        @keyframes slideUp {
+          from {
+            transform: translateY(16px);
+            opacity: 0;
+          }
+          to {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+      `}</style>
+    </div>
+  );
+}

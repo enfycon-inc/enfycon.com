@@ -1,13 +1,18 @@
 export function constructMetadata({
     title = "Empowering Business with Technology | enfycon",
     description = "Empowering businesses with cutting-edge AI, robust cybersecurity, and Digital Engineering Solutions. Partner with enfycon for digital transformation.",
-    image = "/images/og-image.jpg", // Make sure to add a default OG image to your public folder
+    image = "/images/og-image.jpg",
     icons = "/favicon.ico",
     noIndex = false,
     canonicalUrl,
     keywords = [],
     verification = {},
+    ogType = "website",
+    ogLocale = "en_US",
 } = {}) {
+    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.enfycon.com").replace(/\/$/, "");
+    const absoluteImage = image?.startsWith("http") ? image : `${siteUrl}${image}`;
+
     return {
         title,
         description,
@@ -15,9 +20,15 @@ export function constructMetadata({
         openGraph: {
             title,
             description,
+            type: ogType,
+            locale: ogLocale,
+            siteName: "enfycon",
             images: [
                 {
-                    url: image,
+                    url: absoluteImage,
+                    width: 1200,
+                    height: 630,
+                    alt: title,
                 },
             ],
         },
@@ -25,23 +36,41 @@ export function constructMetadata({
             card: "summary_large_image",
             title,
             description,
-            images: [image],
+            images: [absoluteImage],
             creator: "@enfycon",
+            site: "@enfycon",
         },
         icons,
-        metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.enfycon.com"),
+        metadataBase: new URL(siteUrl),
         robots: noIndex
             ? {
                 index: false,
                 follow: false,
+                googleBot: { index: false, follow: false },
             }
             : {
                 index: true,
                 follow: true,
+                googleBot: {
+                    index: true,
+                    follow: true,
+                    "max-snippet": -1,
+                    "max-image-preview": "large",
+                    "max-video-preview": -1,
+                },
             },
         ...(canonicalUrl && {
             alternates: {
                 canonical: canonicalUrl,
+                // hreflang: tells Google this content is for US English speakers primarily
+                // en-US = United States English (primary audience for job seekers)
+                // en = all English speakers globally (secondary — worldwide applicants welcome)
+                // x-default = fallback for any language/region not explicitly listed
+                languages: {
+                    "en-US": canonicalUrl,
+                    "en": canonicalUrl,
+                    "x-default": canonicalUrl,
+                },
             }
         }),
         keywords: keywords.length > 0 ? keywords : extractKeywords(`${title} ${description}`),
@@ -59,7 +88,11 @@ const BASE_KEYWORDS = [
     "Flower Mound TX Software Company",
     "Visakhapatnam IT Park Rushikonda",
     "Bhubaneswar Tech Hub",
-    "Hyderabad Tech Center"
+    "Hyderabad Tech Center",
+    "US IT Staffing",
+    "IT Staffing Agency",
+    "Contract IT Jobs",
+    "Technology Consulting",
 ];
 
 function extractKeywords(text) {
@@ -78,11 +111,9 @@ function extractKeywords(text) {
         .filter(word => word.length > 3 && !stopWords.has(word));
 
     // Page-specific words FIRST, then Base Keywords. Limit to 20.
-    // Ensure all base keywords are lowercase to match branding and avoid duplicates
     const lowerBaseKeywords = BASE_KEYWORDS.map(k => k.toLowerCase());
     const uniqueKeywords = Array.from(new Set([...words, ...lowerBaseKeywords]));
     const finalKeywords = uniqueKeywords.slice(0, 20);
-    // console.log(`[SEO] Generated Keywords for "${text?.substring(0, 30)}...":`, finalKeywords);
     return finalKeywords;
 }
 
@@ -123,7 +154,7 @@ export async function generateDynamicMetadata({
     return constructMetadata({
         title: item.metaTitle || `${item[titleField]} | enfycon`,
         description: item.metaDescription || item[descField] || `${resourceName} details for ${item[titleField]}`,
-        image: item[imageField] || item.img, // Fallback for inconsistent naming
+        image: item[imageField] || item.img,
         keywords: item.keywords && item.keywords.length > 0 ? item.keywords : extractKeywords(keywordsText),
         canonicalUrl: item.canonicalUrl,
     });
