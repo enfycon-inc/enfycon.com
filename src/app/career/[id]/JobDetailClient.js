@@ -58,7 +58,7 @@ export default function JobDetailClient({ job }) {
           Careers
         </Link>
         <span>/</span>
-        <span style={{ color: "#0f172a", fontWeight: 600 }}>{job.jobCode}</span>
+        <span style={{ color: "#0f172a", fontWeight: 600 }}>{job.title}</span>
       </div>
 
       {/* Standalone Job Detail Container */}

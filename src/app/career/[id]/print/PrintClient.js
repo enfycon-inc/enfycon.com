@@ -71,7 +71,6 @@ export default function PrintClient({ job }) {
         <div className="toolbar-info">
           <span className="brand-dot"></span>
           <span className="toolbar-title">Candidate Portal • Print Specification</span>
-          <span className="toolbar-badge">{job.jobCode}</span>
         </div>
 
         <div className="toolbar-actions">
@@ -98,18 +97,12 @@ export default function PrintClient({ job }) {
       <div className="printable-page">
         {/* Underlined Heading: Position Title - [Job Code] - [Job Title] */}
         <h1 className="doc-title">
-          Position Title - {job.jobCode} - {job.title}
+          Position Title - {job.title}
         </h1>
 
         {/* 2-Column Bordered Table */}
         <table className="doc-table">
           <tbody>
-            {/* 1. Job Code */}
-            <tr>
-              <td className="col-label">Job Code</td>
-              <td className="col-val">{job.jobCode}</td>
-            </tr>
-
             {/* 2. Job Start Date */}
             <tr>
               <td className="col-label">Job Start Date</td>

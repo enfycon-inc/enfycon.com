@@ -905,6 +905,7 @@ export default function CareerPage() {
                   Opportunities
                 </span>
                 <h2
+                  className="openings-heading-responsive"
                   style={{
                     fontSize: "34px",
                     fontWeight: 800,
@@ -929,6 +930,7 @@ export default function CareerPage() {
 
             {/* Filter Console */}
             <div
+              className="filter-console-box"
               style={{
                 backgroundColor: "#f8fafc",
                 border: "1px solid #e2e8f0",
@@ -1314,47 +1316,6 @@ export default function CareerPage() {
                       </div>
 
                       <div style={{ flex: 1 }}>
-                        {/* Top Badges */}
-                        <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px", flexWrap: "wrap" }}>
-                          <span
-                            style={{
-                              fontSize: "11px",
-                              fontWeight: 700,
-                              fontFamily: "monospace",
-                              color: "#0284c7",
-                              background: "#f0f9ff",
-                              border: "1px solid #bae6fd",
-                              padding: "3px 9px",
-                              borderRadius: "6px",
-                            }}
-                          >
-                            {job.jobCode}
-                          </span>
-
-                          {job.jobType && (
-                            <span
-                              style={{
-                                fontSize: "11.5px",
-                                fontWeight: 600,
-                                color: job.jobType.toLowerCase().includes("contract") ? "#047857" : "#4338ca",
-                                background: job.jobType.toLowerCase().includes("contract") ? "#ecfdf5" : "#eef2ff",
-                                border: job.jobType.toLowerCase().includes("contract") ? "1px solid #a7f3d0" : "1px solid #c7d2fe",
-                                padding: "2px 9px",
-                                borderRadius: "6px",
-                              }}
-                            >
-                              {job.jobType}
-                            </span>
-                          )}
-
-                          {job.relativeTime && (
-                            <span style={{ fontSize: "12px", color: "#64748b", display: "flex", alignItems: "center", gap: "4px" }}>
-                              <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#94a3b8" }}></span>
-                              {job.relativeTime}
-                            </span>
-                          )}
-                        </div>
-
                         {/* Title (Opens in-page Job Details Modal) */}
                         <h3
                           onClick={() => handleOpenViewDetails(job)}
@@ -1561,6 +1522,7 @@ export default function CareerPage() {
 
             {/* Enfycon Talent Community Banner */}
             <div
+              className="talent-banner-responsive"
               style={{
                 marginTop: "60px",
                 padding: "36px 42px",
@@ -1625,6 +1587,7 @@ export default function CareerPage() {
       {/* ── 5. JOB DETAILS MODAL (PORTAL 2-COLUMN VIEW) ── */}
       {selectedJob && !showApplyModal && (
         <div
+          className="modal-responsive-overlay"
           style={{
             position: "fixed",
             inset: 0,
@@ -1640,6 +1603,7 @@ export default function CareerPage() {
           onClick={handleCloseModal}
         >
           <div
+            className="modal-responsive-dialog"
             style={{
               backgroundColor: "#ffffff",
               borderRadius: "20px",
@@ -1710,8 +1674,33 @@ export default function CareerPage() {
           .modal-form-grid {
             grid-template-columns: 1fr !important;
           }
+          .job-card-elevated {
+            padding: 18px 16px !important;
+            border-radius: 14px !important;
+            gap: 16px !important;
+          }
+          .filter-console-box {
+            padding: 16px 14px !important;
+            border-radius: 14px !important;
+          }
+          .talent-banner-responsive {
+            padding: 24px 20px !important;
+            border-radius: 14px !important;
+          }
+          .modal-responsive-overlay {
+            padding: 8px 6px !important;
+            align-items: flex-end !important;
+          }
+          .modal-responsive-dialog {
+            height: 94vh !important;
+            max-height: 94vh !important;
+            border-radius: 16px 16px 0 0 !important;
+          }
           .job-action-buttons {
             flex-direction: column !important;
+          }
+          .openings-heading-responsive {
+            font-size: 26px !important;
           }
         }
         @keyframes modalSlideUp {

@@ -46,10 +46,10 @@ export async function generateMetadata({ params }) {
     .slice(0, 155);
 
   const description = rawDesc ||
-    `Apply for ${job.title} (${job.jobCode}) at enfycon. Location: ${job.location}. Type: ${job.jobType}. Submit your profile directly to enfycon HR.`;
+    `Apply for ${job.title} at enfycon. Location: ${job.location}. Type: ${job.jobType}. Submit your profile directly to enfycon HR.`;
 
   return constructMetadata({
-    title: `${job.title} (${job.jobCode}) | enfycon Careers`,
+    title: `${job.title} | enfycon Careers`,
     description,
     canonicalUrl,
     ogType: "website",

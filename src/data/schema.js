@@ -1454,7 +1454,7 @@ export function generateJobSchema(job) {
       "@type": "WebPage",
       "@id": `${url}/#webpage`,
       "url": url,
-      "name": `${job.title} (${job.jobCode}) | Careers at enfycon`,
+      "name": `${job.title} | Careers at enfycon`,
       "description": cleanDesc.slice(0, 300),
       "inLanguage": "en-US",
       "isPartOf": { "@id": "https://www.enfycon.com/#website" },
@@ -1470,7 +1470,7 @@ export function generateJobSchema(job) {
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
           { "@type": "ListItem", "position": 2, "name": "Careers", "item": "https://www.enfycon.com/career" },
-          { "@type": "ListItem", "position": 3, "name": `${job.title} (${job.jobCode})`, "item": url }
+          { "@type": "ListItem", "position": 3, "name": job.title, "item": url }
         ]
       }
     },

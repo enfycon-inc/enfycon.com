@@ -151,7 +151,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
         {/* ── Modal Header ── */}
         <div className="ceipal-modal-header">
           <h3 className="ceipal-modal-title">
-            Apply for {job.jobCode} - {job.title}
+            Apply for {job.title}
           </h3>
           <button
             type="button"
@@ -170,7 +170,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
               <div className="ceipal-success-icon">✓</div>
               <h4>Application Submitted Successfully!</h4>
               <p>
-                Thank you for applying for <strong>{job.title}</strong> ({job.jobCode}) at Enfycon.
+                Thank you for applying for <strong>{job.title}</strong> at enfycon.
                 Our talent acquisition team has received your profile and will review it shortly.
               </p>
               <button type="button" className="ceipal-btn-apply" onClick={handleClose}>
@@ -526,9 +526,33 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
           gap: 16px 20px;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
           .ceipal-form-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media (max-width: 640px) {
+          .ceipal-modal-backdrop {
+            padding: 8px 6px !important;
+            align-items: flex-end !important;
+          }
+          .ceipal-modal-container {
+            border-radius: 16px 16px 0 0 !important;
+            max-height: 94vh !important;
+          }
+          .ceipal-modal-header {
+            padding: 14px 16px !important;
+          }
+          .ceipal-modal-title {
+            font-size: 15px !important;
+          }
+          .ceipal-modal-body {
+            padding: 16px 14px !important;
+          }
+          .ceipal-form-grid {
+            grid-template-columns: 1fr !important;
+            gap: 12px !important;
           }
         }
 

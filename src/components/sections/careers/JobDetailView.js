@@ -58,6 +58,7 @@ export default function JobDetailView({
       {/* ── Optional Modal Navigation Bar (Only if not standalone) ── */}
       {!isStandalone && (
         <div
+          className="modal-top-bar-responsive"
           style={{
             padding: "16px 24px",
             display: "flex",
@@ -69,31 +70,28 @@ export default function JobDetailView({
             zIndex: 10,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
             <span
+              className="modal-top-bar-title"
               style={{
-                fontSize: "12px",
+                fontSize: "15px",
                 fontWeight: 700,
-                fontFamily: "monospace",
-                color: "#2563eb",
-                backgroundColor: "#eff6ff",
-                border: "1px solid #bfdbfe",
-                padding: "2px 8px",
-                borderRadius: "4px",
+                color: "#0f172a",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
               }}
             >
-              {job.jobCode}
-            </span>
-            <span style={{ fontSize: "15px", fontWeight: 700, color: "#0f172a" }}>
               Apply for {job.title}
             </span>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", flexShrink: 0 }}>
             <a
               href={newTabUrl}
               target="_blank"
               rel="noopener noreferrer"
+              className="modal-top-bar-btn"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -178,6 +176,7 @@ export default function JobDetailView({
 
       {/* ── 2. Two-Column Card Layout Container ── */}
       <div
+        className="portal-content-padding"
         style={{
           maxWidth: isStandalone ? "1240px" : "100%",
           margin: "0 auto",
@@ -356,12 +355,8 @@ export default function JobDetailView({
                         margin: "0 0 6px",
                       }}
                     >
-                      {job.jobCode} – {job.title}
+                      {job.title}
                     </h4>
-
-                    <span style={{ fontSize: "12.5px", color: "#94a3b8" }}>
-                      Posted {job.relativeTime}
-                    </span>
                   </div>
 
                   <div
@@ -523,16 +518,6 @@ export default function JobDetailView({
               </h3>
 
               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                {/* Job Code */}
-                <div>
-                  <div style={{ fontSize: "12px", color: "#64748b", marginBottom: "3px" }}>
-                    Job Code
-                  </div>
-                  <div style={{ fontSize: "13.5px", fontWeight: 700, color: "#0f172a" }}>
-                    {job.jobCode}
-                  </div>
-                </div>
-
                 {/* Job Start Date */}
                 <div>
                   <div style={{ fontSize: "12px", color: "#64748b", marginBottom: "3px" }}>
@@ -636,6 +621,24 @@ export default function JobDetailView({
         @media (max-width: 900px) {
           .portal-grid-responsive {
             grid-template-columns: 1fr !important;
+          }
+        }
+        @media (max-width: 640px) {
+          .modal-top-bar-responsive {
+            padding: 12px 14px !important;
+          }
+          .modal-top-bar-title {
+            font-size: 13.5px !important;
+            max-width: 170px !important;
+          }
+          .modal-top-bar-btn span {
+            display: none !important;
+          }
+          .modal-top-bar-btn {
+            padding: 6px 10px !important;
+          }
+          .portal-content-padding {
+            padding: 14px 12px 40px !important;
           }
         }
       `}</style>
