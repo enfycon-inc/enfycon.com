@@ -1,14 +1,14 @@
 import { constructMetadata } from "@/libs/seo";
 
 export const metadata = constructMetadata({
-    title: "IT Staffing & Career Opportunities | enfycon Talent Portal",
-    description: "Explore live US IT staffing jobs, contract roles, and full-time opportunities at enfycon. Apply directly to positions in AI, cloud, data, cybersecurity, DevOps, and digital engineering — no middlemen, no redirects.",
+    title: "Career Opportunities | enfycon Talent Portal",
+    description: "Explore career opportunities, contract roles, and full-time positions at enfycon. Apply directly to openings in AI, cloud, data, cybersecurity, DevOps, and digital engineering — no middlemen, no redirects.",
     canonicalUrl: "https://www.enfycon.com/career",
     ogType: "website",
     ogLocale: "en_US",
     keywords: [
-        "IT staffing jobs",
-        "US IT staffing",
+        "technology careers",
+        "engineering jobs",
         "contract IT jobs",
         "technology jobs USA",
         "software engineer jobs",
@@ -23,8 +23,7 @@ export const metadata = constructMetadata({
         "enfycon careers",
         "enfycon jobs",
         "talent portal",
-        "US IT recruitment",
-        "tech staffing agency",
+        "technology recruitment",
         "Flower Mound Texas tech jobs",
         "C2C contract jobs USA",
     ],

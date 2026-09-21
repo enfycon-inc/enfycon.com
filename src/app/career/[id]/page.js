@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
   if (!job) {
     return constructMetadata({
       title: "Job Opening | Careers at enfycon",
-      description: "Explore enterprise technology and global consulting opportunities with enfycon. Browse live US IT staffing and contract roles.",
+      description: "Explore enterprise technology and global consulting opportunities with enfycon. Browse open enterprise technology and consulting roles.",
       noIndex: false,
     });
   }
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }) {
     ...(Array.isArray(job.skills) ? job.skills.slice(0, 8) : []),
     job.jobType,
     job.location,
-    "IT staffing",
+    "technology careers",
     "contract job",
     "enfycon careers",
     `${job.title} job`,

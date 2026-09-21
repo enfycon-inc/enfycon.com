@@ -11,6 +11,29 @@ import React, { useState } from "react";
  * - Direct submission to Enfycon HR API with validation
  * - 100% Enfycon branding, zero Ceipal logos or login redirects
  */
+const COUNTRY_DIAL_CODES = [
+  { code: "+1", country: "United States", label: "🇺🇸 +1 (USA)" },
+  { code: "+91", country: "India", label: "🇮🇳 +91 (IND)" },
+  { code: "+1", country: "Canada", label: "🇨🇦 +1 (CAN)" },
+  { code: "+44", country: "United Kingdom", label: "🇬🇧 +44 (UK)" },
+  { code: "+971", country: "United Arab Emirates", label: "🇦🇪 +971 (UAE)" },
+  { code: "+61", country: "Australia", label: "🇦🇺 +61 (AUS)" },
+  { code: "+65", country: "Singapore", label: "🇸🇬 +65 (SGP)" },
+  { code: "+49", country: "Germany", label: "🇩🇪 +49 (DEU)" },
+  { code: "+33", country: "France", label: "🇫🇷 +33 (FRA)" },
+  { code: "+81", country: "Japan", label: "🇯🇵 +81 (JPN)" },
+  { code: "+41", country: "Switzerland", label: "🇨🇭 +41 (CHE)" },
+  { code: "+31", country: "Netherlands", label: "🇳🇱 +31 (NLD)" },
+  { code: "+966", country: "Saudi Arabia", label: "🇸🇦 +966 (SAU)" },
+  { code: "+974", country: "Qatar", label: "🇶🇦 +974 (QAT)" },
+  { code: "+60", country: "Malaysia", label: "🇲🇾 +60 (MYS)" },
+  { code: "+63", country: "Philippines", label: "🇵🇭 +63 (PHL)" },
+  { code: "+52", country: "Mexico", label: "🇲🇽 +52 (MEX)" },
+  { code: "+55", country: "Brazil", label: "🇧🇷 +55 (BRA)" },
+  { code: "+27", country: "South Africa", label: "🇿🇦 +27 (ZAF)" },
+  { code: "+", country: "Other", label: "🌐 Other (+)" },
+];
+
 export default function CeipalApplyModal({ job, isOpen, onClose }) {
   const [formData, setFormData] = useState({
     email: "",
@@ -28,7 +51,9 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
     agreeTerms: true,
   });
 
+  const [dialCode, setDialCode] = useState("+1");
   const [resumeFile, setResumeFile] = useState(null);
+  const [photoFile, setPhotoFile] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -42,6 +67,15 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
+
+    // Auto-sync international dial code if country changes
+    if (name === "country") {
+      const match = COUNTRY_DIAL_CODES.find((c) => c.country === value);
+      if (match && match.code !== "+") {
+        setDialCode(match.code);
+      }
+    }
+
     if (submitError) setSubmitError("");
   };
 
@@ -49,10 +83,22 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
     const file = e.target.files?.[0];
     if (file) {
       if (file.size > 10 * 1024 * 1024) {
-        setSubmitError("File size exceeds 10MB limit. Please upload a smaller file.");
+        setSubmitError("Resume size exceeds 10MB limit. Please upload a smaller file.");
         return;
       }
       setResumeFile(file);
+      if (submitError) setSubmitError("");
+    }
+  };
+
+  const handlePhotoChange = (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        setSubmitError("Photo copy size exceeds 5MB limit. Please upload a smaller file.");
+        return;
+      }
+      setPhotoFile(file);
       if (submitError) setSubmitError("");
     }
   };
@@ -61,7 +107,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
     e.preventDefault();
     setSubmitError("");
 
-    // Client-side validations matching Ceipal
+    // Client-side validations
     if (!formData.email || !formData.email.includes("@")) {
       setSubmitError("Please provide a valid Email address.");
       return;
@@ -90,6 +136,10 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
       setSubmitError("Please upload your resume file (.pdf, .doc, .docx).");
       return;
     }
+    if (!photoFile) {
+      setSubmitError("Please upload your photo copy / passport photo.");
+      return;
+    }
     if (!formData.agreeTerms) {
       setSubmitError("Please accept the terms and conditions to proceed.");
       return;
@@ -103,12 +153,16 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
         .filter(Boolean)
         .join(" ");
 
+      const fullPhone = dialCode && dialCode !== "+"
+        ? `${dialCode} ${formData.contactNumber.trim()}`
+        : formData.contactNumber.trim();
+
       data.append("name", fullName);
       data.append("firstName", formData.firstName);
       data.append("middleName", formData.middleName);
       data.append("lastName", formData.lastName);
       data.append("email", formData.email);
-      data.append("phone", formData.contactNumber);
+      data.append("phone", fullPhone);
       data.append("address", formData.address);
       data.append("country", formData.country);
       data.append("state", formData.state);
@@ -120,6 +174,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
       data.append("jobCode", job.jobCode);
       data.append("jobId", job.id);
       data.append("resume", resumeFile);
+      data.append("photo", photoFile);
 
       const res = await fetch("/api/career/apply", {
         method: "POST",
@@ -142,6 +197,8 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
   const handleClose = () => {
     setSubmitSuccess(false);
     setSubmitError("");
+    setResumeFile(null);
+    setPhotoFile(null);
     onClose();
   };
 
@@ -173,6 +230,15 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
                 Thank you for applying for <strong>{job.title}</strong> at enfycon.
                 Our talent acquisition team has received your profile and will review it shortly.
               </p>
+              {formData.email && (
+                <div className="ceipal-email-notice">
+                  <span className="ceipal-email-notice-icon">✉️</span>
+                  <span>
+                    A confirmation email has been dispatched to <strong>{formData.email}</strong>.
+                    Please check your inbox (and spam folder).
+                  </span>
+                </div>
+              )}
               <button type="button" className="ceipal-btn-apply" onClick={handleClose}>
                 Done
               </button>
@@ -247,14 +313,29 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
                   <label>
                     Contact Number <span className="req-star">*</span>
                   </label>
-                  <input
-                    type="tel"
-                    name="contactNumber"
-                    required
-                    placeholder="Contact Number"
-                    value={formData.contactNumber}
-                    onChange={handleInputChange}
-                  />
+                  <div className="ceipal-phone-row">
+                    <select
+                      className="ceipal-dial-select"
+                      value={dialCode}
+                      onChange={(e) => setDialCode(e.target.value)}
+                      aria-label="Country Dial Code"
+                    >
+                      {COUNTRY_DIAL_CODES.map((c, i) => (
+                        <option key={`${c.code}-${c.country}-${i}`} value={c.code}>
+                          {c.label}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="tel"
+                      name="contactNumber"
+                      required
+                      placeholder="Phone Number"
+                      value={formData.contactNumber}
+                      onChange={handleInputChange}
+                      className="ceipal-phone-input"
+                    />
+                  </div>
                 </div>
 
                 <div className="ceipal-field-group">
@@ -272,14 +353,11 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
                 <div className="ceipal-field-group">
                   <label>Country</label>
                   <select name="country" value={formData.country} onChange={handleInputChange}>
-                    <option value="United States">United States</option>
-                    <option value="India">India</option>
-                    <option value="Canada">Canada</option>
-                    <option value="United Kingdom">United Kingdom</option>
-                    <option value="Australia">Australia</option>
-                    <option value="United Arab Emirates">United Arab Emirates</option>
-                    <option value="Singapore">Singapore</option>
-                    <option value="Other">Other</option>
+                    {COUNTRY_DIAL_CODES.map((c, i) => (
+                      <option key={`c-opt-${c.country}-${i}`} value={c.country}>
+                        {c.country}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -358,30 +436,60 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
                 </div>
               </div>
 
-              {/* Resume Upload Section */}
-              <div className="ceipal-upload-section">
-                <label className="ceipal-upload-label">
-                  Resume <span className="req-star">*</span>
-                </label>
-                <div className="ceipal-upload-wrapper">
-                  <label htmlFor="ceipal-file-input" className="ceipal-btn-upload">
-                    <i className="fa-solid fa-arrow-up-from-bracket"></i>
-                    <span>Upload</span>
+              {/* Resume & Photo Upload Section (2 Columns) */}
+              <div className="ceipal-upload-grid">
+                {/* Resume Uploader */}
+                <div className="ceipal-upload-section">
+                  <label className="ceipal-upload-label">
+                    Resume <span className="req-star">*</span>
                   </label>
-                  <input
-                    id="ceipal-file-input"
-                    type="file"
-                    accept=".pdf,.doc,.docx,.rtf,.odt"
-                    required
-                    onChange={handleFileChange}
-                    style={{ display: "none" }}
-                  />
-                  <span className="ceipal-file-name">
-                    {resumeFile ? resumeFile.name : "No file chosen"}
-                  </span>
+                  <div className="ceipal-upload-wrapper">
+                    <label htmlFor="ceipal-file-input" className="ceipal-btn-upload">
+                      <i className="fa-solid fa-arrow-up-from-bracket"></i>
+                      <span>Upload</span>
+                    </label>
+                    <input
+                      id="ceipal-file-input"
+                      type="file"
+                      accept=".pdf,.doc,.docx,.rtf,.odt"
+                      required
+                      onChange={handleFileChange}
+                      style={{ display: "none" }}
+                    />
+                    <span className="ceipal-file-name" title={resumeFile ? resumeFile.name : ""}>
+                      {resumeFile ? resumeFile.name : "No file chosen"}
+                    </span>
+                  </div>
+                  <div className="ceipal-file-types">
+                    Supported formats: .pdf, .doc, .docx (Max 10MB)
+                  </div>
                 </div>
-                <div className="ceipal-file-types">
-                  Supported formats: .pdf, .doc, .docx (Max 10MB)
+
+                {/* Photo Copy / Passport Photo Uploader */}
+                <div className="ceipal-upload-section">
+                  <label className="ceipal-upload-label">
+                    Photo Copy / Passport Photo <span className="req-star">*</span>
+                  </label>
+                  <div className="ceipal-upload-wrapper">
+                    <label htmlFor="ceipal-photo-input" className="ceipal-btn-upload ceipal-btn-upload-photo">
+                      <i className="fa-solid fa-camera"></i>
+                      <span>Upload Photo</span>
+                    </label>
+                    <input
+                      id="ceipal-photo-input"
+                      type="file"
+                      accept=".jpg,.jpeg,.png,.webp,.pdf"
+                      required
+                      onChange={handlePhotoChange}
+                      style={{ display: "none" }}
+                    />
+                    <span className="ceipal-file-name" title={photoFile ? photoFile.name : ""}>
+                      {photoFile ? photoFile.name : "No file chosen"}
+                    </span>
+                  </div>
+                  <div className="ceipal-file-types">
+                    Supported formats: .jpg, .png, .pdf (Max 5MB)
+                  </div>
                 </div>
               </div>
 
@@ -592,8 +700,64 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
           box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
         }
 
-        .ceipal-upload-section {
+        .ceipal-phone-row {
+          display: flex;
+          gap: 6px;
+        }
+
+        .ceipal-dial-select {
+          width: 140px;
+          min-width: 125px;
+          height: 38px;
+          padding: 6px 8px;
+          border: 1px solid #cbd5e1;
+          border-radius: 6px;
+          font-size: 12.5px;
+          color: #0f172a;
+          background: #f8fafc;
+          outline: none;
+          cursor: pointer;
+        }
+
+        .ceipal-dial-select:focus {
+          border-color: #2563eb;
+          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+        }
+
+        .ceipal-phone-input {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .ceipal-upload-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
           margin-top: 18px;
+        }
+
+        @media (max-width: 640px) {
+          .ceipal-upload-grid {
+            grid-template-columns: 1fr !important;
+            gap: 14px !important;
+          }
+          .ceipal-dial-select {
+            width: 110px !important;
+            min-width: 100px !important;
+            font-size: 11.5px !important;
+          }
+        }
+
+        .ceipal-btn-upload-photo {
+          background: #0284c7 !important;
+        }
+
+        .ceipal-btn-upload-photo:hover {
+          background: #0369a1 !important;
+        }
+
+        .ceipal-upload-section {
+          margin-top: 0;
         }
 
         .ceipal-upload-label {
@@ -607,7 +771,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
         .ceipal-upload-wrapper {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: 10px;
         }
 
         .ceipal-btn-upload {
@@ -618,9 +782,10 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
           color: #ffffff;
           font-size: 13px;
           font-weight: 600;
-          padding: 8px 18px;
+          padding: 8px 16px;
           border-radius: 6px;
           cursor: pointer;
+          white-space: nowrap;
           transition: background 0.15s;
         }
 
@@ -629,14 +794,39 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
         }
 
         .ceipal-file-name {
-          font-size: 13px;
+          font-size: 12.5px;
           color: #475569;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 150px;
         }
 
         .ceipal-file-types {
           font-size: 11px;
           color: #94a3b8;
           margin-top: 4px;
+        }
+
+        .ceipal-email-notice {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          background: #eff6ff;
+          border: 1px solid #bfdbfe;
+          color: #1e40af;
+          border-radius: 8px;
+          padding: 12px 16px;
+          font-size: 13px;
+          max-width: 520px;
+          margin: 0 auto 22px;
+          text-align: left;
+          line-height: 1.5;
+        }
+
+        .ceipal-email-notice-icon {
+          font-size: 18px;
+          flex-shrink: 0;
         }
 
         .ceipal-terms-checkbox {

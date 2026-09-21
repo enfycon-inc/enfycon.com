@@ -29,6 +29,7 @@ export async function POST(request) {
     const linkedin = (formData.get("linkedin") || "").trim();
     const message = (formData.get("message") || "").trim();
     const resumeFile = formData.get("resume"); // File object
+    const photoFile = formData.get("photo");   // File object
 
     if (!name || !email || !phone) {
       return NextResponse.json(
@@ -37,174 +38,305 @@ export async function POST(request) {
       );
     }
 
-    // Build attachments array
+    // Build attachments array for Microsoft Graph
     const attachments = [];
 
+    // 1. Resume File Attachment
+    let resumeFileName = "Not Attached";
     if (resumeFile && resumeFile.size > 0 && resumeFile.name && resumeFile.name !== "undefined") {
       const resumeBytes = await resumeFile.arrayBuffer();
       const resumeBase64 = Buffer.from(resumeBytes).toString("base64");
+      resumeFileName = resumeFile.name || `${name.replace(/\s+/g, "_")}_Resume.pdf`;
       attachments.push({
         "@odata.type": "#microsoft.graph.fileAttachment",
-        name: resumeFile.name || `${name.replace(/\s+/g, "_")}_Resume.pdf`,
+        name: resumeFileName,
         contentType: resumeFile.type || "application/pdf",
         contentBytes: resumeBase64,
       });
     }
 
-    // Display title
-    const displayPosition = jobCode ? `${position} (${jobCode})` : position || "General Application";
+    // 2. Photo Copy File Attachment
+    let photoFileName = "Not Attached";
+    if (photoFile && photoFile.size > 0 && photoFile.name && photoFile.name !== "undefined") {
+      const photoBytes = await photoFile.arrayBuffer();
+      const photoBase64 = Buffer.from(photoBytes).toString("base64");
+      photoFileName = photoFile.name || `${name.replace(/\s+/g, "_")}_Photo.jpg`;
+      attachments.push({
+        "@odata.type": "#microsoft.graph.fileAttachment",
+        name: photoFileName,
+        contentType: photoFile.type || "image/jpeg",
+        contentBytes: photoBase64,
+      });
+    }
 
-    // Rich HTML email body for HR & Recruiting team
-    const htmlBody = `
-<!DOCTYPE html>
-<html>
+    // Clean display title without raw Ceipal requisition code
+    const displayPosition = position || "Technical Professional";
+    const timestampIST = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+
+    // ── Rich HTML Email Body for HR & Recruiting (100% Inline CSS & Table Layout) ──
+    const htmlBody = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-  <meta charset="UTF-8" />
-  <style>
-    body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; background: #f8fafc; margin: 0; padding: 0; }
-    .container { max-width: 620px; margin: 30px auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-    .header { background: linear-gradient(135deg, #06091a 0%, #0d1535 60%, #172554 100%); padding: 32px 36px; color: #ffffff; }
-    .header h1 { color: #ffffff; margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
-    .header p { color: #94a3b8; margin: 6px 0 0; font-size: 13.5px; }
-    .body { padding: 32px 36px; }
-    .badge { display: inline-block; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 999px; margin-bottom: 22px; }
-    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
-    .field { margin-bottom: 14px; }
-    .label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-    .value { font-size: 14.5px; color: #0f172a; font-weight: 600; }
-    .divider { border: none; border-top: 1px solid #e2e8f0; margin: 22px 0; }
-    .message-box { background: #f8fafc; border-radius: 10px; padding: 14px 18px; font-size: 14px; color: #334155; line-height: 1.6; border: 1px solid #e2e8f0; }
-    .footer { background: #f8fafc; padding: 18px 36px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; text-align: center; }
-  </style>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Career Application: ${displayPosition}</title>
 </head>
-<body>
-  <div class="container">
-    <div class="header">
-      <h1>New Career Application</h1>
-      <p>Submitted through enfycon.com Careers Portal</p>
-    </div>
-    <div class="body">
-      <div class="badge">Role: ${displayPosition}</div>
+<body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-text-size-adjust: 100%;">
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f1f5f9; padding: 30px 12px;">
+    <tr>
+      <td align="center">
+        <!-- Main Card Container -->
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 620px; background-color: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.05);">
+          
+          <!-- Header Banner -->
+          <tr>
+            <td style="background-color: #06091a; background: linear-gradient(135deg, #06091a 0%, #0d1535 60%, #172554 100%); padding: 32px 34px; text-align: left;">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td>
+                    <h1 style="color: #ffffff; margin: 0 0 6px 0; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2;">
+                      New Career Application
+                    </h1>
+                    <p style="color: #94a3b8; margin: 0; font-size: 13.5px; line-height: 1.4;">
+                      Submitted via Enfycon Careers Portal
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
 
-      <div class="field">
-        <div class="label">Candidate Name</div>
-        <div class="value">${name}</div>
-      </div>
+          <!-- Main Content -->
+          <tr>
+            <td style="padding: 28px 34px;">
+              <!-- Position Badge -->
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin-bottom: 22px;">
+                <tr>
+                  <td style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 700; color: #166534;">
+                    Position: ${displayPosition}
+                  </td>
+                </tr>
+              </table>
 
-      <div class="field">
-        <div class="label">Email Address</div>
-        <div class="value"><a href="mailto:${email}" style="color: #0284c7; text-decoration: none;">${email}</a></div>
-      </div>
+              <!-- Candidate Info Table -->
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; width: 38%; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Candidate Name
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14.5px; font-weight: 700; color: #0f172a;">
+                    ${name}
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Email Address
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0284c7; font-weight: 600;">
+                    <a href="mailto:${email}" style="color: #0284c7; text-decoration: none;">${email}</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Contact Number
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0284c7; font-weight: 600;">
+                    <a href="tel:${phone}" style="color: #0284c7; text-decoration: none;">${phone}</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Work Authorization
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0f172a; font-weight: 600;">
+                    ${workAuthorization || "Not specified"}
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Current Location
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0f172a; font-weight: 500;">
+                    ${location || "Not specified"}
+                  </td>
+                </tr>
+                ${address ? `
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Street / Postal
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; color: #334155;">
+                    ${address}${zipCode ? `, ${zipCode}` : ""}
+                  </td>
+                </tr>` : ""}
+                ${experience ? `
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Experience Level
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; color: #334155;">
+                    ${experience}
+                  </td>
+                </tr>` : ""}
+                ${qualification ? `
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Qualification
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; color: #334155;">
+                    ${qualification}
+                  </td>
+                </tr>` : ""}
+                ${linkedin ? `
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    LinkedIn Profile
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; color: #0284c7;">
+                    <a href="${linkedin}" target="_blank" style="color: #0284c7; text-decoration: underline;">${linkedin}</a>
+                  </td>
+                </tr>` : ""}
+                ${jobCode ? `
+                <tr>
+                  <td style="padding: 9px 0; font-size: 11.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Requisition Code
+                  </td>
+                  <td style="padding: 9px 0; font-size: 12px; color: #64748b; font-family: monospace;">
+                    ${jobCode}
+                  </td>
+                </tr>` : ""}
+              </table>
 
-      <div class="field">
-        <div class="label">Phone Number</div>
-        <div class="value"><a href="tel:${phone}" style="color: #0284c7; text-decoration: none;">${phone}</a></div>
-      </div>
+              ${message ? `
+              <!-- Cover Note -->
+              <div style="margin-top: 20px;">
+                <div style="font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">
+                  Cover Note / Message
+                </div>
+                <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; font-size: 13.5px; color: #334155; line-height: 1.6;">
+                  ${message.replace(/\n/g, "<br/>")}
+                </div>
+              </div>` : ""}
 
-      <div class="field-grid">
-        <div class="field">
-          <div class="label">Current Location</div>
-          <div class="value">${location || "Not specified"}</div>
-        </div>
-        <div class="field">
-          <div class="label">Work Authorization</div>
-          <div class="value">${workAuthorization || "Not specified"}</div>
-        </div>
-      </div>
+              <!-- Attachments Status Box -->
+              <div style="margin-top: 24px; padding: 16px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
+                <div style="font-size: 12px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
+                  Attached Application Documents
+                </div>
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                  <tr>
+                    <td style="padding: 4px 0; font-size: 13px; color: #334155;">
+                      📄 <strong>Resume:</strong> ${resumeFileName}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 4px 0; font-size: 13px; color: #334155;">
+                      📷 <strong>Photo Copy:</strong> ${photoFileName}
+                    </td>
+                  </tr>
+                </table>
+              </div>
 
-      ${address ? `
-      <div class="field">
-        <div class="label">Street Address / Postal</div>
-        <div class="value">${address}${zipCode ? `, ${zipCode}` : ""}</div>
-      </div>` : ""}
+            </td>
+          </tr>
 
-      ${experience ? `
-      <div class="field">
-        <div class="label">Experience Level</div>
-        <div class="value">${experience}</div>
-      </div>` : ""}
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #f8fafc; padding: 18px 34px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; text-align: center; line-height: 1.5;">
+              Enfycon Inc. Careers Notification &bull; Received ${timestampIST} IST
+            </td>
+          </tr>
 
-      ${qualification ? `
-      <div class="field">
-        <div class="label">Highest Qualification</div>
-        <div class="value">${qualification}</div>
-      </div>` : ""}
-
-      ${linkedin ? `
-      <div class="field">
-        <div class="label">LinkedIn / Profile URL</div>
-        <div class="value"><a href="${linkedin}" target="_blank" style="color: #0284c7;">${linkedin}</a></div>
-      </div>` : ""}
-
-      ${message ? `
-      <hr class="divider" />
-      <div class="field">
-        <div class="label">Cover Note / Candidate Message</div>
-        <div class="message-box">${message.replace(/\n/g, "<br/>")}</div>
-      </div>` : ""}
-
-      <hr class="divider" />
-      <p style="font-size: 13px; color: #059669; font-weight: 600; margin: 0;">
-        📎 ${attachments.length > 0 ? `Resume (${attachments[0].name}) is attached to this email.` : "No resume file attached."}
-      </p>
-    </div>
-    <div class="footer">
-      Enfycon Inc. Careers Notification · Received at ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST
-    </div>
-  </div>
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
 </html>`;
 
-    // Automated Candidate Acknowledgment Email
-    const candidateHtmlBody = `
-<!DOCTYPE html>
-<html>
+    // ── Candidate Acknowledgment Email (100% Inline CSS & Table Layout) ──
+    const candidateHtmlBody = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-  <meta charset="UTF-8" />
-  <style>
-    body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; background: #f8fafc; margin: 0; padding: 0; }
-    .container { max-width: 600px; margin: 30px auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-    .header { background: linear-gradient(135deg, #06091a 0%, #0d1535 60%, #172554 100%); padding: 36px 36px; text-align: center; color: #ffffff; }
-    .header h1 { color: #ffffff; margin: 0; font-size: 24px; font-weight: 800; }
-    .body { padding: 32px 36px; color: #334155; line-height: 1.7; }
-    .body h2 { color: #0f172a; font-size: 18px; font-weight: 700; margin-top: 0; }
-    .footer { background: #f8fafc; padding: 22px 36px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; text-align: center; }
-    .highlight-box { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 14px 18px; margin: 18px 0; color: #0369a1; font-weight: 600; font-size: 14px; }
-  </style>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application Received: ${displayPosition}</title>
 </head>
-<body>
-  <div class="container">
-    <div class="header">
-      <h1>Application Received</h1>
-      <p style="color: #94a3b8; margin: 6px 0 0; font-size: 14px;">Thank you for applying to Enfycon</p>
-    </div>
-    <div class="body">
-      <h2>Hi ${name},</h2>
-      <p>We have successfully received your application for the <strong>${displayPosition}</strong> position at <strong>Enfycon Inc</strong>.</p>
-      
-      <div class="highlight-box">
-        ✓ Position: ${displayPosition}<br/>
-        ✓ Application Status: Under Review by Talent Acquisition
-      </div>
+<body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-text-size-adjust: 100%;">
+  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f1f5f9; padding: 30px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.05);">
+          
+          <!-- Header Banner -->
+          <tr>
+            <td style="background-color: #06091a; background: linear-gradient(135deg, #06091a 0%, #0d1535 60%, #172554 100%); padding: 36px 32px; text-align: center;">
+              <h1 style="color: #ffffff; margin: 0 0 8px 0; font-size: 24px; font-weight: 800; letter-spacing: -0.01em;">
+                Application Received
+              </h1>
+              <p style="color: #94a3b8; margin: 0; font-size: 14px;">
+                Thank you for applying to Enfycon Inc.
+              </p>
+            </td>
+          </tr>
 
-      <p>Our recruitment team is reviewing your profile. If your skills and background align with our current requirements, our team will reach out to schedule an initial consultation.</p>
-      
-      <p>We appreciate your interest in building the future with Enfycon.</p>
-      
-      <div style="margin-top: 36px; border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 13.5px; color: #334155; line-height: 1.6;">
-        <p style="margin: 0; font-weight: 700; color: #0f172a;">Talent Acquisition Team</p>
-        <p style="margin: 0; color: #64748b;">Enfycon Inc.</p>
-        <p style="margin: 2px 0 0 0; color: #64748b;">USA | India | UAE</p>
-        <p style="margin: 6px 0 0 0;">
-          <a href="https://www.enfycon.com" style="color: #0284c7; text-decoration: none;">www.enfycon.com</a>
-        </p>
-      </div>
-    </div>
-    <div class="footer">
-      &copy; ${new Date().getFullYear()} Enfycon Inc. All rights reserved.<br/>
-      This is an automated confirmation. Please do not reply directly to this email.
-    </div>
-  </div>
+          <!-- Body Content -->
+          <tr>
+            <td style="padding: 32px 34px; color: #334155; line-height: 1.65; font-size: 14.5px;">
+              <p style="font-size: 17px; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 14px;">
+                Hi ${firstName || name},
+              </p>
+              
+              <p style="margin: 0 0 16px 0;">
+                We have successfully received your application for the <strong>${displayPosition}</strong> position at <strong>Enfycon Inc</strong>.
+              </p>
+
+              <!-- Application Confirmation Card -->
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; margin: 20px 0;">
+                <tr>
+                  <td style="padding: 16px 20px;">
+                    <div style="font-size: 13.5px; color: #0369a1; font-weight: 700; margin-bottom: 6px;">
+                      ✓ Position Applied: ${displayPosition}
+                    </div>
+                    <div style="font-size: 13px; color: #0284c7;">
+                      ✓ Status: Application Materials &amp; Photo Copy Received
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin: 0 0 14px 0;">
+                Our recruitment and talent acquisition team is actively reviewing your qualifications and profile. If your skills match our open requirements, a talent specialist will connect with you directly to schedule an introductory interview.
+              </p>
+
+              <p style="margin: 0 0 24px 0;">
+                We appreciate your interest in joining Enfycon and building high-impact technology solutions together.
+              </p>
+
+              <!-- Sign-off Block -->
+              <div style="border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 13.5px; color: #334155; line-height: 1.5;">
+                <div style="font-weight: 700; color: #0f172a; font-size: 14px;">Talent Acquisition Team</div>
+                <div style="color: #64748b;">Enfycon Inc.</div>
+                <div style="color: #94a3b8; font-size: 12.5px; margin-top: 2px;">USA &bull; India &bull; UAE</div>
+                <div style="margin-top: 8px;">
+                  <a href="https://www.enfycon.com" style="color: #0284c7; text-decoration: none; font-weight: 600;">www.enfycon.com</a>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #f8fafc; padding: 20px 34px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; text-align: center; line-height: 1.5;">
+              &copy; ${new Date().getFullYear()} Enfycon Inc. All rights reserved.<br />
+              This is an automated confirmation from Enfycon Careers. Please do not reply directly to this email.
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
 </html>`;
 
@@ -218,10 +350,10 @@ export async function POST(request) {
         if (configured.startsWith("[") && configured.endsWith("]")) {
           const parsed = JSON.parse(configured);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed[0].split(",").map(e => e.trim()).filter(e => e.includes("@"));
+            return parsed[0].split(",").map((e) => e.trim()).filter((e) => e.includes("@"));
           }
         }
-        return configured.split(",").map(e => e.trim()).filter(e => e.includes("@"));
+        return configured.split(",").map((e) => e.trim()).filter((e) => e.includes("@"));
       } catch (e) {
         return defaultRecipients;
       }
@@ -230,7 +362,7 @@ export async function POST(request) {
     const recipients = getRecipients();
     const fromEmail = process.env.AZURE_USER_ID || "info@enfycon.com";
 
-    // 1. Dispatch Email to Enfycon HR Team
+    // 1. Dispatch Email to Enfycon HR Team (with Resume & Photo Attachments)
     await sendMail({
       subject: `[Career Application] ${displayPosition} — ${name}`,
       content: htmlBody,
@@ -241,16 +373,21 @@ export async function POST(request) {
       fromName: "Enfycon Careers",
     });
 
-    // 2. Dispatch Confirmation to Candidate
+    // 2. Dispatch Confirmation to Candidate (error-isolated so applicant never gets 500 if candidate mail delivery encounters an edge case)
     if (email) {
-      await sendMail({
-        subject: `Application Received: ${displayPosition} — Enfycon Inc`,
-        content: candidateHtmlBody,
-        toRecipients: [email],
-        fromAddress: fromEmail,
-        mailboxUserId: fromEmail,
-        fromName: "Enfycon Careers",
-      });
+      try {
+        await sendMail({
+          subject: `Application Received: ${displayPosition} — Enfycon Inc`,
+          content: candidateHtmlBody,
+          toRecipients: [email],
+          fromAddress: fromEmail,
+          mailboxUserId: fromEmail,
+          fromName: "Enfycon Careers",
+        });
+        console.log(`✅ Candidate confirmation email dispatched to: ${email}`);
+      } catch (candidateMailErr) {
+        console.error("⚠️ Failed to dispatch candidate confirmation email:", candidateMailErr);
+      }
     }
 
     return NextResponse.json({ success: true, message: "Application submitted successfully." }, { status: 200 });
