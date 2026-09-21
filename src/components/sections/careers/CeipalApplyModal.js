@@ -1,37 +1,52 @@
 "use client";
 import React, { useState } from "react";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 
-/**
- * CeipalApplyModal Component
- * Recreates the exact "Easy Apply" modal from Ceipal Candidate Portal:
- * - 3-column responsive input grid
- * - All standard ATS fields (Email, First/Middle/Last Name, Contact Number, Address, Country, State, City, Zip, Work Auth, Job Title)
- * - Resume file uploader with blue "Upload" button and file status
- * - Terms & Conditions checkbox and collapsible blue accordion panel
- * - Direct submission to Enfycon HR API with validation
- * - 100% Enfycon branding, zero Ceipal logos or login redirects
- */
-const COUNTRY_DIAL_CODES = [
-  { code: "+1", country: "United States", label: "🇺🇸 +1 (USA)" },
-  { code: "+91", country: "India", label: "🇮🇳 +91 (IND)" },
-  { code: "+1", country: "Canada", label: "🇨🇦 +1 (CAN)" },
-  { code: "+44", country: "United Kingdom", label: "🇬🇧 +44 (UK)" },
-  { code: "+971", country: "United Arab Emirates", label: "🇦🇪 +971 (UAE)" },
-  { code: "+61", country: "Australia", label: "🇦🇺 +61 (AUS)" },
-  { code: "+65", country: "Singapore", label: "🇸🇬 +65 (SGP)" },
-  { code: "+49", country: "Germany", label: "🇩🇪 +49 (DEU)" },
-  { code: "+33", country: "France", label: "🇫🇷 +33 (FRA)" },
-  { code: "+81", country: "Japan", label: "🇯🇵 +81 (JPN)" },
-  { code: "+41", country: "Switzerland", label: "🇨🇭 +41 (CHE)" },
-  { code: "+31", country: "Netherlands", label: "🇳🇱 +31 (NLD)" },
-  { code: "+966", country: "Saudi Arabia", label: "🇸🇦 +966 (SAU)" },
-  { code: "+974", country: "Qatar", label: "🇶🇦 +974 (QAT)" },
-  { code: "+60", country: "Malaysia", label: "🇲🇾 +60 (MYS)" },
-  { code: "+63", country: "Philippines", label: "🇵🇭 +63 (PHL)" },
-  { code: "+52", country: "Mexico", label: "🇲🇽 +52 (MEX)" },
-  { code: "+55", country: "Brazil", label: "🇧🇷 +55 (BRA)" },
-  { code: "+27", country: "South Africa", label: "🇿🇦 +27 (ZAF)" },
-  { code: "+", country: "Other", label: "🌐 Other (+)" },
+const COUNTRY_TO_ISO = {
+  "United States": "US",
+  "India": "IN",
+  "Canada": "CA",
+  "United Kingdom": "GB",
+  "Australia": "AU",
+  "United Arab Emirates": "AE",
+  "Singapore": "SG",
+  "Germany": "DE",
+  "France": "FR",
+  "Japan": "JP",
+  "Switzerland": "CH",
+  "Netherlands": "NL",
+  "Saudi Arabia": "SA",
+  "Qatar": "QA",
+  "Malaysia": "MY",
+  "Philippines": "PH",
+  "Mexico": "MX",
+  "Brazil": "BR",
+  "South Africa": "ZA",
+  "Afghanistan": "AF",
+};
+
+const COUNTRIES_LIST = [
+  "United States",
+  "India",
+  "Canada",
+  "United Kingdom",
+  "Australia",
+  "United Arab Emirates",
+  "Singapore",
+  "Germany",
+  "France",
+  "Japan",
+  "Switzerland",
+  "Netherlands",
+  "Saudi Arabia",
+  "Qatar",
+  "Malaysia",
+  "Philippines",
+  "Mexico",
+  "Brazil",
+  "South Africa",
+  "Other",
 ];
 
 export default function CeipalApplyModal({ job, isOpen, onClose }) {
@@ -51,7 +66,8 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
     agreeTerms: true,
   });
 
-  const [dialCode, setDialCode] = useState("+1");
+  const [phone, setPhone] = useState("");
+  const [phoneCountry, setPhoneCountry] = useState("US");
   const [resumeFile, setResumeFile] = useState(null);
   const [photoFile, setPhotoFile] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -68,11 +84,11 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
       [name]: type === "checkbox" ? checked : value,
     }));
 
-    // Auto-sync international dial code if country changes
+    // Auto-sync PhoneInput country if country select changes
     if (name === "country") {
-      const match = COUNTRY_DIAL_CODES.find((c) => c.country === value);
-      if (match && match.code !== "+") {
-        setDialCode(match.code);
+      const iso = COUNTRY_TO_ISO[value];
+      if (iso) {
+        setPhoneCountry(iso);
       }
     }
 
@@ -120,8 +136,8 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
       setSubmitError("Last Name is required.");
       return;
     }
-    if (!formData.contactNumber.trim()) {
-      setSubmitError("Contact Number is required.");
+    if (!phone || phone.replace(/\D/g, "").length < 6) {
+      setSubmitError("Please provide a valid Phone Number with country code.");
       return;
     }
     if (!formData.city.trim()) {
@@ -153,9 +169,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
         .filter(Boolean)
         .join(" ");
 
-      const fullPhone = dialCode && dialCode !== "+"
-        ? `${dialCode} ${formData.contactNumber.trim()}`
-        : formData.contactNumber.trim();
+      const fullPhone = phone.startsWith("+") ? phone : `+${phone}`;
 
       data.append("name", fullName);
       data.append("firstName", formData.firstName);
@@ -199,6 +213,8 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
     setSubmitError("");
     setResumeFile(null);
     setPhotoFile(null);
+    setPhone("");
+    setPhoneCountry("US");
     onClose();
   };
 
@@ -311,29 +327,23 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
 
                 <div className="ceipal-field-group">
                   <label>
-                    Contact Number <span className="req-star">*</span>
+                    Phone Number <span className="req-star">*</span>
                   </label>
-                  <div className="ceipal-phone-row">
-                    <select
-                      className="ceipal-dial-select"
-                      value={dialCode}
-                      onChange={(e) => setDialCode(e.target.value)}
-                      aria-label="Country Dial Code"
-                    >
-                      {COUNTRY_DIAL_CODES.map((c, i) => (
-                        <option key={`${c.code}-${c.country}-${i}`} value={c.code}>
-                          {c.label}
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      type="tel"
-                      name="contactNumber"
-                      required
+                  <div className="ceipal-phone-box">
+                    <PhoneInput
+                      international
+                      defaultCountry="US"
+                      country={phoneCountry}
+                      onCountryChange={(c) => {
+                        if (c) setPhoneCountry(c);
+                      }}
+                      value={phone}
+                      onChange={(val) => {
+                        setPhone(val || "");
+                        if (submitError) setSubmitError("");
+                      }}
                       placeholder="Phone Number"
-                      value={formData.contactNumber}
-                      onChange={handleInputChange}
-                      className="ceipal-phone-input"
+                      className="ceipal-phone-input-field"
                     />
                   </div>
                 </div>
@@ -353,9 +363,9 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
                 <div className="ceipal-field-group">
                   <label>Country</label>
                   <select name="country" value={formData.country} onChange={handleInputChange}>
-                    {COUNTRY_DIAL_CODES.map((c, i) => (
-                      <option key={`c-opt-${c.country}-${i}`} value={c.country}>
-                        {c.country}
+                    {COUNTRIES_LIST.map((c) => (
+                      <option key={`c-opt-${c}`} value={c}>
+                        {c}
                       </option>
                     ))}
                   </select>
@@ -471,9 +481,9 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
                     Photo Copy / Passport Photo <span className="req-star">*</span>
                   </label>
                   <div className="ceipal-upload-wrapper">
-                    <label htmlFor="ceipal-photo-input" className="ceipal-btn-upload ceipal-btn-upload-photo">
+                    <label htmlFor="ceipal-photo-input" className="ceipal-btn-upload">
                       <i className="fa-solid fa-camera"></i>
-                      <span>Upload Photo</span>
+                      <span>Upload</span>
                     </label>
                     <input
                       id="ceipal-photo-input"
@@ -700,60 +710,121 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
           box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
         }
 
-        .ceipal-phone-row {
-          display: flex;
-          gap: 6px;
+        .ceipal-phone-box {
+          width: 100%;
         }
 
-        .ceipal-dial-select {
-          width: 140px;
-          min-width: 125px;
-          height: 38px;
-          padding: 6px 8px;
-          border: 1px solid #cbd5e1;
-          border-radius: 6px;
-          font-size: 12.5px;
-          color: #0f172a;
-          background: #f8fafc;
-          outline: none;
-          cursor: pointer;
+        :global(.ceipal-phone-input-field.PhoneInput) {
+          display: flex !important;
+          align-items: center !important;
+          height: 38px !important;
+          padding: 0 10px !important;
+          border: 1px solid #cbd5e1 !important;
+          border-radius: 6px !important;
+          background: #ffffff !important;
+          transition: border-color 0.15s, box-shadow 0.15s !important;
         }
 
-        .ceipal-dial-select:focus {
-          border-color: #2563eb;
-          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+        :global(.ceipal-phone-input-field.PhoneInput:focus-within) {
+          border-color: #6366f1 !important;
+          box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18) !important;
         }
 
-        .ceipal-phone-input {
-          flex: 1;
-          min-width: 0;
+        :global(.ceipal-phone-input-field .PhoneInputCountry) {
+          position: relative !important;
+          display: flex !important;
+          align-items: center !important;
+          margin-right: 10px !important;
+          cursor: pointer !important;
+        }
+
+        :global(.ceipal-phone-input-field .PhoneInputCountrySelect) {
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          height: 100% !important;
+          width: 100% !important;
+          z-index: 2 !important;
+          border: 0 !important;
+          opacity: 0 !important;
+          cursor: pointer !important;
+          font-size: 14px !important;
+        }
+
+        :global(.ceipal-phone-input-field .PhoneInputCountryIcon) {
+          width: 24px !important;
+          height: 16px !important;
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+          display: flex !important;
+          align-items: center !important;
+          border-radius: 2px !important;
+          overflow: hidden !important;
+        }
+
+        :global(.ceipal-phone-input-field .PhoneInputCountryIcon--border) {
+          box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) !important;
+        }
+
+        :global(.ceipal-phone-input-field .PhoneInputCountryIconImg) {
+          display: block !important;
+          width: 100% !important;
+          height: 100% !important;
+        }
+
+        :global(.ceipal-phone-input-field .PhoneInputCountrySelectArrow) {
+          display: block !important;
+          content: '' !important;
+          width: 0.32em !important;
+          height: 0.32em !important;
+          margin-left: 0.35rem !important;
+          border-style: solid !important;
+          border-color: #64748b !important;
+          border-top-width: 0 !important;
+          border-bottom-width: 1.5px !important;
+          border-left-width: 0 !important;
+          border-right-width: 1.5px !important;
+          transform: rotate(45deg) !important;
+          opacity: 0.8 !important;
+        }
+
+        :global(.ceipal-phone-input-field .PhoneInputInput) {
+          flex: 1 !important;
+          min-width: 0 !important;
+          height: 100% !important;
+          border: none !important;
+          outline: none !important;
+          padding: 0 !important;
+          font-size: 13px !important;
+          color: #0f172a !important;
+          background: transparent !important;
+          font-family: inherit !important;
+          box-shadow: none !important;
+        }
+
+        :global(.ceipal-phone-input-field .PhoneInputInput:focus) {
+          outline: none !important;
+          box-shadow: none !important;
+          border: none !important;
         }
 
         .ceipal-upload-grid {
           display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 20px;
-          margin-top: 18px;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px 20px;
+          margin-top: 16px;
+        }
+
+        @media (max-width: 900px) {
+          .ceipal-upload-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+          }
         }
 
         @media (max-width: 640px) {
           .ceipal-upload-grid {
             grid-template-columns: 1fr !important;
-            gap: 14px !important;
+            gap: 12px !important;
           }
-          .ceipal-dial-select {
-            width: 110px !important;
-            min-width: 100px !important;
-            font-size: 11.5px !important;
-          }
-        }
-
-        .ceipal-btn-upload-photo {
-          background: #0284c7 !important;
-        }
-
-        .ceipal-btn-upload-photo:hover {
-          background: #0369a1 !important;
         }
 
         .ceipal-upload-section {
@@ -766,27 +837,34 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
           font-weight: 600;
           color: #334155;
           margin-bottom: 6px;
+          line-height: 1.4;
+          white-space: nowrap;
         }
 
         .ceipal-upload-wrapper {
           display: flex;
           align-items: center;
           gap: 10px;
+          height: 36px;
         }
 
         .ceipal-btn-upload {
           display: inline-flex;
           align-items: center;
+          justify-content: center;
           gap: 7px;
+          min-width: 96px;
+          height: 36px;
           background: #2563eb;
           color: #ffffff;
           font-size: 13px;
           font-weight: 600;
-          padding: 8px 16px;
+          padding: 0 16px;
           border-radius: 6px;
           cursor: pointer;
           white-space: nowrap;
           transition: background 0.15s;
+          box-sizing: border-box;
         }
 
         .ceipal-btn-upload:hover {
