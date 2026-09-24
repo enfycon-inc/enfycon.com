@@ -64,6 +64,13 @@ export const metadata = constructMetadata({
 	description: "Empowering businesses with cutting-edge AI, robust cybersecurity, and Digital Engineering Solutions. Partner with enfycon for digital transformation.",
 });
 
+export const viewport = {
+	width: "device-width",
+	initialScale: 1,
+	maximumScale: 5,
+	themeColor: "#0a0f1d",
+};
+
 import { LoadingProvider } from "@/components/shared/others/LoadingProvider";
 import CookieConsent from "@/components/shared/CookieConsent";
 import FloatingSocialShare from "@/components/shared/others/FloatingSocialShare";
