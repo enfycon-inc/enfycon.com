@@ -69,7 +69,7 @@ const ClientWrapper = ({ disableWow = false }) => {
 		};
 	}, [disableWow]);
 	useGSAP((context, contextSafe) => {
-		initSmoothScroller();
+		const cleanupSmoother = initSmoothScroller();
 		tjRightSwipeAnimation();
 		tjLeftSwipeAnimation();
 		titleAnim();
@@ -90,6 +90,10 @@ const ClientWrapper = ({ disableWow = false }) => {
 		tjProgressAnimation();
 		tjZoomInScroll();
 		tjStackAnimation3();
+
+		return () => {
+			if (cleanupSmoother) cleanupSmoother();
+		};
 	});
 	return null;
 };

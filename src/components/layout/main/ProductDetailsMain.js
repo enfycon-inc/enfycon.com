@@ -16,6 +16,7 @@ const ProductDetailsMain = ({ currentItemId }) => {
 				title={title ? title : "Product Details"}
 				text={tagline || currentItem?.desc || "Product Details"}
 				breadcrums={[{ name: "Products", path: "/products" }]}
+				currentName={title}
 				image={currentItem?.image}
 				ctaText={currentId === "enfysync" || currentId === "ivaak-ai" ? "Request Demo" : undefined}
 				ctaLink={currentId === "enfysync" || currentId === "ivaak-ai" ? "#demo-form" : undefined}

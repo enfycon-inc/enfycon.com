@@ -56,7 +56,7 @@ START: Theme Default CSS
 	box-sizing: border-box;
 }
 
-html {
+html:not(:has(#smooth-wrapper)) {
 	scroll-behavior: smooth;
 }
 

@@ -4,7 +4,26 @@ import React from "react";
 import { ScrollSmoother } from "@/libs/gsap.config";
 import Swal from "sweetalert2";
 
-const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaLink, cta2Text, cta2Link, cta2Icon, isGated, isConsultationModal, onCtaClick, onBrochureClick, trustPoints = [] }) => {
+const FullScreenHero = ({
+    title,
+    text,
+    breadcrums = [],
+    currentName,
+    image,
+    bgImage,
+    productImage,
+    id,
+    ctaText,
+    ctaLink,
+    cta2Text,
+    cta2Link,
+    cta2Icon,
+    isGated,
+    isConsultationModal,
+    onCtaClick,
+    onBrochureClick,
+    trustPoints = []
+}) => {
     const isAnchorCta = ctaLink?.startsWith("#");
 
     const handleConsultationClick = (e) => {
@@ -144,12 +163,14 @@ const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaL
         }
     };
 
+    const heroBg = image || bgImage || "/images/bg/service-banner.jpg";
+
     return (
         <section id={id} className="tj-industry-hero">
             <div
                 className="industry-hero-bg"
                 style={{
-                    backgroundImage: `url('${image ? image : "/images/bg/service-banner.jpg"}')`,
+                    backgroundImage: `url('${heroBg}')`,
                 }}
             ></div>
             <div className="container">
@@ -178,7 +199,7 @@ const FullScreenHero = ({ title, text, breadcrums = [], image, id, ctaText, ctaL
                                         </React.Fragment>
                                     ))
                                     : ""}
-                                <span>Overview</span>
+                                <span>{currentName || title || "Overview"}</span>
                             </div>
                             <h1 className="title">{title}</h1>
                             <div className="desc">

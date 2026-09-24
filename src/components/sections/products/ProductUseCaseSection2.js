@@ -257,10 +257,14 @@ const ProductUseCaseSection2 = ({
         return () => clearInterval(interval);
     }, [isPaused, scenarios.length, activeIndex]);
 
-    // Ensure active sidebar item is always smoothly scrolled into view
+    // Ensure active sidebar item is scrolled into view within the rail ONLY if the rail has overflow
     useEffect(() => {
         if (activeBtnRef.current) {
-            activeBtnRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            const rail = activeBtnRef.current.closest(".sidebar-nav-rail");
+            if (rail && rail.scrollHeight > rail.clientHeight) {
+                const btnTop = activeBtnRef.current.offsetTop;
+                rail.scrollTo({ top: Math.max(0, btnTop - 20), behavior: "smooth" });
+            }
         }
     }, [activeIndex]);
 
