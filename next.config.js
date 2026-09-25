@@ -11,6 +11,10 @@ const nextConfig = {
 			},
 			{
 				protocol: "https",
+				hostname: "wp.enfycon.com",
+			},
+			{
+				protocol: "https",
 				hostname: "secure.gravatar.com",
 			},
 			{

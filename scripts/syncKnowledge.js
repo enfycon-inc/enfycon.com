@@ -196,14 +196,23 @@ async function sync() {
 
   if (insError) {
     console.error('❌ [SyncKnowledge] Insert error:', insError.message);
-    process.exit(1);
+    if (!isProductionOnly) {
+      process.exit(1);
+    } else {
+      console.warn('[SyncKnowledge] Non-fatal in postbuild — deployment will proceed.');
+      return;
+    }
   }
 
-  console.log(`✅ [SyncKnowledge] Successfully synchronized ${inserted.length} knowledge records to Supabase!`);
+  console.log(`✅ [SyncKnowledge] Successfully synchronized ${inserted?.length || 0} knowledge records to Supabase!`);
   console.log('🔒 Leads and sessions remained 100% untouched.');
 }
 
 sync().catch(err => {
   console.error('❌ [SyncKnowledge] Unexpected error:', err.message);
-  process.exit(1);
+  if (!isProductionOnly) {
+    process.exit(1);
+  } else {
+    console.warn('[SyncKnowledge] Non-fatal in postbuild — deployment will proceed.');
+  }
 });
