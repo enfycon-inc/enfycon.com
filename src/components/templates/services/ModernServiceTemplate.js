@@ -63,14 +63,24 @@ const ModernServiceTemplate = async ({ serviceSlug, isExperimentalKeyBenefits = 
         desc: faq.answer
     }));
 
+    const isGtm = currentItem.id === "gtm-strategy" || serviceSlug?.toLowerCase() === "gtm-strategy";
+
     return (
         <div className="cyber-security-wrapper">
             <FullScreenHero
-                title={title}
+                title={isGtm ? "Your Product Isn’t the Problem." : title}
+                currentName={isGtm ? "Go-To-Market (GTM) Strategy" : undefined}
                 text={desc}
                 breadcrums={breadcrums}
                 image={img4 || img}
+                ctaText={isGtm ? "Build Your GTM Strategy" : undefined}
+                ctaLink={isGtm ? "#gtm-builder" : undefined}
             />
+
+            {/* GTM Strategy Interactive Form Funnel (Positioned at Top) */}
+            {isGtm && (
+                <GTMStrategyLeadForm />
+            )}
 
             {/* Overview Section */}
             <section className="section-gap">
@@ -115,11 +125,6 @@ const ModernServiceTemplate = async ({ serviceSlug, isExperimentalKeyBenefits = 
                         items={productUseCaseItems}
                     />
                 )
-            )}
-
-            {/* GTM Strategy Interactive Form Funnel */}
-            {(currentItem.id === "gtm-strategy" || serviceSlug?.toLowerCase() === "gtm-strategy") && (
-                <GTMStrategyLeadForm />
             )}
 
             {/* Our Services List Section */}

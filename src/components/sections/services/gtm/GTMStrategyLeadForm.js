@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { motion } from "motion/react";
 
 const CHALLENGE_OPTIONS = [
     { id: "more-leads", label: "More Leads", icon: "fa-regular fa-chart-line-up" },
@@ -106,11 +107,13 @@ export default function GTMStrategyLeadForm() {
             id="gtm-builder"
             className="section-gap"
             style={{
-                background: "linear-gradient(180deg, #090e1a 0%, #0f172a 50%, #090e1a 100%)",
+                background: "linear-gradient(180deg, #050e22 0%, #090e1a 35%, #0f172a 100%)",
                 position: "relative",
                 overflow: "hidden",
                 color: "#ffffff",
-                padding: "90px 0",
+                padding: "30px 0 90px 0",
+                marginTop: "-2px",
+                borderTop: "none",
             }}
         >
             {/* Ambient Background Glows */}
@@ -132,8 +135,14 @@ export default function GTMStrategyLeadForm() {
             <div className="container position-relative" style={{ zIndex: 1 }}>
                 <div className="row justify-content-center">
                     <div className="col-xl-9 col-lg-10 col-md-12">
-                        {/* Header Box */}
-                        <div className="text-center mb-5">
+                        {/* Header Box with Motion */}
+                        <motion.div
+                            className="text-center mb-5"
+                            initial={{ opacity: 0, y: 30, filter: "blur(6px)" }}
+                            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                            viewport={{ once: true, margin: "-40px" }}
+                            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                        >
                             <span
                                 className="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3"
                                 style={{
@@ -170,11 +179,15 @@ export default function GTMStrategyLeadForm() {
                             >
                                 No 47-slide decks. No guesswork. Just a practical 30-60-90 day GTM roadmap to scale qualified demand.
                             </p>
-                        </div>
+                        </motion.div>
 
-                        {/* Interactive Form Card */}
-                        <div
+                        {/* Interactive Form Card with Motion */}
+                        <motion.div
                             className="card border-0 rounded-4 shadow-lg p-4 p-md-5"
+                            initial={{ opacity: 0, y: 35, scale: 0.98 }}
+                            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                            viewport={{ once: true, margin: "-40px" }}
+                            transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                             style={{
                                 backgroundColor: "rgba(15, 23, 42, 0.85)",
                                 backdropFilter: "blur(16px)",
@@ -521,7 +534,7 @@ export default function GTMStrategyLeadForm() {
                                     </div>
                                 </form>
                             )}
-                        </div>
+                        </motion.div>
                     </div>
                 </div>
             </div>

@@ -4,6 +4,8 @@ import React from "react";
 import { ScrollSmoother } from "@/libs/gsap.config";
 import Swal from "sweetalert2";
 
+import { motion } from "motion/react";
+
 const FullScreenHero = ({
     title,
     text,
@@ -201,8 +203,20 @@ const FullScreenHero = ({
                                     : ""}
                                 <span>{currentName || title || "Overview"}</span>
                             </div>
-                            <h1 className="title">{title}</h1>
-                            <div className="desc">
+                            <motion.h1
+                                className="title"
+                                initial={{ opacity: 0, y: 28 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                            >
+                                {title}
+                            </motion.h1>
+                            <motion.div
+                                className="desc"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                            >
                                 {Array.isArray(text) ? (
                                     text.map((paragraph, index) => (
                                         <p key={index}>{paragraph}</p>
@@ -210,8 +224,14 @@ const FullScreenHero = ({
                                 ) : (
                                     <p>{text}</p>
                                 )}
-                            </div>
-                            <div className="tj-industry-hero-button" style={{ display: "flex", gap: "15px", flexWrap: "wrap" }}>
+                            </motion.div>
+                            <motion.div
+                                className="tj-industry-hero-button"
+                                initial={{ opacity: 0, y: 18 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.65, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                                style={{ display: "flex", gap: "15px", flexWrap: "wrap", alignItems: "center" }}
+                            >
                                 {ctaText && ctaLink ? (
                                     isAnchorCta ? (
                                         <button type="button" className="tj-primary-btn" onClick={handleCtaClick}>
@@ -248,7 +268,7 @@ const FullScreenHero = ({
                                         </span>
                                     </button>
                                 ) : null}
-                            </div>
+                            </motion.div>
                         </div>
                     </div>
                 </div>

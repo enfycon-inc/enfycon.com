@@ -105,10 +105,9 @@ export async function POST(req) {
         if (hasAzure) {
             const adminEmail = process.env.AZURE_USER_ID;
 
-            // Safe parser for ADMIN_EMAIL_RECIPIENTS
+            // Exclusive recipient parser for GTM Strategy leads (sandy@enfycon.com and sahadeb@enfycon.com)
             const getRecipients = () => {
-                const recipientsVar = process.env.ADMIN_EMAIL_RECIPIENTS;
-                if (!recipientsVar) return [adminEmail];
+                const recipientsVar = process.env.GTM_ADMIN_EMAIL || '["sandy@enfycon.com,sahadeb@enfycon.com"]';
 
                 let list = [];
                 try {
@@ -127,7 +126,7 @@ export async function POST(req) {
                     .map((email) => email.replace(/[\[\]"']/g, "").trim())
                     .filter((email) => email.length > 0 && email.includes("@"));
 
-                return resolved.length > 0 ? resolved : [adminEmail];
+                return resolved.length > 0 ? resolved : ["sandy@enfycon.com", "sahadeb@enfycon.com"];
             };
 
             const recipients = getRecipients();

@@ -2030,7 +2030,7 @@ const rawServiceCategories = [
                 metaTitle: "Free GTM Strategy & 30-60-90 Day Roadmap | enfycon",
                 metaDescription: "Your product isn’t the problem. Your GTM might be. Get a FREE, customized 30-60-90-day GTM roadmap to identify ideal customers, growth channels, and market positioning.",
                 keywords: ["GTM Strategy", "Go-To-Market Roadmap", "B2B Demand Generation", "Customer Positioning", "Growth Channels", "Ideal Customer Profile", "Marketing Strategy"],
-                desc: "Your Product Isn’t the Problem. Your GTM Might Be. Get a FREE GTM Strategy built specifically for your business. No 47-slide decks. No 'leverage synergies' nonsense. No guessing who your customer is. Just a practical 30-60-90-day GTM roadmap to help you find the right customers and growth channels.",
+                desc: "Your GTM Might Be. Get a FREE GTM Strategy built specifically for your business. No 47-slide decks. No 'leverage synergies' nonsense. No guessing who your customer is. Just a practical 30-60-90-day GTM roadmap to help you find the right customers and growth channels.",
                 catchyTitle: "1 Strategy. 3 Priorities. 90 Days.",
                 overview: "Stop throwing money at 10 different marketing channels and hoping one sticks.\nKnow who to target. Know where to find them. Know what to say.\nOur Go-To-Market (GTM) Strategy roadmap cuts through high-level vanity theory and delivers an actionable, execution-first 30-60-90 day framework tailored to validate your market, align acquisition channels, and drive sustainable revenue velocity.",
                 challenges: [
