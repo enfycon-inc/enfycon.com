@@ -6,6 +6,7 @@ import ProductUseCaseSection from "@/components/sections/products/ProductUseCase
 import KeyBenefitsExperimental from "@/components/sections/services/KeyBenefitsExperimental";
 import WhyUsSection from "@/components/sections/services/WhyUsSection";
 import Faq2 from "@/components/sections/faq/Faq2";
+import GTMStrategyLeadForm from "@/components/sections/services/gtm/GTMStrategyLeadForm";
 
 const ModernServiceTemplate = async ({ serviceSlug, isExperimentalKeyBenefits = true }) => {
     const services = getALlServices();
@@ -114,6 +115,11 @@ const ModernServiceTemplate = async ({ serviceSlug, isExperimentalKeyBenefits = 
                         items={productUseCaseItems}
                     />
                 )
+            )}
+
+            {/* GTM Strategy Interactive Form Funnel */}
+            {(currentItem.id === "gtm-strategy" || serviceSlug?.toLowerCase() === "gtm-strategy") && (
+                <GTMStrategyLeadForm />
             )}
 
             {/* Our Services List Section */}

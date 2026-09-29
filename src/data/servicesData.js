@@ -2022,6 +2022,81 @@ const rawServiceCategories = [
                 ],
                 img4: "/images/service/seo-marketing.jpg",
                 iconName: "tji-magnifying-glass",
+            },
+            {
+                id: "gtm-strategy",
+                title: "Go-To-Market (GTM) Strategy",
+                contextDescription: "Actionable 30-60-90 day GTM roadmaps, customer persona targeting, and high-velocity demand acceleration for ambitious modern brands.",
+                metaTitle: "Free GTM Strategy & 30-60-90 Day Roadmap | enfycon",
+                metaDescription: "Your product isn’t the problem. Your GTM might be. Get a FREE, customized 30-60-90-day GTM roadmap to identify ideal customers, growth channels, and market positioning.",
+                keywords: ["GTM Strategy", "Go-To-Market Roadmap", "B2B Demand Generation", "Customer Positioning", "Growth Channels", "Ideal Customer Profile", "Marketing Strategy"],
+                desc: "Your Product Isn’t the Problem. Your GTM Might Be. Get a FREE GTM Strategy built specifically for your business. No 47-slide decks. No 'leverage synergies' nonsense. No guessing who your customer is. Just a practical 30-60-90-day GTM roadmap to help you find the right customers and growth channels.",
+                catchyTitle: "1 Strategy. 3 Priorities. 90 Days.",
+                overview: "Stop throwing money at 10 different marketing channels and hoping one sticks.\nKnow who to target. Know where to find them. Know what to say.\nOur Go-To-Market (GTM) Strategy roadmap cuts through high-level vanity theory and delivers an actionable, execution-first 30-60-90 day framework tailored to validate your market, align acquisition channels, and drive sustainable revenue velocity.",
+                challenges: [
+                    { title: "Scattered Marketing Channels", desc: "Throwing money and resources at 10 different marketing channels without knowing which channel truly drives qualified revenue.", icon: "fa-regular fa-bullseye-arrow" },
+                    { title: "Vague & Jargon-Heavy Positioning", desc: "Failing to explain what you do in one clear, concise sentence that decision-makers understand and immediately care about.", icon: "fa-regular fa-comment-slash" },
+                    { title: "Guessing Who Your Customer Is", desc: "Chasing generic leads and burning pipeline resources instead of focusing on high-intent Ideal Customer Profiles (ICPs).", icon: "fa-regular fa-user-magnifying-glass" },
+                    { title: "47-Slide Decks with Zero Execution", desc: "Receiving abstract consultant decks packed with corporate buzzwords that leave your team with no actionable daily roadmap.", icon: "fa-regular fa-file-chart-column" },
+                    { title: "Stagnant Pipeline & Low Lead Flow", desc: "Having an innovative, battle-tested product but struggling to generate a steady, predictable stream of qualified inbound leads.", icon: "fa-regular fa-chart-line-down" },
+                    { title: "New Market & Product Launch Hurdles", desc: "Entering new vertical markets or launching brand-new features without validated demand signals or high-converting messaging.", icon: "fa-regular fa-rocket" }
+                ],
+                keyBenefitsDescription: "A clear, actionable 4-pillar deliverable designed to move your business from abstract strategy to predictable execution.",
+                keyBenefits: [
+                    {
+                        title: "01 — Ideal Customer",
+                        icon: "fa-regular fa-user-check",
+                        items: [
+                            "Identify your Top 3 customer segments worth targeting",
+                            "Pinpoint exact job titles, budget authorities, and firmographics",
+                            "Stop guessing customer pain points and focus on high-LTV buyers"
+                        ]
+                    },
+                    {
+                        title: "02 — Growth Channels",
+                        icon: "fa-regular fa-chart-line-up",
+                        items: [
+                            "Discover 3–5 channels that can drive qualified demand",
+                            "Evaluate channel economics, CAC, and conversion velocity",
+                            "Eliminate unprofitable channels that bleed ad and team budget"
+                        ]
+                    },
+                    {
+                        title: "03 — Positioning",
+                        icon: "fa-regular fa-compass",
+                        items: [
+                            "Define 1 clear value proposition your customers can understand",
+                            "Differentiate clearly from direct and legacy competitors",
+                            "Create concise messaging that converts cold visitors into prospects"
+                        ]
+                    },
+                    {
+                        title: "04 — Action Plan",
+                        icon: "fa-regular fa-calendar-check",
+                        items: [
+                            "Get a 30-60-90 day roadmap to move from strategy → execution",
+                            "Weekly prioritized milestones with clear owner accountability",
+                            "Actionable framework designed to achieve immediate traction"
+                        ]
+                    }
+                ],
+                whyUsItems: [
+                    { title: "Zero Academic Fluff", desc: "No 47-slide decks or 'synergy' buzzwords. We deliver a crisp, execution-ready plan you can run on day one.", icon: "fa-regular fa-bolt" },
+                    { title: "100% Customized to Your Business", desc: "Every roadmap is tailored specifically to your product stage, unit economics, market maturity, and target ICP.", icon: "fa-regular fa-sliders" },
+                    { title: "30-60-90 Day Precision", desc: "Clear 90-day phasing that aligns marketing, sales enablement, and product readiness into one unified growth engine.", icon: "fa-regular fa-timeline-arrow" },
+                    { title: "High-Impact Omnichannel Mix", desc: "We identify the precise blend of organic SEO, targeted performance ads, and outbound ABM for maximum ROI.", icon: "fa-regular fa-network-wired" },
+                    { title: "High-Impact Strategy Delivery", desc: "A focused, high-density strategy briefing that zeroes in immediately on your highest-leverage growth levers.", icon: "fa-regular fa-rocket" },
+                    { title: "Measurable Pipeline Focus", desc: "Success is measured strictly by pipeline quality, sales velocity, and closed revenue—not vanity impressions.", icon: "fa-regular fa-chart-pie" }
+                ],
+                faqs: [
+                    { question: "Is the GTM Strategy really 100% free?", answer: "Yes, absolutely. There is zero financial cost and zero obligation. We analyze your product and current channels to build a customized 30-60-90 day GTM roadmap." },
+                    { question: "What is included in the 30-60-90 day GTM roadmap?", answer: "You receive your Top 3 target customer segments (ICP), 3-5 validated growth channels, a distilled 1-sentence value proposition, and a week-by-week action plan for the first 90 days." },
+                    { question: "How does the Strategy session work?", answer: "After you submit your company and challenge details, our growth strategists analyze your business and present your tailored roadmap in a focused briefing." },
+                    { question: "Who is this GTM Strategy best suited for?", answer: "It is built for B2B founders, SaaS leaders, product companies, and enterprise services businesses looking to launch a new product, scale pipeline, or fix stagnant acquisition channels." },
+                    { question: "Why do you offer this for free?", answer: "We believe in demonstrating concrete value before discussing any long-term partnership. If you love the strategy, you may choose to have us execute it with you; if not, the roadmap is yours to keep and execute." }
+                ],
+                img4: "/images/service/digital-marketing-banner.png",
+                iconName: "tji-rocket",
             }
         ]
     }

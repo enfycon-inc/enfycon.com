@@ -210,6 +210,12 @@
 						"name": "SEO & Content Strategy",
 						"icon": "fa-light fa-magnifying-glass",
 						"path": "/services/digital-marketing/seo-organic"
+					},
+					{
+						"id": 17,
+						"name": "GTM & Growth Strategy",
+						"icon": "fa-light fa-rocket-launch",
+						"path": "/services/digital-marketing/gtm-strategy"
 					}
 				]
 			}

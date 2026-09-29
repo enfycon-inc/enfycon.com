@@ -55,28 +55,6 @@ const teamMembers = [
         fullBio: "Rohit Benedict serves as Senior Vice President, providing senior leadership to enfycon's Bhubaneswar (BBSR) operations and contributing to the organization's broader leadership team.",
         image: "/images/team/rohit-benedict.jpg",
         expertise: ["Regional leadership (Bhubaneswar/BBSR)", "Operational leadership", "Team development", "Cross-functional coordination"]
-    },
-    {
-        id: 6,
-        category: "business",
-        categoryName: "Business Leadership",
-        name: "Kishore Akula",
-        role: "Vice President",
-        bio: "Kishore Akula serves as Vice President at enfycon, providing senior leadership across the organization and contributing to the company's broader leadership team.",
-        fullBio: "Kishore Akula serves as Vice President at enfycon, providing senior leadership across the organization and contributing to the company's broader leadership team.",
-        image: "/images/team/kishore-akula.jpg",
-        expertise: ["Executive leadership", "Talent management", "Employee engagement", "Strategic operations"]
-    },
-    {
-        id: 7,
-        category: "business",
-        categoryName: "Business Leadership",
-        name: "Lipsa Swain",
-        role: "Assistant Vice President",
-        bio: "Lipsa Swain serves as Assistant Vice President at enfycon, contributing to the organization's leadership team and supporting its operational and strategic initiatives.",
-        fullBio: "Lipsa Swain serves as Assistant Vice President at enfycon, contributing to the organization's leadership team and supporting its operational and strategic initiatives.",
-        image: "/images/team/lipsa-swain.jpg",
-        expertise: ["Operational support", "Team leadership", "Process improvement"]
     }
 ];
 

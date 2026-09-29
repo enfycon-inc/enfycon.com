@@ -51,32 +51,5 @@
 		"bio": "Rohit Benedict serves as Senior Vice President, providing senior leadership to enfycon's Bhubaneswar (BBSR) operations and contributing to the organization's broader leadership team.",
 		"fullBio": "Rohit Benedict serves as Senior Vice President, providing senior leadership to enfycon's Bhubaneswar (BBSR) operations and contributing to the organization's broader leadership team.",
 		"expertise": ["Regional leadership (Bhubaneswar/BBSR)", "Operational leadership", "Team development", "Cross-functional coordination"]
-	},
-	{
-		"id": 6,
-		"name": "Kishore Akula",
-		"desig": "Vice President - HR",
-		"role": "Vice President",
-		"subtitle": "Human Resources",
-		"category": "business",
-		"categoryName": "Business Leadership",
-		"img": "/images/team/kishore-akula.jpg",
-		"image": "/images/team/kishore-akula.jpg",
-		"bio": "Kishore Akula serves as Vice President of Human Resources at enfycon, providing senior leadership across the organization's people and HR functions.",
-		"fullBio": "Kishore Akula serves as Vice President of Human Resources at enfycon, providing senior leadership across the organization's people and HR functions and contributing to the company's broader leadership team.",
-		"expertise": ["HR leadership", "Talent acquisition & management", "Employee engagement", "HR policy & compliance"]
-	},
-	{
-		"id": 7,
-		"name": "Lipsa Swain",
-		"desig": "Assistant Vice President",
-		"role": "Assistant Vice President",
-		"category": "business",
-		"categoryName": "Business Leadership",
-		"img": "/images/team/lipsa-swain.jpg",
-		"image": "/images/team/lipsa-swain.jpg",
-		"bio": "Lipsa Swain serves as Assistant Vice President at enfycon, contributing to the organization's leadership team and supporting its operational and strategic initiatives.",
-		"fullBio": "Lipsa Swain serves as Assistant Vice President at enfycon, contributing to the organization's leadership team and supporting its operational and strategic initiatives.",
-		"expertise": ["Operational support", "Team leadership", "Process improvement"]
 	}
 ]
