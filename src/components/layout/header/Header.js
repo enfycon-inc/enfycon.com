@@ -118,8 +118,18 @@ const Header = ({ isStickyHeader = false }) => {
 
 									{/* Offcanvas Menu Toggle */}
 									<div
+										role="button"
+										tabIndex={0}
+										aria-label="Toggle contact sidebar menu"
+										aria-expanded={isContactOpen}
 										className="menu_bar menu_offcanvas d-none d-lg-inline-flex"
 										onClick={handleContactTogglerClick}
+										onKeyDown={(e) => {
+											if (e.key === "Enter" || e.key === " ") {
+												e.preventDefault();
+												handleContactTogglerClick();
+											}
+										}}
 									>
 										<span></span>
 										<span></span>
@@ -129,8 +139,18 @@ const Header = ({ isStickyHeader = false }) => {
 
 								{/* Mobile Menu Bar */}
 								<div
+									role="button"
+									tabIndex={0}
+									aria-label="Open mobile navigation menu"
+									aria-expanded={isMobileMenuOpen}
 									className="menu_bar mobile_menu_bar d-lg-none"
 									onClick={handleMobileTogglerClick}
+									onKeyDown={(e) => {
+										if (e.key === "Enter" || e.key === " ") {
+											e.preventDefault();
+											handleMobileTogglerClick();
+										}
+									}}
 								>
 									<span></span>
 									<span></span>

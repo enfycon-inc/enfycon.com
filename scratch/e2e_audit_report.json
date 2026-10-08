@@ -1,0 +1,1834 @@
+{
+  "timestamp": "2026-10-08T09:48:02.201Z",
+  "robots": {
+    "status": 200,
+    "contentType": "text/plain",
+    "hasSitemap": true,
+    "hasDisallow": true,
+    "content": "User-Agent: *\nAllow: /\nDisallow: /api/\nDisallow: /_next/\nDisallow: /static/\nDisallow: /admin\nDisallow: /admin/\nDisallow: /career/*/print\n\nSitemap: https://www.enfycon.com/sitemap.xml\n"
+  },
+  "sitemap": {
+    "status": 200,
+    "contentType": "application/xml",
+    "totalUrls": 455,
+    "sampleUrls": [
+      "https://www.enfycon.com",
+      "https://www.enfycon.com/about",
+      "https://www.enfycon.com/blogs",
+      "https://www.enfycon.com/industries",
+      "https://www.enfycon.com/services"
+    ]
+  },
+  "seo": [
+    {
+      "route": "/",
+      "status": 200,
+      "loadTimeMs": 3286,
+      "title": {
+        "text": "Enterprise AI, Cybersecurity & Digital Engineering Solutions | enfycon",
+        "length": 70,
+        "ok": true
+      },
+      "description": {
+        "text": "Empowering businesses with cutting-edge AI, robust cybersecurity, and Digital Engineering Solutions. Partner with enfycon for digital transformation.",
+        "length": 149,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Pioneering Digital Transformation"
+        ],
+        "h2Count": 10,
+        "h3Count": 37,
+        "ok": true
+      },
+      "images": {
+        "total": 73,
+        "missingAlt": 0,
+        "emptyAlt": 7
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/about",
+      "status": 200,
+      "loadTimeMs": 3553,
+      "title": {
+        "text": "About Us | enfycon",
+        "length": 18,
+        "ok": false
+      },
+      "description": {
+        "text": "Learn about enfycon, our mission, vision, and the team driving technological excellence.",
+        "length": 88,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/about",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Building Success Together"
+        ],
+        "h2Count": 4,
+        "h3Count": 21,
+        "ok": true
+      },
+      "images": {
+        "total": 27,
+        "missingAlt": 0,
+        "emptyAlt": 4
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/services",
+      "status": 200,
+      "loadTimeMs": 1547,
+      "title": {
+        "text": "Services | enfycon",
+        "length": 18,
+        "ok": false
+      },
+      "description": {
+        "text": "Discover the range of services enfycon offers to empower your business with cutting-edge technology.",
+        "length": 100,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/services",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Services"
+        ],
+        "h2Count": 6,
+        "h3Count": 6,
+        "ok": true
+      },
+      "images": {
+        "total": 20,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/services/ai-allied-services",
+      "status": 200,
+      "loadTimeMs": 25353,
+      "title": {
+        "text": "Enterprise AI Solutions & Agentic AI Services | enfycon",
+        "length": 55,
+        "ok": true
+      },
+      "description": {
+        "text": "Transform your business with enfycon's Custom AI Services. We specialize in AI Agents (Agentic AI), Machine Learning capability, and AI-First Platform Engineering.",
+        "length": 163,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/services/ai-allied-services",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Custom Professional AI Services"
+        ],
+        "h2Count": 6,
+        "h3Count": 6,
+        "ok": true
+      },
+      "images": {
+        "total": 20,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/industries",
+      "status": 200,
+      "loadTimeMs": 9538,
+      "title": {
+        "text": "Banking, Healthcare, Finance & Legal Tech Solutions | enfycon Industries",
+        "length": 72,
+        "ok": false
+      },
+      "description": {
+        "text": "Explore the diverse industries enfycon serves, from banking and finance to healthcare and human resources, delivering tailored technological solutions.",
+        "length": 151,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/industries",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Industries"
+        ],
+        "h2Count": 2,
+        "h3Count": 14,
+        "ok": true
+      },
+      "images": {
+        "total": 13,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": []
+    },
+    {
+      "route": "/industries/banking-financial-services",
+      "status": 200,
+      "loadTimeMs": 33937,
+      "title": {
+        "text": "Banking & Financial Services (BFS) Digital Transformation | enfycon",
+        "length": 67,
+        "ok": true
+      },
+      "description": {
+        "text": "Accelerating banking & financial services with AI, secure digital platforms, modern core engineering, RegTech, and data analytics.",
+        "length": 130,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Banking & Financial Services"
+        ],
+        "h2Count": 1,
+        "h3Count": 15,
+        "ok": true
+      },
+      "images": {
+        "total": 16,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/products",
+      "status": 200,
+      "loadTimeMs": 1265,
+      "title": {
+        "text": "Our Products | enfycon",
+        "length": 22,
+        "ok": false
+      },
+      "description": {
+        "text": "Explore enfycon's suite of AI-powered products including iCognito.ai, iDental.ai, lexGenie.ai, quantfin.ai, PerformanceEdge.ai, and iWac.ai.",
+        "length": 140,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/products",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Products"
+        ],
+        "h2Count": 2,
+        "h3Count": 15,
+        "ok": true
+      },
+      "images": {
+        "total": 14,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": []
+    },
+    {
+      "route": "/products/icognito-ai",
+      "status": 200,
+      "loadTimeMs": 14156,
+      "title": {
+        "text": "iCognito.ai - AI Chatbot & Customer Engagement Platform | enfycon",
+        "length": 65,
+        "ok": true
+      },
+      "description": {
+        "text": "Enhance customer support with iCognito.ai by enfycon. An intelligent AI chatbot platform for instant, 24/7 personalized customer engagement.",
+        "length": 140,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "iCognito.ai"
+        ],
+        "h2Count": 1,
+        "h3Count": 13,
+        "ok": true
+      },
+      "images": {
+        "total": 12,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/global-capability-center",
+      "status": 200,
+      "loadTimeMs": 7692,
+      "title": {
+        "text": "GCC Solutions | enfycon",
+        "length": 23,
+        "ok": false
+      },
+      "description": {
+        "text": "Build and scale your GCC in India in 2-4 weeks with enfycon's managed infrastructure, hiring, and operations support.",
+        "length": 117,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/global-capability-center",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Build Your Global Capability Center in Odisha - Fast and Scalable"
+        ],
+        "h2Count": 12,
+        "h3Count": 28,
+        "ok": true
+      },
+      "images": {
+        "total": 13,
+        "missingAlt": 0,
+        "emptyAlt": 3
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/career",
+      "status": 200,
+      "loadTimeMs": 1885,
+      "title": {
+        "text": "Career Opportunities | enfycon Talent Portal",
+        "length": 44,
+        "ok": true
+      },
+      "description": {
+        "text": "Explore career opportunities, contract roles, and full-time positions at enfycon. Apply directly to openings in AI, cloud, data, cybersecurity, DevOps, and digital engineering — no middlemen, no redirects.",
+        "length": 205,
+        "ok": false
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/career",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "WE'RE HIRING TALENT"
+        ],
+        "h2Count": 3,
+        "h3Count": 16,
+        "ok": true
+      },
+      "images": {
+        "total": 5,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/career/JPC-1699",
+      "status": 200,
+      "loadTimeMs": 89256,
+      "title": {
+        "text": "Job Opening | Careers at enfycon",
+        "length": 32,
+        "ok": true
+      },
+      "description": {
+        "text": "Explore enterprise technology and global consulting opportunities with enfycon. Browse open enterprise technology and consulting roles.",
+        "length": 135,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/career",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 0,
+        "h1s": [],
+        "h2Count": 1,
+        "h3Count": 6,
+        "ok": false
+      },
+      "images": {
+        "total": 4,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/blogs",
+      "status": 200,
+      "loadTimeMs": 10657,
+      "title": {
+        "text": "Latest Technology & Industry Insights | enfycon Blogs",
+        "length": 53,
+        "ok": true
+      },
+      "description": {
+        "text": "Explore our latest insights, thought leadership, and technology analysis across AI, digital engineering, and GCC enablement.",
+        "length": 124,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/blogs",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "All Posts"
+        ],
+        "h2Count": 1,
+        "h3Count": 7,
+        "ok": true
+      },
+      "images": {
+        "total": 20,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": []
+    },
+    {
+      "route": "/contact-us",
+      "status": 200,
+      "loadTimeMs": 2457,
+      "title": {
+        "text": "Contact Us | enfycon",
+        "length": 20,
+        "ok": false
+      },
+      "description": {
+        "text": "Get in touch with enfycon. Our global presence ensures local excellence in delivering top-notch solutions.",
+        "length": 106,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/contact-us",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Drop Us a Line."
+        ],
+        "h2Count": 1,
+        "h3Count": 12,
+        "ok": true
+      },
+      "images": {
+        "total": 11,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/cookie-policy",
+      "status": 200,
+      "loadTimeMs": 1906,
+      "title": {
+        "text": "Cookie Policy - enfycon",
+        "length": 23,
+        "ok": false
+      },
+      "description": {
+        "text": "Cookie Policy for enfycon sites and services.",
+        "length": 45,
+        "ok": false
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/cookie-policy",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Cookie Policy"
+        ],
+        "h2Count": 0,
+        "h3Count": 16,
+        "ok": true
+      },
+      "images": {
+        "total": 4,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": []
+    },
+    {
+      "route": "/privacy-policy",
+      "status": 200,
+      "loadTimeMs": 1632,
+      "title": {
+        "text": "Privacy Policy - enfycon",
+        "length": 24,
+        "ok": false
+      },
+      "description": {
+        "text": "Privacy Policy for enfycon sites and services.",
+        "length": 46,
+        "ok": false
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/privacy-policy",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Privacy Policy"
+        ],
+        "h2Count": 0,
+        "h3Count": 22,
+        "ok": true
+      },
+      "images": {
+        "total": 4,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": []
+    },
+    {
+      "route": "/terms-and-conditions",
+      "status": 200,
+      "loadTimeMs": 38514,
+      "title": {
+        "text": "Empowering Business with Technology | enfycon",
+        "length": 45,
+        "ok": true
+      },
+      "description": {
+        "text": "Empowering businesses with cutting-edge AI, robust cybersecurity, and Digital Engineering Solutions. Partner with enfycon for digital transformation.",
+        "length": 149,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Terms and Conditions"
+        ],
+        "h2Count": 1,
+        "h3Count": 15,
+        "ok": true
+      },
+      "images": {
+        "total": 4,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": []
+    },
+    {
+      "route": "/our-culture",
+      "status": 200,
+      "loadTimeMs": 1034,
+      "title": {
+        "text": "Our Culture - enfycon",
+        "length": 21,
+        "ok": false
+      },
+      "description": {
+        "text": "Discover the culture that drives innovation at enfycon.",
+        "length": 55,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/our-culture",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "A Culture of Innovation & Excellence"
+        ],
+        "h2Count": 3,
+        "h3Count": 7,
+        "ok": true
+      },
+      "images": {
+        "total": 10,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/philosophy",
+      "status": 200,
+      "loadTimeMs": 7275,
+      "title": {
+        "text": "Our Philosophy - enfycon",
+        "length": 24,
+        "ok": false
+      },
+      "description": {
+        "text": "Rooted in thought, driven by discipline. Discover the principles that guide enfycon's approach to technology and transformation.",
+        "length": 128,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/philosophy",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "The enfycon Philosophy"
+        ],
+        "h2Count": 0,
+        "h3Count": 9,
+        "ok": true
+      },
+      "images": {
+        "total": 15,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/csr",
+      "status": 200,
+      "loadTimeMs": 114967,
+      "title": {
+        "text": "CSR - Corporate Social Responsibility | Enfycon",
+        "length": 47,
+        "ok": true
+      },
+      "description": {
+        "text": "Sustainable Impact, Transforming Lives through our CSR initiatives.",
+        "length": 67,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Sustainable Impact, Transforming Lives"
+        ],
+        "h2Count": 0,
+        "h3Count": 9,
+        "ok": true
+      },
+      "images": {
+        "total": 9,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": [
+        null
+      ]
+    },
+    {
+      "route": "/team",
+      "status": 200,
+      "loadTimeMs": 23581,
+      "title": {
+        "text": "Empowering Business with Technology | enfycon",
+        "length": 45,
+        "ok": true
+      },
+      "description": {
+        "text": "Empowering businesses with cutting-edge AI, robust cybersecurity, and Digital Engineering Solutions. Partner with enfycon for digital transformation.",
+        "length": 149,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Leadership & Team"
+        ],
+        "h2Count": 1,
+        "h3Count": 13,
+        "ok": true
+      },
+      "images": {
+        "total": 8,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": []
+    },
+    {
+      "route": "/media-kit",
+      "status": 200,
+      "loadTimeMs": 1285,
+      "title": {
+        "text": "Media Kit | Brand Assets | enfycon",
+        "length": 34,
+        "ok": true
+      },
+      "description": {
+        "text": "Download official enfycon logos and brand assets for media and partnership use.",
+        "length": 79,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/media-kit",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Media Kit"
+        ],
+        "h2Count": 1,
+        "h3Count": 6,
+        "ok": true
+      },
+      "images": {
+        "total": 14,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": []
+    },
+    {
+      "route": "/site-map",
+      "status": 200,
+      "loadTimeMs": 47554,
+      "title": {
+        "text": "Sitemap - enfycon",
+        "length": 17,
+        "ok": false
+      },
+      "description": {
+        "text": "Explore the complete structure of the enfycon website.",
+        "length": 54,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "Sitemap"
+        ],
+        "h2Count": 0,
+        "h3Count": 7,
+        "ok": true
+      },
+      "images": {
+        "total": 4,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": []
+    },
+    {
+      "route": "/tools",
+      "status": 200,
+      "loadTimeMs": 73364,
+      "title": {
+        "text": "AI Talent Tools & Career Resources | enfycon",
+        "length": 44,
+        "ok": true
+      },
+      "description": {
+        "text": "Explore our suite of AI-powered talent tools, including Resume Analyzer, Fit Score Engine, and more to accelerate your career.",
+        "length": 126,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "AI Talent Suite"
+        ],
+        "h2Count": 0,
+        "h3Count": 17,
+        "ok": true
+      },
+      "images": {
+        "total": 16,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": []
+    },
+    {
+      "route": "/tools/resume-analyzer",
+      "status": 200,
+      "loadTimeMs": 95889,
+      "title": {
+        "text": "AI Resume Analyzer - enfycon",
+        "length": 28,
+        "ok": true
+      },
+      "description": {
+        "text": "Analyze your resume with our AI tool to find strategic career advantages. Optimize for ATS and recruiters.",
+        "length": 106,
+        "ok": true
+      },
+      "canonical": {
+        "href": "https://www.enfycon.com/tools/resume-analyzer",
+        "ok": true
+      },
+      "viewport": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=5",
+        "ok": true
+      },
+      "openGraph": {
+        "ogTitle": true,
+        "ogDesc": true,
+        "ogImage": true,
+        "ogUrl": false
+      },
+      "twitter": {
+        "twitterCard": true
+      },
+      "headings": {
+        "h1Count": 1,
+        "h1s": [
+          "AI Resume Analyzer"
+        ],
+        "h2Count": 7,
+        "h3Count": 9,
+        "ok": true
+      },
+      "images": {
+        "total": 5,
+        "missingAlt": 0,
+        "emptyAlt": 1
+      },
+      "schemas": []
+    }
+  ],
+  "mobile": [
+    {
+      "viewport": "Mobile-Small (iPhone SE)",
+      "width": 375,
+      "route": "/",
+      "metrics": {
+        "scrollW": 375,
+        "clientW": 375,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 118,
+        "totalInteractive": 338
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Small (iPhone SE)",
+      "width": 375,
+      "route": "/services",
+      "metrics": {
+        "scrollW": 375,
+        "clientW": 375,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 81,
+        "totalInteractive": 247
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Small (iPhone SE)",
+      "width": 375,
+      "route": "/services/ai-allied-services",
+      "metrics": {
+        "scrollW": 375,
+        "clientW": 375,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 81,
+        "totalInteractive": 246
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Small (iPhone SE)",
+      "width": 375,
+      "route": "/industries/banking-financial-services",
+      "metrics": {
+        "scrollW": 375,
+        "clientW": 375,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 87,
+        "totalInteractive": 227
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Small (iPhone SE)",
+      "width": 375,
+      "route": "/global-capability-center",
+      "metrics": {
+        "scrollW": 375,
+        "clientW": 375,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 55,
+        "totalInteractive": 192
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Small (iPhone SE)",
+      "width": 375,
+      "route": "/career",
+      "metrics": {
+        "scrollW": 375,
+        "clientW": 375,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 54,
+        "totalInteractive": 186
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Small (iPhone SE)",
+      "width": 375,
+      "route": "/career/JPC-1699",
+      "metrics": {
+        "scrollW": 375,
+        "clientW": 375,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 51,
+        "totalInteractive": 185
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Small (iPhone SE)",
+      "width": 375,
+      "route": "/contact-us",
+      "metrics": {
+        "scrollW": 375,
+        "clientW": 375,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 70,
+        "totalInteractive": 209
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Small (iPhone SE)",
+      "width": 375,
+      "route": "/blogs",
+      "metrics": {
+        "scrollW": 375,
+        "clientW": 375,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 112,
+        "totalInteractive": 261
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Small (iPhone SE)",
+      "width": 375,
+      "route": "/tools/resume-analyzer",
+      "metrics": {
+        "scrollW": 375,
+        "clientW": 375,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 61,
+        "totalInteractive": 205
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Standard (iPhone 14)",
+      "width": 390,
+      "route": "/",
+      "metrics": {
+        "scrollW": 390,
+        "clientW": 390,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 121,
+        "totalInteractive": 342
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Standard (iPhone 14)",
+      "width": 390,
+      "route": "/about",
+      "metrics": {
+        "scrollW": 390,
+        "clientW": 390,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 67,
+        "totalInteractive": 210
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Standard (iPhone 14)",
+      "width": 390,
+      "route": "/services",
+      "metrics": {
+        "scrollW": 390,
+        "clientW": 390,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 81,
+        "totalInteractive": 247
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Standard (iPhone 14)",
+      "width": 390,
+      "route": "/services/ai-allied-services",
+      "metrics": {
+        "scrollW": 390,
+        "clientW": 390,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 81,
+        "totalInteractive": 250
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Standard (iPhone 14)",
+      "width": 390,
+      "route": "/industries/banking-financial-services",
+      "metrics": {
+        "scrollW": 390,
+        "clientW": 390,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 87,
+        "totalInteractive": 231
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Standard (iPhone 14)",
+      "width": 390,
+      "route": "/global-capability-center",
+      "metrics": {
+        "scrollW": 390,
+        "clientW": 390,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 55,
+        "totalInteractive": 192
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Standard (iPhone 14)",
+      "width": 390,
+      "route": "/career",
+      "metrics": {
+        "scrollW": 390,
+        "clientW": 390,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 54,
+        "totalInteractive": 186
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Standard (iPhone 14)",
+      "width": 390,
+      "route": "/career/JPC-1699",
+      "metrics": {
+        "scrollW": 390,
+        "clientW": 390,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 51,
+        "totalInteractive": 185
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Standard (iPhone 14)",
+      "width": 390,
+      "route": "/contact-us",
+      "metrics": {
+        "scrollW": 390,
+        "clientW": 390,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 71,
+        "totalInteractive": 212
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Standard (iPhone 14)",
+      "width": 390,
+      "route": "/blogs",
+      "metrics": {
+        "scrollW": 390,
+        "clientW": 390,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 113,
+        "totalInteractive": 265
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Standard (iPhone 14)",
+      "width": 390,
+      "route": "/tools/resume-analyzer",
+      "metrics": {
+        "scrollW": 390,
+        "clientW": 390,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 59,
+        "totalInteractive": 198
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Android (Galaxy/Pixel)",
+      "width": 412,
+      "route": "/",
+      "metrics": {
+        "scrollW": 412,
+        "clientW": 412,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 123,
+        "totalInteractive": 338
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Android (Galaxy/Pixel)",
+      "width": 412,
+      "route": "/about",
+      "metrics": {
+        "scrollW": 412,
+        "clientW": 412,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 69,
+        "totalInteractive": 210
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Android (Galaxy/Pixel)",
+      "width": 412,
+      "route": "/services",
+      "metrics": {
+        "scrollW": 412,
+        "clientW": 412,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 83,
+        "totalInteractive": 251
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Android (Galaxy/Pixel)",
+      "width": 412,
+      "route": "/services/ai-allied-services",
+      "metrics": {
+        "scrollW": 412,
+        "clientW": 412,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 83,
+        "totalInteractive": 250
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Android (Galaxy/Pixel)",
+      "width": 412,
+      "route": "/industries/banking-financial-services",
+      "metrics": {
+        "scrollW": 412,
+        "clientW": 412,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 89,
+        "totalInteractive": 235
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Android (Galaxy/Pixel)",
+      "width": 412,
+      "route": "/career",
+      "metrics": {
+        "scrollW": 412,
+        "clientW": 412,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 54,
+        "totalInteractive": 186
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Android (Galaxy/Pixel)",
+      "width": 412,
+      "route": "/career/JPC-1699",
+      "metrics": {
+        "scrollW": 412,
+        "clientW": 412,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 53,
+        "totalInteractive": 188
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Android (Galaxy/Pixel)",
+      "width": 412,
+      "route": "/contact-us",
+      "metrics": {
+        "scrollW": 412,
+        "clientW": 412,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 70,
+        "totalInteractive": 209
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Android (Galaxy/Pixel)",
+      "width": 412,
+      "route": "/blogs",
+      "metrics": {
+        "scrollW": 412,
+        "clientW": 412,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 113,
+        "totalInteractive": 265
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Mobile-Android (Galaxy/Pixel)",
+      "width": 412,
+      "route": "/tools/resume-analyzer",
+      "metrics": {
+        "scrollW": 412,
+        "clientW": 412,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 61,
+        "totalInteractive": 205
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Tablet (iPad Mini)",
+      "width": 768,
+      "route": "/",
+      "metrics": {
+        "scrollW": 768,
+        "clientW": 768,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 110,
+        "totalInteractive": 346
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Tablet (iPad Mini)",
+      "width": 768,
+      "route": "/about",
+      "metrics": {
+        "scrollW": 768,
+        "clientW": 768,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 68,
+        "totalInteractive": 210
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Tablet (iPad Mini)",
+      "width": 768,
+      "route": "/services",
+      "metrics": {
+        "scrollW": 768,
+        "clientW": 768,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 78,
+        "totalInteractive": 251
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Tablet (iPad Mini)",
+      "width": 768,
+      "route": "/services/ai-allied-services",
+      "metrics": {
+        "scrollW": 768,
+        "clientW": 768,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 78,
+        "totalInteractive": 250
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Tablet (iPad Mini)",
+      "width": 768,
+      "route": "/industries/banking-financial-services",
+      "metrics": {
+        "scrollW": 768,
+        "clientW": 768,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 89,
+        "totalInteractive": 234
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Tablet (iPad Mini)",
+      "width": 768,
+      "route": "/career",
+      "metrics": {
+        "scrollW": 768,
+        "clientW": 768,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 54,
+        "totalInteractive": 186
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Tablet (iPad Mini)",
+      "width": 768,
+      "route": "/career/JPC-1699",
+      "metrics": {
+        "scrollW": 768,
+        "clientW": 768,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 51,
+        "totalInteractive": 185
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Tablet (iPad Mini)",
+      "width": 768,
+      "route": "/contact-us",
+      "metrics": {
+        "scrollW": 768,
+        "clientW": 768,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 74,
+        "totalInteractive": 212
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Tablet (iPad Mini)",
+      "width": 768,
+      "route": "/blogs",
+      "metrics": {
+        "scrollW": 768,
+        "clientW": 768,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 109,
+        "totalInteractive": 265
+      },
+      "errors": []
+    },
+    {
+      "viewport": "Tablet (iPad Mini)",
+      "width": 768,
+      "route": "/tools/resume-analyzer",
+      "metrics": {
+        "scrollW": 768,
+        "clientW": 768,
+        "hasOverflow": false,
+        "offendingElements": [],
+        "foundHamburger": ".mean-bar .meanmenu-reveal",
+        "smallTouchTargets": 61,
+        "totalInteractive": 202
+      },
+      "errors": []
+    }
+  ],
+  "consoleErrors": [],
+  "apiHealth": [
+    {
+      "endpoint": "/api/career",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "endpoint": "/api/categories",
+      "status": 200,
+      "contentType": "application/json"
+    },
+    {
+      "endpoint": "/api/posts",
+      "status": 405,
+      "contentType": null
+    },
+    {
+      "endpoint": "/api/tools",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "endpoint": "/api/chat",
+      "status": 405,
+      "contentType": null
+    },
+    {
+      "endpoint": "/api/validate-email",
+      "status": 405,
+      "contentType": null
+    }
+  ],
+  "securityHeaders": {
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "content-security-policy": null,
+    "permissions-policy": "camera=(), microphone=(), geolocation=()"
+  }
+}

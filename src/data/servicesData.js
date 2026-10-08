@@ -651,6 +651,15 @@ const rawServiceCategories = [
                         aliasId: "global-engineering",
                         title: "Resource Augmentation",
                         shortTitle: "Resource Augmentation",
+                        canonicalUrl: "https://www.enfycon.com/services/digital-engineering/resource-augmentation",
+                        alternateNames: [
+                                "US IT Staffing",
+                                "US Technology Resource Augmentation",
+                                "Domestic Resource Augmentation",
+                                "Offshore Dedicated Teams",
+                                "Contract IT Staffing",
+                                "IT Staffing Agency"
+                        ],
                         contextDescription: "Extend your team with specialized technology professionals, increase delivery capacity, and scale your workforce without unnecessary hiring complexity.",
                         metaTitle: "Resource Augmentation & Talent Solutions | enfycon",
                         metaDescription: "Extend your team with enfycon's flexible Resource Augmentation services: US Technology Hiring, Domestic Talent Solutions, and Offshore Dedicated Teams.",

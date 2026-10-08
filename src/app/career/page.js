@@ -87,26 +87,21 @@ const PERKS = [
   },
 ];
 
-import fallbackData from "@/data/fallbackCeipalJobs.json";
-
 const sanitizeLocations = (locList) => {
-  if (!Array.isArray(locList)) return ["All Locations"];
+  if (!Array.isArray(locList)) return ["All Locations", "Remote"];
   return locList.filter(
     (loc) => typeof loc === "string" && !loc.toLowerCase().includes("remote job")
   );
 };
 
 export default function CareerPage() {
-  const initialJobs = Array.isArray(fallbackData?.jobs) ? fallbackData.jobs : [];
-  const initialLocations = sanitizeLocations(fallbackData?.locations);
-
-  const [allJobs, setAllJobs] = useState(initialJobs);
-  const [locations, setLocations] = useState(initialLocations);
+  const [allJobs, setAllJobs] = useState([]);
+  const [locations, setLocations] = useState(["All Locations", "Remote"]);
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedLocation, setSelectedLocation] = useState("All Locations");
   const [selectedSort, setSelectedSort] = useState("recent");
   const [searchQuery, setSearchQuery] = useState("");
-  const [isLoading, setIsLoading] = useState(initialJobs.length === 0);
+  const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
 
   // Modal & Application States
@@ -339,9 +334,11 @@ export default function CareerPage() {
     <div style={{ backgroundColor: "#f8fafc", color: "#0f172a", minHeight: "100vh", fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
       <SchemaMarkup schema={getUnifiedSchema(CAREER_PAGE_SCHEMA)} />
       <Header />
-      <HeaderSpace />
+      <div id="smooth-wrapper">
+        <div id="smooth-content">
+          <HeaderSpace />
 
-      <main>
+          <main>
         {/* ── 1. HERO SECTION ── */}
         <section
           style={{
@@ -1583,6 +1580,9 @@ export default function CareerPage() {
           </div>
         </section>
       </main>
+          <Footer2 />
+        </div>
+      </div>
 
       {/* ── 5. JOB DETAILS MODAL (PORTAL 2-COLUMN VIEW) ── */}
       {selectedJob && !showApplyModal && (
@@ -1640,7 +1640,6 @@ export default function CareerPage() {
       />
 
       <BackToTop />
-      <Footer2 />
       <ClientWrapper />
 
       <style jsx global>{`

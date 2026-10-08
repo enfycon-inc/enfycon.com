@@ -78,7 +78,7 @@ import ChatBot from "@/components/shared/ChatBot";
 
 export default function RootLayout({ children }) {
 	return (
-		<html lang="en" data-scroll-behavior="smooth" dir="ltr">
+		<html lang="en" dir="ltr">
 			<body className={`${bodyFont.variable} ${headingFont.variable} ${cormorantGaramond.variable} ${dmSans.variable} ${notoDevaragari.variable}`} suppressHydrationWarning>
 				<noscript>
 					<iframe

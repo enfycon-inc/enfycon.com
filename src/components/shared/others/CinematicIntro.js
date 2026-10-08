@@ -31,8 +31,8 @@ const CinematicIntro = ({ onComplete }) => {
     useEffect(() => {
         const timer = setTimeout(() => {
             setIsVisible(false);
-            setTimeout(onComplete, 1000); // Elegant smooth exit
-        }, 3000); // 3 seconds to fully appreciate the 3D field
+            setTimeout(onComplete, 400); // Smooth exit
+        }, 1200); // 1.2 seconds optimal hold time
 
         return () => clearTimeout(timer);
     }, [onComplete]);
@@ -42,8 +42,8 @@ const CinematicIntro = ({ onComplete }) => {
             {isVisible && (
                 <motion.div
                     initial={{ opacity: 1 }}
-                    exit={{ opacity: 0, filter: "brightness(2) blur(20px)" }}
-                    transition={{ duration: 0.9, ease: "easeInOut" }}
+                    exit={{ opacity: 0, filter: "brightness(1.5) blur(10px)" }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
                     style={{
                         position: "fixed",
                         inset: 0,

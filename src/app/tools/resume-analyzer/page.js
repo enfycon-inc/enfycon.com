@@ -12,10 +12,12 @@ import Contact2 from "@/components/sections/contacts/Contact2";
 import { CheckCircle } from "lucide-react";
 
 import { constructMetadata } from "@/libs/seo";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import { getUnifiedSchema } from "@/data/schema";
 
 export const metadata = constructMetadata({
-  title: "AI Resume Analyzer - enfycon",
-  description: "Analyze your resume with our AI tool to find strategic career advantages. Optimize for ATS and recruiters.",
+  title: "AI Resume Analyzer & ATS Score Optimizer | enfycon",
+  description: "Analyze your resume with our AI-powered ATS resume analyzer. Detect keyword gaps, formatting issues, and recruiter readiness to accelerate your tech career.",
   canonicalUrl: "https://www.enfycon.com/tools/resume-analyzer",
 });
 
@@ -42,9 +44,37 @@ const faqData = [
     }
 ];
 
+const resumeAnalyzerSchema = [
+  {
+    "@type": "SoftwareApplication",
+    "@id": "https://www.enfycon.com/tools/resume-analyzer#application",
+    name: "enfycon AI Resume Analyzer",
+    operatingSystem: "All",
+    applicationCategory: "BusinessApplication",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    description: "AI-powered tool that evaluates resumes for ATS compatibility, keyword density, and recruiter appeal.",
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: faqData.map((f) => ({
+      "@type": "Question",
+      name: f.title,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.desc,
+      },
+    })),
+  },
+];
+
 export default function ResumeAnalyzerPage() {
     return (
         <div>
+            <SchemaMarkup schema={getUnifiedSchema(resumeAnalyzerSchema)} />
             <BackToTop />
             <Header />
             <div id="smooth-wrapper">

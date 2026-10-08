@@ -10,8 +10,9 @@ import { PHILOSOPHY_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 
 export const metadata = constructMetadata({
-    title: "Our Philosophy - enfycon",
-    description: "Rooted in thought, driven by discipline. Discover the principles that guide enfycon's approach to technology and transformation.",
+    title: "Engineering Philosophy & Innovation Ethos | enfycon",
+    description: "Rooted in timeless wisdom, driven by engineering discipline. Discover the core principles guiding enfycon's approach to digital innovation and client trust.",
+    pathname: "/philosophy",
 });
 
 export default function PhilosophyPage() {

@@ -15,6 +15,7 @@ export const metadata = constructMetadata({
     title: "Banking, Healthcare, Finance & Legal Tech Solutions | enfycon Industries",
     description: "Explore the diverse industries enfycon serves, from banking and finance to healthcare and human resources, delivering tailored technological solutions.",
     image: "/images/bg/service-banner.jpg",
+    pathname: "/industries",
 });
 
 export default function Industries() {

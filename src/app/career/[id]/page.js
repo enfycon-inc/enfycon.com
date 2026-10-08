@@ -18,7 +18,8 @@ export async function generateMetadata({ params }) {
     return constructMetadata({
       title: "Job Opening | Careers at enfycon",
       description: "Explore enterprise technology and global consulting opportunities with enfycon. Browse open enterprise technology and consulting roles.",
-      noIndex: false,
+      canonicalUrl: "https://www.enfycon.com/career",
+      noIndex: true,
     });
   }
 
@@ -74,11 +75,15 @@ export default async function JobDetailPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema) }}
       />
       <Header />
-      <HeaderSpace />
-      <main>
-        <JobDetailClient job={job} />
-      </main>
-      <Footer2 />
+      <div id="smooth-wrapper">
+        <div id="smooth-content">
+          <HeaderSpace />
+          <main>
+            <JobDetailClient job={job} />
+          </main>
+          <Footer2 />
+        </div>
+      </div>
       <BackToTop />
       <ClientWrapper />
     </div>

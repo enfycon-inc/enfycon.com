@@ -94,11 +94,11 @@ const LatestBlogHero = ({ post }) => {
                             <span>{formattedDate}</span>
                         </div>
 
-                        <h1 className="h2 fw-bold mb-3 text-white">
+                        <h2 className="h2 fw-bold mb-3 text-white">
                             <Link href={`/blogs/${slug}`} className="text-white text-decoration-none">
                                 {sliceText(title, 150, true)}
                             </Link>
-                        </h1>
+                        </h2>
 
                         <div className="mb-4 text-uppercase small fw-bold" style={{ letterSpacing: "1px", opacity: 0.8 }}>
                             Author: {authorName}

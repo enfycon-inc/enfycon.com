@@ -1591,6 +1591,7 @@ export function generateSubServiceSchema(category, service) {
       "description": service.desc,
       "provider": { "@id": "https://www.enfycon.com/#organization" },
       "serviceType": category.name,
+      ...(service.alternateNames?.length ? { "alternateName": service.alternateNames } : {}),
       "areaServed": ["United States", "India", "United Arab Emirates"],
       "url": serviceUrl
     },

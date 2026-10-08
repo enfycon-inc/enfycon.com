@@ -8,10 +8,13 @@ import getNavItems from "@/libs/getNavItems";
 import Link from "next/link";
 import React from "react";
 
-export const metadata = {
-    title: "Sitemap - enfycon",
-    description: "Explore the complete structure of the enfycon website.",
-};
+import { constructMetadata } from "@/libs/seo";
+
+export const metadata = constructMetadata({
+    title: "Website Sitemap & Directory Navigation | enfycon",
+    description: "Navigate all pages, services, industries, technology platforms, and career opportunities available across the enfycon web portal.",
+    pathname: "/site-map",
+});
 
 const Sitemap = () => {
     const navItems = getNavItems();

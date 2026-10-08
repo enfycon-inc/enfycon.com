@@ -9,8 +9,9 @@ import Link from "next/link";
 import { footerData } from "@/data/footerData";
 
 export const metadata = constructMetadata({
-    title: "Privacy Policy - enfycon",
-    description: "Privacy Policy for enfycon sites and services.",
+    title: "Privacy Policy & Data Protection Practices | enfycon",
+    description: "Learn how enfycon collects, secures, and processes personal information in compliance with international privacy laws, GDPR, and data protection standards.",
+    pathname: "/privacy-policy",
 });
 
 export default function PrivacyPolicy() {

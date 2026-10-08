@@ -187,7 +187,17 @@ const TabbedLeadershipTeam = () => {
                                 {members.map((member) => (
                                     <div key={member.id} className="col-lg-4 col-md-6">
                                         <div
+                                            role="button"
+                                            tabIndex={0}
+                                            aria-haspopup="dialog"
+                                            aria-label={`View bio and leadership details for ${member.name}`}
                                             onClick={() => setSelectedMember(member)}
+                                            onKeyDown={(e) => {
+                                                if (e.key === "Enter" || e.key === " ") {
+                                                    e.preventDefault();
+                                                    setSelectedMember(member);
+                                                }
+                                            }}
                                             className="leadership-card bg-white rounded-3 shadow-sm overflow-hidden h-100 d-flex flex-column cursor-pointer"
                                             style={{
                                                 borderRadius: "12px",
@@ -207,14 +217,15 @@ const TabbedLeadershipTeam = () => {
                                                 e.currentTarget.style.borderColor = "#e2e8f0";
                                             }}
                                         >
-                                            {/* Rectangular Image Wrapper */}
-                                            <div className="position-relative w-100" style={{ height: "275px", backgroundColor: "#f1f5f9" }}>
+                                            {/* Natural Aspect-Ratio Image Container */}
+                                            <div className="position-relative w-100" style={{ aspectRatio: "1 / 1", backgroundColor: "#f1f5f9", overflow: "hidden" }}>
                                                 <Image
                                                     src={member.image}
                                                     alt={member.name}
                                                     fill
-                                                    sizes="(max-width: 768px) 100vw, 33vw"
-                                                    style={{ objectFit: "cover", objectPosition: "top center" }}
+                                                    quality={90}
+                                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                                                    style={{ objectFit: "cover", objectPosition: "center 18%" }}
                                                 />
                                             </div>
 
@@ -351,7 +362,7 @@ const TabbedLeadershipTeam = () => {
                                     className="rounded-1 overflow-hidden mb-3 shadow-sm"
                                     style={{
                                         width: "100%",
-                                        height: "220px",
+                                        aspectRatio: "1 / 1",
                                         backgroundColor: "#f1f5f9",
                                         position: "relative"
                                     }}
@@ -360,8 +371,9 @@ const TabbedLeadershipTeam = () => {
                                         src={selectedMember.image}
                                         alt={selectedMember.name}
                                         fill
-                                        sizes="300px"
-                                        style={{ objectFit: "cover", objectPosition: "top center" }}
+                                        quality={95}
+                                        sizes="(max-width: 768px) 100vw, 400px"
+                                        style={{ objectFit: "cover", objectPosition: "center 18%" }}
                                     />
                                 </div>
                                 <h4 className="fw-bold mb-1" style={{ color: "#111827", fontSize: "15px" }}>

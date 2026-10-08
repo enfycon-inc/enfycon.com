@@ -133,7 +133,7 @@ const CinematicBackground = () => {
         };
 
         window.addEventListener("mousemove", onMouseMove);
-        window.addEventListener("scroll", onScroll);
+        window.addEventListener("scroll", onScroll, { passive: true });
 
         // Animation Loop
         let animationFrameId;

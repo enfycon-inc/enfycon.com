@@ -7,27 +7,35 @@ const useIsSticky = isStickyHeader => {
 	// sticky header related
 	useEffect(() => {
 		let lastScrollTop = 0;
+		let ticking = false;
+
 		const handleScroll = () => {
-			const st = window.scrollY;
-			if (st > 500) {
-				if (st > lastScrollTop) {
-					// Scrolling down → remove sticky
-					setIsSticky(false);
-				} else {
-					// Scrolling up → add sticky
+			if (!ticking) {
+				window.requestAnimationFrame(() => {
+					const st = window.scrollY;
+					if (st > 500) {
+						if (st > lastScrollTop) {
+							// Scrolling down → remove sticky
+							setIsSticky((prev) => (prev ? false : prev));
+						} else {
+							// Scrolling up → add sticky
+							setIsSticky((prev) => (!prev ? true : prev));
+						}
+					} else {
+						// Reset when near top
+						setIsSticky((prev) => (prev ? false : prev));
+					}
 
-					setIsSticky(true);
-				}
-			} else {
-				// Reset when near top
-				setIsSticky(false);
+					lastScrollTop = st;
+					ticking = false;
+				});
+				ticking = true;
 			}
-
-			lastScrollTop = st;
 		};
+
 		if (isStickyHeader) {
 			handleScroll();
-			window.addEventListener("scroll", handleScroll);
+			window.addEventListener("scroll", handleScroll, { passive: true });
 		}
 
 		return () => {

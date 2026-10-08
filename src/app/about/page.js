@@ -26,9 +26,10 @@ import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { ABOUT_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = constructMetadata({
-	title: "About Us | enfycon",
-	description: "Learn about enfycon, our mission, vision, and the team driving technological excellence.",
+	title: "About enfycon | Global AI, Digital Engineering & GCC Partner",
+	description: "Discover enfycon's mission, leadership, and global footprint delivering enterprise AI, cybersecurity, digital engineering, and GCC enablement solutions.",
 	image: "/images/bg/service-banner.jpg",
+	pathname: "/about",
 });
 
 export default function About() {

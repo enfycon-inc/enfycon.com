@@ -418,6 +418,8 @@ export async function getAllBlogs(categoryName = null, limit = 20) {
   }
 }
 
+let isSeoSupported = null;
+
 export async function getBlogBySlug(slug) {
   const queryWithSeo = `
       query PostBySlug($id: ID!) {
@@ -527,16 +529,21 @@ export async function getBlogBySlug(slug) {
 
   try {
     let data = null;
-    try {
-      data = await fetchAPI(queryWithSeo, { variables: { id: slug }, suppressLog: true });
-    } catch (error) {
-      const errorMessage = error?.message || String(error);
-      if (errorMessage.includes("seo") || errorMessage.includes("Cannot query field")) {
-        console.warn("[wpBlogs] SEO schema fields not supported by WordPress WPGraphQL. Retrying query without SEO fields...");
-        data = await fetchAPI(queryWithoutSeo, { variables: { id: slug } });
-      } else {
-        throw error;
+    if (isSeoSupported !== false) {
+      try {
+        data = await fetchAPI(queryWithSeo, { variables: { id: slug }, suppressLog: true });
+        isSeoSupported = true;
+      } catch (error) {
+        const errorMessage = error?.message || String(error);
+        if (errorMessage.includes("seo") || errorMessage.includes("Cannot query field")) {
+          isSeoSupported = false;
+          data = await fetchAPI(queryWithoutSeo, { variables: { id: slug }, suppressLog: true });
+        } else {
+          throw error;
+        }
       }
+    } else {
+      data = await fetchAPI(queryWithoutSeo, { variables: { id: slug } });
     }
 
     if (!data?.post) return null;

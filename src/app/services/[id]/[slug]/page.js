@@ -34,6 +34,9 @@ const TEMPLATE_MAP = {
 };
 
 export async function generateMetadata({ params }) {
+    const { id: rawId } = await params;
+    const id = rawId ? rawId.replace(/\/$/, "").toLowerCase() : "";
+
     return generateDynamicMetadata({
         params,
         items: getALlServices(),
@@ -46,7 +49,8 @@ export async function generateMetadata({ params }) {
             const whyenfycon = item.whyenfycon?.join(" ") || "";
             return `${item.title} ${item.desc} ${item.overview || ""} ${challenges} ${keyBenefits} ${faqs} ${whyenfycon}`;
         },
-        idParamName: "slug"
+        idParamName: "slug",
+        basePath: `/services/${id}`,
     });
 }
 
@@ -70,20 +74,9 @@ export default async function ServiceDetails({ params }) {
     }
 
     // Validate Service within Category (matches id or aliasId)
-    let serviceData = categoryData.services.find(s =>
+    const serviceData = categoryData.services.find(s =>
         s.id.toLowerCase() === slug || (s.aliasId && s.aliasId.toLowerCase() === slug)
     );
-
-    if (!serviceData && (
-        slug === "us-technology-resource-augmentation" ||
-        slug === "domestic-resource-augmentation" ||
-        slug === "offshore-dedicated-resources" ||
-        slug === "us-it-staffing" ||
-        slug === "domestic-it-staffing" ||
-        slug === "offshore-dedicated-teams"
-    )) {
-        serviceData = categoryData.services.find(s => s.id === "resource-augmentation");
-    }
 
     if (!serviceData) {
         notFound();
@@ -93,14 +86,7 @@ export default async function ServiceDetails({ params }) {
         slug === "resource-augmentation" ||
         slug === "global-engineering" ||
         serviceData.id === "resource-augmentation" ||
-        serviceData.aliasId === "global-engineering" ||
-        slug === "onshore-engineering" ||
-        slug === "us-technology-resource-augmentation" ||
-        slug === "domestic-resource-augmentation" ||
-        slug === "offshore-dedicated-resources" ||
-        slug === "us-it-staffing" ||
-        slug === "domestic-it-staffing" ||
-        slug === "offshore-dedicated-teams";
+        serviceData.aliasId === "global-engineering";
 
     // Select the appropriate template based on the category ID (or aliasId)
     const TemplateComponent = isResourceAugmentation

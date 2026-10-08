@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { getFormattedCompanyKnowledge } from "@/libs/knowledgeExtractor";
 
-const INDEX_SECRET = process.env.REVALIDATE_SECRET || "enfycon-revalidate-secret";
 
 export async function syncCompanyKnowledge() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -41,13 +40,16 @@ export async function syncCompanyKnowledge() {
     topicsSynced: knowledgeItems.map((k) => k.topic),
   };
 }
-
 export async function GET(request) {
+  const authHeader = request.headers.get("authorization");
+  const bearerToken = authHeader?.startsWith("Bearer ") ? authHeader.substring(7) : null;
   const { searchParams } = new URL(request.url);
-  const secret = searchParams.get("secret");
+  const querySecret = searchParams.get("secret");
+  const providedSecret = bearerToken || querySecret;
+  const expectedSecret = process.env.REVALIDATE_SECRET;
 
-  if (secret !== INDEX_SECRET) {
-    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+  if (!expectedSecret || providedSecret !== expectedSecret) {
+    return NextResponse.json({ message: "Unauthorized. Valid Bearer token or secret required." }, { status: 401 });
   }
 
   try {

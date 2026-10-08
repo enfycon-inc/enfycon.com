@@ -52,8 +52,11 @@ const GCCLandingContent = () => {
         secondaryAction: {
             ...gccV2CtaContent.secondaryAction,
             label: "Download Brochure",
-            href: "javascript:void(0)",
-            onClick: () => setIsBrochureModalOpen(true),
+            href: "#gcc-brochure",
+            onClick: (e) => {
+                if (e && e.preventDefault) e.preventDefault();
+                setIsBrochureModalOpen(true);
+            },
         },
     };
 

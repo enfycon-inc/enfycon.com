@@ -40,12 +40,14 @@ export async function generateMetadata({ params }) {
         return constructMetadata({
             title: "Service Category - enfycon",
             description: "Discover our specialized services.",
+            pathname: `/services/${id}`,
         });
     }
 
     return constructMetadata({
         title: category.metaTitle || `${category.name} - Services - enfycon`,
         description: category.metaDescription || category.desc || "Discover our specialized services.",
+        pathname: `/services/${targetId}`,
     });
 }
 

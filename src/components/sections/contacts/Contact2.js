@@ -9,7 +9,7 @@ import TurnstileWidget from "@/components/shared/form/TurnstileWidget";
 import Link from "next/link";
 import Swal from "sweetalert2";
 
-const Contact2 = () => {
+const Contact2 = ({ isH1 = false }) => {
 	const [phone, setPhone] = useState("");
 	const [formattedPhone, setFormattedPhone] = useState("");
 	const [email, setEmail] = useState("");
@@ -155,9 +155,15 @@ const Contact2 = () => {
 								<span className="sub-title text-white">
 									<i className="tji-box"></i>Get in Touch
 								</span>
-								<h2 className="sec-title">
-									Drop Us a <span>Line.</span>
-								</h2>
+								{isH1 ? (
+									<h1 className="sec-title">
+										Drop Us a <span>Line.</span>
+									</h1>
+								) : (
+									<h2 className="sec-title">
+										Drop Us a <span>Line.</span>
+									</h2>
+								)}
 							</div>
 							<form id="contact-form-2" onSubmit={handleSubmit}>
 								<div className="row wow fadeInUp" data-wow-delay=".5s">

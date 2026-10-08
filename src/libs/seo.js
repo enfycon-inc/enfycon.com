@@ -5,6 +5,7 @@ export function constructMetadata({
     icons = "/favicon.ico",
     noIndex = false,
     canonicalUrl,
+    pathname,
     keywords = [],
     verification = {},
     ogType = "website",
@@ -12,6 +13,7 @@ export function constructMetadata({
 } = {}) {
     const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.enfycon.com").replace(/\/$/, "");
     const absoluteImage = image?.startsWith("http") ? image : `${siteUrl}${image}`;
+    const effectiveCanonical = canonicalUrl || (pathname ? `${siteUrl}${pathname.startsWith("/") ? pathname : `/${pathname}`}` : siteUrl);
 
     return {
         title,
@@ -59,20 +61,14 @@ export function constructMetadata({
                     "max-video-preview": -1,
                 },
             },
-        ...(canonicalUrl && {
-            alternates: {
-                canonical: canonicalUrl,
-                // hreflang: tells Google this content is for US English speakers primarily
-                // en-US = United States English (primary audience for job seekers)
-                // en = all English speakers globally (secondary — worldwide applicants welcome)
-                // x-default = fallback for any language/region not explicitly listed
-                languages: {
-                    "en-US": canonicalUrl,
-                    "en": canonicalUrl,
-                    "x-default": canonicalUrl,
-                },
-            }
-        }),
+        alternates: {
+            canonical: effectiveCanonical,
+            languages: {
+                "en-US": effectiveCanonical,
+                "en": effectiveCanonical,
+                "x-default": effectiveCanonical,
+            },
+        },
         keywords: keywords.length > 0 ? keywords : extractKeywords(`${title} ${description}`),
     };
 }
@@ -99,7 +95,7 @@ function extractKeywords(text) {
     if (!text) return BASE_KEYWORDS;
 
     const stopWords = new Set([
-        "and", "the", "in", "of", "to", "a", "is", "for", "on", "with", "as", "by", "at", "an", "be", "this", "that", "from", "or", "enfycon", "- goldfish",
+        "and", "the", "in", "of", "to", "a", "is", "for", "on", "with", "as", "by", "at", "an", "be", "this", "that", "from", "or", "enfycon",
         "empowering", "revolutionizing", "transforming", "enhancing", "streamlining", "modernizing", "delivering", "leveraging", "providing", "driving", "accelerating", "optimizing", "navigating", "focusing", "using", "helping", "building", "creating", "ensure", "offer"
     ]);
 
@@ -126,7 +122,9 @@ export async function generateDynamicMetadata({
     descField = "desc",
     imageField = "image",
     keywordContext = "",
-    idParamName = "id"
+    idParamName = "id",
+    canonicalUrl,
+    basePath,
 }) {
     const resolvedParams = await params;
     const id = resolvedParams[idParamName];
@@ -151,11 +149,14 @@ export async function generateDynamicMetadata({
         keywordsText = `${item[titleField]} ${item[descField]}`;
     }
 
+    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.enfycon.com").replace(/\/$/, "");
+    const effectiveCanonicalUrl = canonicalUrl || item.canonicalUrl || (basePath ? `${siteUrl}${basePath}/${parsedId}` : undefined);
+
     return constructMetadata({
         title: item.metaTitle || `${item[titleField]} | enfycon`,
         description: item.metaDescription || item[descField] || `${resourceName} details for ${item[titleField]}`,
         image: item[imageField] || item.img,
         keywords: item.keywords && item.keywords.length > 0 ? item.keywords : extractKeywords(keywordsText),
-        canonicalUrl: item.canonicalUrl,
+        canonicalUrl: effectiveCanonicalUrl,
     });
 }

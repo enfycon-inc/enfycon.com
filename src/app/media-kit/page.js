@@ -11,6 +11,7 @@ export const metadata = constructMetadata({
 	title: "Media Kit | Brand Assets | enfycon",
 	description: "Download official enfycon logos and brand assets for media and partnership use.",
 	image: "/images/bg/service-banner.jpg",
+	pathname: "/media-kit",
 });
 
 export default function MediaKit() {

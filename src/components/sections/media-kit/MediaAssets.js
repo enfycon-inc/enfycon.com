@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { Colors } from '../../gcc-solution/Constants';
+import { Colors } from '../../gcc-solutions/Constants';
 
 const MediaAssets = () => {
     const logos = [

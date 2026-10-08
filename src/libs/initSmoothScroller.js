@@ -3,21 +3,34 @@ import { gsap, ScrollSmoother, ScrollTrigger } from "@/libs/gsap.config";
 const initSmoothScroller = () => {
 	if (typeof window === "undefined") return;
 
-	const wrapper = document.querySelector("#smooth-wrapper");
-	const content = document.querySelector("#smooth-content");
-	if (!wrapper || !content) return;
+	// Expose ScrollSmoother on window for components (like TOCScrollHandler)
+	window.ScrollSmoother = ScrollSmoother;
 
-	// 1. Cleanly kill any existing instance to prevent conflicting scrollers
+	// 1. Cleanly kill any existing instance FIRST before checking DOM
+	// This ensures smooth transitions when navigating between pages
 	const existingSmoother = ScrollSmoother.get();
 	if (existingSmoother) {
 		existingSmoother.kill();
 	}
 
+	const wrapper = document.querySelector("#smooth-wrapper");
+	const content = document.querySelector("#smooth-content");
+	if (!wrapper || !content) return () => {};
+
 	gsap.config({
 		nullTargetWarn: false,
 	});
 
-	// 2. Initialize smooth scroller with optimal responsive parameters
+	// Mobile screen check:
+	// Only disable ScrollSmoother on mobile viewports (< 992px).
+	// On desktop (>= 992px), enable ScrollSmoother even if device has touch capability (e.g. touchscreen laptops).
+	const isMobile = window.innerWidth < 992;
+	if (isMobile) {
+		ScrollTrigger.refresh();
+		return () => {};
+	}
+
+	// 2. Initialize desktop smooth scroller with optimal responsive parameters (matching live enfycon.com)
 	const smoother = ScrollSmoother.create({
 		content: content,
 		wrapper: wrapper,
@@ -27,11 +40,22 @@ const initSmoothScroller = () => {
 		ignoreMobileResize: true,
 	});
 
-	// 3. Keep scroll height synchronized when images or dynamic content load
+	// 3. Keep scroll height synchronized when dynamic content or images load
 	let resizeObserver = null;
+	let refreshDebounce = null;
+	let lastHeight = content.scrollHeight;
+
 	if (typeof ResizeObserver !== "undefined") {
-		resizeObserver = new ResizeObserver(() => {
-			ScrollTrigger.refresh();
+		resizeObserver = new ResizeObserver((entries) => {
+			const newHeight = entries[0]?.contentRect?.height || content.scrollHeight;
+			// Only refresh if height significantly changes (e.g. accordion open, dynamic list loaded)
+			if (Math.abs(newHeight - lastHeight) > 50) {
+				lastHeight = newHeight;
+				if (refreshDebounce) clearTimeout(refreshDebounce);
+				refreshDebounce = setTimeout(() => {
+					ScrollTrigger.refresh();
+				}, 300);
+			}
 		});
 		resizeObserver.observe(content);
 	}
@@ -40,16 +64,15 @@ const initSmoothScroller = () => {
 	requestAnimationFrame(() => {
 		ScrollTrigger.refresh();
 	});
-	const timer1 = setTimeout(() => ScrollTrigger.refresh(), 300);
-	const timer2 = setTimeout(() => ScrollTrigger.refresh(), 1000);
+	const timer1 = setTimeout(() => ScrollTrigger.refresh(), 400);
 
 	// Return cleanup function
 	return () => {
+		if (refreshDebounce) clearTimeout(refreshDebounce);
 		if (resizeObserver) {
 			resizeObserver.disconnect();
 		}
 		clearTimeout(timer1);
-		clearTimeout(timer2);
 		const s = ScrollSmoother.get();
 		if (s) {
 			s.kill();

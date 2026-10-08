@@ -1,8 +1,8 @@
 import { constructMetadata } from "@/libs/seo";
 
 export const metadata = constructMetadata({
-    title: "Career Opportunities | enfycon Talent Portal",
-    description: "Explore career opportunities, contract roles, and full-time positions at enfycon. Apply directly to openings in AI, cloud, data, cybersecurity, DevOps, and digital engineering — no middlemen, no redirects.",
+    title: "Global Technology Careers & IT Opportunities | enfycon",
+    description: "Explore tech careers, contract roles, and direct openings in AI, cloud, data, cybersecurity, and engineering at enfycon across the US and India.",
     canonicalUrl: "https://www.enfycon.com/career",
     ogType: "website",
     ogLocale: "en_US",

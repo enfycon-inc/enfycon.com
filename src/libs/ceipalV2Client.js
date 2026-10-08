@@ -31,9 +31,13 @@ export async function getCeipalToken() {
     return cache.cachedAuthToken;
   }
 
-  const email = process.env.CEIPAL_API_EMAIL || "abhinav.m@enfycon.com";
-  const password = process.env.CEIPAL_API_PASSWORD || "Aliva@7978";
-  const apiKey = process.env.CEIPAL_API_KEY || "69d65b120531346886100e7eba4ff22dbed7e385825ca2ba00c898cb7ce51020";
+  const email = process.env.CEIPAL_API_EMAIL;
+  const password = process.env.CEIPAL_API_PASSWORD;
+  const apiKey = process.env.CEIPAL_API_KEY;
+
+  if (!email || !password || !apiKey) {
+    throw new Error("[CeipalClient] Missing required CEIPAL API credentials (CEIPAL_API_EMAIL, CEIPAL_API_PASSWORD, CEIPAL_API_KEY).");
+  }
 
   const res = await fetch("https://api.ceipal.com/v2/createAuthtoken/", {
     method: "POST",
@@ -299,19 +303,41 @@ export async function getLiveCeipalJobs({ forceRefresh = false } = {}) {
   }
 
   // 2. Memory cache is fresh: return immediately (0ms)
-  if (cache.cachedJobs && now - cache.jobsCachedAt < JOBS_CACHE_TTL_MS) {
+  if (cache.cachedJobs && Array.isArray(cache.cachedJobs.jobs) && cache.cachedJobs.jobs.length > 0 && now - cache.jobsCachedAt < JOBS_CACHE_TTL_MS) {
     return cache.cachedJobs;
   }
 
   // 3. Memory cache is stale: return current data immediately and refresh in background
-  if (cache.cachedJobs) {
+  if (cache.cachedJobs && Array.isArray(cache.cachedJobs.jobs) && cache.cachedJobs.jobs.length > 0) {
     refreshCeipalJobsFromApi().catch(() => {});
     return cache.cachedJobs;
   }
 
   // 4. Cold start: no cache at all — await real Ceipal API call
   await refreshCeipalJobsFromApi();
-  if (cache.cachedJobs) return cache.cachedJobs;
+  if (cache.cachedJobs && Array.isArray(cache.cachedJobs.jobs) && cache.cachedJobs.jobs.length > 0) return cache.cachedJobs;
+
+  // 5. Fallback to fallbackCeipalJobs.json if live ATS credentials are missing or API fails
+  try {
+    const fs = require("fs");
+    const path = require("path");
+    const filePath = path.join(process.cwd(), "src", "data", "fallbackCeipalJobs.json");
+    if (fs.existsSync(filePath)) {
+      const fallback = JSON.parse(fs.readFileSync(filePath, "utf8"));
+      const fallbackList = Array.isArray(fallback) ? fallback : (fallback.jobs || []);
+      const fallbackData = {
+        totalCount: fallbackList.length,
+        jobs: fallbackList,
+        locations: ["All Locations", "Remote"],
+        syncedAt: new Date().toISOString(),
+      };
+      cache.cachedJobs = fallbackData;
+      cache.jobsCachedAt = Date.now();
+      return fallbackData;
+    }
+  } catch (fallbackErr) {
+    console.warn("[CeipalClient] Could not load fallbackCeipalJobs.json:", fallbackErr.message);
+  }
 
   // 6. Absolute fallback if everything fails
   return {

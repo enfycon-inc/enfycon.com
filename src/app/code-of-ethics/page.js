@@ -21,6 +21,7 @@ import { ETHICS_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 export const metadata = constructMetadata({
     title: "Code of Business Conduct and Ethics | enfycon",
     description: "Our Code of Ethics serves as a guiding star to ethical business conduct. Discover our commitment to excellence, integrity, and accountability.",
+    pathname: "/code-of-ethics",
 });
 
 const CodeOfEthicsPage = () => {

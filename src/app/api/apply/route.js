@@ -1,45 +1,160 @@
 import { NextResponse } from "next/server";
 import { sendMail } from "@/libs/graphClient";
 
+const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const MAX_RESUME_SIZE = 5 * 1024 * 1024; // 5 MB
+const MAX_PHOTO_SIZE = 3 * 1024 * 1024;  // 3 MB
+
+const ALLOWED_RESUME_EXTENSIONS = [".pdf", ".doc", ".docx"];
+const ALLOWED_PHOTO_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
+
+const escapeHtml = (value = "") =>
+  String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+const sanitizeFileName = (name = "file") =>
+  String(name)
+    .replace(/[^a-zA-Z0-9._-]/g, "_")
+    .substring(0, 100);
+
+const hasAllowedExtension = (filename, allowedExtensions) => {
+  const lower = filename.toLowerCase();
+  return allowedExtensions.some(ext => lower.endsWith(ext));
+};
+
+const verifyTurnstile = async ({ token, ip }) => {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+
+  if (!secret) {
+    if (process.env.NODE_ENV === "production") {
+      return "Turnstile is not configured.";
+    }
+    return null;
+  }
+
+  if (!token) {
+    return "Missing Turnstile verification token.";
+  }
+
+  const body = new URLSearchParams({ secret, response: token });
+  if (ip) body.set("remoteip", ip);
+
+  const verifyResponse = await fetch(TURNSTILE_VERIFY_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body,
+  });
+
+  const verification = await verifyResponse.json();
+  if (!verification.success) {
+    return "Turnstile verification failed. Please try again.";
+  }
+
+  return null;
+};
+
 // ── Route handler ─────────────────────────────────────────────────────────
 
 export async function POST(request) {
   try {
     const formData = await request.formData();
 
-    const name = formData.get("name") || "";
-    const email = formData.get("email") || "";
-    const phone = formData.get("phone") || "";
-    const qualification = formData.get("qualification") || "";
-    const position = formData.get("position") || "";
-    const message = formData.get("message") || "";
+    const name = String(formData.get("name") || "").trim().slice(0, 100);
+    const email = String(formData.get("email") || "").trim().slice(0, 120);
+    const phone = String(formData.get("phone") || "").trim().slice(0, 30);
+    const qualification = String(formData.get("qualification") || "").trim().slice(0, 100);
+    const position = String(formData.get("position") || "").trim().slice(0, 120);
+    const message = String(formData.get("message") || "").trim().slice(0, 3000);
+    const turnstileToken = formData.get("turnstileToken");
+
+    if (!name || !email) {
+      return NextResponse.json(
+        { success: false, error: "Name and email are required." },
+        { status: 400 }
+      );
+    }
+
+    // Email format validation
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json(
+        { success: false, error: "Please enter a valid email address." },
+        { status: 400 }
+      );
+    }
+
+    // Mandatory Turnstile verification
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+    const turnstileError = await verifyTurnstile({ token: turnstileToken, ip });
+    if (turnstileError) {
+      return NextResponse.json({ success: false, error: turnstileError }, { status: 400 });
+    }
+
     const resumeFile = formData.get("attachment"); // File object
     const photoFile = formData.get("photo");       // File object (optional)
 
     // Build attachments array
     const attachments = [];
 
-    if (resumeFile && resumeFile.size > 0 && resumeFile.name && resumeFile.name !== "undefined") {
+    if (resumeFile && typeof resumeFile === "object" && resumeFile.size > 0 && resumeFile.name && resumeFile.name !== "undefined") {
+      if (resumeFile.size > MAX_RESUME_SIZE) {
+        return NextResponse.json(
+          { success: false, error: "Resume file size exceeds the 5MB limit." },
+          { status: 400 }
+        );
+      }
+
+      if (!hasAllowedExtension(resumeFile.name, ALLOWED_RESUME_EXTENSIONS)) {
+        return NextResponse.json(
+          { success: false, error: "Invalid resume format. Allowed formats: PDF, DOC, DOCX." },
+          { status: 400 }
+        );
+      }
+
       const resumeBytes = await resumeFile.arrayBuffer();
       const resumeBase64 = Buffer.from(resumeBytes).toString("base64");
       attachments.push({
         "@odata.type": "#microsoft.graph.fileAttachment",
-        name: resumeFile.name || "resume.pdf",
+        name: sanitizeFileName(resumeFile.name) || "resume.pdf",
         contentType: resumeFile.type || "application/pdf",
         contentBytes: resumeBase64,
       });
     }
 
-    if (photoFile && photoFile.size > 0 && photoFile.name && photoFile.name !== "undefined") {
+    if (photoFile && typeof photoFile === "object" && photoFile.size > 0 && photoFile.name && photoFile.name !== "undefined") {
+      if (photoFile.size > MAX_PHOTO_SIZE) {
+        return NextResponse.json(
+          { success: false, error: "Photo file size exceeds the 3MB limit." },
+          { status: 400 }
+        );
+      }
+
+      if (!hasAllowedExtension(photoFile.name, ALLOWED_PHOTO_EXTENSIONS)) {
+        return NextResponse.json(
+          { success: false, error: "Invalid photo format. Allowed formats: JPG, PNG, WEBP." },
+          { status: 400 }
+        );
+      }
+
       const photoBytes = await photoFile.arrayBuffer();
       const photoBase64 = Buffer.from(photoBytes).toString("base64");
       attachments.push({
         "@odata.type": "#microsoft.graph.fileAttachment",
-        name: photoFile.name || "photo.jpg",
+        name: sanitizeFileName(photoFile.name) || "photo.jpg",
         contentType: photoFile.type || "image/jpeg",
         contentBytes: photoBase64,
       });
     }
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safePhone = escapeHtml(phone);
+    const safeQualification = escapeHtml(qualification);
+    const safePosition = escapeHtml(position || "General Application");
+    const safeMessage = escapeHtml(message).replace(/\n/g, "<br/>");
 
     // Rich HTML email body
     const htmlBody = `
@@ -70,34 +185,34 @@ export async function POST(request) {
       <p>Received via enfycon.com Careers Portal</p>
     </div>
     <div class="body">
-      <div class="badge">${position}</div>
+      <div class="badge">${safePosition}</div>
 
       <div class="field">
         <div class="label">Applicant Name</div>
-        <div class="value">${name}</div>
+        <div class="value">${safeName}</div>
       </div>
       <div class="field">
         <div class="label">Email Address</div>
-        <div class="value"><a href="mailto:${email}" style="color:#4f46e5;">${email}</a></div>
+        <div class="value"><a href="mailto:${safeEmail}" style="color:#4f46e5;">${safeEmail}</a></div>
       </div>
       <div class="field">
         <div class="label">Phone Number</div>
-        <div class="value">${phone}</div>
+        <div class="value">${safePhone || "-"}</div>
       </div>
       <div class="field">
         <div class="label">Highest Qualification</div>
-        <div class="value">${qualification}</div>
+        <div class="value">${safeQualification || "-"}</div>
       </div>
       <div class="field">
         <div class="label">Position Applied For</div>
-        <div class="value">${position}</div>
+        <div class="value">${safePosition}</div>
       </div>
 
       ${message ? `
       <hr class="divider" />
       <div class="field">
         <div class="label">Message / Cover Letter</div>
-        <div class="message-box">${message.replace(/\n/g, "<br/>")}</div>
+        <div class="message-box">${safeMessage}</div>
       </div>
       ` : ""}
 
@@ -136,8 +251,8 @@ export async function POST(request) {
       <h1>Thank You for Applying!</h1>
     </div>
     <div class="body">
-      <h2>Hi ${name},</h2>
-      <p>We’ve successfully received your application for the <strong>${position}</strong> position at <strong>enfycon Inc</strong>.</p>
+      <h2>Hi ${safeName},</h2>
+      <p>We’ve successfully received your application for the <strong>${safePosition}</strong> position at <strong>enfycon Inc</strong>.</p>
       <p>Our talent acquisition team is currently reviewing your profile. If your skills and experience align with our requirements, we will reach out to you for the next steps.</p>
       <p>In the meantime, feel free to explore more about our work and culture on our website.</p>
       <a href="https://www.enfycon.com" class="button">Visit Our Website</a>
@@ -169,22 +284,29 @@ export async function POST(request) {
 
     // Parse admin recipients
     const getRecipients = () => {
-      const recipientsVar = process.env.CAREER_EMAIL_RECIPIENTS;
+      const recipientsVar = process.env.CAREER_EMAIL_RECIPIENTS || process.env.ADMIN_EMAIL_RECIPIENTS;
       const fallback = "info@enfycon.com";
       if (!recipientsVar) return [fallback];
 
-      return recipientsVar
+      try {
+        const parsed = JSON.parse(recipientsVar);
+        if (Array.isArray(parsed)) {
+          return parsed.flatMap(item => String(item).split(",")).map(e => e.trim()).filter(e => e.includes("@"));
+        }
+      } catch (_) {}
+
+      return String(recipientsVar)
         .split(",")
         .map(e => e.trim())
         .filter(e => e.length > 0 && e.includes("@"));
     };
 
     const recipients = getRecipients();
-    const fromEmail = "info@enfycon.com";
+    const fromEmail = process.env.AZURE_USER_ID || "info@enfycon.com";
 
     // 1. Send Application to Admins
     await sendMail({
-      subject: `[Career Application] ${position} — ${name}`,
+      subject: `[Career Application] ${safePosition} — ${safeName}`,
       content: htmlBody,
       toRecipients: recipients,
       attachments,
@@ -196,7 +318,7 @@ export async function POST(request) {
     // 2. Send Confirmation to Candidate
     if (email) {
       await sendMail({
-        subject: `Application Received: ${position} - enfycon Inc`,
+        subject: `Application Received: ${safePosition} - enfycon Inc`,
         content: candidateHtmlBody,
         toRecipients: [email],
         fromAddress: fromEmail,
@@ -205,12 +327,12 @@ export async function POST(request) {
       });
     }
 
-    return NextResponse.json({ success: true }, { status: 200 });
+    return NextResponse.json({ success: true, message: "Application submitted successfully." }, { status: 200 });
 
   } catch (err) {
-    console.error("❌ /api/apply error:", err.message);
+    console.error("❌ /api/apply error:", err?.message || err);
     return NextResponse.json(
-      { success: false, error: err.message },
+      { success: false, error: "Failed to process application. Please try again later." },
       { status: 500 }
     );
   }

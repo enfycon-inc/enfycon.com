@@ -85,6 +85,7 @@ export async function POST(request) {
             mobile,
             subject,
             message,
+            requirement,
         } = cleanedData;
 
         // Turnstile Token is separate (not part of cleaned content data usually, but passed for verification)
@@ -158,6 +159,10 @@ export async function POST(request) {
                     <td style="padding: 12px 0; border-bottom: 1px solid #e5e7eb; color: #6b7280; font-size: 14px;">Subject</td>
                     <td style="padding: 12px 0; border-bottom: 1px solid #e5e7eb; color: #111827;">${subject}</td>
                 </tr>
+                ${requirement ? `<tr>
+                    <td style="padding: 12px 0; border-bottom: 1px solid #e5e7eb; color: #6b7280; font-size: 14px;">Area of Interest</td>
+                    <td style="padding: 12px 0; border-bottom: 1px solid #e5e7eb; color: #111827; font-weight: 500;">${requirement}</td>
+                </tr>` : ""}
             </table>
 
             <div style="margin-top: 24px;">

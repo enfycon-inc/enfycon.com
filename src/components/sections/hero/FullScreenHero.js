@@ -2,7 +2,6 @@
 import Link from "next/link";
 import React from "react";
 import { ScrollSmoother } from "@/libs/gsap.config";
-import Swal from "sweetalert2";
 
 import { motion } from "motion/react";
 
@@ -69,6 +68,7 @@ const FullScreenHero = ({
         e.preventDefault();
 
         const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+        const { default: Swal } = await import("sweetalert2");
 
         const { value: formValues } = await Swal.fire({
             title: "Download GCC Brochure",

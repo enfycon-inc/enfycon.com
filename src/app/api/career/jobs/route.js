@@ -11,8 +11,16 @@ export async function GET(request) {
     const limit = Math.max(1, parseInt(searchParams.get("limit") || "15", 10));
     const forceRefresh = searchParams.get("refresh") === "true";
 
-    const data = await getLiveCeipalJobs({ forceRefresh });
-    let filtered = [...data.jobs];
+    let data = await getLiveCeipalJobs({ forceRefresh });
+    if (!data?.jobs?.length) {
+      try {
+        const fallback = (await import("@/data/fallbackCeipalJobs.json")).default;
+        if (fallback?.jobs?.length) {
+          data = fallback;
+        }
+      } catch (_) {}
+    }
+    let filtered = [...(data?.jobs || [])];
 
     // Filter by location
     if (location && location !== "All Locations") {

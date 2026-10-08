@@ -2,8 +2,12 @@
 const nextConfig = {
 	reactStrictMode: false,
 	allowedDevOrigins: ["192.168.1.41", "localhost", "127.0.0.1"],
+	turbopack: {
+		root: __dirname,
+	},
 	images: {
-		qualities: [75, 85, 90],
+		formats: ["image/avif", "image/webp"],
+		qualities: [75, 85, 90, 95],
 		remotePatterns: [
 			{
 				protocol: "https",
@@ -32,6 +36,51 @@ const nextConfig = {
 	async redirects() {
 		return [
 			{
+				source: "/services/digital-engineering/us-it-staffing",
+				destination: "/services/digital-engineering/resource-augmentation",
+				permanent: true,
+			},
+			{
+				source: "/services/digital-engineering/us-technology-resource-augmentation",
+				destination: "/services/digital-engineering/resource-augmentation",
+				permanent: true,
+			},
+			{
+				source: "/services/digital-engineering/offshore-dedicated-teams",
+				destination: "/services/digital-engineering/resource-augmentation",
+				permanent: true,
+			},
+			{
+				source: "/services/digital-engineering/offshore-dedicated-resources",
+				destination: "/services/digital-engineering/resource-augmentation",
+				permanent: true,
+			},
+			{
+				source: "/services/digital-engineering/domestic-resource-augmentation",
+				destination: "/services/digital-engineering/resource-augmentation",
+				permanent: true,
+			},
+			{
+				source: "/services/digital-engineering/domestic-it-staffing",
+				destination: "/services/digital-engineering/resource-augmentation",
+				permanent: true,
+			},
+			{
+				source: "/services/digital-engineering/global-engineering",
+				destination: "/services/digital-engineering/resource-augmentation",
+				permanent: true,
+			},
+			{
+				source: "/services/digital-engineering/onshore-engineering",
+				destination: "/services/digital-engineering/resource-augmentation",
+				permanent: true,
+			},
+			{
+				source: "/services/it-professional-staffing/:path*",
+				destination: "/services/digital-engineering/resource-augmentation",
+				permanent: true,
+			},
+			{
 				source: "/industries/banking",
 				destination: "/industries/banking-financial-services",
 				permanent: true,
@@ -49,6 +98,31 @@ const nextConfig = {
 			{
 				source: "/services/digital-engineering-solutions",
 				destination: "/services/digital-engineering",
+				permanent: true,
+			},
+			{
+				source: "/ai-resume-analyzer",
+				destination: "/tools/resume-analyzer",
+				permanent: true,
+			},
+			{
+				source: "/ai-interview-simulator",
+				destination: "/tools/interview-simulator",
+				permanent: true,
+			},
+			{
+				source: "/about-2",
+				destination: "/about",
+				permanent: true,
+			},
+			{
+				source: "/products2/:id*",
+				destination: "/products/:id*",
+				permanent: true,
+			},
+			{
+				source: "/password",
+				destination: "/",
 				permanent: true,
 			},
 			{

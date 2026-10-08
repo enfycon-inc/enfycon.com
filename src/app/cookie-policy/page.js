@@ -9,8 +9,9 @@ import ManageCookiesButton from "@/components/shared/ManageCookiesButton";
 import { footerData } from "@/data/footerData";
 
 export const metadata = constructMetadata({
-    title: "Cookie Policy - enfycon",
-    description: "Cookie Policy for enfycon sites and services.",
+    title: "Cookie Policy & Tracking Preferences | enfycon",
+    description: "Read enfycon's Cookie Policy to understand how cookies and browser storage technologies are utilized to optimize and personalize your digital experience.",
+    pathname: "/cookie-policy",
 });
 
 export default function CookiePolicy() {

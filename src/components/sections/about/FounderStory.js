@@ -20,6 +20,7 @@ const FounderStory = ({ id }) => {
                                         alt="Ashutosh Dash - Co-Founder & CEO"
                                         width={500}
                                         height={600}
+                                        quality={90}
                                         style={{ width: "100%", height: "auto" }}
                                     />
                                 </div>

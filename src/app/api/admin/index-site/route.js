@@ -6,16 +6,17 @@ import { generateBatchEmbeddings } from "@/libs/gemini";
 import sitemap from "@/app/sitemap";
 import { syncCompanyKnowledge } from "../sync-knowledge/route";
 
-// Secure this route with a secret
-const INDEX_SECRET = process.env.REVALIDATE_SECRET || "enfycon-revalidate-secret";
-
 export async function GET(request) {
+    const authHeader = request.headers.get("authorization");
+    const bearerToken = authHeader?.startsWith("Bearer ") ? authHeader.substring(7) : null;
     const { searchParams } = new URL(request.url);
-    const secret = searchParams.get("secret");
+    const querySecret = searchParams.get("secret");
+    const providedSecret = bearerToken || querySecret;
     const force = searchParams.get("force") === "true";
+    const expectedSecret = process.env.REVALIDATE_SECRET;
 
-    if (secret !== INDEX_SECRET) {
-        return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    if (!expectedSecret || providedSecret !== expectedSecret) {
+        return NextResponse.json({ message: "Unauthorized. Valid Bearer token or secret required." }, { status: 401 });
     }
 
     // Use Service Role Key to bypass RLS for administrative indexing

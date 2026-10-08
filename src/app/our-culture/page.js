@@ -14,8 +14,9 @@ import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import SplitImageQuote from "@/components/shared/sections/SplitImageQuote";
 
 export const metadata = constructMetadata({
-	title: "Our Culture - enfycon",
-	description: "Discover the culture that drives innovation at enfycon.",
+	title: "Our Culture & Core Values | Life at enfycon",
+	description: "Discover the innovation-driven culture at enfycon. Learn about our people-first ethos, diversity, continuous learning, and collaborative engineering teams.",
+	pathname: "/our-culture",
 });
 
 export default function OurCulture() {

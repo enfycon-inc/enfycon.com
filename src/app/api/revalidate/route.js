@@ -7,11 +7,10 @@ export async function POST(request) {
     const path = searchParams.get("path");
     const secret = searchParams.get("secret");
 
-    // Replace with a secure secret in your .env.local
-    const REVALIDATE_SECRET = process.env.REVALIDATE_SECRET || "enfycon-revalidate-secret";
+    const REVALIDATE_SECRET = process.env.REVALIDATE_SECRET;
 
-    if (secret !== REVALIDATE_SECRET) {
-        return NextResponse.json({ message: "Invalid secret" }, { status: 401 });
+    if (!REVALIDATE_SECRET || secret !== REVALIDATE_SECRET) {
+        return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
     try {

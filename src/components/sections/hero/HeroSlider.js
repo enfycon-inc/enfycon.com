@@ -130,12 +130,11 @@ const HeroSlider = ({ slides }) => {
 
                                 {/* Main Headline */}
                                 <motion.h1
-                                    initial={{ opacity: 0, y: 50 }}
-                                    animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : 50 }}
-                                    transition={{ duration: 0.9, delay: 0.3 }}
+                                    initial={{ opacity: 1, y: 0 }}
+                                    animate={{ opacity: 1, y: 0 }}
                                     className="hero-main-title"
                                 >
-                                    <span className="hero-word-solid">Pioneering</span><br />
+                                    <span className="hero-word-solid">Pioneering </span><br />
                                     <span className="hero-accent-word">Digital</span>{" "}
                                     <span className="hero-accent-word hero-accent-word--secondary">Transformation</span>
                                 </motion.h1>

@@ -11,9 +11,10 @@ import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { GCC_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = constructMetadata({
-    title: "GCC Solutions | enfycon",
-    description: "Build and scale your GCC in India in 2-4 weeks with enfycon's managed infrastructure, hiring, and operations support.",
+    title: "Global Capability Center (GCC) Setup in India | enfycon",
+    description: "Build, operate, and scale your Global Capability Center (GCC) in India in 2-4 weeks with enfycon's turnkey infrastructure, talent, and compliance frameworks.",
     image: "/images/gcc/enfycon.jpg",
+    pathname: "/global-capability-center",
 });
 
 export default function GCCPage() {

@@ -151,7 +151,7 @@ const CookieConsent = () => {
     // Customization View
     if (showCustomize) {
         return (
-            <div className="cookie-consent-overlay">
+            <div className="cookie-consent-overlay overlay-modal-open">
                 <div className="cookie-consent-modal customize-view">
                     <div className="content-wrapper">
                         {/* Header */}

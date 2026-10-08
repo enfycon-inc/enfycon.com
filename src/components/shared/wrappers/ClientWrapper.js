@@ -26,37 +26,7 @@ import tjZoomInScroll from "@/libs/tjZoomInScroll";
 import { useEffect } from "react";
 const ClientWrapper = ({ disableWow = false }) => {
 	useEffect(() => {
-		if (typeof window !== "undefined") {
-			// Prevent React crashes from external DOM modifications (e.g. browser extensions, Google Translate, HMR)
-			if (!window.__DOM_REMOVECAL_PATCHED__) {
-				window.__DOM_REMOVECAL_PATCHED__ = true;
-				const originalRemoveChild = Node.prototype.removeChild;
-				Node.prototype.removeChild = function (child) {
-					if (child.parentNode !== this) {
-						return child;
-					}
-					return originalRemoveChild.call(this, child);
-				};
-
-				const originalInsertBefore = Node.prototype.insertBefore;
-				Node.prototype.insertBefore = function (newNode, referenceNode) {
-					if (referenceNode && referenceNode.parentNode !== this) {
-						return newNode;
-					}
-					return originalInsertBefore.call(this, newNode, referenceNode);
-				};
-			}
-
-			const originalWarn = console.warn;
-			console.warn = (...args) => {
-				const msg = typeof args[0] === "string" ? args[0] : "";
-				if (msg.includes("Swiper Loop Warning")) return;
-				if (msg.includes("has either width or height modified, but not the other")) return;
-				if (msg.includes("was not released within 5000ms")) return;
-				originalWarn(...args);
-			};
-		}
-		if (!disableWow) {
+		if (!disableWow && typeof window !== "undefined") {
 			import("wow.js").then(({ default: WOW }) => {
 				new WOW().init();
 			});

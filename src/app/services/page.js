@@ -13,9 +13,10 @@ import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { SERVICES_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = constructMetadata({
-	title: "Services | enfycon",
-	description: "Discover the range of services enfycon offers to empower your business with cutting-edge technology.",
+	title: "Enterprise Technology & AI Engineering Services | enfycon",
+	description: "Explore enfycon's full-spectrum technology services: AI solutions, Digital Engineering, Cybersecurity, Cloud Infrastructure, and Global Capability Centers.",
 	image: "/images/bg/service-banner.jpg",
+	pathname: "/services",
 });
 
 export default function Services() {

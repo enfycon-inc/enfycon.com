@@ -276,7 +276,7 @@ export default function JobDetailView({
                   gap: "12px",
                 }}
               >
-                <h3
+                <h2
                   style={{
                     fontSize: "18px",
                     fontWeight: 700,
@@ -285,7 +285,7 @@ export default function JobDetailView({
                   }}
                 >
                   Job Details
-                </h3>
+                </h2>
 
                 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                   <button
@@ -347,16 +347,30 @@ export default function JobDetailView({
                       gap: "8px",
                     }}
                   >
-                    <h4
-                      style={{
-                        fontSize: "17px",
-                        fontWeight: 700,
-                        color: "#0f172a",
-                        margin: "0 0 6px",
-                      }}
-                    >
-                      {job.title}
-                    </h4>
+                    {isStandalone ? (
+                      <h1
+                        style={{
+                          fontSize: "20px",
+                          fontWeight: 700,
+                          color: "#0f172a",
+                          margin: "0 0 6px",
+                          lineHeight: 1.3,
+                        }}
+                      >
+                        {job.title}
+                      </h1>
+                    ) : (
+                      <h4
+                        style={{
+                          fontSize: "17px",
+                          fontWeight: 700,
+                          color: "#0f172a",
+                          margin: "0 0 6px",
+                        }}
+                      >
+                        {job.title}
+                      </h4>
+                    )}
                   </div>
 
                   <div

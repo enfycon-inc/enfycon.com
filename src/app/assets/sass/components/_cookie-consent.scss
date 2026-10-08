@@ -4,20 +4,30 @@
 
 .cookie-consent-overlay {
     position: fixed;
-    inset: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
     z-index: 99999;
-    background-color: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(4px);
+    background-color: transparent;
+    pointer-events: none;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     padding: 1rem;
     transition: opacity 0.3s ease;
 
-    // Default Dark Modal
-    // Default Dark Modal
+    &.overlay-modal-open {
+        top: 0;
+        background-color: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(4px);
+        align-items: center;
+        pointer-events: auto;
+    }
+
     // Default Dark Modal
     .cookie-consent-modal {
+        pointer-events: auto;
         background-color: #000;
         color: #fff;
         padding: 2rem 3rem; 

@@ -5,9 +5,24 @@ import { getBlogPageData, getCategoryCounts, getAllAuthors } from "@/libs/wpBlog
 import BlogFilter from "@/components/sections/blogs/BlogFilter"; // Consumed by wrapper, but can stay or go depending on tree shaking. Actually wrapper imports it.
 import BlogContentWrapper from "@/components/sections/blogs/BlogContentWrapper";
 
-export const metadata = {
+import { constructMetadata } from "@/libs/seo";
+import SchemaMarkup from "@/components/shared/SchemaMarkup";
+import { getUnifiedSchema } from "@/data/schema";
+
+export const metadata = constructMetadata({
 	title: "Latest Technology & Industry Insights | enfycon Blogs",
-	description: "Explore our latest insights and news",
+	description: "Explore our latest insights, thought leadership, and technology analysis across AI, digital engineering, and GCC enablement.",
+	pathname: "/blogs",
+});
+
+const BLOG_INDEX_SCHEMA = {
+  "@type": "CollectionPage",
+  "@id": "https://www.enfycon.com/blogs#webpage",
+  url: "https://www.enfycon.com/blogs",
+  name: "Latest Technology & Industry Insights | enfycon Blogs",
+  description: "Explore our latest insights, thought leadership, and technology analysis across AI, digital engineering, and GCC enablement.",
+  isPartOf: { "@id": "https://www.enfycon.com/#website" },
+  about: { "@id": "https://www.enfycon.com/#organization" },
 };
 
 export const dynamic = 'force-dynamic';
@@ -79,6 +94,7 @@ export default async function BlogPage(props) {
 
 	return (
 		<>
+			<SchemaMarkup schema={getUnifiedSchema(BLOG_INDEX_SCHEMA)} />
 			<BlogHeroEnterprise
 				customTitle={heroTitle}
 				breadcrumbOverride={breadcrumbs}

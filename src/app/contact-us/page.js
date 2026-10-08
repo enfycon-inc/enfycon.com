@@ -13,9 +13,10 @@ import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { CONTACT_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 
 export const metadata = constructMetadata({
-    title: "Contact Us | enfycon",
-    description: "Get in touch with enfycon. Our global presence ensures local excellence in delivering top-notch solutions.",
+    title: "Contact enfycon | Global Technology & Consulting Inquiries",
+    description: "Get in touch with enfycon's technology consulting teams across the US and India. Connect for enterprise AI, GCC setup, or digital engineering inquiries.",
     image: "/images/bg/service-banner.jpg",
+    pathname: "/contact-us",
 });
 
 export default function ContactUs() {
@@ -29,7 +30,7 @@ export default function ContactUs() {
                 <div id="smooth-content">
                     <main>
                         <HeaderSpace />
-                        <Contact2 />
+                        <Contact2 isH1={true} />
                         {/* <HeroInner title={"Contact Us"} text={"Contact Us"} /> */}
 
                         <LocationSection />
