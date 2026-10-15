@@ -35,9 +35,56 @@ const nextConfig = {
 	},
 	async redirects() {
 		return [
+			// Merged -2 Prototypes
+			{
+				source: "/about-2",
+				destination: "/about",
+				permanent: true,
+			},
+			{
+				source: "/services-2",
+				destination: "/services",
+				permanent: true,
+			},
+			{
+				source: "/services-2/:id",
+				destination: "/services/:id",
+				permanent: true,
+			},
+			{
+				source: "/services-2/:id/:slug",
+				destination: "/services/:id/:slug",
+				permanent: true,
+			},
+			{
+				source: "/resource-augmentation-2",
+				destination: "/services/resource-augmentation",
+				permanent: true,
+			},
+			{
+				source: "/resource-augmentation-2/:slug",
+				destination: "/services/resource-augmentation/:slug",
+				permanent: true,
+			},
+			{
+				source: "/services/digital-engineering/resource-augmentation",
+				destination: "/services/resource-augmentation",
+				permanent: true,
+			},
+			{
+				source: "/industries-2",
+				destination: "/industries",
+				permanent: true,
+			},
+			{
+				source: "/contact-2",
+				destination: "/contact-us",
+				permanent: true,
+			},
+
 			{
 				source: "/services/digital-engineering/us-it-staffing",
-				destination: "/services/digital-engineering/resource-augmentation",
+				destination: "/services/resource-augmentation",
 				permanent: true,
 			},
 			{
@@ -110,11 +157,7 @@ const nextConfig = {
 				destination: "/tools/interview-simulator",
 				permanent: true,
 			},
-			{
-				source: "/about-2",
-				destination: "/about",
-				permanent: true,
-			},
+
 			{
 				source: "/products2/:id*",
 				destination: "/products/:id*",

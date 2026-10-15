@@ -11,6 +11,7 @@ export const footerData = {
     services: [
         { label: "Custom Professional AI Services", link: "/services/ai-allied-services" },
         { label: "Digital Engineering", link: "/services/digital-engineering" },
+        { label: "Resource Augmentation", link: "/services/resource-augmentation" },
         { label: "Data & Analytics", link: "/services/data-analytics" },
         { label: "Cybersecurity Services", link: "/services/cybersecurity-services" },
         { label: "Digital Marketing Services", link: "/services/digital-marketing" },
@@ -33,6 +34,7 @@ export const footerData = {
         // { label: "Social Responsibility", link: "#" },
     ],
     products: [
+        { label: "enfysync", link: "/products/enfysync" },
         { label: "iCognito.ai", link: "/products/icognito-ai" },
         { label: "iDental.ai", link: "/products/idental-ai" },
         { label: "lexGenie.ai", link: "/products/lexgenie-ai" },

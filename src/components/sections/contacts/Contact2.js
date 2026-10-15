@@ -37,9 +37,11 @@ const Contact2 = ({ isH1 = false }) => {
 				firstName: formData.get("cfName2"),
 				lastName: "",
 				email: email,
-				mobile: formattedPhone || phone, // Fallback to raw if formatted is empty
-				subject: formData.get("cfSubject2"),
-				message: formData.get("cfMessage2"),
+				mobile: "N/A",
+				subject: `Inquiry: ${formData.get("cfRequirement2") || "Transformation"}`,
+				message: `Company: ${formData.get("cfCompany2")}\nCountry: ${formData.get("cfCountry2")}\nRequirement: ${formData.get("cfRequirement2")}\n\nNotes:\n${formData.get("cfMessage2") || ""}`,
+				company: formData.get("cfCompany2"),
+				requirement: formData.get("cfRequirement2"),
 				turnstileToken,
 			};
 
@@ -85,7 +87,7 @@ const Contact2 = ({ isH1 = false }) => {
 	};
 
 	return (
-		<section className="tj-contact-section section-gap contact-blue">
+		<section id="contact-section" className="tj-contact-section contact-blue" style={{ padding: "60px 0 70px" }}>
 			<div className="container">
 				<div className="row">
 					<div className="col-lg-6">
@@ -138,8 +140,30 @@ const Contact2 = ({ isH1 = false }) => {
 									<div className="location-tooltip">
 										<span>Regional office:</span>
 										<p>Unit No. 308 & 309, Jains Sadguru Image's Capital Park, Madhapur, Hyderabad 500084, India.</p>
+										<Link href="tel:+916372770193">P: +91 6372770193</Link>
 										<Link href="mailto:hyderabad@enfycon.com">
 											M: hyderabad@enfycon.com
+										</Link>
+									</div>
+								</div>
+								<div className="location-indicator loc-6">
+									<div className="location-tooltip">
+										<span>Regional office:</span>
+										<p>Dubai / Abu Dhabi, United Arab Emirates.</p>
+										<Link href="tel:+12012017078">P: +1 (201) 201-7078</Link>
+										<Link href="mailto:uae@enfycon.com">
+											M: uae@enfycon.com
+										</Link>
+									</div>
+									<span className="uae-text">UAE</span>
+								</div>
+								<div className="location-indicator loc-7">
+									<div className="location-tooltip">
+										<span>Regional office:</span>
+										<p>Hill No 2, Plot C2, IT PARK Rushikonda, Visakhapatnam, AP 530048, India.</p>
+										<Link href="tel:+916372770193">P: +91 6372770193</Link>
+										<Link href="mailto:vizag@enfycon.com">
+											M: vizag@enfycon.com
 										</Link>
 									</div>
 								</div>
@@ -153,17 +177,48 @@ const Contact2 = ({ isH1 = false }) => {
 						>
 							<div className="sec-heading">
 								<span className="sub-title text-white">
-									<i className="tji-box"></i>Get in Touch
+									<i className="tji-box"></i>Contact Us
 								</span>
 								{isH1 ? (
 									<h1 className="sec-title">
-										Drop Us a <span>Line.</span>
+										Let's Build What's <span>Next.</span>
 									</h1>
 								) : (
 									<h2 className="sec-title">
-										Drop Us a <span>Line.</span>
+										Let's Build What's <span>Next.</span>
 									</h2>
 								)}
+								<div className="my-3">
+									<div className="row g-2 mb-3">
+										<div className="col-sm-6">
+											<div className="d-flex align-items-center text-white-50" style={{ fontSize: "13.5px" }}>
+												<i className="fa-solid fa-check text-primary me-2" style={{ fontSize: "12px", minWidth: "14px" }}></i>
+												<span>Have a transformation challenge?</span>
+											</div>
+										</div>
+										<div className="col-sm-6">
+											<div className="d-flex align-items-center text-white-50" style={{ fontSize: "13.5px" }}>
+												<i className="fa-solid fa-check text-primary me-2" style={{ fontSize: "12px", minWidth: "14px" }}></i>
+												<span>Need specialized talent?</span>
+											</div>
+										</div>
+										<div className="col-sm-6">
+											<div className="d-flex align-items-center text-white-50" style={{ fontSize: "13.5px" }}>
+												<i className="fa-solid fa-check text-primary me-2" style={{ fontSize: "12px", minWidth: "14px" }}></i>
+												<span>Scaling a production line?</span>
+											</div>
+										</div>
+										<div className="col-sm-6">
+											<div className="d-flex align-items-center text-white-50" style={{ fontSize: "13.5px" }}>
+												<i className="fa-solid fa-check text-primary me-2" style={{ fontSize: "12px", minWidth: "14px" }}></i>
+												<span>Building a technology team?</span>
+											</div>
+										</div>
+									</div>
+									<p className="text-white fw-bold mb-0" style={{ fontSize: "15.5px", letterSpacing: "0.2px" }}>
+										Tell us what you're building.
+									</p>
+								</div>
 							</div>
 							<form id="contact-form-2" onSubmit={handleSubmit}>
 								<div className="row wow fadeInUp" data-wow-delay=".5s">
@@ -172,7 +227,7 @@ const Contact2 = ({ isH1 = false }) => {
 											<input
 												type="text"
 												name="cfName2"
-												placeholder="Full Name *"
+												placeholder="Your Name *"
 												required
 											/>
 										</div>
@@ -181,7 +236,7 @@ const Contact2 = ({ isH1 = false }) => {
 										<div className="form-input">
 											<EmailAutocomplete
 												name="cfEmail2"
-												placeholder="Email Address *"
+												placeholder="Business Email *"
 												required={true}
 												value={email}
 												onChange={(e) => setEmail(e.target.value)}
@@ -189,25 +244,12 @@ const Contact2 = ({ isH1 = false }) => {
 										</div>
 									</div>
 									<div className="col-sm-6">
-										<div className="form-input custom-phone-input contact2-phone">
-											<PhoneInput
-												country={"us"}
-												value={phone}
-												onChange={(phone, country, e, formattedValue) => {
-													setPhone(phone);
-													setFormattedPhone(formattedValue);
-												}}
-												enableSearch={true}
-												searchPlaceholder="Search country..."
-												searchNotFound="No country found"
-												inputProps={{
-													name: 'cfPhone2',
-													required: true,
-													autoFocus: false
-												}}
-												containerClass="phone-container"
-												inputClass="phone-input-field"
-												buttonClass="phone-dropdown-button"
+										<div className="form-input">
+											<input
+												type="text"
+												name="cfCompany2"
+												placeholder="Company *"
+												required
 											/>
 										</div>
 									</div>
@@ -215,10 +257,37 @@ const Contact2 = ({ isH1 = false }) => {
 										<div className="form-input">
 											<input
 												type="text"
-												name="cfSubject2"
-												placeholder="Subject *"
+												name="cfCountry2"
+												placeholder="Country *"
 												required
 											/>
+										</div>
+									</div>
+									<div className="col-sm-12">
+										<div className="form-input mb-3">
+											<select
+												name="cfRequirement2"
+												defaultValue=""
+												className="form-select bg-dark text-white border-secondary"
+												style={{ height: "55px", borderRadius: "8px", padding: "0 18px", fontSize: "15px" }}
+												required
+											>
+												<option value="" disabled>What do you need? *</option>
+												<option value="AI & Agentic Solutions">AI & Agentic Solutions</option>
+												<option value="Digital Engineering">Digital Engineering</option>
+												<option value="Data & Analytics">Data & Analytics</option>
+												<option value="Cybersecurity">Cybersecurity</option>
+												<option value="Digital Marketing">Digital Marketing</option>
+												<option value="Global Tech Augmentation">Global Tech Augmentation</option>
+												<option value="Global Non-Tech Augmentation">Global Non-Tech Augmentation</option>
+												<option value="Healthcare Workforce">Healthcare Workforce</option>
+												<option value="Manufacturing Workforce">Manufacturing Workforce</option>
+												<option value="Logistics & Supply Chain">Logistics & Supply Chain</option>
+												<option value="Industrial Workforce">Industrial Workforce</option>
+												<option value="UAE Workforce">UAE Workforce</option>
+												<option value="GCC Solutions">GCC Solutions</option>
+												<option value="Other">Other</option>
+											</select>
 										</div>
 									</div>
 									<div className="col-sm-12">
@@ -226,8 +295,7 @@ const Contact2 = ({ isH1 = false }) => {
 											<textarea
 												name="cfMessage2"
 												id="message"
-												placeholder="Type message *"
-												required
+												placeholder="Tell us what you're building"
 											></textarea>
 										</div>
 									</div>
@@ -238,7 +306,7 @@ const Contact2 = ({ isH1 = false }) => {
 									) : null}
 									<div className="submit-btn">
 										<ButtonPrimary
-											text={isSubmitting ? "Sending..." : "Send Message"}
+											text={isSubmitting ? "Sending..." : "Start the Conversation →"}
 											type={"submit"}
 											disabled={isSubmitting}
 										/>

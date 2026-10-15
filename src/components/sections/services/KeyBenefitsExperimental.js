@@ -143,18 +143,18 @@ const KeyBenefitsExperimental = ({
                                         <div className="d-flex flex-column flex-grow-1">
                                             <h3
                                                 className="h5 fw-bold mb-0 text-dark"
-                                                style={{ fontSize: "21.5px", lineHeight: "1.35", letterSpacing: "-0.01em" }}
+                                                style={{ fontSize: "19px", lineHeight: "1.3", letterSpacing: "-0.01em" }}
                                             >
                                                 {benefit.title}
                                             </h3>
 
                                             {/* Description Text (Constrained Max-Width ~600px for Comfortable Reading Length) */}
-                                            <div className="pt-2" style={{ marginTop: "8px", maxWidth: "600px" }}>
+                                            <div style={{ marginTop: "6px", maxWidth: "600px" }}>
                                                 {benefit.items?.map((item, itemIdx) => (
                                                     <p
                                                         key={itemIdx}
                                                         className="mb-0"
-                                                        style={{ color: DESC_TEXT_COLOR, fontSize: "17px", lineHeight: "1.7", fontWeight: "450" }}
+                                                        style={{ color: DESC_TEXT_COLOR, fontSize: "15px", lineHeight: "1.55", fontWeight: "450" }}
                                                     >
                                                         {item}
                                                     </p>

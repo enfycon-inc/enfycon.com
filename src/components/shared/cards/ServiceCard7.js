@@ -14,7 +14,7 @@ const ServiceCard7 = ({ service, idx, lastItemIdx, categoryId }) => {
 		iconName,
 	} = service || {};
 
-	const href = categoryId ? `/services/${categoryId}/${id}` : `/services/${id}`;
+	const href = service.href || (categoryId ? `/services/${categoryId}/${id}` : `/services/${id}`);
 
 	return (
 		<div className="h6-service-item">

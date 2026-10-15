@@ -35,23 +35,25 @@ const smoothScrollToTop = () => {
   document.addEventListener("click", handleHashClick);
 
   const handleInitialHash = () => {
-    const hash = window.location.hash;
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
     if (!hash || hash === "#") return;
 
-    const targetElement = document.querySelector(hash);
+    const baseId = hash.split("-")[0];
+    const targetElement = document.querySelector(hash) || document.querySelector(baseId);
     if (!targetElement) return;
 
     const smoother = ScrollSmoother.get();
     if (smoother) {
-      smoother.scrollTo(targetElement, false, "top 100");
-      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+      smoother.scrollTo(targetElement, false, "top 80");
       return;
     }
 
-    targetElement.scrollIntoView({ behavior: "auto", block: "start" });
+    targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  setTimeout(handleInitialHash, 0);
+  setTimeout(handleInitialHash, 200);
+  setTimeout(handleInitialHash, 600);
+  setTimeout(handleInitialHash, 1200);
 
   return () => {
     document.removeEventListener("click", handleHashClick);

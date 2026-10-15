@@ -35,19 +35,24 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 	};
 
 	const handleScroll = (e, href) => {
+		if (!href || href === "#") return;
 		e.preventDefault();
 		const [path, hash] = href.split("#");
 
 		// Force close menu
 		closeMenu();
 
-		if (pathname === path) {
-			const target = document.getElementById(hash);
-			const smoother = ScrollSmoother.get();
-			if (smoother && target) {
-				smoother.scrollTo(target, true, "top 100");
-			} else if (target) {
-				target.scrollIntoView({ behavior: "smooth" });
+		if (pathname === path || (pathname.startsWith("/about") && path === "/about")) {
+			if (hash) {
+				const baseId = hash.split("-")[0]; // e.g. "locations" from "locations-usa"
+				const target = document.getElementById(baseId) || document.getElementById(hash);
+				const smoother = (typeof window !== "undefined" && window.ScrollSmoother) ? window.ScrollSmoother.get() : ScrollSmoother.get();
+				if (smoother && target) {
+					smoother.scrollTo(target, true, "top 80");
+				} else if (target) {
+					target.scrollIntoView({ behavior: "smooth", block: "start" });
+				}
+				window.location.hash = hash;
 			}
 		} else {
 			router.push(href);
@@ -76,7 +81,18 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 									<div className="mega-menu-list-col mega-menu-masonry">
 										{aboutNav?.submenu?.length ? aboutNav?.submenu?.map((section, idx) => (
 											<div key={idx} className="mega-menu-list-group">
-												<h6 className="mega-menu-title">{section?.name}</h6>
+												{section?.path ? (
+													<Link
+														href={section.path}
+														className="mega-menu-title d-inline-block text-decoration-none"
+														onClick={(e) => handleScroll(e, section.path)}
+														style={{ color: "inherit", cursor: "pointer" }}
+													>
+														{section?.name}
+													</Link>
+												) : (
+													<h6 className="mega-menu-title">{section?.name}</h6>
+												)}
 												<div className="mega-menu-list">
 													{section?.items?.length ? section?.items?.map((item, idx2) => (
 														<Link key={100 + idx2} href={item?.path ? item?.path : "/"} className={`mega-menu-link ${item?.isActive ? "active" : ""}`} onClick={(e) => handleScroll(e, item?.path)}>

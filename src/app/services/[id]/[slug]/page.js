@@ -1,4 +1,3 @@
-
 import Footer2 from "@/components/layout/footer/Footer2";
 import Header from "@/components/layout/header/Header";
 import BackToTop from "@/components/shared/others/BackToTop";
@@ -6,10 +5,12 @@ import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import { serviceCategories } from "@/data/servicesData";
 import { notFound } from "next/navigation";
-import { generateDynamicMetadata } from "@/libs/seo";
+import { generateDynamicMetadata, constructMetadata } from "@/libs/seo";
 import getALlServices from "@/libs/getALlServices";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { generateSubServiceSchema } from "@/data/schema";
+import Blogs2 from "@/components/sections/blogs/Blogs2";
+import { getBlogCategoryForEntity } from "@/utils/blogCategoryMapping";
 
 // Import Templates
 import AIServiceTemplate from "@/components/templates/services/AIServiceTemplate";
@@ -19,8 +20,8 @@ import CyberSecurityServiceTemplate from "@/components/templates/services/CyberS
 import ModernServiceTemplate from "@/components/templates/services/ModernServiceTemplate";
 import DigitalEngineeringServiceTemplate from "@/components/templates/services/DigitalEngineeringServiceTemplate";
 import ResourceAugmentationTemplate from "@/components/templates/services/ResourceAugmentationTemplate";
-
-const items = getALlServices();
+import SubBranchAugmentationTemplate from "@/components/v2/authentic/SubBranchAugmentationTemplate";
+import { subBranchDataV2 } from "@/data/v2/subBranchDataV2";
 
 // Map category IDs to their specific template components
 const TEMPLATE_MAP = {
@@ -34,8 +35,18 @@ const TEMPLATE_MAP = {
 };
 
 export async function generateMetadata({ params }) {
-    const { id: rawId } = await params;
+    const { id: rawId, slug: rawSlug } = await params;
     const id = rawId ? rawId.replace(/\/$/, "").toLowerCase() : "";
+    const slug = rawSlug ? rawSlug.replace(/\/$/, "").toLowerCase() : "";
+
+    const branch = subBranchDataV2[slug];
+    if (branch && (id === "resource-augmentation" || id === "resource-augmentation-2")) {
+        return constructMetadata({
+            title: `${branch.title} | Resource Augmentation | enfycon`,
+            description: branch.desc,
+            pathname: `/services/resource-augmentation/${slug}`,
+        });
+    }
 
     return generateDynamicMetadata({
         params,
@@ -53,9 +64,6 @@ export async function generateMetadata({ params }) {
         basePath: `/services/${id}`,
     });
 }
-
-import Blogs2 from "@/components/sections/blogs/Blogs2";
-import { getBlogCategoryForEntity } from "@/utils/blogCategoryMapping";
 
 export default async function ServiceDetails({ params }) {
     // 'id' here corresponds to the Category ID (first segment)
@@ -78,26 +86,33 @@ export default async function ServiceDetails({ params }) {
         s.id.toLowerCase() === slug || (s.aliasId && s.aliasId.toLowerCase() === slug)
     );
 
-    if (!serviceData) {
+    if (!serviceData && !subBranchDataV2[slug]) {
         notFound();
     }
 
-    const isResourceAugmentation =
+    const isResourceAugmentationSubBranch =
+        (categoryData.id === "resource-augmentation" || categoryData.aliasId === "resource-augmentation-2") &&
+        subBranchDataV2[slug];
+
+    const isResourceAugmentationLegacy =
         slug === "resource-augmentation" ||
         slug === "global-engineering" ||
-        serviceData.id === "resource-augmentation" ||
-        serviceData.aliasId === "global-engineering";
+        (serviceData && (serviceData.id === "resource-augmentation" || serviceData.aliasId === "global-engineering"));
 
-    // Select the appropriate template based on the category ID (or aliasId)
-    const TemplateComponent = isResourceAugmentation
-        ? ResourceAugmentationTemplate
-        : (TEMPLATE_MAP[categoryData.id.toLowerCase()] || TEMPLATE_MAP[id] || DefaultServiceTemplate);
-
-    const blogCategory = getBlogCategoryForEntity('service', categoryData.id);
+    const blogCategory =
+        slug === "global-tech"
+            ? "digital-engineering"
+            : slug === "uae-workforce"
+            ? "staffing"
+            : slug === "global-non-tech"
+            ? "digital-marketing"
+            : getBlogCategoryForEntity('service', categoryData.id);
 
     return (
         <div>
-            <SchemaMarkup schema={generateSubServiceSchema(categoryData, serviceData)} />
+            {serviceData && (
+                <SchemaMarkup schema={generateSubServiceSchema(categoryData, serviceData)} />
+            )}
             <BackToTop />
             <Header />
 
@@ -105,8 +120,16 @@ export default async function ServiceDetails({ params }) {
                 <div id="smooth-content">
                     <main>
                         <HeaderSpace />
-                        {/* Render the selected template, passing the service slug */}
-                        <TemplateComponent serviceSlug={serviceData.id} />
+                        {isResourceAugmentationSubBranch ? (
+                            <SubBranchAugmentationTemplate data={subBranchDataV2[slug]} currentSlug={slug} />
+                        ) : isResourceAugmentationLegacy ? (
+                            <ResourceAugmentationTemplate serviceSlug={serviceData?.id || slug} />
+                        ) : (
+                            (() => {
+                                const TemplateComponent = TEMPLATE_MAP[categoryData.id.toLowerCase()] || TEMPLATE_MAP[id] || DefaultServiceTemplate;
+                                return <TemplateComponent serviceSlug={serviceData?.id || slug} />;
+                            })()
+                        )}
                         <Blogs2
                             categoryName={blogCategory}
                             title="Related Articles"
@@ -145,5 +168,13 @@ export async function generateStaticParams() {
             }
         });
     });
+
+    // Explicitly guarantee static params for Resource Augmentation sub-branches
+    const raSlugs = ["global-tech", "global-non-tech", "uae-workforce"];
+    raSlugs.forEach(slug => {
+        params.push({ id: "resource-augmentation", slug });
+        params.push({ id: "resource-augmentation-2", slug });
+    });
+
     return params;
 }

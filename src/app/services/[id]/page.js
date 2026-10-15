@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
     const { id: rawId } = await params;
     const id = rawId.replace(/\/$/, "").toLowerCase();
     const targetId = id === 'it-professional-staffing' ? 'digital-engineering-solutions' : id;
-    let category = serviceCategories.find(c => c.id.toLowerCase() === targetId);
+    let category = serviceCategories.find(c => c.id.toLowerCase() === targetId || (c.aliasId && c.aliasId.toLowerCase() === targetId));
 
     if (!category) {
         const service = getALlServices().find(s => s.id.toLowerCase() === id || (s.aliasId && s.aliasId.toLowerCase() === id));
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }) {
     return constructMetadata({
         title: category.metaTitle || `${category.name} - Services - enfycon`,
         description: category.metaDescription || category.desc || "Discover our specialized services.",
-        pathname: `/services/${targetId}`,
+        pathname: `/services/${category.id}`,
     });
 }
 
@@ -55,7 +55,7 @@ export default async function ServiceCategoryPage({ params }) {
     const { id: rawId } = await params;
     const id = rawId.replace(/\/$/, "").toLowerCase();
     const targetId = id === 'it-professional-staffing' ? 'digital-engineering-solutions' : id;
-    const category = serviceCategories.find(c => c.id.toLowerCase() === targetId);
+    const category = serviceCategories.find(c => c.id.toLowerCase() === targetId || (c.aliasId && c.aliasId.toLowerCase() === targetId));
 
     if (!category) {
         const service = getALlServices().find(s => s.id.toLowerCase() === id || (s.aliasId && s.aliasId.toLowerCase() === id));

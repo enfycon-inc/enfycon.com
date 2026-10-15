@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -33,6 +33,16 @@ const locations = [
         phone: "+1 302.273.1130",
         email: "delaware@enfycon.com",
         image: "/images/locations/delaware.png",
+    },
+    {
+        id: 7,
+        title: "Dubai, UAE",
+        region: "uae",
+        regionName: "UAE (Middle East)",
+        address: "Dubai / Abu Dhabi, United Arab Emirates",
+        phone: "+1 201.201.7078",
+        email: "uae@enfycon.com",
+        image: "/images/locations/dubai.jpg",
     },
     {
         id: 4,
@@ -69,6 +79,43 @@ const locations = [
 const LocationSection = ({ id }) => {
     const [activeRegion, setActiveRegion] = useState("all");
 
+    useEffect(() => {
+        const handleHash = () => {
+            const hash = typeof window !== "undefined" ? window.location.hash : "";
+            if (!hash) return;
+
+            if (hash.includes("usa")) {
+                setActiveRegion("usa");
+            } else if (hash.includes("india")) {
+                setActiveRegion("india");
+            } else if (hash.includes("uae")) {
+                setActiveRegion("uae");
+            } else if (hash.includes("locations")) {
+                setActiveRegion("all");
+            }
+
+            if (hash.startsWith("#locations")) {
+                const target = document.getElementById(id || "locations");
+                if (target) {
+                    const scrollHandler = () => {
+                        const smoother = window.ScrollSmoother ? window.ScrollSmoother.get() : null;
+                        if (smoother) {
+                            smoother.scrollTo(target, true, "top 80");
+                        } else {
+                            target.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }
+                    };
+                    setTimeout(scrollHandler, 150);
+                    setTimeout(scrollHandler, 500);
+                }
+            }
+        };
+
+        handleHash();
+        window.addEventListener("hashchange", handleHash);
+        return () => window.removeEventListener("hashchange", handleHash);
+    }, [id]);
+
     const filteredLocations = activeRegion === "all"
         ? locations
         : locations.filter(loc => loc.region === activeRegion);
@@ -86,7 +133,7 @@ const LocationSection = ({ id }) => {
                     </div>
                 </div>
 
-                {/* Filter Tabs (Nisum Style) */}
+                {/* Filter Tabs */}
                 <div className="row mb-5">
                     <div className="col-12 d-flex justify-content-center">
                         <div className="location-filter-tabs d-inline-flex gap-2 p-1 rounded-pill" style={{ background: "#f0f4fc", border: "1px solid #e0e8f9" }}>
@@ -111,16 +158,28 @@ const LocationSection = ({ id }) => {
                             >
                                 India
                             </button>
+                            <button
+                                className={`btn px-4 py-2 rounded-pill font-weight-bold transition-all ${activeRegion === "uae" ? "btn-primary text-white shadow-sm" : "btn-link text-dark text-decoration-none"}`}
+                                onClick={() => setActiveRegion("uae")}
+                                style={{ fontSize: "0.95rem" }}
+                            >
+                                UAE
+                            </button>
                         </div>
                     </div>
                 </div>
 
-                {/* Location Cards Grid */}
+                {/* Location Cards Grid (4 on row 1, 3 on row 2) */}
                 <div className="row row-gap-4 justify-content-center">
-                    {filteredLocations.map((loc, index) => (
-                        <div key={loc.id} className="col-lg-4 col-md-6">
-                            <div className="location-card h-100 wow fadeInUp" data-wow-delay={`${0.1 * (index + 1)}s`}>
-                                <div className="location-image" style={{ height: "220px", overflow: "hidden" }}>
+                    {filteredLocations.map((loc, index) => {
+                        const colClass = activeRegion === "all"
+                            ? (index < 4 ? "col-xl-3 col-lg-3 col-md-6" : "col-xl-4 col-lg-4 col-md-6")
+                            : (filteredLocations.length === 1 ? "col-xl-5 col-lg-6 col-md-8" : "col-xl-4 col-lg-4 col-md-6");
+
+                        return (
+                            <div key={loc.id} className={colClass}>
+                                <div className="location-card h-100 wow fadeInUp" data-wow-delay={`${0.1 * (index + 1)}s`}>
+                                <div className="location-image">
                                     <Image
                                         src={loc.image}
                                         alt={loc.title}
@@ -132,27 +191,29 @@ const LocationSection = ({ id }) => {
                                 </div>
                                 <div className="location-content p-4 d-flex flex-column justify-content-between">
                                     <div>
-                                        <h3 className="location-title mb-3" style={{ fontSize: "1.25rem", fontWeight: "700" }}>{loc.title}</h3>
+                                        <h3 className="location-title mb-3">{loc.title}</h3>
                                         <div className="location-info">
-                                            <p className="address mb-3 text-muted" style={{ fontSize: "0.92rem", lineHeight: "1.5" }}>
-                                                <i className="tji-location-3 me-2 text-primary"></i> {loc.address}
+                                            <p className="address">
+                                                <i className="tji-location-3"></i>
+                                                <span>{loc.address}</span>
                                             </p>
                                             {loc.phone && (
-                                                <p className="contact-link mb-2" style={{ fontSize: "0.92rem" }}>
-                                                    <i className="tji-phone me-2 text-primary"></i>
-                                                    <Link href={`tel:${loc.phone.replace(/\s+/g, '')}`} className="text-dark text-decoration-none font-weight-semibold">{loc.phone}</Link>
+                                                <p className="contact-link">
+                                                    <i className="tji-phone"></i>
+                                                    <Link href={`tel:${loc.phone.replace(/\s+/g, '')}`}>{loc.phone}</Link>
                                                 </p>
                                             )}
-                                            <p className="contact-link mb-0" style={{ fontSize: "0.92rem" }}>
-                                                <i className="tji-envelop me-2 text-primary"></i>
-                                                <Link href={`mailto:${loc.email}`} className="text-dark text-decoration-none font-weight-semibold">{loc.email}</Link>
+                                            <p className="contact-link">
+                                                <i className="tji-envelop"></i>
+                                                <Link href={`mailto:${loc.email}`}>{loc.email}</Link>
                                             </p>
                                         </div>
                                     </div>
                                 </div>
+                                </div>
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             </div>
         </section>

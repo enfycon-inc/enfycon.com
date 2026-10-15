@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Local draft routes (excluded from production & Vercel)
+src/app/home-2/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

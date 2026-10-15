@@ -8,12 +8,16 @@ if (typeof window !== "undefined") {
     window.isPausedRef = isPausedRef;
 }
 
-const ResourceAugmentationFramework = () => {
+const ResourceAugmentationFramework = ({
+    stages: customStages,
+    title = "The enfycon Resource Augmentation Framework",
+    subtitle = "A structured 6-stage delivery framework to systematically identify, evaluate, deploy, and scale your technology workforce."
+} = {}) => {
     const [activeStage, setActiveStage] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
     isPausedRef.current = isPaused;
 
-    const stages = [
+    const defaultStages = [
         {
             step: "01",
             navTitle: "UNDERSTAND",
@@ -106,7 +110,8 @@ const ResourceAugmentationFramework = () => {
         }
     ];
 
-    const current = stages[activeStage];
+    const stages = customStages && customStages.length > 0 ? customStages : defaultStages;
+    const current = stages[activeStage] || stages[0];
 
     // Automatically advance through the stages every 3.8 seconds when user is not hovering
     useEffect(() => {
@@ -171,13 +176,13 @@ const ResourceAugmentationFramework = () => {
                             className="title fw-bold text-dark mt-1 mb-2"
                             style={{ fontSize: "28px", letterSpacing: "-0.02em", lineHeight: "1.25" }}
                         >
-                            The enfycon Resource Augmentation Framework
+                            {title}
                         </h2>
                         <p
                             className="text-secondary mx-auto mb-0"
                             style={{ fontSize: "15px", maxWidth: "660px", lineHeight: "1.65", color: "#475569" }}
                         >
-                            A structured 6-stage delivery framework to systematically identify, evaluate, deploy, and scale your technology workforce.
+                            {subtitle}
                         </p>
                     </div>
                 </div>

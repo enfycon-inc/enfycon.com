@@ -1045,7 +1045,10 @@ export const PUBLICATIONS_PAGE_SCHEMA = [
 export function getServiceSchema(id) {
   switch (id) {
     case "digital-engineering-solutions":
+    case "digital-engineering":
     case "it-professional-staffing":
+    case "resource-augmentation":
+    case "resource-augmentation-2":
       return IT_STAFFING_SCHEMA;
     case "ai-allied-services":
       return AI_SERVICES_SCHEMA;

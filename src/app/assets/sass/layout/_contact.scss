@@ -491,8 +491,8 @@ START: Contact CSS
 		}
 
 		&.loc-2 {
-			top: 48%;
-			inset-inline-start: 72%;
+			top: 46%;
+			inset-inline-start: 73%;
 			width: 30px;
 			height: 30px;
 			display: flex;
@@ -530,7 +530,70 @@ START: Contact CSS
 
 		&.loc-5 {
 			top: 58%;
-			inset-inline-start: 68%;
+			inset-inline-start: 67%;
+
+			.location-tooltip {
+				transform: translateX(-18%);
+
+				&::after {
+					inset-inline-start: 22px;
+				}
+			}
+		}
+
+		&.loc-6 {
+			top: 46%;
+			inset-inline-start: 58.5%;
+			background-color: var(--tj-color-theme-primary);
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+			width: 30px;
+			height: 30px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			.uae-text {
+				color: #fff;
+				font-size: 9px;
+				font-weight: 800;
+				line-height: 1;
+				text-transform: uppercase;
+			}
+
+			@media #{$lg, $md, $sm, $xs} {
+				width: 24px;
+				height: 24px;
+
+				.uae-text {
+					font-size: 8px;
+				}
+			}
+
+			&::after {
+				background: var(--tj-color-theme-primary);
+				opacity: 0.4;
+			}
+
+			.location-tooltip {
+				transform: translateX(-78%);
+
+				&::after {
+					inset-inline-start: 78%;
+				}
+			}
+		}
+
+		&.loc-7 {
+			top: 52%;
+			inset-inline-start: 74%;
+
+			.location-tooltip {
+				transform: translateX(-20%);
+
+				&::after {
+					inset-inline-start: 24px;
+				}
+			}
 		}
 
 		&::after {
@@ -547,19 +610,23 @@ START: Contact CSS
 		}
 
 		&:hover {
+			z-index: 50;
+
 			.location-tooltip {
 				opacity: 1;
 				visibility: visible;
 				margin-bottom: 42px;
+				pointer-events: auto;
 			}
 		}
 	}
 
 	&-tooltip {
-		width: 222px;
+		width: 212px;
 		background-color: var(--tj-color-theme-primary);
-		font-size: 14px;
-		padding: 15px;
+		font-size: 13px;
+		line-height: 1.4;
+		padding: 12px 14px;
 		position: absolute;
 		margin-bottom: 35px;
 		inset-inline-start: 50%;
@@ -569,6 +636,9 @@ START: Contact CSS
 		opacity: 0;
 		visibility: hidden;
 		transition: all 0.3s ease-in-out;
+		pointer-events: none;
+		border-radius: 6px;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 
 		&::after {
 			content: "";

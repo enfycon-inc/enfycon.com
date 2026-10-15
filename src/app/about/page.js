@@ -44,14 +44,22 @@ export default function About() {
 					<main>
 						<HeaderSpace />
 						<FullScreenHero
-							title={"Building Success Together"}
+							title={"We Build What Businesses Need Next."}
 							text={[
-								"At enfycon, we empower enterprises to navigate the digital future with confidence. Specializing in AI-driven solutions and agentic workflows, we partner with clients globally to drive innovation, modernize legacy systems, and achieve sustainable growth.",
-								"Our commitment to excellence and client success is the cornerstone of everything we build.",
+								"enfycon is a global technology and transformation partner helping organizations innovate, modernize, and scale.",
+								"We combine: AI + Engineering + Data + Security + Talent to turn ambitious ideas into practical business outcomes.",
 							]}
 							breadcrums={[{ name: "About Us", path: "/about" }]}
 							image={"/images/bg/service-banner.jpg"}
 							id="building-success-together"
+							trustPoints={[
+								"AI & Intelligence",
+								"Digital Engineering",
+								"Data & Analytics",
+								"Cybersecurity",
+								"Global Talent Augmentation",
+								"Digital Marketing",
+							]}
 						/>
 						<FounderStory id="founders-story" />
 

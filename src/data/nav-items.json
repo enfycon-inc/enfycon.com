@@ -45,6 +45,7 @@
 			{
 				"id": 2,
 				"name": "Our Leaders",
+				"path": "/about#leadership",
 				"items": [
 					{
 						"id": 1,
@@ -57,18 +58,25 @@
 			{
 				"id": 4,
 				"name": "Locations",
+				"path": "/about#locations",
 				"items": [
 					{
 						"id": 1,
 						"name": "USA",
 						"icon": "fa-light fa-flag-usa",
-						"path": "/about#locations"
+						"path": "/about#locations-usa"
 					},
 					{
 						"id": 2,
 						"name": "India",
 						"icon": "fa-light fa-globe-asia",
-						"path": "/about#locations"
+						"path": "/about#locations-india"
+					},
+					{
+						"id": 3,
+						"name": "UAE",
+						"icon": "fa-light fa-earth-middle-east",
+						"path": "/about#locations-uae"
 					}
 				]
 			}
@@ -123,12 +131,31 @@
 						"name": "Core Engineering",
 						"icon": "fa-light fa-cloud-arrow-up",
 						"path": "/services/digital-engineering/core-engineering"
+					}
+				]
+			},
+			{
+				"id": 20,
+				"name": "Resource Augmentation",
+				"path": "/services/resource-augmentation",
+				"items": [
+					{
+						"id": 1,
+						"name": "Global Tech Augmentation",
+						"icon": "fa-light fa-laptop-code",
+						"path": "/services/resource-augmentation/global-tech"
+					},
+					{
+						"id": 2,
+						"name": "Global Non-Tech Augmentation",
+						"icon": "fa-light fa-users",
+						"path": "/services/resource-augmentation/global-non-tech"
 					},
 					{
 						"id": 3,
-						"name": "Resource Augmentation",
-						"icon": "fa-light fa-users-gear",
-						"path": "/services/digital-engineering/resource-augmentation"
+						"name": "UAE Workforce Solutions",
+						"icon": "fa-light fa-building",
+						"path": "/services/resource-augmentation/uae-workforce"
 					}
 				]
 			},

@@ -9,7 +9,12 @@ if (typeof window !== "undefined") {
     window.isPausedRef = isPausedRef;
 }
 
-const ResourceAugmentationModels = ({ models }) => {
+const ResourceAugmentationModels = ({
+    models,
+    title = "Our Resource Augmentation Models",
+    subtitle = "Whether you need a single specialized engineer deployed this week or a scalable offshore development center, enfycon provides structured models calibrated to your speed, governance, and budget.",
+    badgeText = "Engagement Architecture"
+}) => {
     const [activeIdx, setActiveIdx] = useState(0);
 
     if (!models || models.length === 0) return null;
@@ -55,20 +60,19 @@ const ResourceAugmentationModels = ({ models }) => {
                                 letterSpacing: "0.08em"
                             }}
                         >
-                            Engagement Architecture
+                            {badgeText}
                         </span>
                         <h2
                             className="title fw-bold text-dark mt-1 mb-2"
                             style={{ fontSize: "30px", letterSpacing: "-0.02em", lineHeight: "1.25" }}
                         >
-                            Our Resource Augmentation Models
+                            {title}
                         </h2>
                         <p
                             className="text-secondary mx-auto mb-0"
                             style={{ fontSize: "15.5px", maxWidth: "660px", lineHeight: "1.65", color: "#475569" }}
                         >
-                            Whether you need a single specialized engineer deployed this week or a scalable offshore development center,
-                            enfycon provides structured models calibrated to your speed, governance, and budget.
+                            {subtitle}
                         </p>
                     </div>
                 </div>
@@ -83,7 +87,7 @@ const ResourceAugmentationModels = ({ models }) => {
                         const isActive = activeIdx === idx;
                         const badgeInfo = badges[idx] || { label: "Enterprise Ready", icon: "fa-solid fa-check" };
 
-                        const specs = [
+                        const specs = model.specs || [
                             {
                                 label: "Deployment SLA",
                                 val: idx === 0 ? "48–72 Hours" : idx === 1 ? "1–2 Weeks" : "2–4 Weeks",
@@ -101,7 +105,7 @@ const ResourceAugmentationModels = ({ models }) => {
                             }
                         ];
 
-                        const highlights = idx === 0
+                        const highlights = model.highlights || (idx === 0
                             ? [
                                 "Rapid talent shortlist vetted within 48 hours",
                                 "Covers Software, Cloud/DevOps, AI/ML & Cyber",
@@ -120,7 +124,7 @@ const ResourceAugmentationModels = ({ models }) => {
                                 "You control: roadmaps, sprint goals, and code",
                                 "enfycon handles: payroll, hardware, HR & compliance",
                                 "High cost-efficiency with enterprise security"
-                            ];
+                            ]);
 
                         return (
                             <div className="col-lg-4 d-flex" key={model.id || idx}>

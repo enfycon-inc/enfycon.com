@@ -57,9 +57,12 @@ const ServicesCategorized = ({ activeCategoryId }) => {
                         ? category.services
                         : category.services.slice(startIndex, endIndex);
 
+                    const isDigitalEngineering = category.id === "digital-engineering";
+
                     return (
                         <div
                             key={category.id}
+                            id={category.id}
                             className={`service-category-section ${categoryIdx > 0 ? "mt-5 pt-5" : ""
                                 }`}
                         >
@@ -101,7 +104,14 @@ const ServicesCategorized = ({ activeCategoryId }) => {
                             {/* Service Cards */}
                             <div className="row row-gap-4 mb-4">
                                 {currentServices.map((service, idx) => (
-                                    <div key={service.id} className="col-lg-4 col-md-6">
+                                    <div
+                                        key={service.id}
+                                        className={
+                                            isDigitalEngineering
+                                                ? "col-lg-6 col-md-6"
+                                                : "col-lg-4 col-md-6"
+                                        }
+                                    >
                                         <ServiceCard7 service={service} idx={idx} categoryId={category.id} />
                                     </div>
                                 ))}

@@ -645,290 +645,49 @@ const rawServiceCategories = [
                         img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85",
                         img4: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85",
                         iconName: "tji-service-2"
-                },
-                {
-                        id: "resource-augmentation",
-                        aliasId: "global-engineering",
-                        title: "Resource Augmentation",
-                        shortTitle: "Resource Augmentation",
-                        canonicalUrl: "https://www.enfycon.com/services/digital-engineering/resource-augmentation",
-                        alternateNames: [
-                                "US IT Staffing",
-                                "US Technology Resource Augmentation",
-                                "Domestic Resource Augmentation",
-                                "Offshore Dedicated Teams",
-                                "Contract IT Staffing",
-                                "IT Staffing Agency"
-                        ],
-                        contextDescription: "Extend your team with specialized technology professionals, increase delivery capacity, and scale your workforce without unnecessary hiring complexity.",
-                        metaTitle: "Resource Augmentation & Talent Solutions | enfycon",
-                        metaDescription: "Extend your team with enfycon's flexible Resource Augmentation services: US Technology Hiring, Domestic Talent Solutions, and Offshore Dedicated Teams.",
-                        keywords: [
-                                "Resource Augmentation",
-                                "Technology Talent Solutions",
-                                "US Technology Resource Augmentation",
-                                "Domestic Resource Augmentation",
-                                "Offshore Dedicated Resources",
-                                "Software Engineering Augmentation",
-                                "Cloud DevOps Specialists",
-                                "AI ML Engineers",
-                                "Contract to Hire",
-                                "Team Augmentation"
-                        ],
-                        desc: "Extend Your Team. Add the Right Resources. Accelerate Delivery.",
-                        catchyTitle: "Extend Your Team. Add the Right Resources. Accelerate Delivery.",
-                        overview: "Business requirements don't always fit into a fixed hiring plan.\n\nA project may need additional developers today, a cloud specialist next month, and an entire engineering team for the next phase. Resource Augmentation gives you the flexibility to add skilled professionals exactly when your business needs them.\n\nEnfycon helps organizations access experienced technology professionals who can integrate with existing teams, processes, tools, and delivery models.\n\nFrom individual specialists to dedicated teams, our resource augmentation and staffing solutions help you close skill gaps, increase delivery capacity, and scale your workforce without unnecessary hiring complexity.\n\nTraditional staffing services can help organizations find talent, but resource augmentation goes further by focusing on how those resources integrate into your existing team and delivery structure. Add the expertise you need. When you need it. Whether you need one specialist or an entire technical team, Enfycon helps you build the right resource structure around your project requirements.",
-                        ourServicesList: [
-                                "US Technology Resource Augmentation",
-                                "Domestic Resource Augmentation",
-                                "Offshore Dedicated Engineering Teams",
-                                "Contract, Contract-to-Hire & Direct Placement",
-                                "24–48 Hour Rapid Talent Shortlists",
-                                "Enterprise Full-Stack & Cloud Engineering",
-                                "Autonomous AI & ML Specialist Deployment",
-                                "Turnkey Offshore Operations & Compliance"
-                        ],
-                        models: [
-                                {
-                                        id: "us-technology-resource-augmentation",
-                                        aliasId: "us-it-staffing",
-                                        number: "01",
-                                        title: "US Technology Resource Augmentation",
-                                        tagline: "Specialized Talent. Faster Deployment.",
-                                        description: "Access experienced technology professionals across high-demand technology domains. Enfycon supports resource requirements across Software Engineering, Cloud & DevOps, AI & Machine Learning, Data Engineering, Cybersecurity, and Enterprise Systems. Our flexible engagement models support contract, contract-to-hire, and permanent technology requirements.",
-                                        bestFor: "Organizations that need specialized technical resources without extending lengthy traditional recruitment cycles.",
-                                        items: [
-                                                "Software Engineering",
-                                                "Cloud & DevOps",
-                                                "AI & Machine Learning",
-                                                "Data Engineering",
-                                                "Cybersecurity",
-                                                "Enterprise Systems"
-                                        ],
-                                        icon: "fa-regular fa-bolt",
-                                        image: "/images/service/us-it-staffing.png",
-                                        route: "/services/digital-engineering/resource-augmentation/us-technology-resource-augmentation"
-                                },
-                                {
-                                        id: "domestic-resource-augmentation",
-                                        aliasId: "domestic-it-staffing",
-                                        number: "02",
-                                        title: "Domestic Resource Augmentation",
-                                        tagline: "Local Resources. Seamless Collaboration.",
-                                        description: "Expand your existing team with skilled technology professionals who can work across on-site, hybrid, and remote environments. Our domestic resource solutions focus on technical capability as well as cultural and operational alignment, helping augmented professionals integrate naturally with your existing workforce.",
-                                        bestFor: "Organizations that need additional local technology resources while maintaining operational and cultural alignment.",
-                                        items: [
-                                                "Temporary resource gaps",
-                                                "Project-based requirements",
-                                                "Specialized skill requirements",
-                                                "Increased development capacity",
-                                                "Local technology hiring needs"
-                                        ],
-                                        icon: "fa-regular fa-users",
-                                        image: "/images/service/domestic-it-staffing.png",
-                                        route: "/services/digital-engineering/resource-augmentation/domestic-resource-augmentation"
-                                },
-                                {
-                                        id: "offshore-dedicated-resources",
-                                        aliasId: "offshore-dedicated-teams",
-                                        number: "03",
-                                        title: "Offshore Dedicated Resources",
-                                        tagline: "Global Talent. Dedicated Capacity.",
-                                        description: "When your project requires more than individual resources, Enfycon can help build dedicated offshore teams that function as an extension of your existing engineering organization. This model combines resource augmentation, dedicated staffing, and global talent access to help organizations scale engineering capacity around their delivery roadmap.",
-                                        bestFor: "Organizations looking to build scalable engineering capacity without establishing an entirely new internal operation.",
-                                        clientControls: [
-                                                "Product direction",
-                                                "Roadmaps",
-                                                "Priorities",
-                                                "Sprint planning",
-                                                "Daily tasks"
-                                        ],
-                                        enfyconSupports: [
-                                                "Recruitment",
-                                                "Infrastructure",
-                                                "HR administration",
-                                                "Legal compliance",
-                                                "Team operations"
-                                        ],
-                                        icon: "fa-regular fa-globe",
-                                        image: "/images/service/offshore-dedicated-teams.png",
-                                        route: "/services/digital-engineering/resource-augmentation/offshore-dedicated-resources"
-                                }
-                        ],
-                        comparison: {
-                                traditional: {
-                                        title: "Traditional Staffing",
-                                        steps: ["Identify", "Recruit", "Interview", "Hire", "Onboard"],
-                                        focus: "Traditional staffing typically focuses on filling an open permanent position."
-                                },
-                                augmentation: {
-                                        title: "Resource Augmentation",
-                                        steps: ["Identify Need", "Find Resources", "Evaluate", "Deploy", "Scale"],
-                                        focus: "Resource augmentation focuses on adding immediate capability to an existing team."
-                                },
-                                summary: "The difference is flexibility. Instead of building your workforce only around permanent positions, you can build capacity around your business requirements, project timelines, and technical needs."
-                        },
-                        frameworkSteps: [
-                                {
-                                        step: "01",
-                                        title: "UNDERSTAND",
-                                        desc: "We understand your project, technical requirements, existing team, and resource gap."
-                                },
-                                {
-                                        step: "02",
-                                        title: "DEFINE",
-                                        desc: "We identify the skills, experience, roles, and number of resources required."
-                                },
-                                {
-                                        step: "03",
-                                        title: "IDENTIFY",
-                                        desc: "We source professionals from relevant technology talent pools."
-                                },
-                                {
-                                        step: "04",
-                                        title: "VET",
-                                        desc: "Resources are evaluated for technical capability, experience, and organizational fit."
-                                },
-                                {
-                                        step: "05",
-                                        title: "DEPLOY",
-                                        desc: "Selected resources integrate with your existing teams, tools, and workflows."
-                                },
-                                {
-                                        step: "06",
-                                        title: "SCALE",
-                                        desc: "Increase, reduce, or reshape your resource capacity as project requirements evolve."
-                                }
-                        ],
-                        challenges: [
-                                {
-                                        title: "Delayed Project Timelines",
-                                        desc: "Waiting months to hire the right person pushes delivery milestones back and puts deliverables at risk.",
-                                        icon: "fa-regular fa-clock"
-                                },
-                                {
-                                        title: "Missed Business Opportunities",
-                                        desc: "Without fast access to talent, market windows close before your product reaches users.",
-                                        icon: "fa-regular fa-briefcase"
-                                },
-                                {
-                                        title: "Overloaded Internal Teams",
-                                        desc: "Core developers burn out trying to cover too many roles, reducing output quality and retention.",
-                                        icon: "fa-regular fa-users-slash"
-                                },
-                                {
-                                        title: "Specialized Skill Gaps",
-                                        desc: "High-demand domains like AI/ML, Cloud, and Cybersecurity are difficult to find quickly via standard recruiting.",
-                                        icon: "fa-regular fa-puzzle-piece"
-                                },
-                                {
-                                        title: "Increased Recruitment Costs",
-                                        desc: "Agency fees, advertising, and lengthy interview rounds run up costs without guaranteed results.",
-                                        icon: "fa-regular fa-money-bill-trend-up"
-                                },
-                                {
-                                        title: "Slower Product Development",
-                                        desc: "Development velocity stalls, leaving competitive advantages on the table while waiting for headcount approvals.",
-                                        icon: "fa-regular fa-hourglass-end"
-                                }
-                        ],
-                        keyBenefitsDescription: "When Should You Consider Resource Augmentation? Resource augmentation is particularly valuable when business priorities shift faster than traditional hiring permits.",
-                        keyBenefits: [
-                                {
-                                        title: "Need Specialized Expertise",
-                                        icon: "fa-regular fa-brain-circuit",
-                                        items: ["Your internal team doesn't have the technical skills required for a specific initiative."]
-                                },
-                                {
-                                        title: "Have a Temporary Resource Gap",
-                                        icon: "fa-regular fa-user-plus",
-                                        items: ["You need additional developers, engineers, analysts, or specialists for a particular project or delivery phase."]
-                                },
-                                {
-                                        title: "Need to Accelerate Development",
-                                        icon: "fa-regular fa-rocket",
-                                        items: ["Your existing team has the capability but not enough bandwidth to meet the roadmap."]
-                                },
-                                {
-                                        title: "Scaling a Technology Initiative",
-                                        icon: "fa-regular fa-chart-line-up",
-                                        items: ["A new product, migration, modernization, or transformation initiative requires additional technical resources."]
-                                },
-                                {
-                                        title: "Want Workforce Flexibility",
-                                        icon: "fa-regular fa-sliders",
-                                        items: ["You need the ability to increase or reduce technical capacity as business requirements change."]
-                                },
-                                {
-                                        title: "Reduce Recruitment Overhead & Risk",
-                                        icon: "fa-regular fa-shield-check",
-                                        items: ["Eliminate lengthy recruitment cycles, agency placement fees, and hiring risks with pre-vetted professionals ready to deploy."]
-                                }
-                        ],
-                        whyUsItems: [
-                                {
-                                        title: "Specialized Technology Resources",
-                                        desc: "Enfycon provides access to professionals across AI/ML, Cloud, Data Engineering, Cybersecurity, Software Development, and other technology domains.",
-                                        icon: "fa-regular fa-microchip"
-                                },
-                                {
-                                        title: "Rapid Resource Deployment",
-                                        desc: "For US technology hiring requirements, Enfycon delivers qualified shortlists within 24–48 hours, supported by a pre-vetted pool of 50,000+ professionals.",
-                                        icon: "fa-regular fa-bolt"
-                                },
-                                {
-                                        title: "Flexible Scaling",
-                                        desc: "Resources can be scaled up or down according to project phases and changing roadmap requirements.",
-                                        icon: "fa-regular fa-chart-simple"
-                                },
-                                {
-                                        title: "Technical Evaluation",
-                                        desc: "Our process includes technical assessments, coding challenges, architectural interviews, behavioral assessments, reference checks, and background verification.",
-                                        icon: "fa-regular fa-clipboard-check"
-                                },
-                                {
-                                        title: "Dedicated Support",
-                                        desc: "Dedicated account managers help align resource requirements with your technical stack, culture, and project objectives.",
-                                        icon: "fa-regular fa-headset"
-                                },
-                                {
-                                        title: "Seamless Team Integration",
-                                        desc: "Augmented professionals integrate directly into your existing agile workflows, tooling, and team culture with complete compliance and IP safety.",
-                                        icon: "fa-regular fa-handshake-simple"
-                                }
-                        ],
-                        faqs: [
-                                {
-                                        question: "How does Resource Augmentation differ from traditional staffing?",
-                                        answer: "Traditional staffing typically focuses on filling an open permanent position (Identify → Recruit → Interview → Hire → Onboard). Resource augmentation focuses on adding immediate capability to an existing team (Identify Need → Find Resources → Evaluate → Deploy → Scale), giving you elasticity and speed."
-                                },
-                                {
-                                        question: "How fast can Enfycon deploy technology resources?",
-                                        answer: "For US technology hiring requirements, qualified shortlists are delivered within 24–48 hours, supported by our pre-vetted pool of 50,000+ professionals."
-                                },
-                                {
-                                        question: "What technology domains does Enfycon support?",
-                                        answer: "We support Software Engineering, Cloud & DevOps, AI & Machine Learning, Data Engineering, Cybersecurity, Enterprise Systems, and niche modern stacks."
-                                },
-                                {
-                                        question: "What engagement models are available for Resource Augmentation?",
-                                        answer: "Our flexible engagement models support contract, contract-to-hire, and permanent technology requirements across on-site, hybrid, and remote setups."
-                                },
-                                {
-                                        question: "How does Enfycon ensure the quality of augmented professionals?",
-                                        answer: "Our rigorous evaluation includes technical assessments, coding challenges, architectural interviews, behavioral assessments, reference checks, and background verification."
-                                },
-                                {
-                                        question: "How do dedicated offshore resources function with our internal team?",
-                                        answer: "Offshore dedicated teams function as a direct extension of your engineering organization. Your organization maintains control over product direction, roadmaps, priorities, sprint planning, and daily tasks, while Enfycon manages recruitment, infrastructure, HR administration, legal compliance, and operations."
-                                }
-                        ],
-                        img: "/images/service/it-staffing-banner.png",
-                        img4: "/images/service/it-staffing-banner.png",
-                        iconName: "tji-service-3"
                 }
         ]
-},
+    },
+    {
+        id: "resource-augmentation",
+        aliasId: "resource-augmentation-2",
+        name: "Resource Augmentation",
+        title: "Global Resource Augmentation & Workforce Solutions",
+        metaTitle: "Global Resource Augmentation & Workforce Solutions | enfycon",
+        metaDescription: "The Right People. At the Right Time. Anywhere. Scale your organization with specialized global talent across technology, professional functions, healthcare, manufacturing, logistics, and operations.",
+        desc: "The Right People. At the Right Time. Anywhere. We connect ambitious enterprises with specialized technology, professional, healthcare, engineering, manufacturing, and operational talent across global markets.",
+        img: "/images/service/custom-ai-services-banner.png",
+        img4: "/images/service/custom-ai-services-banner.png",
+        services: [
+            {
+                id: "global-tech",
+                title: "Global Tech Augmentation",
+                catchyTitle: "Your Technology Team, Without the Talent Bottleneck",
+                desc: "Build and scale technology teams with access to specialized global professionals across software, cloud, AI, data, and cybersecurity.",
+                img4: "/images/service/global-tech-hero.jpg",
+                href: "/services/resource-augmentation/global-tech",
+                tags: ["Software Engineering", "Cloud & DevOps", "AI & Data", "Cybersecurity"]
+            },
+            {
+                id: "global-non-tech",
+                title: "Global Non-Tech Augmentation",
+                catchyTitle: "Because Business Runs on More Than Technology",
+                desc: "Access global professional and operational talent across finance, HR, business operations, administration, and customer service.",
+                img4: "/images/service/global-non-tech-hero.jpg",
+                href: "/services/resource-augmentation/global-non-tech",
+                tags: ["Finance & Accounting", "HR & Talent", "Operations", "Sales & BD"]
+            },
+            {
+                id: "uae-workforce",
+                title: "UAE Workforce Solutions",
+                catchyTitle: "Global Talent. UAE-Ready.",
+                desc: "Build high-performing teams in the UAE and Middle East with access to technology, professional, healthcare, engineering, and logistics talent.",
+                img4: "/images/service/uae-workforce-hero.jpg",
+                href: "/services/resource-augmentation/uae-workforce",
+                tags: ["Technology", "Professional", "Healthcare", "Industrial"]
+            }
+        ]
+    },
     {
         id: "data-analytics",
         name: "Data & Analytics",
