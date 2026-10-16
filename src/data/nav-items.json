@@ -303,6 +303,36 @@
 				"name": "Tourism",
 				"icon": "fa-light fa-plane-departure",
 				"path": "/industries/tourism"
+			},
+			{
+				"id": 10,
+				"name": "Automotive",
+				"icon": "fa-light fa-car",
+				"path": "/industries/automotive"
+			},
+			{
+				"id": 11,
+				"name": "Textile & Apparel",
+				"icon": "fa-light fa-shirt",
+				"path": "/industries/textile"
+			},
+			{
+				"id": 12,
+				"name": "FMCG",
+				"icon": "fa-light fa-cart-shopping",
+				"path": "/industries/fmcg"
+			},
+			{
+				"id": 13,
+				"name": "Electronics",
+				"icon": "fa-light fa-microchip",
+				"path": "/industries/electronics"
+			},
+			{
+				"id": 14,
+				"name": "Energy & Utilities",
+				"icon": "fa-light fa-bolt",
+				"path": "/industries/energy"
 			}
 		]
 	},

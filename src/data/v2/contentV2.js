@@ -651,62 +651,80 @@ export const INDUSTRIES_V2 = {
         {
             title: "BFSI",
             desc: "Build secure, intelligent, and customer-focused financial experiences.",
-            image: "/images/industries/banking/digital-banking-transformation.jpg"
+            image: "/images/industries/banking/digital-banking-transformation.jpg",
+            href: "/industries/banking-financial-services"
         },
         {
             title: "Healthcare",
             desc: "Transform healthcare delivery, operations, and workforce capabilities.",
-            image: "/images/industries/health-care.jpg"
+            image: "/images/industries/health-care.jpg",
+            href: "/industries/healthcare"
         },
         {
             title: "Manufacturing",
             desc: "Power smarter factories, stronger operations, and Industry 4.0 transformation.",
-            image: "/images/industries/manufacturing.jpg"
+            image: "/images/industries/manufacturing.jpg",
+            href: "/industries/manufacturing"
         },
         {
             title: "Automotive",
             desc: "Accelerate connected, intelligent, and efficient automotive ecosystems.",
-            image: "/images/industries/automotive.jpg"
+            image: "/images/industries/automotive.jpg",
+            href: "/industries/automotive"
         },
         {
             title: "Logistics & Supply Chain",
             desc: "Build resilient operations powered by technology and people.",
-            image: "/images/industries/supply-chain.jpg"
+            image: "/images/industries/supply-chain.jpg",
+            href: "/industries/supply-chain-logistics"
         },
         {
             title: "Government",
             desc: "Create secure, accessible, and citizen-centric digital services.",
-            image: "/images/industries/government/govt.jpeg"
+            image: "/images/industries/government/govt.jpeg",
+            href: "/industries/government"
         },
         {
             title: "HCM",
             desc: "Transform how organizations manage people, talent, and workforce operations.",
-            image: "/images/industries/human-resource.jpg"
+            image: "/images/industries/human-resource.jpg",
+            href: "/industries/human-capital-management"
         },
         {
             title: "Legal",
             desc: "Modernize legal workflows with AI and digital technology.",
-            image: "/images/industries/legal.jpg"
+            image: "/images/industries/legal.jpg",
+            href: "/industries/legal"
         },
         {
             title: "Textile & Apparel",
             desc: "Improve production, workforce, quality, and operational efficiency.",
-            image: "/images/industries/textile.jpg"
+            image: "/images/industries/textile.jpg",
+            href: "/industries/textile"
         },
         {
             title: "FMCG",
             desc: "Connect consumer demand with smarter operations and supply chains.",
-            image: "/images/industries/fmcg.jpg"
+            image: "/images/industries/fmcg.jpg",
+            href: "/industries/fmcg"
         },
         {
             title: "Electronics",
             desc: "Build smarter manufacturing and technology operations.",
-            image: "/images/industries/electronics.jpg"
+            image: "/images/industries/electronics.jpg",
+            href: "/industries/electronics"
         },
         {
             title: "Energy & Utilities",
             desc: "Support critical infrastructure with digital and workforce capabilities.",
-            image: "/images/industries/energy.jpg"
+            image: "/images/industries/energy.jpg",
+            href: "/industries/energy"
+        },
+        {
+            title: "Travel & Tourism",
+            desc: "Redefine the traveler journey with AI-driven booking, apps, and smart ecosystems.",
+            image: "/images/industries/tourism/banner.jpg",
+            href: "/industries/tourism"
         }
     ]
 };

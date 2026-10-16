@@ -1,28 +1,19 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { INDUSTRIES_V2 } from "@/data/v2/contentV2";
 
 const CATEGORIES = [
     { id: "all", label: "All Industries" },
     { id: "enterprise", label: "Finance & Enterprise", matches: ["BFSI", "HCM", "Legal", "Government"] },
     { id: "industrial", label: "Manufacturing & Tech", matches: ["Manufacturing", "Automotive", "Electronics", "Textile & Apparel"] },
-    { id: "infrastructure", label: "Supply Chain & Utilities", matches: ["Logistics & Supply Chain", "Healthcare", "FMCG", "Energy & Utilities"] }
+    { id: "infrastructure", label: "Supply Chain & Utilities", matches: ["Logistics & Supply Chain", "Healthcare", "FMCG", "Energy & Utilities", "Travel & Tourism"] }
 ];
 
 const IndustriesPage = () => {
     const { header, industries } = INDUSTRIES_V2;
     const [selectedCategory, setSelectedCategory] = useState("all");
-
-    const handleScrollToContact = (e) => {
-        e.preventDefault();
-        const contactEl = document.getElementById("contact-section");
-        if (contactEl) {
-            contactEl.scrollIntoView({ behavior: "smooth" });
-        } else {
-            window.location.href = "/contact-us";
-        }
-    };
 
     const filteredIndustries = industries.filter((ind) => {
         if (selectedCategory === "all") return true;
@@ -123,9 +114,8 @@ const IndustriesPage = () => {
                                         position: "relative"
                                     }}
                                 >
-                                    <a
-                                        href="#contact-section"
-                                        onClick={handleScrollToContact}
+                                    <Link
+                                        href={ind.href || "/contact-us"}
                                         aria-label={ind.title}
                                         style={{ display: "block", width: "100%", height: "100%" }}
                                     >
@@ -144,7 +134,7 @@ const IndustriesPage = () => {
                                             }}
                                             priority={idx < 4}
                                         />
-                                    </a>
+                                    </Link>
                                 </div>
 
                                 {/* Compact Content Area */}
@@ -165,13 +155,12 @@ const IndustriesPage = () => {
                                             marginBottom: "8px"
                                         }}
                                     >
-                                        <a
-                                            href="#contact-section"
-                                            onClick={handleScrollToContact}
+                                        <Link
+                                            href={ind.href || "/contact-us"}
                                             style={{ color: "#0f172a", textDecoration: "none" }}
                                         >
                                             {ind.title}
-                                        </a>
+                                        </Link>
                                     </h3>
 
                                     {/* Calibrated Description */}
@@ -189,9 +178,8 @@ const IndustriesPage = () => {
                                     </p>
 
                                     {/* Locked Bottom Link */}
-                                    <a
-                                        href="#contact-section"
-                                        onClick={handleScrollToContact}
+                                    <Link
+                                        href={ind.href || "/contact-us"}
                                         className="industry-link mt-auto pt-2"
                                         style={{
                                             color: "#2563eb",
@@ -205,7 +193,7 @@ const IndustriesPage = () => {
                                     >
                                         Explore Solutions
                                         <i className="tji-arrow-right" style={{ fontSize: "12px" }}></i>
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
                         </div>
