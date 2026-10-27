@@ -28,6 +28,10 @@ export async function POST(request) {
     const jobCode = (formData.get("jobCode") || "").trim();
     const linkedin = (formData.get("linkedin") || "").trim();
     const message = (formData.get("message") || "").trim();
+    const division = (formData.get("division") || "").trim().toLowerCase();
+    const noticePeriod = (formData.get("noticePeriod") || "").trim();
+    const currentCtc = (formData.get("currentCtc") || "").trim();
+    const expectedCtc = (formData.get("expectedCtc") || "").trim();
     const resumeFile = formData.get("resume"); // File object
     const photoFile = formData.get("photo");   // File object
 
@@ -109,11 +113,11 @@ export async function POST(request) {
           <!-- Main Content -->
           <tr>
             <td style="padding: 28px 34px;">
-              <!-- Position Badge -->
+              <!-- Position & Division Badge -->
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin-bottom: 22px;">
                 <tr>
-                  <td style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 700; color: #166534;">
-                    Position: ${displayPosition}
+                  <td style="background-color: ${division === "india" ? "#ecfdf5" : "#f0fdf4"}; border: 1px solid ${division === "india" ? "#a7f3d0" : "#bbf7d0"}; border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 700; color: ${division === "india" ? "#065f46" : "#166534"};">
+                    ${division === "india" ? "🇮🇳 INDIA DOMESTIC STAFFING · " : "🇺🇸 GLOBAL ENTERPRISE · "}Position: ${displayPosition}
                   </td>
                 </tr>
               </table>
@@ -152,6 +156,33 @@ export async function POST(request) {
                     ${workAuthorization || "Not specified"}
                   </td>
                 </tr>
+                ${noticePeriod ? `
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Notice Period
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #059669; font-weight: 700;">
+                    ${noticePeriod}
+                  </td>
+                </tr>` : ""}
+                ${currentCtc ? `
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Current CTC
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0f172a; font-weight: 500;">
+                    ${currentCtc}
+                  </td>
+                </tr>` : ""}
+                ${expectedCtc ? `
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Expected CTC
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0284c7; font-weight: 700;">
+                    ${expectedCtc}
+                  </td>
+                </tr>` : ""}
                 <tr>
                   <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
                     Current Location
@@ -340,9 +371,13 @@ export async function POST(request) {
 </body>
 </html>`;
 
-    // Recipient list for HR
+    const isIndia = division === "india" || country.toLowerCase() === "india" || jobCode.startsWith("IND");
+
+    // Recipient list for HR (Intelligent routing based on role division)
     const getRecipients = () => {
-      const configured = process.env.CAREER_EMAIL_RECIPIENTS || process.env.ADMIN_EMAIL_RECIPIENTS;
+      const configured = isIndia
+        ? (process.env.INDIA_CAREER_EMAIL_RECIPIENTS || process.env.CAREER_EMAIL_RECIPIENTS || process.env.ADMIN_EMAIL_RECIPIENTS)
+        : (process.env.CAREER_EMAIL_RECIPIENTS || process.env.ADMIN_EMAIL_RECIPIENTS);
       const defaultRecipients = ["info@enfycon.com", "sahadeb@enfycon.com", "ritu@enfycon.com"];
       if (!configured) return defaultRecipients;
 
@@ -361,16 +396,17 @@ export async function POST(request) {
 
     const recipients = getRecipients();
     const fromEmail = process.env.AZURE_USER_ID || "info@enfycon.com";
+    const subjectPrefix = isIndia ? "[India Domestic Staffing]" : "[US Career Application]";
 
     // 1. Dispatch Email to Enfycon HR Team (with Resume & Photo Attachments)
     await sendMail({
-      subject: `[Career Application] ${displayPosition} — ${name}`,
+      subject: `${subjectPrefix} ${displayPosition} — ${name}`,
       content: htmlBody,
       toRecipients: recipients,
       attachments,
       fromAddress: fromEmail,
       mailboxUserId: fromEmail,
-      fromName: "Enfycon Careers",
+      fromName: isIndia ? "Enfycon India Careers" : "Enfycon Careers",
     });
 
     // 2. Dispatch Confirmation to Candidate (error-isolated so applicant never gets 500 if candidate mail delivery encounters an edge case)

@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useTransition, useMemo } from "react";
+import React, { useState, useEffect, useTransition, useMemo, useRef } from "react";
 import Image from "next/image";
 import Header from "@/components/layout/header/Header";
 import Footer2 from "@/components/layout/footer/Footer2";
@@ -7,9 +7,11 @@ import BackToTop from "@/components/shared/others/BackToTop";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
-import { CAREER_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
+import { CAREER_PAGE_SCHEMA, getUnifiedSchema, buildJobPostingSchemas } from "@/data/schema";
 import JobDetailView from "@/components/sections/careers/JobDetailView";
 import CeipalApplyModal from "@/components/sections/careers/CeipalApplyModal";
+import IndiaStaffingApplyModal from "@/components/sections/careers/IndiaStaffingApplyModal";
+import ResumeTrackModal from "@/components/sections/careers/ResumeTrackModal";
 
 const SORT_OPTIONS = [
   { value: "recent", label: "Most Recent (Newest First)" },
@@ -24,66 +26,66 @@ const SORT_OPTIONS = [
 const APPLICATION_STEPS = [
   {
     step: "01",
-    icon: "📝",
+    iconClass: "fa-regular fa-file-circle-check",
     title: "Application Submission",
-    desc: "Submit your resume directly to our talent acquisition portal for instant review.",
-    color: "#3b82f6",
-    bg: "rgba(59,130,246,0.12)",
+    desc: "Submit your profile directly to our talent acquisition pipeline for immediate review.",
+    color: "#0284c7",
+    bg: "rgba(2,132,199,0.1)",
   },
   {
     step: "02",
-    icon: "🔍",
-    title: "AI Skill Matching",
-    desc: "Our automated talent pipeline maps your background to live client openings.",
+    iconClass: "fa-regular fa-microchip",
+    title: "Profile & Skill Evaluation",
+    desc: "Our recruitment team evaluates your background against live enterprise requisitions.",
     color: "#06b6d4",
     bg: "rgba(6,182,212,0.1)",
   },
   {
     step: "03",
-    icon: "📞",
-    title: "Talent Specialist Call",
-    desc: "Quick 20-min discussion on your career trajectory, compensation, and role fit.",
+    iconClass: "fa-regular fa-phone-volume",
+    title: "Talent Connect",
+    desc: "A brief conversation on your domain focus, compensation benchmarks, and project fit.",
     color: "#8b5cf6",
     bg: "rgba(139,92,246,0.1)",
   },
   {
     step: "04",
-    icon: "💻",
+    iconClass: "fa-regular fa-laptop-code",
     title: "Technical & Client Round",
-    desc: "Hands-on evaluation with engineering leaders or direct US enterprise clients.",
+    desc: "Evaluation with technical practice leads or direct enterprise hiring stakeholders.",
     color: "#ec4899",
     bg: "rgba(236,72,153,0.09)",
   },
   {
     step: "05",
-    icon: "🎉",
-    title: "Formal Offer & Start",
-    desc: "Congratulations! Seamless onboarding, remote setup, and project kickoff.",
-    color: "#10b981",
-    bg: "rgba(16,185,129,0.1)",
+    iconClass: "fa-regular fa-award",
+    title: "Offer & Seamless Onboarding",
+    desc: "Formal requisition offer, clear engagement terms, and structured client onboarding.",
+    color: "#059669",
+    bg: "rgba(5,150,105,0.1)",
   },
 ];
 
 const PERKS = [
   {
-    icon: "🌐",
+    iconClass: "fa-regular fa-globe",
     title: "Global Enterprise Clients",
-    desc: "Work on mission-critical solutions for Fortune 500 firms across the US, UK, and APAC.",
+    desc: "Work on mission-critical solutions for Fortune 500 firms across the US, UK, and India.",
   },
   {
-    icon: "⚡",
+    iconClass: "fa-regular fa-bolt",
     title: "Active Candidate Tracking",
-    desc: "Real-time candidate transparency with automated status updates at every stage.",
+    desc: "Clear candidate transparency with dedicated recruiters and timely stage progression.",
   },
   {
-    icon: "📈",
+    iconClass: "fa-regular fa-chart-line-up",
     title: "Merit-Driven Growth",
-    desc: "Clear progression frameworks, certification sponsorships, and performance incentives.",
+    desc: "Clear progression frameworks, high-impact technology projects, and competitive compensation.",
   },
   {
-    icon: "🤝",
+    iconClass: "fa-regular fa-handshake",
     title: "Inclusive & Flexible Culture",
-    desc: "Remote-first workflows, global team collaboration, and comprehensive health benefits.",
+    desc: "Remote-friendly setups, global team collaboration, and responsive career mentorship.",
   },
 ];
 
@@ -94,31 +96,144 @@ const sanitizeLocations = (locList) => {
   );
 };
 
+// All 28 States of India + Union Territories & Key Tech Hubs
+const ALL_INDIA_STATES = [
+  { id: "Across India", label: "Across India (Pan India)", match: ["india", "pan india"] },
+  { id: "Andhra Pradesh", label: "Andhra Pradesh", match: ["andhra pradesh", "visakhapatnam", "vizag", "vijayawada", "guntur", "tirupati", "amaravati"] },
+  { id: "Arunachal Pradesh", label: "Arunachal Pradesh", match: ["arunachal pradesh", "itanagar"] },
+  { id: "Assam", label: "Assam", match: ["assam", "guwahati", "dispur", "silchar", "dibrugarh"] },
+  { id: "Bihar", label: "Bihar", match: ["bihar", "patna", "gaya", "muzaffarpur", "bhagalpur"] },
+  { id: "Chandigarh", label: "Chandigarh (UT)", match: ["chandigarh", "mohali"] },
+  { id: "Chhattisgarh", label: "Chhattisgarh", match: ["chhattisgarh", "raipur", "bilaspur", "bhilai", "durg"] },
+  { id: "Delhi NCR", label: "Delhi NCR", match: ["delhi", "new delhi", "noida", "greater noida", "gurgaon", "gurugram", "ghaziabad", "faridabad"] },
+  { id: "Goa", label: "Goa", match: ["goa", "panaji", "margao", "vasco"] },
+  { id: "Gujarat", label: "Gujarat", match: ["gujarat", "ahmedabad", "surat", "vadodara", "baroda", "gandhinagar", "rajkot"] },
+  { id: "Haryana", label: "Haryana", match: ["haryana", "gurugram", "gurgaon", "faridabad", "panipat", "ambala", "karnal", "rohtak", "hisar", "sonipat"] },
+  { id: "Himachal Pradesh", label: "Himachal Pradesh", match: ["himachal pradesh", "himachal", "shimla", "dharamshala", "solan", "mandi"] },
+  { id: "Jammu and Kashmir", label: "Jammu and Kashmir", match: ["jammu and kashmir", "jammu", "kashmir", "srinagar"] },
+  { id: "Jharkhand", label: "Jharkhand", match: ["jharkhand", "ranchi", "jamshedpur", "dhanbad", "bokaro"] },
+  { id: "Karnataka", label: "Karnataka (Bengaluru)", match: ["karnataka", "bengaluru", "bangalore", "mysuru", "mysore", "hubballi", "hubli", "mangalore", "mangaluru", "belagavi"] },
+  { id: "Kerala", label: "Kerala", match: ["kerala", "kochi", "cochin", "thiruvananthapuram", "trivandrum", "kozhikode", "calicut", "thrissur", "kollam"] },
+  { id: "Ladakh", label: "Ladakh", match: ["ladakh", "leh", "kargil"] },
+  { id: "Madhya Pradesh", label: "Madhya Pradesh", match: ["madhya pradesh", "indore", "bhopal", "gwalior", "jabalpur", "ujjain"] },
+  { id: "Maharashtra", label: "Maharashtra (Mumbai / Pune)", match: ["maharashtra", "mumbai", "pune", "navi mumbai", "nagpur", "thane", "nashik", "aurangabad", "chhatrapati sambhajinagar"] },
+  { id: "Manipur", label: "Manipur", match: ["manipur", "imphal"] },
+  { id: "Meghalaya", label: "Meghalaya", match: ["meghalaya", "shillong"] },
+  { id: "Mizoram", label: "Mizoram", match: ["mizoram", "aizawl"] },
+  { id: "Nagaland", label: "Nagaland", match: ["nagaland", "kohima", "dimapur"] },
+  { id: "Odisha", label: "Odisha (Bhubaneswar)", match: ["odisha", "orissa", "bhubaneswar", "cuttack", "rourkela", "puri", "sambalpur"] },
+  { id: "Puducherry", label: "Puducherry", match: ["puducherry", "pondicherry"] },
+  { id: "Punjab", label: "Punjab & Mohali", match: ["punjab", "mohali", "chandigarh", "ludhiana", "amritsar", "jalandhar", "patiala"] },
+  { id: "Rajasthan", label: "Rajasthan", match: ["rajasthan", "jaipur", "jodhpur", "udaipur", "kota", "bikaner", "ajmer"] },
+  { id: "Sikkim", label: "Sikkim", match: ["sikkim", "gangtok"] },
+  { id: "Tamil Nadu", label: "Tamil Nadu (Chennai)", match: ["tamil nadu", "chennai", "coimbatore", "madurai", "tiruchirappalli", "trichy", "salem", "tirunelveli"] },
+  { id: "Telangana", label: "Telangana (Hyderabad)", match: ["telangana", "hyderabad", "secunderabad", "warangal", "nizamabad"] },
+  { id: "Tripura", label: "Tripura", match: ["tripura", "agartala"] },
+  { id: "Uttar Pradesh", label: "Uttar Pradesh (Noida / Lucknow)", match: ["uttar pradesh", "noida", "greater noida", "lucknow", "kanpur", "varanasi", "agra", "prayagraj", "allahabad", "meerut", "bareilly", "aligarh", "moradabad"] },
+  { id: "Uttarakhand", label: "Uttarakhand", match: ["uttarakhand", "dehradun", "haridwar", "roorkee", "haldwani", "nainital", "rishikesh"] },
+  { id: "West Bengal", label: "West Bengal (Kolkata)", match: ["west bengal", "kolkata", "calcutta", "howrah", "durgapur", "asansol", "siliguri"] },
+  { id: "Andaman and Nicobar Islands", label: "Andaman and Nicobar Islands", match: ["andaman", "nicobar", "port blair"] },
+  { id: "Dadra and Nagar Haveli and Daman and Diu", label: "Dadra & Nagar Haveli and Daman & Diu", match: ["daman", "diu", "silvassa", "dadra"] },
+  { id: "Lakshadweep", label: "Lakshadweep", match: ["lakshadweep", "kavaratti"] },
+];
+
+import initialIndiaJobsData from "@/data/fallbackIndiaJobs.json";
+import fallbackCeipalJobsData from "@/data/fallbackCeipalJobs.json";
+
+function getJobSortTimestamp(job) {
+  if (!job) return 0;
+  if (typeof job.dateTimestamp === "number" && !isNaN(job.dateTimestamp) && job.dateTimestamp > 0) {
+    return job.dateTimestamp;
+  }
+  const dateStr = job.created || job.createdAt || job.modified || job.startDate;
+  if (dateStr) {
+    const t = new Date(String(dateStr).replace(" ", "T")).getTime();
+    if (!isNaN(t) && t > 0) return t;
+  }
+  const code = String(job.jobCode || job.cleanJobCode || "");
+  const m = code.match(/IND-(\d{2})(\d{2})(\d{2})/);
+  if (m) {
+    const year = 2000 + parseInt(m[1], 10);
+    const month = parseInt(m[2], 10) - 1;
+    const day = parseInt(m[3], 10);
+    return new Date(year, month, day).getTime();
+  }
+  return 0;
+}
+
 export default function CareerPage() {
-  const [allJobs, setAllJobs] = useState([]);
+  const [allJobs, setAllJobs] = useState(() => {
+    const inJobs = (initialIndiaJobsData?.jobs || []).map((j) => ({ ...j, division: "india", country: j.country || "India" }));
+    const usRaw = Array.isArray(fallbackCeipalJobsData) ? fallbackCeipalJobsData : (fallbackCeipalJobsData?.jobs || []);
+    const usJobs = usRaw.map((j) => ({ ...j, division: "global", country: j.country || "United States" }));
+    return [...inJobs, ...usJobs].sort((a, b) => {
+      const timeA = getJobSortTimestamp(a);
+      const timeB = getJobSortTimestamp(b);
+      if (timeB !== timeA) return timeB - timeA;
+      const codeA = parseInt(String(a.jobCode || "").replace(/\D/g, "") || "0", 10);
+      const codeB = parseInt(String(b.jobCode || "").replace(/\D/g, "") || "0", 10);
+      return codeB - codeA;
+    });
+  });
   const [locations, setLocations] = useState(["All Locations", "Remote"]);
+  const [activeDivision, setActiveDivision] = useState("all"); // "all" | "india" | "global"
+  const [counts, setCounts] = useState(() => ({
+    all: (initialIndiaJobsData?.jobs?.length || 20) + 15,
+    india: initialIndiaJobsData?.jobs?.length || 20,
+    global: 15,
+  }));
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10); // Default 10 per page as requested
   const [selectedLocation, setSelectedLocation] = useState("All Locations");
   const [selectedSort, setSelectedSort] = useState("recent");
+  const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
+  const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false);
+  const locationDropdownRef = useRef(null);
+  const sortDropdownRef = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (locationDropdownRef.current && !locationDropdownRef.current.contains(event.target)) {
+        setIsLocationDropdownOpen(false);
+      }
+      if (sortDropdownRef.current && !sortDropdownRef.current.contains(event.target)) {
+        setIsSortDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
   const [searchQuery, setSearchQuery] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSyncing, setIsSyncing] = useState(false);
   const [loadError, setLoadError] = useState(false);
 
   // Modal & Application States
   const [selectedJob, setSelectedJob] = useState(null);
   const [showApplyModal, setShowApplyModal] = useState(false);
+  const [showResumeTrackModal, setShowResumeTrackModal] = useState(false);
 
-  const loadAllJobs = async (retries = 2) => {
-    if (allJobs.length === 0) {
+  const loadAllJobs = async (retries = 2, forceRefresh = false) => {
+    if (forceRefresh) {
+      setIsSyncing(true);
+    } else if (allJobs.length === 0) {
       setIsLoading(true);
     }
     setLoadError(false);
     try {
-      const res = await fetch("/api/career/jobs?all=true");
+      const url = forceRefresh ? "/api/career/jobs?all=true&refresh=true" : "/api/career/jobs?all=true";
+      const res = await fetch(url, { cache: forceRefresh ? "no-store" : "default" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (data.success && Array.isArray(data.jobs) && data.jobs.length > 0) {
         setAllJobs(data.jobs);
+        const inC = data.jobs.filter((j) => j.division === "india" || (j.country || "").toLowerCase() === "india").length;
+        const usC = data.jobs.filter((j) => j.division === "global" || (j.division !== "india" && (j.country || "").toLowerCase() !== "india")).length;
+        setCounts({
+          all: data.jobs.length,
+          india: inC,
+          global: usC,
+        });
         if (Array.isArray(data.locations) && data.locations.length > 0) {
           setLocations(sanitizeLocations(data.locations));
         }
@@ -126,7 +241,7 @@ export default function CareerPage() {
     } catch (err) {
       console.warn("[Career] Failed to fetch openings:", err.message);
       if (retries > 0) {
-        setTimeout(() => loadAllJobs(retries - 1), 1000);
+        setTimeout(() => loadAllJobs(retries - 1, forceRefresh), 1000);
         return;
       }
       if (allJobs.length === 0) {
@@ -134,48 +249,121 @@ export default function CareerPage() {
       }
     } finally {
       setIsLoading(false);
+      setIsSyncing(false);
     }
   };
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const divParam = params.get("division");
+      if (divParam === "india" || divParam === "global" || divParam === "us") {
+        setActiveDivision(divParam === "us" ? "global" : divParam);
+      }
+    }
     loadAllJobs(2);
   }, []);
+
+  const handleDivisionChange = (div) => {
+    setActiveDivision(div);
+    setCurrentPage(1);
+    setSelectedLocation("All Locations");
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (div === "all") {
+        url.searchParams.delete("division");
+      } else {
+        url.searchParams.set("division", div);
+      }
+      window.history.replaceState({}, "", url.toString());
+    }
+  };
 
   // Filter & Sort All Jobs Instantly (0ms latency, safe null handling)
   const filteredJobs = useMemo(() => {
     if (!Array.isArray(allJobs)) return [];
     let result = [...allJobs];
 
-    // 1. Location filter
-    if (selectedLocation && selectedLocation !== "All Locations") {
-      if (selectedLocation === "Remote") {
+    // Division filter (Strict mutual exclusivity)
+    if (activeDivision !== "all") {
+      if (activeDivision === "india") {
         result = result.filter(
-          (j) => j?.isRemote || (j?.location || "").toLowerCase().includes("remote")
+          (j) =>
+            j?.division === "india" ||
+            (j?.country || "").toLowerCase() === "india" ||
+            (j?.jobCode || "").includes("IND")
         );
       } else {
-        const locLower = selectedLocation.toLowerCase();
-        result = result.filter((j) => (j?.location || "").toLowerCase().includes(locLower));
+        result = result.filter(
+          (j) =>
+            j?.division === "global" ||
+            (j?.division !== "india" &&
+              (j?.country || "").toLowerCase() !== "india" &&
+              !(j?.jobCode || "").includes("IND"))
+        );
       }
     }
 
-    // 2. Search query filter
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
-      result = result.filter(
-        (j) =>
-          (j?.title || "").toLowerCase().includes(q) ||
-          (j?.jobCode || "").toLowerCase().includes(q) ||
-          (j?.summary || "").toLowerCase().includes(q) ||
-          (j?.location || "").toLowerCase().includes(q) ||
-          (Array.isArray(j?.skills) && j.skills.some((s) => String(s).toLowerCase().includes(q)))
-      );
+    // 1. Location filter (Canonical & Alias Multi-Match supporting all Indian states & US hubs)
+    if (selectedLocation && selectedLocation !== "All Locations") {
+      if (selectedLocation === "Remote") {
+        result = result.filter(
+          (j) => j?.isRemote || (j?.location || "").toLowerCase().includes("remote") || (j?.city || "").toLowerCase().includes("remote")
+        );
+      } else {
+        const stateConfig = ALL_INDIA_STATES.find(
+          (s) => s.id.toLowerCase() === selectedLocation.toLowerCase() || s.label.toLowerCase() === selectedLocation.toLowerCase()
+        );
+        const locLower = selectedLocation.toLowerCase();
+        result = result.filter((j) => {
+          const locText = `${j?.location || ""} ${j?.city || ""} ${j?.state || ""} ${j?.country || ""} ${j?.title || ""}`.toLowerCase();
+          if (selectedLocation === "Across India" || locLower === "across india" || locLower === "india") {
+            return j?.division === "india" || (j?.country || "").toLowerCase() === "india";
+          }
+          if (stateConfig && stateConfig.match && stateConfig.match.length > 0) {
+            return stateConfig.match.some((m) => locText.includes(m));
+          }
+          if (locLower.includes("texas") || locLower.includes("dallas")) {
+            return locText.includes("texas") || locText.includes("dallas") || locText.includes("flower mound");
+          }
+          if (locLower.includes("california")) {
+            return locText.includes("california");
+          }
+          if (locLower.includes("united states") || locLower === "us") {
+            return (j?.country || "").toLowerCase().includes("united states") || j?.division === "global";
+          }
+          return locText.includes(locLower);
+        });
+      }
     }
 
-    // 3. Sorting
+    // 2. Search query filter (High performance sub-5ms multi-attribute matching)
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      const qClean = q.replace(/[^a-z0-9]/g, "");
+      result = result.filter((j) => {
+        const titleMatch = (j?.title || "").toLowerCase().includes(q);
+        const codeMatch =
+          (j?.jobCode || "").toLowerCase().includes(q) ||
+          (j?.cleanJobCode || "").toLowerCase().includes(q) ||
+          (qClean.length >= 2 &&
+            (j?.cleanJobCode || j?.jobCode || "").toLowerCase().replace(/[^a-z0-9]/g, "").includes(qClean));
+        const summaryMatch = (j?.summary || "").toLowerCase().includes(q);
+        const rawDescMatch = (j?.rawDescription || "").toLowerCase().includes(q);
+        const clientMatch = (j?.clientName || "").toLowerCase().includes(q);
+        const locMatch = (j?.location || "").toLowerCase().includes(q);
+        const deptMatch = (j?.department || "").toLowerCase().includes(q);
+        const typeMatch = (j?.jobType || "").toLowerCase().includes(q);
+        const skillsMatch = Array.isArray(j?.skills) && j.skills.some((s) => String(s).toLowerCase().includes(q));
+        return titleMatch || codeMatch || summaryMatch || rawDescMatch || clientMatch || locMatch || deptMatch || typeMatch || skillsMatch;
+      });
+    }
+
+    // 3. Sorting (All latest jobs show first down to end)
     if (selectedSort === "recent") {
       result.sort((a, b) => {
-        const timeA = Number(a?.dateTimestamp) || 0;
-        const timeB = Number(b?.dateTimestamp) || 0;
+        const timeA = getJobSortTimestamp(a);
+        const timeB = getJobSortTimestamp(b);
         if (timeB !== timeA) return timeB - timeA;
         const codeA = parseInt(String(a?.jobCode || "").replace(/\D/g, "") || "0", 10);
         const codeB = parseInt(String(b?.jobCode || "").replace(/\D/g, "") || "0", 10);
@@ -183,8 +371,8 @@ export default function CareerPage() {
       });
     } else if (selectedSort === "oldest") {
       result.sort((a, b) => {
-        const timeA = Number(a?.dateTimestamp) || 0;
-        const timeB = Number(b?.dateTimestamp) || 0;
+        const timeA = getJobSortTimestamp(a);
+        const timeB = getJobSortTimestamp(b);
         if (timeA !== timeB) return timeA - timeB;
         const codeA = parseInt(String(a?.jobCode || "").replace(/\D/g, "") || "0", 10);
         const codeB = parseInt(String(b?.jobCode || "").replace(/\D/g, "") || "0", 10);
@@ -221,21 +409,84 @@ export default function CareerPage() {
     }
 
     return result;
-  }, [allJobs, selectedLocation, searchQuery, selectedSort]);
+  }, [allJobs, activeDivision, selectedLocation, searchQuery, selectedSort]);
 
-  const PAGE_SIZE = 15;
+  const effectivePageSize = pageSize === "all" ? Math.max(1, filteredJobs.length) : Number(pageSize);
   const totalMatched = filteredJobs.length;
-  const totalPages = Math.max(1, Math.ceil(totalMatched / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(totalMatched / effectivePageSize));
   const jobs = useMemo(() => {
-    const start = (currentPage - 1) * PAGE_SIZE;
-    return filteredJobs.slice(start, start + PAGE_SIZE);
-  }, [filteredJobs, currentPage]);
+    const start = (currentPage - 1) * effectivePageSize;
+    return filteredJobs.slice(start, start + effectivePageSize);
+  }, [filteredJobs, currentPage, effectivePageSize]);
+
+  // Dynamic, Division-Adaptive & Distinguished Location Groups with live counters
+  const locationGroups = useMemo(() => {
+    const relevantJobs = allJobs.filter((j) => {
+      if (activeDivision === "india") return j?.division === "india" || (j?.country || "").toLowerCase() === "india";
+      if (activeDivision === "global") return j?.division === "global" || (j?.division !== "india" && (j?.country || "").toLowerCase() !== "india");
+      return true;
+    });
+
+    const indiaHubs = [
+      { id: "Bengaluru", label: "Bengaluru, Karnataka", match: ["bangalore", "bengaluru"] },
+      { id: "Hyderabad", label: "Hyderabad, Telangana", match: ["hyderabad", "telangana"] },
+      { id: "Chandigarh", label: "Chandigarh & Mohali", match: ["chandigarh", "mohali", "punjab"] },
+      { id: "Pune", label: "Pune, Maharashtra", match: ["pune"] },
+      { id: "Delhi NCR", label: "Delhi NCR", match: ["delhi", "gurugram", "gurgaon", "noida"] },
+      { id: "Bhubaneswar", label: "Bhubaneswar, Odisha", match: ["bhubaneswar", "odisha"] },
+      { id: "Across India", label: "Across India", match: ["india"] },
+    ];
+
+    const usHubs = [
+      { id: "United States", label: "United States (Nationwide)", match: ["united states", "usa", "us"] },
+      { id: "Texas", label: "Texas (Flower Mound / Dallas)", match: ["texas", "dallas", "flower mound"] },
+      { id: "California", label: "California", match: ["california"] },
+    ];
+
+    const getCount = (matches, isIndia = false, isUs = false) => {
+      return relevantJobs.filter((j) => {
+        if (isIndia && j?.division !== "india" && (j?.country || "").toLowerCase() === "india") return false;
+        if (isUs && (j?.division === "india" || (j?.country || "").toLowerCase() === "india")) return false;
+        if (j?.isRemote) return false;
+        const text = `${j?.location || ""} ${j?.city || ""} ${j?.state || ""} ${j?.country || ""} ${j?.title || ""}`.toLowerCase();
+        return matches.some((m) => text.includes(m));
+      }).length;
+    };
+
+    const remoteCount = relevantJobs.filter(
+      (j) => j?.isRemote || (j?.location || "").toLowerCase().includes("remote") || (j?.city || "").toLowerCase().includes("remote")
+    ).length;
+
+    const populatedIndia = ALL_INDIA_STATES.map((state) => ({
+      ...state,
+      count: state.id === "Across India"
+        ? relevantJobs.filter((j) => j?.division === "india" || (j?.country || "").toLowerCase() === "india").length
+        : getCount(state.match, true, false),
+    }));
+
+    const populatedUs = usHubs
+      .map((hub) => ({ ...hub, count: getCount(hub.match, false, true) }))
+      .filter((hub) => hub.count > 0 || hub.id === "United States");
+
+    return {
+      allCount: relevantJobs.length,
+      remoteCount,
+      india: populatedIndia,
+      us: populatedUs,
+    };
+  }, [allJobs, activeDivision]);
+
+  // Google for Jobs Dynamic Schema.org structured data generator
+  const dynamicSchema = useMemo(() => {
+    const jobPostings = buildJobPostingSchemas(allJobs);
+    return getUnifiedSchema([...CAREER_PAGE_SCHEMA, ...jobPostings]);
+  }, [allJobs]);
 
   // Handle incoming hash anchor to smoothly scroll and highlight the exact job card
   useEffect(() => {
     if (typeof window === "undefined" || !filteredJobs.length) return;
     const hash = window.location.hash;
-    if (hash && (hash.startsWith("#job-") || hash.startsWith("#JPC-"))) {
+    if (hash && (hash.startsWith("#job-") || hash.startsWith("#JPC-") || hash.toUpperCase().startsWith("#ENFY-IND-"))) {
       const targetCode = hash
         .replace("#job-", "")
         .replace("#", "")
@@ -250,7 +501,7 @@ export default function CareerPage() {
       });
 
       if (foundIdx !== -1) {
-        const targetPage = Math.floor(foundIdx / PAGE_SIZE) + 1;
+        const targetPage = Math.floor(foundIdx / effectivePageSize) + 1;
         if (targetPage !== currentPage) {
           setCurrentPage(targetPage);
         }
@@ -272,21 +523,38 @@ export default function CareerPage() {
         }, 200);
       }
     }
-  }, [filteredJobs, currentPage]);
+  }, [filteredJobs, currentPage, effectivePageSize]);
 
   const handleSearchChange = (e) => {
     setSearchQuery(e.target.value);
     setCurrentPage(1);
   };
 
-  const handleLocationChange = (e) => {
-    setSelectedLocation(e.target.value);
-    setCurrentPage(1);
+  const getLocationDisplayLabel = () => {
+    if (selectedLocation === "All Locations") {
+      if (activeDivision === "india") return "All Locations (India)";
+      if (activeDivision === "global") return "All Locations (US & Global)";
+      return "All Locations";
+    }
+    if (selectedLocation === "Remote") return "Remote / Work From Home";
+    const inHub = locationGroups?.india?.find((h) => h.id === selectedLocation);
+    if (inHub) return inHub.label;
+    const usHub = locationGroups?.us?.find((h) => h.id === selectedLocation);
+    if (usHub) return usHub.label;
+    return selectedLocation;
   };
 
-  const handleSortChange = (e) => {
-    setSelectedSort(e.target.value);
+  const handleLocationChange = (val) => {
+    setSelectedLocation(val);
     setCurrentPage(1);
+    setIsLocationDropdownOpen(false);
+  };
+
+  const handleSortChange = (val) => {
+    const value = typeof val === "string" ? val : val?.target?.value || "recent";
+    setSelectedSort(value);
+    setCurrentPage(1);
+    setIsSortDropdownOpen(false);
   };
 
   const handleQuickLocationFilter = (loc) => {
@@ -301,16 +569,45 @@ export default function CareerPage() {
     setCurrentPage(1);
   };
 
+  const scrollToOpenings = () => {
+    if (typeof window === "undefined") return;
+    const el = document.getElementById("openings-section");
+    if (!el) return;
+
+    // 1. GSAP ScrollSmoother (if active on desktop)
+    if (window.ScrollSmoother && typeof window.ScrollSmoother.get === "function") {
+      const smoother = window.ScrollSmoother.get();
+      if (smoother) {
+        smoother.scrollTo(el, true, "top 70px");
+        setTimeout(() => {
+          if (smoother.refresh) smoother.refresh();
+        }, 150);
+        return;
+      }
+    }
+
+    // 2. Direct window.scrollTo calculation with sticky header offset
+    const navOffset = 80;
+    const elementPosition = el.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + (window.pageYOffset || document.documentElement.scrollTop || 0) - navOffset;
+
+    window.scrollTo({
+      top: Math.max(0, offsetPosition),
+      behavior: "smooth",
+    });
+
+    // 3. Fallback element scrollIntoView
+    try {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (_) {}
+  };
+
   const handlePageChange = (newPage) => {
     if (newPage < 1 || newPage > totalPages) return;
     setCurrentPage(newPage);
-    const el = document.getElementById("openings-section");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const scrollToOpenings = () => {
-    const el = document.getElementById("openings-section");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => {
+      scrollToOpenings();
+    }, 40);
   };
 
   // Open modal in View Details mode
@@ -325,14 +622,38 @@ export default function CareerPage() {
     setShowApplyModal(true);
   };
 
+  const handleSwitchTrack = (targetTrack) => {
+    if (targetTrack === "india") {
+      handleOpenApplyModal({
+        title: "General Talent Pool / Open Consideration (India)",
+        jobCode: "ENFY-IND-GEN",
+        division: "india",
+        country: "India",
+        location: "Bengaluru, Hyderabad, Pune & Pan-India",
+        summary:
+          "General candidate profile submission for upcoming India domestic positions across software engineering, cloud, data, and IT consulting.",
+      });
+    } else {
+      handleOpenApplyModal({
+        title: "General Talent Pool / Open Consideration (US & Global)",
+        jobCode: "GEN-POOL",
+        division: "global",
+        country: "United States",
+        location: "United States & Global",
+        summary:
+          "General candidate profile submission for upcoming US and Global positions.",
+      });
+    }
+  };
+
   const handleCloseModal = () => {
     setSelectedJob(null);
     setShowApplyModal(false);
   };
 
   return (
-    <div style={{ backgroundColor: "#f8fafc", color: "#0f172a", minHeight: "100vh", fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
-      <SchemaMarkup schema={getUnifiedSchema(CAREER_PAGE_SCHEMA)} />
+    <div style={{ backgroundColor: "#f8fafc", color: "#0f172a", minHeight: "100vh", fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)" }}>
+      <SchemaMarkup schema={dynamicSchema} />
       <Header />
       <div id="smooth-wrapper">
         <div id="smooth-content">
@@ -506,7 +827,7 @@ export default function CareerPage() {
                       backdropFilter: "blur(10px)",
                     }}
                   >
-                    <div style={{ fontSize: "24px", fontWeight: 800, color: "#c084fc", lineHeight: 1 }}>100</div>
+                    <div style={{ fontSize: "24px", fontWeight: 800, color: "#c084fc", lineHeight: 1 }}>{allJobs.length || 100}</div>
                     <div style={{ fontSize: "11px", color: "#94a3b8", marginTop: "4px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Active Roles</div>
                   </div>
 
@@ -556,7 +877,7 @@ export default function CareerPage() {
                   </button>
 
                   <button
-                    onClick={() => handleOpenApplyModal({ title: "General Talent Pool / Open Consideration", jobCode: "GEN-POOL", summary: "General candidate profile submission for upcoming US and Global positions." })}
+                    onClick={() => setShowResumeTrackModal(true)}
                     style={{
                       background: "rgba(255,255,255,0.08)",
                       border: "1px solid rgba(255,255,255,0.2)",
@@ -629,9 +950,21 @@ export default function CareerPage() {
                     backdropFilter: "blur(12px)",
                   }}
                 >
-                  <div style={{ fontSize: "22px" }}>🚀</div>
+                  <div
+                    style={{
+                      width: "36px",
+                      height: "36px",
+                      borderRadius: "10px",
+                      background: "rgba(59,130,246,0.18)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <i className="fa-regular fa-rocket-launch" style={{ fontSize: "17px", color: "#38bdf8" }}></i>
+                  </div>
                   <div>
-                    <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#ffffff" }}>Enfycon Talent Hub</div>
+                    <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#ffffff", fontFamily: "var(--tj-ff-heading, 'Mona Sans', sans-serif)" }}>Enfycon Talent Hub</div>
                     <div style={{ fontSize: "11px", color: "#94a3b8" }}>Direct Candidate Pipeline</div>
                   </div>
                 </div>
@@ -652,10 +985,22 @@ export default function CareerPage() {
                     backdropFilter: "blur(12px)",
                   }}
                 >
-                  <div style={{ fontSize: "22px" }}>💼</div>
+                  <div
+                    style={{
+                      width: "36px",
+                      height: "36px",
+                      borderRadius: "10px",
+                      background: "rgba(16,185,129,0.18)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <i className="fa-regular fa-briefcase" style={{ fontSize: "17px", color: "#34d399" }}></i>
+                  </div>
                   <div>
-                    <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#ffffff" }}>US &amp; Global Roles</div>
-                    <div style={{ fontSize: "11px", color: "#94a3b8" }}>Contract &amp; Full-Time Positions</div>
+                    <div style={{ fontSize: "12.5px", fontWeight: 700, color: "#ffffff", fontFamily: "var(--tj-ff-heading, 'Mona Sans', sans-serif)" }}>US &amp; India Roles</div>
+                    <div style={{ fontSize: "11px", color: "#94a3b8" }}>Domestic &amp; Global Enterprise Positions</div>
                   </div>
                 </div>
               </div>
@@ -746,16 +1091,15 @@ export default function CareerPage() {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        fontSize: "24px",
                         margin: "0 auto 14px",
                       }}
                     >
-                      {s.icon}
+                      <i className={s.iconClass} style={{ color: s.color, fontSize: "20px" }}></i>
                     </div>
-                    <h3 style={{ fontSize: "14px", fontWeight: 700, color: "#0f172a", marginBottom: "8px", lineHeight: 1.3 }}>
+                    <h3 style={{ fontSize: "14px", fontWeight: 700, color: "#0f172a", marginBottom: "8px", lineHeight: 1.3, fontFamily: "var(--tj-ff-heading, 'Mona Sans', sans-serif)" }}>
                       {s.title}
                     </h3>
-                    <p style={{ fontSize: "12px", color: "#64748b", lineHeight: 1.6, margin: 0 }}>
+                    <p style={{ fontSize: "12px", color: "#64748b", lineHeight: 1.6, margin: 0, fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)" }}>
                       {s.desc}
                     </p>
                   </div>
@@ -809,9 +1153,9 @@ export default function CareerPage() {
                 border: "1px solid #e2e8f0",
               }}
             >
-              <span style={{ fontSize: "13.5px", color: "#64748b" }}>
-                ⏱️ <strong style={{ color: "#0f172a" }}>Average Response SLA:</strong> Candidate requisitions are reviewed within{" "}
-                <strong style={{ color: "#0284c7" }}>24–48 hours</strong> by Enfycon staffing specialists.
+              <span style={{ fontSize: "13.5px", color: "#64748b", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", flexWrap: "wrap", fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)" }}>
+                <i className="fa-regular fa-clock" style={{ color: "#0284c7", fontSize: "15px" }}></i>
+                <span><strong style={{ color: "#0f172a" }}>Average Response SLA:</strong> Candidate requisitions are reviewed within <strong style={{ color: "#0284c7" }}>24–48 hours</strong> by Enfycon talent specialists.</span>
               </span>
             </div>
           </div>
@@ -831,6 +1175,7 @@ export default function CareerPage() {
                   textTransform: "uppercase",
                   display: "inline-block",
                   marginBottom: "8px",
+                  fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
                 }}
               >
                 Why Choose Us
@@ -842,11 +1187,12 @@ export default function CareerPage() {
                   color: "#0f172a",
                   letterSpacing: "-0.02em",
                   margin: "0 0 10px",
+                  fontFamily: "var(--tj-ff-heading, 'Mona Sans', sans-serif)",
                 }}
               >
                 Why Build Your Career at Enfycon?
               </h2>
-              <p style={{ fontSize: "15px", color: "#64748b", maxWidth: "540px", margin: "0 auto" }}>
+              <p style={{ fontSize: "15px", color: "#64748b", maxWidth: "540px", margin: "0 auto", fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)" }}>
                 Join an agile, global organization that champions professional excellence, innovative technologies, and fast-paced career advancement.
               </p>
             </div>
@@ -878,11 +1224,25 @@ export default function CareerPage() {
                     e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.02)";
                   }}
                 >
-                  <div style={{ fontSize: "32px", marginBottom: "16px" }}>{perk.icon}</div>
-                  <h3 style={{ fontSize: "17px", fontWeight: 700, color: "#0f172a", margin: "0 0 8px 0" }}>
+                  <div
+                    style={{
+                      width: "48px",
+                      height: "48px",
+                      borderRadius: "12px",
+                      background: "#f0f9ff",
+                      border: "1px solid #e0f2fe",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      marginBottom: "16px",
+                    }}
+                  >
+                    <i className={perk.iconClass} style={{ fontSize: "20px", color: "#0284c7" }}></i>
+                  </div>
+                  <h3 style={{ fontSize: "17px", fontWeight: 700, color: "#0f172a", margin: "0 0 8px 0", fontFamily: "var(--tj-ff-heading, 'Mona Sans', sans-serif)" }}>
                     {perk.title}
                   </h3>
-                  <p style={{ fontSize: "13.5px", color: "#64748b", lineHeight: 1.6, margin: 0 }}>
+                  <p style={{ fontSize: "13.5px", color: "#64748b", lineHeight: 1.6, margin: 0, fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)" }}>
                     {perk.desc}
                   </p>
                 </div>
@@ -893,7 +1253,7 @@ export default function CareerPage() {
 
 
         {/* ── 4. CURRENT OPENINGS FILTER & JOBS LIST ── */}
-        <section id="openings-section" style={{ padding: "70px 0 100px", background: "#ffffff" }}>
+        <section id="openings-section" style={{ padding: "70px 0 100px", background: "#ffffff", scrollMarginTop: "90px" }}>
           <div className="container" style={{ maxWidth: "1160px", margin: "0 auto", padding: "0 20px" }}>
             
             <div style={{ marginBottom: "28px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "16px" }}>
@@ -937,12 +1297,172 @@ export default function CareerPage() {
                 marginBottom: "36px",
               }}
             >
+              {/* Division Segment Pill Switcher */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  flexWrap: "wrap",
+                  marginBottom: "20px",
+                  paddingBottom: "18px",
+                  borderBottom: "1px solid #e2e8f0",
+                }}
+              >
+                <div style={{ fontSize: "12px", fontWeight: 700, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.06em", marginRight: "4px" }}>
+                  Select Division:
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleDivisionChange("all")}
+                  style={{
+                    padding: "8px 18px",
+                    borderRadius: "999px",
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                    border: activeDivision === "all" ? "1.5px solid #0284c7" : "1px solid #cbd5e1",
+                    background: activeDivision === "all" ? "linear-gradient(135deg, #0284c7 0%, #2563eb 100%)" : "#ffffff",
+                    color: activeDivision === "all" ? "#ffffff" : "#334155",
+                    boxShadow: activeDivision === "all" ? "0 4px 14px rgba(37,99,235,0.25)" : "none",
+                    fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                    transition: "all 0.2s ease",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                  }}
+                >
+                  <span>All Openings</span>
+                  <span
+                    style={{
+                      background: activeDivision === "all" ? "rgba(255,255,255,0.25)" : "#f1f5f9",
+                      color: activeDivision === "all" ? "#ffffff" : "#64748b",
+                      padding: "2px 8px",
+                      borderRadius: "999px",
+                      fontSize: "11px",
+                      fontWeight: 800,
+                    }}
+                  >
+                    {counts.all || allJobs.length}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleDivisionChange("india")}
+                  style={{
+                    padding: "8px 18px",
+                    borderRadius: "999px",
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                    border: activeDivision === "india" ? "1.5px solid rgb(14, 14, 41)" : "1px solid #cbd5e1",
+                    background: activeDivision === "india" ? "linear-gradient(135deg, rgb(14, 14, 41) 0%, #1e1e4a 100%)" : "#ffffff",
+                    color: activeDivision === "india" ? "#ffffff" : "#334155",
+                    boxShadow: activeDivision === "india" ? "0 4px 14px rgba(14, 14, 41, 0.35)" : "none",
+                    fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                    transition: "all 0.2s ease",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                  }}
+                >
+                  <span>India Roles</span>
+                  <span
+                    style={{
+                      background: activeDivision === "india" ? "rgba(255,255,255,0.22)" : "#f1f5f9",
+                      color: activeDivision === "india" ? "#ffffff" : "rgb(14, 14, 41)",
+                      padding: "2px 8px",
+                      borderRadius: "999px",
+                      fontSize: "11px",
+                      fontWeight: 800,
+                    }}
+                  >
+                    {counts.india || allJobs.filter((j) => j.division === "india").length}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleDivisionChange("global")}
+                  style={{
+                    padding: "8px 18px",
+                    borderRadius: "999px",
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                    border: activeDivision === "global" ? "1.5px solid #1e293b" : "1px solid #cbd5e1",
+                    background: activeDivision === "global" ? "linear-gradient(135deg, #1e293b 0%, #0f172a 100%)" : "#ffffff",
+                    color: activeDivision === "global" ? "#ffffff" : "#334155",
+                    boxShadow: activeDivision === "global" ? "0 4px 14px rgba(15,23,42,0.25)" : "none",
+                    fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                    transition: "all 0.2s ease",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                  }}
+                >
+                  <span>US & Global Roles</span>
+                  <span
+                    style={{
+                      background: activeDivision === "global" ? "rgba(255,255,255,0.25)" : "#f1f5f9",
+                      color: activeDivision === "global" ? "#ffffff" : "#64748b",
+                      padding: "2px 8px",
+                      borderRadius: "999px",
+                      fontSize: "11px",
+                      fontWeight: 800,
+                    }}
+                  >
+                    {counts.global || allJobs.filter((j) => j.division === "global" || j.division !== "india").length}
+                  </span>
+                </button>
+
+                {/* Instant Live Sync Button */}
+                <button
+                  type="button"
+                  onClick={() => loadAllJobs(0, true)}
+                  disabled={isSyncing}
+                  title="Check and sync live job openings directly from ATS"
+                  style={{
+                    marginLeft: "auto",
+                    padding: "8px 16px",
+                    borderRadius: "999px",
+                    fontSize: "12.5px",
+                    fontWeight: 600,
+                    cursor: isSyncing ? "wait" : "pointer",
+                    border: "1px solid #cbd5e1",
+                    background: "#ffffff",
+                    color: isSyncing ? "#0284c7" : "#475569",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "7px",
+                    boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
+                    transition: "all 0.2s ease",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = "#0284c7";
+                    e.currentTarget.style.color = "#0284c7";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = "#cbd5e1";
+                    e.currentTarget.style.color = isSyncing ? "#0284c7" : "#475569";
+                  }}
+                >
+                  <i
+                    className={`fa-solid fa-arrows-rotate ${isSyncing ? "fa-spin" : ""}`}
+                    style={{ fontSize: "12px", color: isSyncing ? "#0284c7" : "#64748b" }}
+                  />
+                  <span>{isSyncing ? "Syncing Openings..." : "Sync Openings"}</span>
+                </button>
+              </div>
+
               <div
                 style={{
                   display: "grid",
                   gridTemplateColumns: "1.8fr 1fr 1.2fr",
                   gap: "16px",
-                  marginBottom: "16px",
+                  marginBottom: "0",
                 }}
                 className="filter-row-responsive"
               >
@@ -972,6 +1492,7 @@ export default function CareerPage() {
                       border: "1px solid #cbd5e1",
                       color: "#0f172a",
                       fontSize: "14px",
+                      fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
                       outline: "none",
                       transition: "all 0.2s ease",
                     }}
@@ -1006,8 +1527,37 @@ export default function CareerPage() {
                   )}
                 </div>
 
-                {/* Location Dropdown */}
-                <div style={{ position: "relative" }}>
+                {/* Custom Corporate Location Dropdown */}
+                <div ref={locationDropdownRef} style={{ position: "relative" }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsLocationDropdownOpen(!isLocationDropdownOpen);
+                      setIsSortDropdownOpen(false);
+                    }}
+                    style={{
+                      width: "100%",
+                      padding: "13px 38px 13px 44px",
+                      borderRadius: "12px",
+                      backgroundColor: "#ffffff",
+                      border: isLocationDropdownOpen ? "1.5px solid #0284c7" : "1px solid #cbd5e1",
+                      boxShadow: isLocationDropdownOpen ? "0 0 0 3px rgba(2,132,199,0.12)" : "none",
+                      color: selectedLocation === "All Locations" ? "#64748b" : "#0f172a",
+                      fontSize: "14px",
+                      fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                      textAlign: "left",
+                      cursor: "pointer",
+                      fontWeight: selectedLocation === "All Locations" ? 500 : 700,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      transition: "all 0.2s ease",
+                    }}
+                  >
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {getLocationDisplayLabel()}
+                    </span>
+                  </button>
                   <i
                     className="fa-regular fa-location-dot"
                     style={{
@@ -1015,50 +1565,295 @@ export default function CareerPage() {
                       left: "18px",
                       top: "50%",
                       transform: "translateY(-50%)",
-                      color: "#94a3b8",
+                      color: selectedLocation === "All Locations" ? "#94a3b8" : "#0284c7",
                       fontSize: "15px",
                       pointerEvents: "none",
                     }}
                   />
-                  <select
-                    value={selectedLocation}
-                    onChange={handleLocationChange}
-                    style={{
-                      width: "100%",
-                      padding: "13px 38px 13px 44px",
-                      borderRadius: "12px",
-                      backgroundColor: "#ffffff",
-                      border: "1px solid #cbd5e1",
-                      color: selectedLocation === "All Locations" ? "#64748b" : "#0f172a",
-                      fontSize: "14px",
-                      outline: "none",
-                      appearance: "none",
-                      cursor: "pointer",
-                      fontWeight: selectedLocation === "All Locations" ? 400 : 600,
-                    }}
-                  >
-                    {locations.map((loc) => (
-                      <option key={loc} value={loc} style={{ color: "#0f172a" }}>
-                        {loc === "All Locations" ? "All Locations" : loc}
-                      </option>
-                    ))}
-                  </select>
                   <i
                     className="fa-regular fa-chevron-down"
                     style={{
                       position: "absolute",
                       right: "16px",
                       top: "50%",
-                      transform: "translateY(-50%)",
+                      transform: isLocationDropdownOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)",
                       color: "#94a3b8",
                       fontSize: "12px",
                       pointerEvents: "none",
+                      transition: "transform 0.2s ease",
                     }}
                   />
+
+                  {isLocationDropdownOpen && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "calc(100% + 6px)",
+                        left: 0,
+                        right: 0,
+                        backgroundColor: "#ffffff",
+                        borderRadius: "14px",
+                        border: "1px solid #cbd5e1",
+                        boxShadow: "0 14px 35px -6px rgba(15, 23, 42, 0.16)",
+                        zIndex: 50,
+                        maxHeight: "360px",
+                        overflowY: "auto",
+                        padding: "8px",
+                        fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                      }}
+                    >
+                      {activeDivision === "india" ? (
+                        <>
+                          <div style={{ padding: "8px 12px 4px", fontSize: "11px", fontWeight: 800, color: "rgb(14, 14, 41)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                            All States &amp; Tech Hubs of India
+                          </div>
+                          {[
+                            { id: "All Locations", label: "All Locations (India)" },
+                            { id: "Remote", label: "Remote / Work From Home" },
+                            ...locationGroups.india,
+                          ].map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => handleLocationChange(item.id)}
+                              style={{
+                                width: "100%",
+                                textAlign: "left",
+                                padding: "9px 12px",
+                                borderRadius: "8px",
+                                border: "none",
+                                background: selectedLocation === item.id ? "rgb(14, 14, 41)" : "transparent",
+                                color: selectedLocation === item.id ? "#ffffff" : "#334155",
+                                fontSize: "13.5px",
+                                fontWeight: selectedLocation === item.id ? 700 : 500,
+                                cursor: "pointer",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "space-between",
+                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                                transition: "background-color 0.15s ease",
+                              }}
+                              onMouseEnter={(e) => {
+                                if (selectedLocation !== item.id) e.currentTarget.style.backgroundColor = "#f8fafc";
+                              }}
+                              onMouseLeave={(e) => {
+                                if (selectedLocation !== item.id) e.currentTarget.style.backgroundColor = "transparent";
+                              }}
+                            >
+                              <span>{item.label}</span>
+                              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                                {item.count > 0 && item.id !== "All Locations" && (
+                                  <span
+                                    style={{
+                                      fontSize: "11px",
+                                      fontWeight: 700,
+                                      padding: "2px 7px",
+                                      borderRadius: "999px",
+                                      background: selectedLocation === item.id ? "rgba(255,255,255,0.22)" : "#f1f5f9",
+                                      color: selectedLocation === item.id ? "#ffffff" : "rgb(14, 14, 41)",
+                                    }}
+                                  >
+                                    {item.count}
+                                  </span>
+                                )}
+                                {selectedLocation === item.id && (
+                                  <i className="fa-solid fa-check" style={{ color: "#ffffff", fontSize: "12px" }}></i>
+                                )}
+                              </div>
+                            </button>
+                          ))}
+                        </>
+                      ) : activeDivision === "global" ? (
+                        <>
+                          <div style={{ padding: "8px 12px 4px", fontSize: "11px", fontWeight: 800, color: "#2563eb", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                            US Tech Hubs &amp; Regions
+                          </div>
+                          {[
+                            { id: "All Locations", label: "All Locations (US & Global)" },
+                            { id: "Remote", label: "Remote / US Nationwide" },
+                            ...locationGroups.us,
+                          ].map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => handleLocationChange(item.id)}
+                              style={{
+                                width: "100%",
+                                textAlign: "left",
+                                padding: "9px 12px",
+                                borderRadius: "8px",
+                                border: "none",
+                                background: selectedLocation === item.id ? "#eff6ff" : "transparent",
+                                color: selectedLocation === item.id ? "#1e40af" : "#334155",
+                                fontSize: "13.5px",
+                                fontWeight: selectedLocation === item.id ? 700 : 500,
+                                cursor: "pointer",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "space-between",
+                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                                transition: "background-color 0.15s ease",
+                              }}
+                              onMouseEnter={(e) => {
+                                if (selectedLocation !== item.id) e.currentTarget.style.backgroundColor = "#f8fafc";
+                              }}
+                              onMouseLeave={(e) => {
+                                if (selectedLocation !== item.id) e.currentTarget.style.backgroundColor = "transparent";
+                              }}
+                            >
+                              <span>{item.label}</span>
+                              {selectedLocation === item.id && (
+                                <i className="fa-solid fa-check" style={{ color: "#2563eb", fontSize: "12px" }}></i>
+                              )}
+                            </button>
+                          ))}
+                        </>
+                      ) : (
+                        <>
+                          {[
+                            { id: "All Locations", label: "All Locations" },
+                            { id: "Remote", label: "Remote / Work From Home" },
+                          ].map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => handleLocationChange(item.id)}
+                              style={{
+                                width: "100%",
+                                textAlign: "left",
+                                padding: "9px 12px",
+                                borderRadius: "8px",
+                                border: "none",
+                                background: selectedLocation === item.id ? "#f1f5f9" : "transparent",
+                                color: selectedLocation === item.id ? "#0f172a" : "#334155",
+                                fontSize: "13.5px",
+                                fontWeight: selectedLocation === item.id ? 700 : 500,
+                                cursor: "pointer",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "space-between",
+                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                              }}
+                            >
+                              <span>{item.label}</span>
+                              {selectedLocation === item.id && (
+                                <i className="fa-solid fa-check" style={{ color: "#0284c7", fontSize: "12px" }}></i>
+                              )}
+                            </button>
+                          ))}
+
+                          <div style={{ padding: "10px 12px 4px", fontSize: "11px", fontWeight: 800, color: "rgb(14, 14, 41)", letterSpacing: "0.08em", textTransform: "uppercase", borderTop: "1px solid #f1f5f9", marginTop: "4px" }}>
+                            India Roles (States &amp; Hubs)
+                          </div>
+                          {locationGroups.india.map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => handleLocationChange(item.id)}
+                              style={{
+                                width: "100%",
+                                textAlign: "left",
+                                padding: "8px 12px",
+                                borderRadius: "8px",
+                                border: "none",
+                                background: selectedLocation === item.id ? "rgb(14, 14, 41)" : "transparent",
+                                color: selectedLocation === item.id ? "#ffffff" : "#334155",
+                                fontSize: "13.5px",
+                                fontWeight: selectedLocation === item.id ? 700 : 500,
+                                cursor: "pointer",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "space-between",
+                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                              }}
+                              onMouseEnter={(e) => {
+                                if (selectedLocation !== item.id) e.currentTarget.style.backgroundColor = "#f8fafc";
+                              }}
+                              onMouseLeave={(e) => {
+                                if (selectedLocation !== item.id) e.currentTarget.style.backgroundColor = "transparent";
+                              }}
+                            >
+                              <span>{item.label}</span>
+                              {selectedLocation === item.id && (
+                                <i className="fa-solid fa-check" style={{ color: "#ffffff", fontSize: "12px" }}></i>
+                              )}
+                            </button>
+                          ))}
+
+                          <div style={{ padding: "10px 12px 4px", fontSize: "11px", fontWeight: 800, color: "#2563eb", letterSpacing: "0.08em", textTransform: "uppercase", borderTop: "1px solid #f1f5f9", marginTop: "6px" }}>
+                            US &amp; Global Roles
+                          </div>
+                          {locationGroups.us.map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => handleLocationChange(item.id)}
+                              style={{
+                                width: "100%",
+                                textAlign: "left",
+                                padding: "8px 12px",
+                                borderRadius: "8px",
+                                border: "none",
+                                background: selectedLocation === item.id ? "#eff6ff" : "transparent",
+                                color: selectedLocation === item.id ? "#1e40af" : "#334155",
+                                fontSize: "13.5px",
+                                fontWeight: selectedLocation === item.id ? 700 : 500,
+                                cursor: "pointer",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "space-between",
+                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                              }}
+                              onMouseEnter={(e) => {
+                                if (selectedLocation !== item.id) e.currentTarget.style.backgroundColor = "#f8fafc";
+                              }}
+                              onMouseLeave={(e) => {
+                                if (selectedLocation !== item.id) e.currentTarget.style.backgroundColor = "transparent";
+                              }}
+                            >
+                              <span>{item.label}</span>
+                              {selectedLocation === item.id && (
+                                <i className="fa-solid fa-check" style={{ color: "#2563eb", fontSize: "12px" }}></i>
+                              )}
+                            </button>
+                          ))}
+                        </>
+                      )}
+                    </div>
+                  )}
                 </div>
 
-                {/* Sort Dropdown */}
-                <div style={{ position: "relative" }}>
+                {/* Custom Corporate Sort Dropdown */}
+                <div ref={sortDropdownRef} style={{ position: "relative" }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsSortDropdownOpen(!isSortDropdownOpen);
+                      setIsLocationDropdownOpen(false);
+                    }}
+                    style={{
+                      width: "100%",
+                      padding: "13px 38px 13px 44px",
+                      borderRadius: "12px",
+                      backgroundColor: "#ffffff",
+                      border: isSortDropdownOpen ? "1.5px solid #0284c7" : "1px solid #cbd5e1",
+                      boxShadow: isSortDropdownOpen ? "0 0 0 3px rgba(2,132,199,0.12)" : "none",
+                      color: "#0f172a",
+                      fontSize: "14px",
+                      fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                      textAlign: "left",
+                      cursor: "pointer",
+                      fontWeight: 600,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      transition: "all 0.2s ease",
+                    }}
+                  >
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      Sort: {SORT_OPTIONS.find((s) => s.value === selectedSort)?.label || "Most Recent"}
+                    </span>
+                  </button>
                   <i
                     className="fa-regular fa-arrow-down-arrow-up"
                     style={{
@@ -1071,96 +1866,76 @@ export default function CareerPage() {
                       pointerEvents: "none",
                     }}
                   />
-                  <select
-                    value={selectedSort}
-                    onChange={handleSortChange}
-                    style={{
-                      width: "100%",
-                      padding: "13px 38px 13px 44px",
-                      borderRadius: "12px",
-                      backgroundColor: "#ffffff",
-                      border: "1px solid #cbd5e1",
-                      color: "#0f172a",
-                      fontSize: "14px",
-                      outline: "none",
-                      appearance: "none",
-                      cursor: "pointer",
-                      fontWeight: 600,
-                    }}
-                  >
-                    {SORT_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value} style={{ color: "#0f172a" }}>
-                        Sort: {opt.label}
-                      </option>
-                    ))}
-                  </select>
                   <i
                     className="fa-regular fa-chevron-down"
                     style={{
                       position: "absolute",
                       right: "16px",
                       top: "50%",
-                      transform: "translateY(-50%)",
+                      transform: isSortDropdownOpen ? "translateY(-50%) rotate(180deg)" : "translateY(-50%)",
                       color: "#94a3b8",
                       fontSize: "12px",
                       pointerEvents: "none",
+                      transition: "transform 0.2s ease",
                     }}
                   />
+
+                  {isSortDropdownOpen && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "calc(100% + 6px)",
+                        left: 0,
+                        right: 0,
+                        backgroundColor: "#ffffff",
+                        borderRadius: "14px",
+                        border: "1px solid #cbd5e1",
+                        boxShadow: "0 14px 35px -6px rgba(15, 23, 42, 0.16)",
+                        zIndex: 50,
+                        maxHeight: "360px",
+                        overflowY: "auto",
+                        padding: "8px",
+                        fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                      }}
+                    >
+                      {SORT_OPTIONS.map((opt) => (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => handleSortChange(opt.value)}
+                          style={{
+                            width: "100%",
+                            textAlign: "left",
+                            padding: "9px 12px",
+                            borderRadius: "8px",
+                            border: "none",
+                            background: selectedSort === opt.value ? "#eff6ff" : "transparent",
+                            color: selectedSort === opt.value ? "#1d4ed8" : "#334155",
+                            fontSize: "13.5px",
+                            fontWeight: selectedSort === opt.value ? 700 : 500,
+                            cursor: "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                            transition: "background-color 0.15s ease",
+                          }}
+                          onMouseEnter={(e) => {
+                            if (selectedSort !== opt.value) e.currentTarget.style.backgroundColor = "#f8fafc";
+                          }}
+                          onMouseLeave={(e) => {
+                            if (selectedSort !== opt.value) e.currentTarget.style.backgroundColor = "transparent";
+                          }}
+                        >
+                          <span>{opt.label}</span>
+                          {selectedSort === opt.value && (
+                            <i className="fa-solid fa-check" style={{ color: "#2563eb", fontSize: "12px" }}></i>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </div>
-
-              {/* Fast Pills */}
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", paddingTop: "4px" }}>
-                <span style={{ fontSize: "12px", color: "#64748b", marginRight: "4px" }}>Quick Filter:</span>
-                <button
-                  onClick={() => handleQuickLocationFilter("All Locations")}
-                  style={{
-                    padding: "5px 12px",
-                    borderRadius: "20px",
-                    fontSize: "12px",
-                    fontWeight: 600,
-                    border: selectedLocation === "All Locations" ? "1px solid #0284c7" : "1px solid #cbd5e1",
-                    background: selectedLocation === "All Locations" ? "#f0f9ff" : "#ffffff",
-                    color: selectedLocation === "All Locations" ? "#0284c7" : "#475569",
-                    cursor: "pointer",
-                    transition: "all 0.15s ease",
-                  }}
-                >
-                  All Locations
-                </button>
-                <button
-                  onClick={() => handleQuickLocationFilter("Remote")}
-                  style={{
-                    padding: "5px 12px",
-                    borderRadius: "20px",
-                    fontSize: "12px",
-                    fontWeight: 600,
-                    border: selectedLocation === "Remote" ? "1px solid #059669" : "1px solid #cbd5e1",
-                    background: selectedLocation === "Remote" ? "#ecfdf5" : "#ffffff",
-                    color: selectedLocation === "Remote" ? "#059669" : "#475569",
-                    cursor: "pointer",
-                    transition: "all 0.15s ease",
-                  }}
-                >
-                  🌎 Remote Only
-                </button>
-                <button
-                  onClick={() => handleQuickLocationFilter("United States")}
-                  style={{
-                    padding: "5px 12px",
-                    borderRadius: "20px",
-                    fontSize: "12px",
-                    fontWeight: 600,
-                    border: selectedLocation === "United States" ? "1px solid #0284c7" : "1px solid #cbd5e1",
-                    background: selectedLocation === "United States" ? "#f0f9ff" : "#ffffff",
-                    color: selectedLocation === "United States" ? "#0284c7" : "#475569",
-                    cursor: "pointer",
-                    transition: "all 0.15s ease",
-                  }}
-                >
-                  United States
-                </button>
-
               </div>
             </div>
 
@@ -1188,10 +1963,13 @@ export default function CareerPage() {
                   borderRadius: "20px",
                   background: "#fef2f2",
                   border: "1px dashed #f87171",
+                  fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
                 }}
               >
-                <div style={{ fontSize: "36px", marginBottom: "12px" }}>⚠️</div>
-                <h3 style={{ fontSize: "19px", color: "#991b1b", fontWeight: 700, marginBottom: "8px" }}>
+                <div style={{ width: "64px", height: "64px", borderRadius: "50%", background: "#fee2e2", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
+                  <i className="fa-regular fa-triangle-exclamation" style={{ fontSize: "26px", color: "#dc2626" }}></i>
+                </div>
+                <h3 style={{ fontSize: "19px", color: "#991b1b", fontWeight: 700, marginBottom: "8px", fontFamily: "var(--tj-ff-heading, 'Mona Sans', sans-serif)" }}>
                   Unable to connect to career feed
                 </h3>
                 <p style={{ color: "#7f1d1d", fontSize: "14px", maxWidth: "460px", margin: "0 auto 20px", lineHeight: 1.6 }}>
@@ -1208,6 +1986,7 @@ export default function CareerPage() {
                     cursor: "pointer",
                     fontSize: "14px",
                     fontWeight: 600,
+                    fontFamily: "var(--tj-ff-heading, 'Mona Sans', sans-serif)",
                   }}
                 >
                   ↻ Reload Openings
@@ -1221,10 +2000,13 @@ export default function CareerPage() {
                   borderRadius: "20px",
                   background: "#f8fafc",
                   border: "1px dashed #cbd5e1",
+                  fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
                 }}
               >
-                <div style={{ fontSize: "40px", marginBottom: "14px" }}>🔍</div>
-                <h3 style={{ fontSize: "20px", color: "#0f172a", fontWeight: 700, marginBottom: "8px" }}>
+                <div style={{ width: "64px", height: "64px", borderRadius: "50%", background: "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
+                  <i className="fa-regular fa-magnifying-glass" style={{ fontSize: "26px", color: "#64748b" }}></i>
+                </div>
+                <h3 style={{ fontSize: "20px", color: "#0f172a", fontWeight: 700, marginBottom: "8px", fontFamily: "var(--tj-ff-heading, 'Mona Sans', sans-serif)" }}>
                   No open positions found
                 </h3>
                 <p style={{ color: "#64748b", fontSize: "14.5px", maxWidth: "450px", margin: "0 auto 24px", lineHeight: 1.6 }}>
@@ -1241,6 +2023,7 @@ export default function CareerPage() {
                     cursor: "pointer",
                     fontSize: "14px",
                     fontWeight: 600,
+                    fontFamily: "var(--tj-ff-heading, 'Mona Sans', sans-serif)",
                   }}
                 >
                   Reset All Filters
@@ -1301,18 +2084,123 @@ export default function CareerPage() {
                           marginTop: "3px",
                         }}
                       >
-                        {job.title?.toLowerCase().includes("engineer") || job.title?.toLowerCase().includes("developer")
-                          ? "💻"
-                          : job.title?.toLowerCase().includes("recruiter") || job.title?.toLowerCase().includes("talent")
-                          ? "🎯"
-                          : job.title?.toLowerCase().includes("manager") || job.title?.toLowerCase().includes("lead")
-                          ? "👔"
-                          : job.title?.toLowerCase().includes("data") || job.title?.toLowerCase().includes("cloud")
-                          ? "⚡"
-                          : "💼"}
+                        {job.title?.toLowerCase().includes("engineer") || job.title?.toLowerCase().includes("developer") ? (
+                          <i className="fa-regular fa-code" style={{ fontSize: "19px", color: "#0284c7" }}></i>
+                        ) : job.title?.toLowerCase().includes("recruiter") || job.title?.toLowerCase().includes("talent") ? (
+                          <i className="fa-regular fa-user-tie" style={{ fontSize: "19px", color: "#8b5cf6" }}></i>
+                        ) : job.title?.toLowerCase().includes("manager") || job.title?.toLowerCase().includes("lead") ? (
+                          <i className="fa-regular fa-briefcase" style={{ fontSize: "19px", color: "#059669" }}></i>
+                        ) : job.title?.toLowerCase().includes("data") || job.title?.toLowerCase().includes("cloud") ? (
+                          <i className="fa-regular fa-cloud" style={{ fontSize: "19px", color: "#0ea5e9" }}></i>
+                        ) : (
+                          <i className="fa-regular fa-building" style={{ fontSize: "19px", color: "#475569" }}></i>
+                        )}
                       </div>
 
                       <div style={{ flex: 1 }}>
+                        {/* Division & Job Code Badges */}
+                        <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "8px" }}>
+                          {job.division === "india" ? (
+                            <span
+                              style={{
+                                fontSize: "11px",
+                                fontWeight: 700,
+                                textTransform: "uppercase",
+                                letterSpacing: "0.06em",
+                                color: "rgb(14, 14, 41)",
+                                background: "#f8fafc",
+                                border: "1px solid #cbd5e1",
+                                padding: "3px 10px",
+                                borderRadius: "6px",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: "6px",
+                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                              }}
+                            >
+                              <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "rgb(14, 14, 41)" }}></span>
+                              India Roles
+                            </span>
+                          ) : (
+                            <span
+                              style={{
+                                fontSize: "11px",
+                                fontWeight: 700,
+                                textTransform: "uppercase",
+                                letterSpacing: "0.06em",
+                                color: "#1e40af",
+                                background: "#eff6ff",
+                                border: "1px solid #bfdbfe",
+                                padding: "3px 10px",
+                                borderRadius: "6px",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: "6px",
+                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                              }}
+                            >
+                              <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#2563eb" }}></span>
+                              US &amp; Global Roles
+                            </span>
+                          )}
+
+                          <span
+                            style={{
+                              fontSize: "11px",
+                              fontWeight: 700,
+                              color: "#64748b",
+                              background: "#f8fafc",
+                              border: "1px solid #e2e8f0",
+                              padding: "3px 8px",
+                              borderRadius: "6px",
+                            }}
+                          >
+                            {job.jobCode || job.cleanJobCode}
+                          </span>
+
+                          {job.salaryRange && (
+                            <span
+                              style={{
+                                fontSize: "11px",
+                                fontWeight: 700,
+                                color: job.division === "india" ? "rgb(14, 14, 41)" : "#1e40af",
+                                background: job.division === "india" ? "#f8fafc" : "#eff6ff",
+                                border: job.division === "india" ? "1px solid #cbd5e1" : "1px solid #bfdbfe",
+                                padding: "3px 8px",
+                                borderRadius: "6px",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: "4px",
+                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                              }}
+                            >
+                              <i className={job.division === "india" ? "fa-regular fa-indian-rupee-sign" : "fa-regular fa-dollar-sign"} style={{ fontSize: "11px" }}></i>
+                              <span>{job.salaryRange}</span>
+                            </span>
+                          )}
+
+                          {job.noticePeriod && (
+                            <span
+                              style={{
+                                fontSize: "11px",
+                                fontWeight: 600,
+                                color: "#0284c7",
+                                background: "#f0f9ff",
+                                border: "1px solid #bae6fd",
+                                padding: "3px 8px",
+                                borderRadius: "6px",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: "4px",
+                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                              }}
+                            >
+                              <i className="fa-regular fa-clock" style={{ fontSize: "11px" }}></i>
+                              <span>{job.noticePeriod}</span>
+                            </span>
+                          )}
+                        </div>
+
                         {/* Title (Opens in-page Job Details Modal) */}
                         <h3
                           onClick={() => handleOpenViewDetails(job)}
@@ -1325,6 +2213,7 @@ export default function CareerPage() {
                             lineHeight: 1.3,
                             cursor: "pointer",
                             transition: "color 0.15s ease",
+                            fontFamily: "var(--tj-ff-heading, 'Mona Sans', sans-serif)",
                           }}
                           onMouseEnter={(e) => (e.currentTarget.style.color = "#0284c7")}
                           onMouseLeave={(e) => (e.currentTarget.style.color = "#0f172a")}
@@ -1430,39 +2319,148 @@ export default function CareerPage() {
                       </div>
                     </div>
 
-                    {/* Right Column: Single Clean Apply Button (Opens in-page Job Details Modal) */}
-                    <div style={{ flexShrink: 0 }} className="job-action-buttons">
+                    {/* Right Column: Dual Action Buttons (View Details + Apply Now) */}
+                    <div style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }} className="job-action-buttons">
                       <button
+                        type="button"
                         onClick={() => handleOpenViewDetails(job)}
                         style={{
-                          background: "linear-gradient(135deg, #0284c7 0%, #2563eb 100%)",
+                          background: "#ffffff",
+                          color: "#334155",
+                          border: "1px solid #cbd5e1",
+                          borderRadius: "10px",
+                          padding: "11px 20px",
+                          fontSize: "14px",
+                          fontWeight: 600,
+                          cursor: "pointer",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "6px",
+                          transition: "all 0.15s ease",
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.borderColor = "#94a3b8";
+                          e.currentTarget.style.backgroundColor = "#f8fafc";
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.borderColor = "#cbd5e1";
+                          e.currentTarget.style.backgroundColor = "#ffffff";
+                        }}
+                      >
+                        <i className="fa-regular fa-file-lines" style={{ fontSize: "13px", color: "#64748b" }}></i>
+                        <span>View Details</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleOpenApplyModal(job)}
+                        style={{
+                          background: job.division === "india"
+                            ? "linear-gradient(135deg, rgb(14, 14, 41) 0%, #1e1e4a 100%)"
+                            : "linear-gradient(135deg, #0284c7 0%, #2563eb 100%)",
                           color: "#ffffff",
                           border: "none",
                           borderRadius: "10px",
-                          padding: "12px 30px",
-                          fontSize: "14.5px",
+                          padding: "11px 26px",
+                          fontSize: "14px",
                           fontWeight: 700,
                           cursor: "pointer",
-                          boxShadow: "0 4px 12px rgba(37,99,235,0.25)",
+                          boxShadow: job.division === "india"
+                            ? "0 4px 12px rgba(14, 14, 41, 0.3)"
+                            : "0 4px 12px rgba(37,99,235,0.25)",
                           display: "inline-flex",
                           alignItems: "center",
                           gap: "8px",
+                          fontFamily: "var(--tj-ff-heading, 'Mona Sans', sans-serif)",
                           transition: "all 0.2s ease",
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.boxShadow = "0 6px 18px rgba(37,99,235,0.4)";
                           e.currentTarget.style.transform = "translateY(-1px)";
+                          e.currentTarget.style.boxShadow = job.division === "india"
+                            ? "0 6px 18px rgba(14, 14, 41, 0.45)"
+                            : "0 6px 18px rgba(37,99,235,0.4)";
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.boxShadow = "0 4px 12px rgba(37,99,235,0.25)";
                           e.currentTarget.style.transform = "translateY(0)";
+                          e.currentTarget.style.boxShadow = job.division === "india"
+                            ? "0 4px 12px rgba(14, 14, 41, 0.3)"
+                            : "0 4px 12px rgba(37,99,235,0.25)";
                         }}
                       >
-                        Apply Now <i className="fa-regular fa-arrow-right" style={{ fontSize: "11px" }}></i>
+                        <span>{job.division === "india" ? "Apply for India Role" : "Easy Apply (US)"}</span>
+                        <i className="fa-regular fa-arrow-right" style={{ fontSize: "11px" }}></i>
                       </button>
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {/* Active Position Counter & Dynamic Page Size Selector (Placed at bottom of listings) */}
+            {filteredJobs.length > 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "14px",
+                  marginTop: "32px",
+                  padding: "16px 22px",
+                  background: "#ffffff",
+                  borderRadius: "14px",
+                  border: "1px solid #e2e8f0",
+                  boxShadow: "0 2px 8px -2px rgba(0, 0, 0, 0.04)",
+                  fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                }}
+              >
+                <div style={{ fontSize: "14px", color: "#475569" }}>
+                  Showing{" "}
+                  <strong style={{ color: "#0f172a" }}>
+                    {`${(currentPage - 1) * effectivePageSize + 1}–${Math.min(
+                      currentPage * effectivePageSize,
+                      filteredJobs.length
+                    )}`}
+                  </strong>{" "}
+                  of <strong style={{ color: "#0284c7" }}>{filteredJobs.length}</strong> active positions
+                  {activeDivision === "india" ? (
+                    <span style={{ color: "rgb(14, 14, 41)", fontWeight: 600 }}> (India Roles)</span>
+                  ) : activeDivision === "global" ? (
+                    <span style={{ color: "#2563eb", fontWeight: 600 }}> (US &amp; Global Roles)</span>
+                  ) : (
+                    <span style={{ color: "#64748b" }}> (Global &amp; India)</span>
+                  )}
+                </div>
+
+                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <span style={{ fontSize: "12.5px", fontWeight: 600, color: "#64748b" }}>Per page:</span>
+                  {[10, 25, 50, "all"].map((size) => (
+                    <button
+                      key={size}
+                      type="button"
+                      onClick={() => {
+                        setPageSize(size);
+                        setCurrentPage(1);
+                        setTimeout(() => scrollToOpenings(), 40);
+                      }}
+                      style={{
+                        padding: "6px 14px",
+                        borderRadius: "8px",
+                        fontSize: "12px",
+                        fontWeight: 700,
+                        cursor: "pointer",
+                        border: pageSize === size ? "1.5px solid #0284c7" : "1px solid #cbd5e1",
+                        background: pageSize === size ? "#0284c7" : "#ffffff",
+                        color: pageSize === size ? "#ffffff" : "#475569",
+                        boxShadow: pageSize === size ? "0 2px 6px rgba(2, 132, 199, 0.25)" : "none",
+                        fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                        transition: "all 0.15s ease",
+                      }}
+                    >
+                      {size === "all" ? "All" : size}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
 
@@ -1474,7 +2472,8 @@ export default function CareerPage() {
                   justifyContent: "center",
                   alignItems: "center",
                   gap: "12px",
-                  marginTop: "48px",
+                  marginTop: "24px",
+                  fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
                 }}
               >
                 <button
@@ -1548,7 +2547,7 @@ export default function CareerPage() {
               </div>
 
               <button
-                onClick={() => handleOpenApplyModal({ title: "General Talent Pool / Open Consideration", jobCode: "GEN-POOL", summary: "General candidate profile submission for upcoming US and Global positions." })}
+                onClick={() => setShowResumeTrackModal(true)}
                 style={{
                   background: "#ffffff",
                   color: "#0f172a",
@@ -1629,14 +2628,39 @@ export default function CareerPage() {
         </div>
       )}
 
-      {/* ── 6. EXACT CEIPAL STYLE EASY APPLY MODAL ── */}
-      <CeipalApplyModal
-        job={selectedJob}
-        isOpen={showApplyModal}
-        onClose={() => {
-          setShowApplyModal(false);
-          setSelectedJob(null);
-        }}
+      {/* ── 6. DEDICATED APPLICATION MODAL (INDIA DOMESTIC vs US GLOBAL) ── */}
+      {selectedJob && showApplyModal && (
+        selectedJob.division === "india" ||
+        (selectedJob.country || "").toLowerCase() === "india" ||
+        (selectedJob.jobCode || "").includes("IND") ? (
+          <IndiaStaffingApplyModal
+            job={selectedJob}
+            isOpen={showApplyModal}
+            onClose={() => {
+              setShowApplyModal(false);
+              setSelectedJob(null);
+            }}
+            onSwitchTrack={handleSwitchTrack}
+          />
+        ) : (
+          <CeipalApplyModal
+            job={selectedJob}
+            isOpen={showApplyModal}
+            onClose={() => {
+              setShowApplyModal(false);
+              setSelectedJob(null);
+            }}
+            onSwitchTrack={handleSwitchTrack}
+          />
+        )
+      )}
+
+      {/* ── 7. TALENT POOL RESUME TRACK CHOOSER MODAL ── */}
+      <ResumeTrackModal
+        isOpen={showResumeTrackModal}
+        onClose={() => setShowResumeTrackModal(false)}
+        onSelectTrack={(trackJob) => handleOpenApplyModal(trackJob)}
+        activeDivision={activeDivision}
       />
 
       <BackToTop />

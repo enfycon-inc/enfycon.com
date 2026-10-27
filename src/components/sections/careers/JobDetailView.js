@@ -52,7 +52,7 @@ export default function JobDetailView({
         display: isStandalone ? "block" : "flex",
         flexDirection: "column",
         height: isStandalone ? "auto" : "100%",
-        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
       }}
     >
       {/* ── Optional Modal Navigation Bar (Only if not standalone) ── */}
@@ -149,28 +149,34 @@ export default function JobDetailView({
         {/* ── 1. Ceipal Top Blue Accent Banner ── */}
       <div
         style={{
-          backgroundColor: "#2563eb",
+          backgroundColor: job.division === "india" ? "#059669" : "#2563eb",
           height: "58px",
           padding: "0 28px",
           display: "flex",
           alignItems: "center",
+          justifyContent: "space-between",
         }}
       >
-        <div
-          style={{
-            width: "36px",
-            height: "36px",
-            borderRadius: "50%",
-            border: "1.5px solid rgba(255,255,255,0.6)",
-            backgroundColor: "rgba(255,255,255,0.18)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "#ffffff",
-            fontSize: "15px",
-          }}
-        >
-          <i className="fa-solid fa-user-group"></i>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <div
+            style={{
+              width: "36px",
+              height: "36px",
+              borderRadius: "50%",
+              border: "1.5px solid rgba(255,255,255,0.6)",
+              backgroundColor: "rgba(255,255,255,0.18)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "#ffffff",
+              fontSize: "15px",
+            }}
+          >
+            <i className={job.division === "india" ? "fa-solid fa-building-flag" : "fa-solid fa-globe"}></i>
+          </div>
+          <span style={{ color: "#ffffff", fontSize: "13.5px", fontWeight: 700, letterSpacing: "0.02em", fontFamily: "var(--tj-ff-heading, 'Mona Sans', sans-serif)" }}>
+            {job.division === "india" ? "India Staffing Portal" : "US & Global Enterprise Staffing"}
+          </span>
         </div>
       </div>
 
@@ -473,7 +479,7 @@ export default function JobDetailView({
                   color: "#334155",
                   lineHeight: 1.75,
                   wordBreak: "break-word",
-                  fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+                  fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
                   maxHeight: isExpanded ? "none" : "320px",
                   overflow: "hidden",
                   position: "relative",

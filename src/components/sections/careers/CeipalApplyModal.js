@@ -49,7 +49,9 @@ const COUNTRIES_LIST = [
   "Other",
 ];
 
-export default function CeipalApplyModal({ job, isOpen, onClose }) {
+export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }) {
+  const isIndiaRole = job?.division === "india" || job?.country?.toLowerCase() === "india" || (job?.jobCode || "").includes("IND");
+
   const [formData, setFormData] = useState({
     email: "",
     firstName: "",
@@ -57,17 +59,20 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
     lastName: "",
     contactNumber: "",
     address: "",
-    country: "United States",
+    country: isIndiaRole ? "India" : "United States",
     state: "",
     city: "",
     zipCode: "",
-    workAuthorization: "",
+    workAuthorization: isIndiaRole ? "Indian Citizen" : "",
+    noticePeriod: isIndiaRole ? "Immediate Joiner" : "",
+    currentCtc: "",
+    expectedCtc: "",
     jobTitle: job?.title || "",
     agreeTerms: true,
   });
 
   const [phone, setPhone] = useState("");
-  const [phoneCountry, setPhoneCountry] = useState("US");
+  const [phoneCountry, setPhoneCountry] = useState(isIndiaRole ? "IN" : "US");
   const [resumeFile, setResumeFile] = useState(null);
   const [photoFile, setPhotoFile] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -183,6 +188,10 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
       data.append("city", formData.city);
       data.append("location", `${formData.city}${formData.state ? `, ${formData.state}` : ""}, ${formData.country}`);
       data.append("zipCode", formData.zipCode);
+      data.append("division", job?.division || (isIndiaRole ? "india" : "global"));
+      data.append("noticePeriod", formData.noticePeriod || "");
+      data.append("currentCtc", formData.currentCtc || "");
+      data.append("expectedCtc", formData.expectedCtc || "");
       data.append("workAuthorization", formData.workAuthorization);
       data.append("position", formData.jobTitle || job.title);
       data.append("jobCode", job.jobCode);
@@ -236,6 +245,23 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
           </button>
         </div>
 
+        {/* ── Switch Track Bar ── */}
+        {onSwitchTrack && (
+          <div className="ceipal-switch-track-bar">
+            <span>Looking for Indian domestic roles instead?</span>
+            <button
+              type="button"
+              onClick={() => {
+                handleClose();
+                onSwitchTrack("india");
+              }}
+              className="ceipal-switch-btn"
+            >
+              Switch to India Form ↗
+            </button>
+          </div>
+        )}
+
         {/* ── Modal Body ── */}
         <div className="ceipal-modal-body">
           {submitSuccess ? (
@@ -248,7 +274,9 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
               </p>
               {formData.email && (
                 <div className="ceipal-email-notice">
-                  <span className="ceipal-email-notice-icon">✉️</span>
+                  <span className="ceipal-email-notice-icon">
+                    <i className="fa-regular fa-envelope"></i>
+                  </span>
                   <span>
                     A confirmation email has been dispatched to <strong>{formData.email}</strong>.
                     Please check your inbox (and spam folder).
@@ -418,18 +446,78 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
                     value={formData.workAuthorization}
                     onChange={handleInputChange}
                   >
-                    <option value="">Select</option>
-                    <option value="US Citizen">US Citizen</option>
-                    <option value="Green Card">Green Card / Permanent Resident</option>
-                    <option value="H-1B">H-1B Visa</option>
-                    <option value="C2C">C2C (Corp-to-Corp)</option>
-                    <option value="W2">W2</option>
-                    <option value="EAD">EAD (Employment Authorization Document)</option>
-                    <option value="OPT / CPT">OPT / CPT (F-1)</option>
-                    <option value="TN Visa">TN Visa</option>
-                    <option value="Other">Other Authorized Status</option>
+                    <option value="">Select Status</option>
+                    {isIndiaRole ? (
+                      <>
+                        <option value="Indian Citizen">Indian Citizen</option>
+                        <option value="Permanent Resident">Permanent Resident</option>
+                        <option value="Overseas Citizen of India (OCI)">Overseas Citizen of India (OCI)</option>
+                        <option value="Valid Indian Employment Visa">Valid Indian Employment Visa</option>
+                        <option value="Other">Other Authorized Status</option>
+                      </>
+                    ) : (
+                      <>
+                        <option value="US Citizen">US Citizen</option>
+                        <option value="Green Card">Green Card / Permanent Resident</option>
+                        <option value="H-1B">H-1B Visa</option>
+                        <option value="C2C">C2C (Corp-to-Corp)</option>
+                        <option value="W2">W2</option>
+                        <option value="EAD">EAD (Employment Authorization Document)</option>
+                        <option value="OPT / CPT">OPT / CPT (F-1)</option>
+                        <option value="TN Visa">TN Visa</option>
+                        <option value="Other">Other Authorized Status</option>
+                      </>
+                    )}
                   </select>
                 </div>
+
+                {isIndiaRole && (
+                  <>
+                    <div className="ceipal-field-group">
+                      <label>
+                        Notice Period <span className="req-star">*</span>
+                      </label>
+                      <select
+                        name="noticePeriod"
+                        required
+                        value={formData.noticePeriod}
+                        onChange={handleInputChange}
+                      >
+                        <option value="Immediate Joiner">Immediate Joiner</option>
+                        <option value="15 Days Notice">15 Days Notice</option>
+                        <option value="30 Days Notice">30 Days Notice</option>
+                        <option value="45 Days Notice">45 Days Notice</option>
+                        <option value="60 - 90 Days Notice">60 - 90 Days Notice</option>
+                        <option value="Serving Notice Period">Serving Notice Period</option>
+                      </select>
+                    </div>
+
+                    <div className="ceipal-field-group">
+                      <label>Current CTC (Annual ₹)</label>
+                      <input
+                        type="text"
+                        name="currentCtc"
+                        placeholder="e.g. ₹18 LPA"
+                        value={formData.currentCtc}
+                        onChange={handleInputChange}
+                      />
+                    </div>
+
+                    <div className="ceipal-field-group">
+                      <label>
+                        Expected CTC (Annual ₹) <span className="req-star">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        name="expectedCtc"
+                        required
+                        placeholder="e.g. ₹24 LPA"
+                        value={formData.expectedCtc}
+                        onChange={handleInputChange}
+                      />
+                    </div>
+                  </>
+                )}
 
                 <div className="ceipal-field-group">
                   <label>
@@ -644,6 +732,30 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
           gap: 16px 20px;
         }
 
+        .ceipal-switch-track-bar {
+          background: #eff6ff;
+          border-bottom: 1px solid #bfdbfe;
+          padding: 8px 24px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          font-size: 12.5px;
+          color: #1e40af;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        .ceipal-switch-btn {
+          background: transparent;
+          border: none;
+          color: #2563eb;
+          font-weight: 700;
+          font-size: 12.5px;
+          cursor: pointer;
+          text-decoration: underline;
+          padding: 0;
+        }
+
         @media (max-width: 900px) {
           .ceipal-form-grid {
             grid-template-columns: repeat(2, 1fr);
@@ -653,14 +765,18 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
         @media (max-width: 640px) {
           .ceipal-modal-backdrop {
             padding: 8px 6px !important;
-            align-items: flex-end !important;
+            align-items: center !important;
           }
           .ceipal-modal-container {
-            border-radius: 16px 16px 0 0 !important;
+            border-radius: 16px !important;
             max-height: 94vh !important;
           }
           .ceipal-modal-header {
             padding: 14px 16px !important;
+          }
+          .ceipal-switch-track-bar {
+            padding: 8px 16px !important;
+            font-size: 12px !important;
           }
           .ceipal-modal-title {
             font-size: 15px !important;
@@ -671,6 +787,36 @@ export default function CeipalApplyModal({ job, isOpen, onClose }) {
           .ceipal-form-grid {
             grid-template-columns: 1fr !important;
             gap: 12px !important;
+          }
+          .ceipal-field-group input,
+          .ceipal-field-group select {
+            height: 44px !important;
+            font-size: 15px !important;
+          }
+          :global(.ceipal-phone-input-field.PhoneInput) {
+            height: 44px !important;
+          }
+          :global(.ceipal-phone-input-field .PhoneInputInput) {
+            font-size: 15px !important;
+          }
+          .ceipal-modal-footer {
+            flex-direction: column-reverse !important;
+            gap: 10px !important;
+          }
+          .ceipal-btn-apply,
+          .ceipal-btn-cancel {
+            width: 100% !important;
+            height: 44px !important;
+            font-size: 14.5px !important;
+          }
+          .ceipal-upload-grid {
+            grid-template-columns: 1fr !important;
+          }
+          .ceipal-upload-wrapper {
+            height: 42px !important;
+          }
+          .ceipal-btn-upload {
+            height: 42px !important;
           }
         }
 

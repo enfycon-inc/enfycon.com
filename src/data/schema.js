@@ -1248,6 +1248,58 @@ export const CAREER_PAGE_SCHEMA = [
   }
 ];
 
+export function buildJobPostingSchemas(jobs = []) {
+  if (!Array.isArray(jobs) || jobs.length === 0) return [];
+  return jobs.slice(0, 30).map((job) => {
+    const isIndia = job.division === "india" || (job.country || "").toLowerCase() === "india";
+    const postingId = `https://www.enfycon.com/career#${(job.cleanJobCode || job.jobCode || "").toLowerCase().replace(/[^a-z0-9]/g, "")}`;
+    const datePosted = job.datePosted ? new Date(job.datePosted).toISOString().split("T")[0] : "2026-10-01";
+    const validThrough = new Date(Date.now() + 90 * 86400000).toISOString().split("T")[0];
+
+    const employmentType = (job.jobType || "").toLowerCase().includes("contract")
+      ? "CONTRACTOR"
+      : (job.jobType || "").toLowerCase().includes("part")
+      ? "PART_TIME"
+      : "FULL_TIME";
+
+    return {
+      "@type": "JobPosting",
+      "@id": postingId,
+      "title": job.title || "Technology Consultant",
+      "description": job.summary || job.rawDescription || `Exciting career opening for ${job.title} at enfycon.`,
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "enfycon",
+        "value": job.cleanJobCode || job.jobCode || "ENFY-JOB"
+      },
+      "datePosted": datePosted,
+      "validThrough": validThrough,
+      "employmentType": employmentType,
+      "hiringOrganization": {
+        "@type": "Organization",
+        "name": isIndia ? "enfycon India Private Limited" : "enfycon Inc",
+        "sameAs": "https://www.enfycon.com",
+        "logo": "https://www.enfycon.com/images/logos/logo-large.webp"
+      },
+      "jobLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": job.location || (isIndia ? "Bengaluru" : "Flower Mound"),
+          "addressCountry": isIndia ? "IN" : "US"
+        }
+      },
+      ...(job.isRemote || (job.location || "").toLowerCase().includes("remote") ? {
+        "jobLocationType": "TELECOMMUTE",
+        "applicantLocationRequirements": {
+          "@type": "Country",
+          "name": isIndia ? "India" : "United States"
+        }
+      } : {})
+    };
+  });
+}
+
 /**
  * Generates schema markup for a blog post.
  * @param {Object} post - The WordPress post object
@@ -1447,10 +1499,12 @@ export function generateJobSchema(job) {
     : "";
 
   // Location details
-  const isUS = !locLower.includes("india") && !locLower.includes("bhubaneswar") && !locLower.includes("hyderabad");
-  const city = isRemote ? "Remote" : (job.city || (isUS ? "Flower Mound" : job.location));
-  const region = isUS ? "TX" : "IN";
+  const isIndia = job.division === "india" || locLower.includes("india") || locLower.includes("bhubaneswar") || locLower.includes("hyderabad") || locLower.includes("bengaluru") || locLower.includes("pune") || locLower.includes("mumbai") || locLower.includes("chennai") || locLower.includes("gurugram");
+  const isUS = !isIndia;
+  const city = isRemote ? "Remote" : (job.city || (isUS ? "Flower Mound" : "Bengaluru"));
+  const region = isUS ? (job.state || "TX") : (job.state || "KA");
   const country = isUS ? "US" : "IN";
+  const countryName = isUS ? "United States" : "India";
 
   return getUnifiedSchema([
     {
@@ -1459,13 +1513,13 @@ export function generateJobSchema(job) {
       "url": url,
       "name": `${job.title} | Careers at enfycon`,
       "description": cleanDesc.slice(0, 300),
-      "inLanguage": "en-US",
+      "inLanguage": isUS ? "en-US" : "en-IN",
       "isPartOf": { "@id": "https://www.enfycon.com/#website" },
       "audience": {
         "@type": "Audience",
         "geographicArea": {
           "@type": "Country",
-          "name": "United States"
+          "name": countryName
         }
       },
       "breadcrumb": {
@@ -1488,12 +1542,12 @@ export function generateJobSchema(job) {
       "employmentType": employmentType,
       "identifier": {
         "@type": "PropertyValue",
-        "name": "enfycon",
+        "name": isIndia ? "enfycon / EnfyJobs" : "enfycon",
         "value": job.jobCode || cleanCode,
       },
       "hiringOrganization": {
         "@type": "Organization",
-        "name": "enfycon Inc",
+        "name": isIndia ? "enfycon Domestic Staffing" : "enfycon Inc",
         "sameAs": "https://www.enfycon.com",
         "logo": "https://www.enfycon.com/images/logos/logo-large.webp"
       },
@@ -1502,13 +1556,13 @@ export function generateJobSchema(job) {
             "jobLocationType": "TELECOMMUTE",
             "applicantLocationRequirements": {
               "@type": "Country",
-              "name": "United States"
+              "name": countryName
             },
             "jobLocation": {
               "@type": "Place",
               "address": {
                 "@type": "PostalAddress",
-                "addressCountry": "US"
+                "addressCountry": country
               }
             }
           }
@@ -1524,6 +1578,17 @@ export function generateJobSchema(job) {
             }
           }
       ),
+      ...(job.salaryRange && {
+        "baseSalary": {
+          "@type": "MonetaryAmount",
+          "currency": isIndia ? "INR" : "USD",
+          "value": {
+            "@type": "QuantitativeValue",
+            "value": job.salaryRange,
+            "unitText": "YEAR"
+          }
+        }
+      }),
       ...(skillsList && { "skills": skillsList }),
       ...(job.qualification && { "qualifications": job.qualification }),
       "url": url,
