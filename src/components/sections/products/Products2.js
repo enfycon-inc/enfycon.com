@@ -1,20 +1,28 @@
 "use client";
 import PortfolioCard2 from "@/components/shared/cards/PortfolioCard2";
 import { productsData } from "@/data/productsData";
+import { isProductVisible } from "@/config/siteConfig";
 
 import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 const Products2 = () => {
 	// Map productsData to PortfolioCard2 format
-	const products = productsData.map((product) => ({
-		id: product.id,
-		title: product.title,
-		img2: product.image,
-		category: product.category,
-		shortDesc: product.tagline,
-		link: `/products/${product.id}`
-	}));
+	const activeProducts = productsData
+		.filter(isProductVisible)
+		.map((product) => ({
+			id: product.id,
+			title: product.title,
+			img2: product.image,
+			category: product.category,
+			shortDesc: product.tagline,
+			link: `/products/${product.id}`
+		}));
+
+	// Ensure sufficient slides for smooth Swiper infinite loop when products are filtered
+	const sliderProducts = activeProducts.length > 0 && activeProducts.length <= 4
+		? [...activeProducts, ...activeProducts, ...activeProducts]
+		: activeProducts;
 
 	return (
 		<section className="tj-project-section-2 section-gap">
@@ -40,10 +48,12 @@ const Products2 = () => {
 								slidesPerView={1.2}
 								spaceBetween={15}
 								loop={true}
-								speed={1500}
+								speed={1000}
 								centeredSlides={true}
 								autoplay={{
-									delay: 6000,
+									delay: 3500,
+									disableOnInteraction: false,
+									pauseOnMouseEnter: true,
 								}}
 								pagination={{
 									el: ".swiper-pagination-area",
@@ -74,9 +84,9 @@ const Products2 = () => {
 								modules={[Pagination, Autoplay]}
 								className="project-slider"
 							>
-								{products?.length
-									? products.map((product, idx) => (
-										<SwiperSlide key={product.id || idx}>
+								{sliderProducts?.length
+									? sliderProducts.map((product, idx) => (
+										<SwiperSlide key={`${product.id}-${idx}`}>
 											<PortfolioCard2 portfolio={product} />
 										</SwiperSlide>
 									))

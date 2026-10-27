@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { siteConfig } from '@/config/siteConfig';
+import { siteConfig, SHOW_INDUSTRIES } from '@/config/siteConfig';
 import useDebounce from '@/hooks/useDebounce';
 import { SEARCH_POSTS_QUERY } from './searchQuery';
 import getNavItems from '@/libs/getNavItems';
@@ -57,10 +57,12 @@ const Search = ({ active, resultsPlacement = "dropdown" }) => {
         });
 
         // Industries
-        industriesData.forEach(ind => {
-            // Assuming industry paths follow /industries/:id pattern
-            if (ind.image) imageMap.set(`/industries/${ind.id}`, ind.image);
-        });
+        if (SHOW_INDUSTRIES) {
+            industriesData.forEach(ind => {
+                // Assuming industry paths follow /industries/:id pattern
+                if (ind.image) imageMap.set(`/industries/${ind.id}`, ind.image);
+            });
+        }
 
         const flattenItems = (items) => {
             let flat = [];

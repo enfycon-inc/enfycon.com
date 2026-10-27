@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import MobileMenuItem from "./MobileMenuItem";
 import { usePathname } from "next/navigation";
+import { SHOW_INDUSTRIES, SHOW_GCC_SOLUTIONS } from "@/config/siteConfig";
 
 const MobileNavbar = () => {
 	const pathname = usePathname();
@@ -67,26 +68,28 @@ const MobileNavbar = () => {
 										))
 									: ""}
 							</MobileMenuItem>
-							<MobileMenuItem
-								text={industriesNav?.name}
-								url={industriesNav?.path ? industriesNav?.path : "#"}
-								submenuClass={"mega-menu-service"}
-							>
-								{industriesNav?.submenu?.length
-									? industriesNav?.submenu?.map((item, idx) => (
-											<li key={idx}>
-												<Link
-													className="mega-menu-service-single"
-													href={item?.path ? item?.path : "/"}
-												>
-													<span className="mega-menu-service-title">
-														{item?.name ? item?.name : "Industry"}
-													</span>{" "}
-												</Link>
-											</li>
-										))
-									: ""}
-							</MobileMenuItem>
+							{SHOW_INDUSTRIES && industriesNav && (
+								<MobileMenuItem
+									text={industriesNav?.name}
+									url={industriesNav?.path ? industriesNav?.path : "#"}
+									submenuClass={"mega-menu-service"}
+								>
+									{industriesNav?.submenu?.length
+										? industriesNav?.submenu?.map((item, idx) => (
+												<li key={idx}>
+													<Link
+														className="mega-menu-service-single"
+														href={item?.path ? item?.path : "/"}
+													>
+														<span className="mega-menu-service-title">
+															{item?.name ? item?.name : "Industry"}
+														</span>{" "}
+													</Link>
+												</li>
+											))
+										: ""}
+								</MobileMenuItem>
+							)}
 							<MobileMenuItem
 								text={productsNav?.name}
 								url={productsNav?.path ? productsNav?.path : "#"}
@@ -99,7 +102,8 @@ const MobileNavbar = () => {
 													className="mega-menu-service-single"
 													href={item?.path ? item?.path : "/"}
 												>
-													<span className="mega-menu-service-title">
+													<span className="mega-menu-service-title d-inline-flex align-items-center">
+														<i className={`${item?.icon || "fa-regular fa-cube"} me-2 text-primary`}></i>
 														{item?.name}
 													</span>{" "}
 												</Link>
@@ -107,28 +111,30 @@ const MobileNavbar = () => {
 										))
 									: ""}
 							</MobileMenuItem>
-							<MobileMenuItem
-								text={gccNav?.name}
-								url={gccNav?.path ? gccNav?.path : "#"}
-								submenuClass={"mega-menu-service"}
-							>
-								{gccNav?.submenu?.length
-									? gccNav?.submenu?.map((section) => 
-										section?.items?.map((item, idx) => (
-											<li key={idx}>
-												<Link
-													className="mega-menu-service-single"
-													href={item?.path ? item?.path : "/"}
-												>
-													<span className="mega-menu-service-title">
-														{item?.name}
-													</span>{" "}
-												</Link>
-											</li>
-										))
-									)
-									: ""}
-							</MobileMenuItem>
+							{SHOW_GCC_SOLUTIONS && gccNav && (
+								<MobileMenuItem
+									text={gccNav?.name}
+									url={gccNav?.path ? gccNav?.path : "#"}
+									submenuClass={"mega-menu-service"}
+								>
+									{gccNav?.submenu?.length
+										? gccNav?.submenu?.map((section) => 
+											section?.items?.map((item, idx) => (
+												<li key={idx}>
+													<Link
+														className="mega-menu-service-single"
+														href={item?.path ? item?.path : "/"}
+													>
+														<span className="mega-menu-service-title">
+															{item?.name}
+														</span>{" "}
+													</Link>
+												</li>
+											))
+										)
+										: ""}
+								</MobileMenuItem>
+							)}
 							<MobileMenuItem
 								text={companyNav?.name}
 								url={companyNav?.path ? companyNav?.path : "#"}

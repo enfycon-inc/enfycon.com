@@ -27,6 +27,35 @@ export const siteConfig = {
 
     // API Configuration
     blogApiUrl: (process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://wp.enfycon.com").replace(/\/$/, ""),
+
+    // Feature Toggles (Set to true to restore visibility across the site)
+    features: {
+        showIndustries: false,
+        showGccSolutions: false,
+        showAllProducts: false, // Set to true to restore all 9 products across the site
+    },
+};
+
+export const SHOW_INDUSTRIES = siteConfig.features.showIndustries;
+export const SHOW_GCC_SOLUTIONS = siteConfig.features.showGccSolutions;
+export const SHOW_ALL_PRODUCTS = siteConfig.features.showAllProducts;
+
+// Active products to keep visible when showAllProducts is false
+export const ACTIVE_PRODUCT_NAMES = ["enfysync", "ivaak", "truefix"];
+
+export const isProductVisible = (product) => {
+    if (SHOW_ALL_PRODUCTS) return true;
+    if (!product) return false;
+    const key = (
+        (typeof product === "string" ? product : "") ||
+        product.name ||
+        product.title ||
+        product.label ||
+        product.id ||
+        product.link ||
+        ""
+    ).toLowerCase();
+    return ACTIVE_PRODUCT_NAMES.some((active) => key.includes(active));
 };
 
 export default siteConfig;

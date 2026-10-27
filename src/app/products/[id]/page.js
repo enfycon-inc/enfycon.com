@@ -31,7 +31,8 @@ import Blogs2 from "@/components/sections/blogs/Blogs2";
 import { getBlogCategoryForEntity } from "@/utils/blogCategoryMapping";
 
 export default async function ProductDetails({ params }) {
-    const { id } = await params;
+    const resolvedParams = await params;
+    const id = resolvedParams?.id;
 
     // Check using string comparison
     const isExistItem = items?.find(({ id: id1 }) => id1 === id);

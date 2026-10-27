@@ -72,7 +72,7 @@ const Header = ({ isStickyHeader = false }) => {
 								{/* Header Right Info */}
 								<div className="header-right-item d-none d-lg-inline-flex">
 									{/* Search */}
-									<div className="header-search hide-1320">
+									<div className="header-search">
 										<button
 											className={`search ${isSearchOpen ? "search-hide" : ""}`}
 											onClick={() => setIsSearchOpen(true)}

@@ -20,6 +20,7 @@ import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import { getAllBlogs } from "@/libs/wpBlogs";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { HOMEPAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
+import { SHOW_INDUSTRIES } from "@/config/siteConfig";
 
 export const metadata = {
 	title: "Enterprise AI, Cybersecurity & Digital Engineering Solutions | enfycon",
@@ -48,8 +49,7 @@ export default async function Home() {
 						<About3 />
 						<Services6 />
 
-						<Industries6 />
-
+						{SHOW_INDUSTRIES && <Industries6 />}
 
 						<Products2 />
 						<Process />

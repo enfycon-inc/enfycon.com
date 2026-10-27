@@ -18,9 +18,10 @@ const Logo = ({ headerType, isStickyHeader }) => {
 							: "/images/logos/logo-2.webp"
 					}
 					alt=""
-					width={167}
-  height={48}
-					style={{ height: "48px", width: "auto" }}
+					width={180}
+					height={52}
+					className="header-logo-img"
+					style={{ width: "auto" }}
 					priority={true}
 				/>
 			</Link>

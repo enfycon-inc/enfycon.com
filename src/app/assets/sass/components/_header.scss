@@ -32,8 +32,27 @@ START: Theme Header CSS
 			.header-wrapper {
 				background-color: rgb(14, 14, 41);
 				backdrop-filter: none;
-				padding: 0 20px;
+				padding: 0 32px;
 				border-radius: 0;
+				min-height: 94px;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+
+				@media #{$xl} {
+					padding: 0 24px;
+					min-height: 90px;
+				}
+
+				@media #{$lg} {
+					padding: 0 20px;
+					min-height: 84px;
+				}
+
+				@media #{$md, $sm, $xs} {
+					padding: 14px 18px;
+					min-height: 68px;
+				}
 			}
 
 			.search_popup {
@@ -63,7 +82,18 @@ START: Theme Header CSS
 
 		&.header-sticky {
 			.header-wrapper {
-				padding: 0 8px;
+				padding: 0 24px;
+				min-height: 76px;
+
+				@media #{$lg} {
+					padding: 0 16px;
+					min-height: 72px;
+				}
+
+				@media #{$md, $sm, $xs} {
+					padding: 12px 18px;
+					min-height: 64px;
+				}
 			}
 		}
 	}
@@ -107,43 +137,6 @@ START: Theme Header CSS
 		}
 	}
 
-	@media #{$xl} {}
-
-	@media #{$lg} {
-
-
-
-		&.header-2 {
-			&.header-absolute {
-				.header-wrapper {
-					padding: 0 16px;
-				}
-			}
-
-			&.header-sticky {
-				.header-wrapper {
-					padding: 0 4px;
-				}
-			}
-		}
-	}
-
-	@media #{$md, $sm, $xs} {
-
-		&.header-2 {
-			&.header-absolute {
-				.header-wrapper {
-					padding: 15px 12px;
-				}
-			}
-
-			&.header-sticky {
-				.header-wrapper {
-					padding: 15px 0;
-				}
-			}
-		}
-	}
 }
 
 .header-top {
@@ -296,15 +289,46 @@ START: Theme Header CSS
 }
 
 .site_logo {
-	display: flex;
+	display: inline-flex;
 	align-items: center;
 	flex-shrink: 0;
 
 	.logo {
-		display: inline-block;
-		// max-width: 136px;
+		display: inline-flex;
+		align-items: center;
 		width: auto;
 
+		img {
+			height: 52px;
+			width: auto;
+			transition: height 0.3s ease;
+
+			@media #{$xl} {
+				height: 48px;
+			}
+
+			@media #{$lg} {
+				height: 44px;
+			}
+
+			@media #{$md, $sm, $xs} {
+				height: 38px;
+			}
+		}
+	}
+}
+
+.header-sticky.sticky {
+	.site_logo .logo img {
+		height: 46px;
+
+		@media #{$lg} {
+			height: 42px;
+		}
+
+		@media #{$md, $sm, $xs} {
+			height: 36px;
+		}
 	}
 }
 
@@ -666,14 +690,31 @@ START: Theme Header CSS
 
 // Header 2
 .header-2 {
-	&.header-absolute {
+	&.header-absolute,
+	&.header-sticky {
 		.mainmenu {
 			>ul {
 				>li {
 					>a {
 						color: var(--tj-color-common-white);
-						padding-top: 32px;
-						padding-bottom: 32px;
+						font-size: 16.5px;
+						font-weight: 500;
+						letter-spacing: -0.15px;
+						padding-top: 34px;
+						padding-bottom: 34px;
+						transition: color 0.3s ease;
+
+						@media #{$xl} {
+							font-size: 16px;
+							padding-top: 32px;
+							padding-bottom: 32px;
+						}
+
+						@media #{$lg} {
+							font-size: 15px;
+							padding-top: 28px;
+							padding-bottom: 28px;
+						}
 					}
 
 					&.menu-item-has-children,
@@ -681,7 +722,16 @@ START: Theme Header CSS
 						>a {
 							&::after {
 								color: currentColor;
-								top: 35px;
+								top: 50%;
+								transform: translateY(-50%);
+							}
+						}
+
+						&:hover {
+							>a {
+								&::after {
+									transform: translateY(-50%) rotate(-180deg);
+								}
 							}
 						}
 					}
@@ -703,6 +753,24 @@ START: Theme Header CSS
 		.menu_bar {
 			span {
 				background-color: var(--tj-color-common-white);
+			}
+		}
+	}
+
+	&.header-sticky.sticky {
+		.mainmenu {
+			>ul {
+				>li {
+					>a {
+						padding-top: 26px;
+						padding-bottom: 26px;
+
+						@media #{$lg} {
+							padding-top: 22px;
+							padding-bottom: 22px;
+						}
+					}
+				}
 			}
 		}
 	}

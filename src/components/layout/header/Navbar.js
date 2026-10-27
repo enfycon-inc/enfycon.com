@@ -5,6 +5,38 @@ import { usePathname, useRouter } from "next/navigation";
 import useActiveLink from "@/hooks/useActiveLink";
 import getNavItems from "@/libs/getNavItems";
 import Link from "next/link";
+import { SHOW_INDUSTRIES, SHOW_GCC_SOLUTIONS } from "@/config/siteConfig";
+
+const PRODUCT_HIGHLIGHTS = {
+	"enfysync": {
+		badge: "Staffing & Ops",
+		desc: "Unified ATS, workforce monitoring, and secure role-based operational control.",
+		icon: "fa-regular fa-id-card-clip",
+		themeClass: "product-theme-cyan"
+	},
+	"ivaak.ai": {
+		badge: "Voice AI Agent",
+		desc: "Autonomous voice AI agents handling high-volume customer calls 24/7 at enterprise scale.",
+		icon: "fa-regular fa-phone-volume",
+		themeClass: "product-theme-purple"
+	},
+	"truefix.ai": {
+		badge: "Audit-First ITSM",
+		desc: "Complete AI service desk that classifies, resolves, and verifies IT support tickets.",
+		icon: "fa-regular fa-ticket",
+		themeClass: "product-theme-emerald"
+	}
+};
+
+const getProductMeta = (name) => {
+	const key = (name || "").toLowerCase().trim();
+	return PRODUCT_HIGHLIGHTS[key] || {
+		badge: "Enterprise AI",
+		desc: "AI-native enterprise platform engineered for scale, automation, and operational intelligence.",
+		icon: "fa-regular fa-microchip",
+		themeClass: "product-theme-cyan"
+	};
+};
 
 const Navbar = ({ headerType, isStickyHeader }) => {
 	const [activeServiceHover, setActiveServiceHover] = useState(0);
@@ -161,34 +193,36 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* Industries */}
-					<li className={`has-dropdown ${industriesNav?.isActive ? "current-menu-ancestor" : ""}`}>
-						<Link href={industriesNav?.path ? industriesNav?.path : "#"}>
-							{industriesNav?.name}
-						</Link>
-						<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
-							<li>
-								<div className="mega-menu-wrapper">
-									<div className="mega-menu-feature-col">
-										<h3 className="mega-menu-feature-title">{industriesNav?.name}</h3>
-										<p className="mega-menu-feature-desc">{industriesNav?.overview}</p>
-										<Link href={industriesNav?.ctaLink || "#"} className="mega-menu-feature-cta">
-											<span>{industriesNav?.ctaText}</span> <i className="fa-regular fa-arrow-right"></i>
-										</Link>
-									</div>
-									<div className="mega-menu-list-col">
-										<div className="mega-menu-list-group mega-menu-grid">
-											{industriesNav?.submenu?.length ? industriesNav?.submenu?.map((item, idx) => (
-												<Link key={idx} href={item?.path ? item?.path : "/"} className="mega-menu-link" onClick={closeMenu}>
-													<span className="mega-menu-link-title">{item?.name ? item?.name : "Industry"}</span>
-													<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
-												</Link>
-											)) : null}
+					{SHOW_INDUSTRIES && industriesNav && (
+						<li className={`has-dropdown ${industriesNav?.isActive ? "current-menu-ancestor" : ""}`}>
+							<Link href={industriesNav?.path ? industriesNav?.path : "#"}>
+								{industriesNav?.name}
+							</Link>
+							<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
+								<li>
+									<div className="mega-menu-wrapper">
+										<div className="mega-menu-feature-col">
+											<h3 className="mega-menu-feature-title">{industriesNav?.name}</h3>
+											<p className="mega-menu-feature-desc">{industriesNav?.overview}</p>
+											<Link href={industriesNav?.ctaLink || "#"} className="mega-menu-feature-cta">
+												<span>{industriesNav?.ctaText}</span> <i className="fa-regular fa-arrow-right"></i>
+											</Link>
+										</div>
+										<div className="mega-menu-list-col">
+											<div className="mega-menu-list-group mega-menu-grid">
+												{industriesNav?.submenu?.length ? industriesNav?.submenu?.map((item, idx) => (
+													<Link key={idx} href={item?.path ? item?.path : "/"} className="mega-menu-link" onClick={closeMenu}>
+														<span className="mega-menu-link-title">{item?.name ? item?.name : "Industry"}</span>
+														<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
+													</Link>
+												)) : null}
+											</div>
 										</div>
 									</div>
-								</div>
-							</li>
-						</ul>
-					</li>
+								</li>
+							</ul>
+						</li>
+					)}
 
 					{/* Products */}
 					<li className={`has-dropdown ${productsNav?.isActive ? "current-menu-ancestor" : ""}`}>
@@ -197,23 +231,45 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 						</Link>
 						<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
 							<li>
-								<div className="mega-menu-wrapper">
+								<div className="mega-menu-wrapper mega-menu-wrapper-products">
 									<div className="mega-menu-feature-col">
 										<h3 className="mega-menu-feature-title">{productsNav?.name}</h3>
 										<p className="mega-menu-feature-desc">{productsNav?.overview}</p>
-										<Link href={productsNav?.ctaLink || "#"} className="mega-menu-feature-cta">
+										<Link href={productsNav?.ctaLink || "#"} className="mega-menu-feature-cta" onClick={closeMenu}>
 											<span>{productsNav?.ctaText}</span> <i className="fa-regular fa-arrow-right"></i>
 										</Link>
 									</div>
-									<div className="mega-menu-list-col">
-										<div className="mega-menu-list-group mega-menu-grid">
-											{productsNav?.submenu?.length ? productsNav?.submenu?.map((item, idx) => (
-												<Link key={idx} href={item?.path ? item?.path : "/"} className="mega-menu-link" onClick={closeMenu}>
-													<span className="mega-menu-link-title">{item?.name ? item?.name : "Product"}</span>
-													<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
-												</Link>
-											)) : null}
+									<div className="mega-menu-list-col mega-menu-products-col">
+										<div className="mega-menu-synechron-grid">
+											{productsNav?.submenu?.length ? productsNav?.submenu?.map((item, idx) => {
+												const meta = getProductMeta(item?.name);
+												return (
+													<Link key={idx} href={item?.path ? item?.path : "/"} className={`synechron-product-item ${meta.themeClass || ""}`} onClick={closeMenu}>
+														<span className="synechron-item-bullet">
+															<i className={item?.icon || meta.icon}></i>
+														</span>
+														<div className="synechron-item-content">
+															<div className="synechron-item-title-row">
+																<span className="synechron-item-title">{item?.name ? item?.name : "Product"}</span>
+																<i className="fa-regular fa-arrow-up-right synechron-item-arrow"></i>
+															</div>
+															<p className="synechron-item-desc">{meta.desc}</p>
+														</div>
+													</Link>
+												);
+											}) : null}
 										</div>
+										<Link href="/contact-us" className="synechron-bottom-strip" onClick={closeMenu}>
+											<div className="strip-text">
+												<span className="strip-title">Custom AI Architecture</span>
+												<span className="strip-sep">·</span>
+												<span className="strip-desc">Bespoke private models, intelligent agents, and dedicated deployments</span>
+											</div>
+											<div className="strip-cta">
+												<span>Explore Solutions</span>
+												<i className="fa-regular fa-arrow-right strip-arrow"></i>
+											</div>
+										</Link>
 									</div>
 								</div>
 							</li>
@@ -221,42 +277,44 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* GCC Solutions */}
-					<li className={`has-dropdown hide-1000 ${gccNav?.isActive ? "current-menu-ancestor" : ""}`}>
-						<Link href={gccNav?.path ? gccNav?.path : "#"}>
-							{gccNav?.name}
-						</Link>
-						<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
-							<li>
-								<div className="mega-menu-wrapper">
-									<div className="mega-menu-feature-col">
-										<h3 className="mega-menu-feature-title">{gccNav?.name}</h3>
-										<p className="mega-menu-feature-desc">{gccNav?.overview}</p>
-										<Link href={gccNav?.ctaLink || "#"} className="mega-menu-feature-cta" onClick={(e) => handleScroll(e, gccNav?.ctaLink || "#")}>
-											<span>{gccNav?.ctaText}</span> <i className="fa-regular fa-arrow-right"></i>
-										</Link>
-									</div>
-									<div className="mega-menu-list-col mega-menu-masonry">
-										{gccNav?.submenu?.length ? gccNav?.submenu?.map((section, idx) => (
-											<div key={idx} className="mega-menu-list-group">
-												<h6 className="mega-menu-title">{section?.name}</h6>
-												<div className="mega-menu-list">
-													{section?.items?.length ? section?.items?.map((item, idx2) => (
-														<Link key={200 + idx2} href={item?.path ? item?.path : "/"} className={`mega-menu-link ${item?.isActive ? "active" : ""}`} onClick={(e) => handleScroll(e, item?.path)}>
-															<span className="mega-menu-link-title">{item?.name}</span>
-															<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
-														</Link>
-													)) : null}
+					{SHOW_GCC_SOLUTIONS && gccNav && (
+						<li className={`has-dropdown hide-1000 ${gccNav?.isActive ? "current-menu-ancestor" : ""}`}>
+							<Link href={gccNav?.path ? gccNav?.path : "#"}>
+								{gccNav?.name}
+							</Link>
+							<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
+								<li>
+									<div className="mega-menu-wrapper">
+										<div className="mega-menu-feature-col">
+											<h3 className="mega-menu-feature-title">{gccNav?.name}</h3>
+											<p className="mega-menu-feature-desc">{gccNav?.overview}</p>
+											<Link href={gccNav?.ctaLink || "#"} className="mega-menu-feature-cta" onClick={(e) => handleScroll(e, gccNav?.ctaLink || "#")}>
+												<span>{gccNav?.ctaText}</span> <i className="fa-regular fa-arrow-right"></i>
+											</Link>
+										</div>
+										<div className="mega-menu-list-col mega-menu-masonry">
+											{gccNav?.submenu?.length ? gccNav?.submenu?.map((section, idx) => (
+												<div key={idx} className="mega-menu-list-group">
+													<h6 className="mega-menu-title">{section?.name}</h6>
+													<div className="mega-menu-list">
+														{section?.items?.length ? section?.items?.map((item, idx2) => (
+															<Link key={200 + idx2} href={item?.path ? item?.path : "/"} className={`mega-menu-link ${item?.isActive ? "active" : ""}`} onClick={(e) => handleScroll(e, item?.path)}>
+																<span className="mega-menu-link-title">{item?.name}</span>
+																<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
+															</Link>
+														)) : null}
+													</div>
 												</div>
-											</div>
-										)) : null}
+											)) : null}
+										</div>
 									</div>
-								</div>
-							</li>
-						</ul>
-					</li>
+								</li>
+							</ul>
+						</li>
+					)}
 
 					{/* Company */}
-					<li className={`has-dropdown hide-1080 ${companyNav?.isActive ? "current-menu-ancestor" : ""}`}>
+					<li className={`has-dropdown ${companyNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={companyNav?.path ? companyNav?.path : "#"}>
 							{companyNav?.name ? companyNav?.name : "Company"}
 						</Link>
@@ -286,7 +344,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					</li>
 
 					{/* Blogs */}
-					<li className={`hide-1160 ${blogsNav?.isActive ? "current-menu-ancestor" : ""}`}>
+					<li className={`${blogsNav?.isActive ? "current-menu-ancestor" : ""}`}>
 						<Link href={blogsNav?.path ? blogsNav?.path : "/blogs"}>
 							{blogsNav?.name ? blogsNav?.name : "Blogs"}
 						</Link>
@@ -295,7 +353,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 
 					{/* Career */}
 					{SHOW_CAREER_NAV && (
-						<li className={`hide-1160 ${pathname === "/career" ? "current-menu-ancestor" : ""}`}>
+						<li className={`${pathname === "/career" ? "current-menu-ancestor" : ""}`}>
 							<Link href="/career">
 								Career
 							</Link>
