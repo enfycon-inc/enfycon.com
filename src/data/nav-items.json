@@ -56,6 +56,18 @@
 				]
 			},
 			{
+				"id": 3,
+				"name": "Our Commitments",
+				"items": [
+					{
+						"id": 1,
+						"name": "Sustainability",
+						"icon": "fa-light fa-leaf",
+						"path": "/corporate-sustainability"
+					}
+				]
+			},
+			{
 				"id": 4,
 				"name": "Locations",
 				"path": "/about#locations",

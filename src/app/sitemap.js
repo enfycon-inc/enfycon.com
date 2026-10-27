@@ -95,6 +95,7 @@ export default async function sitemap() {
         "/contact-us",
         "/career",
         "/csr",
+        "/corporate-sustainability",
         "/our-culture",
         "/philosophy",
         "/privacy-policy",

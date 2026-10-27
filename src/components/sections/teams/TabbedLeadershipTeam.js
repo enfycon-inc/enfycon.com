@@ -51,10 +51,18 @@ const teamMembers = [
         categoryName: "Business Leadership",
         name: "Rohit Benedict",
         role: "Senior Vice President",
-        bio: "Rohit Benedict serves as Senior Vice President, providing senior leadership to enfycon's Bhubaneswar (BBSR) operations and contributing to the organization's broader leadership team.",
-        fullBio: "Rohit Benedict serves as Senior Vice President, providing senior leadership to enfycon's Bhubaneswar (BBSR) operations and contributing to the organization's broader leadership team.",
+        subtitle: "Business Leadership | India Operations",
+        bio: "Rohit Benedict serves as Senior Vice President at enfycon, overseeing operations across all branches in India. He is responsible for driving operational excellence, strengthening regional leadership, and ensuring alignment across the organization's Indian offices. Through strategic leadership and cross-functional collaboration, he supports business growth, team development, and consistent execution of organizational objectives across the country.",
+        fullBio: "Rohit Benedict serves as Senior Vice President at enfycon, overseeing operations across all branches in India. He is responsible for driving operational excellence, strengthening regional leadership, and ensuring alignment across the organization's Indian offices. Through strategic leadership and cross-functional collaboration, he supports business growth, team development, and consistent execution of organizational objectives across the country.",
         image: "/images/team/rohit-benedict.jpg",
-        expertise: ["Regional leadership (Bhubaneswar/BBSR)", "Operational leadership", "Team development", "Cross-functional coordination"]
+        expertise: [
+            "National Operations Leadership: Overseeing enfycon's branches and operations across India.",
+            "Strategic Business Management: Aligning regional operations with organizational goals and growth priorities.",
+            "Regional Leadership: Coordinating branch leaders and ensuring operational consistency across locations.",
+            "Team Development: Strengthening leadership capabilities, employee engagement, and team performance.",
+            "Cross-Functional Collaboration: Facilitating coordination across departments and regional teams.",
+            "Business Growth & Operational Excellence: Driving efficiency, accountability, and sustainable growth across Indian operations."
+        ]
     }
 ];
 
@@ -316,15 +324,15 @@ const TabbedLeadershipTeam = () => {
                     <div
                         className="modal-card-custom bg-white position-relative shadow-lg w-100"
                         style={{
-                            maxWidth: isFullscreen ? "840px" : "740px",
-                            borderRadius: "4px",
+                            maxWidth: isFullscreen ? "960px" : "840px",
+                            borderRadius: "12px",
                             backgroundColor: "#ffffff",
-                            border: "1px solid #d1d5db",
+                            border: "1px solid #e2e8f0",
                             padding: "36px",
                             margin: "auto",
                             maxHeight: "90vh",
                             overflowY: "auto",
-                            boxShadow: "0 20px 40px rgba(0,0,0,0.4)"
+                            boxShadow: "0 25px 50px -12px rgba(15, 23, 42, 0.25)"
                         }}
                         onClick={(e) => e.stopPropagation()}
                     >
@@ -347,7 +355,7 @@ const TabbedLeadershipTeam = () => {
 
                         {/* Modal Header Title */}
                         <div className="text-start mb-4">
-                            <h2 className="h3 fw-bold mb-2" style={{ color: "#111827", fontSize: "24px" }}>
+                            <h2 className="h3 fw-bold mb-2" style={{ color: "#0f172a", fontSize: "26px" }}>
                                 {selectedMember.name}
                             </h2>
                             {/* Navbar Brand Accent Blue Line */}
@@ -359,12 +367,13 @@ const TabbedLeadershipTeam = () => {
                             {/* Left Column: Photo & Role */}
                             <div className="col-md-4">
                                 <div
-                                    className="rounded-1 overflow-hidden mb-3 shadow-sm"
+                                    className="rounded-3 overflow-hidden mb-3 shadow-sm"
                                     style={{
                                         width: "100%",
                                         aspectRatio: "1 / 1",
                                         backgroundColor: "#f1f5f9",
-                                        position: "relative"
+                                        position: "relative",
+                                        border: "1px solid #e2e8f0"
                                     }}
                                 >
                                     <Image
@@ -376,7 +385,7 @@ const TabbedLeadershipTeam = () => {
                                         style={{ objectFit: "cover", objectPosition: "center 18%" }}
                                     />
                                 </div>
-                                <h4 className="fw-bold mb-1" style={{ color: "#111827", fontSize: "15px" }}>
+                                <h4 className="fw-bold mb-1" style={{ color: "#0f172a", fontSize: "16px" }}>
                                     {selectedMember.role}
                                 </h4>
                                 {selectedMember.subtitle && (
@@ -384,31 +393,73 @@ const TabbedLeadershipTeam = () => {
                                         {selectedMember.subtitle}
                                     </p>
                                 )}
-                                <span className="badge rounded-pill mt-2 px-3 py-1" style={{ backgroundColor: "#f1f5f9", color: "#475569", fontSize: "12px", border: "1px solid #cbd5e1" }}>
+                                <span className="badge rounded-pill mt-2 px-3 py-1" style={{ backgroundColor: "#f8fafc", color: "#475569", fontSize: "12px", border: "1px solid #cbd5e1" }}>
                                     {selectedMember.categoryName}
                                 </span>
                             </div>
 
                             {/* Right Column: Full Biography & Focus Areas */}
                             <div className="col-md-8">
-                                <p className="mb-4" style={{ fontSize: "14.5px", lineHeight: "1.7", color: "#374151", whitespace: "pre-line" }}>
+                                <p className="mb-4" style={{ fontSize: "15px", lineHeight: "1.75", color: "#475569", whitespace: "pre-line" }}>
                                     {selectedMember.fullBio || selectedMember.bio}
                                 </p>
 
                                 {selectedMember.expertise && (
-                                    <div className="mt-4 pt-3 border-top" style={{ borderColor: "#f3f4f6" }}>
-                                        <h5 className="h6 fw-bold mb-3" style={{ color: "#111827" }}>Key Responsibilities & Focus Areas:</h5>
-                                        <div className="d-flex flex-wrap gap-2">
-                                            {selectedMember.expertise.map((tag, idx) => (
-                                                <span
-                                                    key={idx}
-                                                    className="px-3 py-1 rounded-pill small fw-medium"
-                                                    style={{ backgroundColor: "#f8fafc", color: "#111827", fontSize: "12.5px", border: "1px solid #e5e7eb" }}
-                                                >
-                                                    <i className="fa-solid fa-check me-1.5 text-success" style={{ fontSize: "11px" }}></i> {tag}
-                                                </span>
-                                            ))}
-                                        </div>
+                                    <div className="mt-4 pt-3 border-top" style={{ borderColor: "#f1f5f9" }}>
+                                        <h5 className="h6 fw-bold mb-3" style={{ color: "#0f172a", fontSize: "15px", letterSpacing: "-0.2px" }}>
+                                            Key Responsibilities & Focus Areas
+                                        </h5>
+                                        {selectedMember.expertise.some(t => t.includes(":")) ? (
+                                            <div className="d-flex flex-column gap-3">
+                                                {selectedMember.expertise.map((tag, idx) => {
+                                                    const colonIdx = tag.indexOf(":");
+                                                    const title = colonIdx > -1 ? tag.substring(0, colonIdx) : "";
+                                                    const desc = colonIdx > -1 ? tag.substring(colonIdx + 1).trim() : tag;
+
+                                                    return (
+                                                        <div
+                                                            key={idx}
+                                                            className="d-flex align-items-start"
+                                                        >
+                                                            <span
+                                                                className="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0 mt-0.5"
+                                                                style={{
+                                                                    width: "22px",
+                                                                    height: "22px",
+                                                                    backgroundColor: "#eff6ff",
+                                                                    color: "#2563eb",
+                                                                    border: "1px solid #bfdbfe",
+                                                                    fontSize: "11px",
+                                                                    marginRight: "14px"
+                                                                }}
+                                                            >
+                                                                <i className="fa-solid fa-check"></i>
+                                                            </span>
+                                                            <div className="flex-grow-1" style={{ fontSize: "14px", lineHeight: "1.6" }}>
+                                                                {title && (
+                                                                    <span style={{ color: "#0f172a", fontWeight: "700" }}>
+                                                                        {title}:{" "}
+                                                                    </span>
+                                                                )}
+                                                                <span style={{ color: "#475569" }}>{desc}</span>
+                                                            </div>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        ) : (
+                                            <div className="d-flex flex-wrap gap-2">
+                                                {selectedMember.expertise.map((tag, idx) => (
+                                                    <span
+                                                        key={idx}
+                                                        className="px-3 py-1 rounded-pill small fw-medium"
+                                                        style={{ backgroundColor: "#f8fafc", color: "#111827", fontSize: "12.5px", border: "1px solid #e5e7eb" }}
+                                                    >
+                                                        <i className="fa-solid fa-check me-1.5 text-success" style={{ fontSize: "11px" }}></i> {tag}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        )}
                                     </div>
                                 )}
                             </div>
