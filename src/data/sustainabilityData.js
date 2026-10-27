@@ -9,6 +9,30 @@ export const sustainabilityData = {
         secondaryCtaText: "Our Strategy",
         secondaryCtaLink: "#sustainability-strategy",
     },
+    commitments: [
+        {
+            id: "ashutosh-dash",
+            tag: "Our Commitment",
+            title: "Driving Positive Change Through Responsible Business",
+            quote: "At enfycon, sustainability is about creating lasting value for our people, clients, communities, and the environment. We recognize our responsibility to promote inclusive workplaces, encourage resource-conscious operations, and uphold ethical business practices. Through continuous improvement and responsible decision-making, we aim to integrate sustainability into our operations and long-term business strategy. Our goal is to make responsible growth an integral part of how we work, collaborate, and create value.",
+            author: {
+                name: "Ashutosh Dash",
+                role: "Co-Founder & CEO, enfycon",
+                image: "/images/team/ashutosh-dash.jpg"
+            }
+        },
+        {
+            id: "rohit-benedict",
+            tag: "Our Commitment",
+            title: "Protecting the Environment Through Responsible Choices",
+            quote: "At enfycon, we believe business growth should never come at the cost of our planet. We all have a role to play in protecting the environment, whether it's reducing waste, avoiding unnecessary paper use, or making better use of energy and resources. We want to build a workplace where environmental responsibility is part of how we think and work every day. Our goal is simple: grow as a business while being mindful of the world we leave behind for future generations.",
+            author: {
+                name: "Rohit Benedict",
+                role: "Senior Vice President | enfycon",
+                image: "/images/team/rohit-benedict.jpg"
+            }
+        }
+    ],
     commitment: {
         tag: "Our Commitment",
         title: "Driving Positive Change Through Responsible Business",

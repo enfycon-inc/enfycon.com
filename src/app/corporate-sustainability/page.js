@@ -52,8 +52,8 @@ export default function CorporateSustainabilityPage() {
                         {/* 1. Hero Section */}
                         <SustainabilityHero data={sustainabilityData.hero} />
 
-                        {/* 2. Executive Commitment */}
-                        <ExecutiveCommitment data={sustainabilityData.commitment} />
+                        {/* 2. Executive Commitment Slider */}
+                        <ExecutiveCommitment data={sustainabilityData.commitments} />
 
                         {/* 3. Our Sustainability Strategy */}
                         <SustainabilityStrategy data={sustainabilityData.strategy} />
