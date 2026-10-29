@@ -18,7 +18,7 @@ export function getJobSortTimestamp(job) {
   if (typeof job.dateTimestamp === "number" && !isNaN(job.dateTimestamp) && job.dateTimestamp > 0) {
     return job.dateTimestamp;
   }
-  const dateStr = job.created || job.createdAt || job.modified || job.startDate;
+  const dateStr = job.modified || job.updated || job.updatedAt || job.created || job.createdAt || job.startDate;
   if (dateStr) {
     const t = new Date(String(dateStr).replace(" ", "T")).getTime();
     if (!isNaN(t) && t > 0) return t;
@@ -236,6 +236,7 @@ export function normalizeCeipalJob(raw) {
     dateTimestamp,
     relativeTime: raw.updated || formatRelativeDate(raw.modified || raw.created),
     division: raw.division || ((raw.country && raw.country.toLowerCase().includes("india")) || (rawCode && rawCode.includes("IND")) ? "india" : "global"),
+    enfyJobId: raw.enfyJobId || raw.id || raw.slug || "",
     salaryRange: raw.salaryRange || raw.salary || "",
     noticePeriod: raw.noticePeriod || "",
     status: rawStatus,
@@ -250,38 +251,169 @@ let enfyJobsTokenExpiresAt = 0;
 /**
  * Acquire or refresh EnfyJobs OAuth2 Bearer Access Token
  */
-async function getEnfyJobsToken() {
+export async function getEnfyJobsToken() {
   const now = Date.now();
   if (enfyJobsToken && now < enfyJobsTokenExpiresAt - 60000) {
     return enfyJobsToken;
   }
 
-  const clientId = process.env.ENFYJOBS_CLIENT_ID || "e1b5f6a2-6ed3-4248-bfaa-79cc31708c21";
-  const clientSecret = process.env.ENFYJOBS_CLIENT_SECRET || "OnrQ4u59lGV5Gu1HGokBHU3cqURm6hY7NSX7XFvItUI";
+  const clientId = process.env.ENFYJOBS_CLIENT_ID;
+  const clientSecret = process.env.ENFYJOBS_CLIENT_SECRET;
+
+  if (!clientId || !clientSecret) {
+    throw new Error("EnfyJobs credentials not configured: Please set ENFYJOBS_CLIENT_ID and ENFYJOBS_CLIENT_SECRET in environment variables.");
+  }
 
   const basicAuth = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
   const params = new URLSearchParams();
   params.append("grant_type", "client_credentials");
 
-  const res = await fetch("https://api.enfyjobs.com/api/oauth/token", {
+  const configuredBase = (process.env.ENFYJOBS_API_BASE || "").replace(/\/+$/, "");
+  const candidateTokenUrls = Array.from(new Set([
+    "https://api.enfyjobs.com/api/oauth/token",
+    configuredBase ? `${configuredBase}/oauth/token` : null,
+    "https://enfyjobs.com/api/oauth/token",
+  ].filter(Boolean)));
+
+  let lastError = null;
+  for (const tokenUrl of candidateTokenUrls) {
+    try {
+      const res = await fetch(tokenUrl, {
+        method: "POST",
+        headers: {
+          Authorization: `Basic ${basicAuth}`,
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: params.toString(),
+        signal: AbortSignal.timeout(6000),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data.access_token) {
+          enfyJobsToken = data.access_token;
+          enfyJobsTokenExpiresAt = now + (data.expires_in || 900) * 1000;
+          return enfyJobsToken;
+        }
+      } else {
+        const errText = await res.text();
+        lastError = new Error(`OAuth failed at ${tokenUrl} (${res.status}): ${errText}`);
+      }
+    } catch (e) {
+      lastError = e;
+    }
+  }
+
+  throw lastError || new Error("Failed to acquire EnfyJobs OAuth token from all endpoints.");
+}
+
+/**
+ * Submit candidate application directly into EnfyJobs ATS "Submissions" pipeline for the assigned BDM
+ */
+export async function submitCandidateToEnfyJobsSubmissions({
+  jobId,
+  enfyJobId,
+  jobCode,
+  name,
+  firstName,
+  middleName,
+  lastName,
+  email,
+  phone,
+  currentCtc,
+  expectedCtc,
+  noticePeriod,
+  workAuthorization,
+  city,
+  state,
+  country = "India",
+  location,
+  address,
+  zipCode,
+  experience,
+  qualification,
+  linkedin,
+  message,
+  resumeFile,
+  photoFile,
+}) {
+  const token = await getEnfyJobsToken();
+  const apiBase = (process.env.ENFYJOBS_API_BASE || "https://enfycon.enfyjobs.com/api").replace(/\/+$/, "");
+
+  const formData = new FormData();
+  const targetJobId = enfyJobId || jobId || jobCode || "";
+  formData.append("jobId", targetJobId);
+  if (jobCode) formData.append("jobCode", jobCode);
+  formData.append("name", name || [firstName, middleName, lastName].filter(Boolean).join(" "));
+  if (firstName) formData.append("firstName", firstName);
+  if (middleName) formData.append("middleName", middleName);
+  if (lastName) formData.append("lastName", lastName);
+  formData.append("email", email || "");
+  formData.append("phone", phone || "");
+  formData.append("currentCtc", currentCtc || "");
+  formData.append("expectedCtc", expectedCtc || "");
+  formData.append("noticePeriod", noticePeriod || "");
+  formData.append("workAuthorization", workAuthorization || "Indian Citizen");
+  formData.append("city", city || "");
+  formData.append("state", state || "");
+  formData.append("country", country || "India");
+  formData.append("location", location || [city, state, country].filter(Boolean).join(", "));
+  if (address) formData.append("address", address);
+  if (zipCode) formData.append("zipCode", zipCode);
+  if (experience) formData.append("experience", experience);
+  if (qualification) formData.append("qualification", qualification);
+  if (linkedin) formData.append("linkedin", linkedin);
+  if (message) formData.append("message", message);
+  if (message) formData.append("coverLetter", message);
+
+  // Exact Remark & Source attribution for BDM Submissions section
+  formData.append("source", "Website");
+  formData.append("sourceName", "enfycon.com");
+  formData.append("remark", "Candidate applied directly via enfycon.com website");
+  formData.append("submissionType", "website_direct");
+  formData.append("status", "New Submission");
+
+  if (resumeFile && typeof resumeFile === "object" && resumeFile.size > 0) {
+    formData.append("resume", resumeFile, resumeFile.name || "resume.pdf");
+  }
+  if (photoFile && typeof photoFile === "object" && photoFile.size > 0) {
+    formData.append("photo", photoFile, photoFile.name || "photo.jpg");
+  }
+
+  // 1. Try standard submissions ingestion endpoint
+  const candidateUrl = `${apiBase}/submissions`;
+  const res = await fetch(candidateUrl, {
     method: "POST",
     headers: {
-      Authorization: `Basic ${basicAuth}`,
-      "Content-Type": "application/x-www-form-urlencoded",
+      Authorization: `Bearer ${token}`,
+      "x-tenant-domain": "enfycon",
     },
-    body: params.toString(),
-    signal: AbortSignal.timeout(6000),
+    body: formData,
+    signal: AbortSignal.timeout(15000),
   });
 
   if (!res.ok) {
     const errText = await res.text();
-    throw new Error(`EnfyJobs OAuth token failed (${res.status}): ${errText}`);
+    // 2. If /submissions is 404, try job-scoped submissions endpoint
+    if (res.status === 404 && targetJobId) {
+      const fallbackUrl = `${apiBase}/jobs/${encodeURIComponent(targetJobId)}/submissions`;
+      const fallbackRes = await fetch(fallbackUrl, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "x-tenant-domain": "enfycon",
+        },
+        body: formData,
+        signal: AbortSignal.timeout(15000),
+      });
+      if (fallbackRes.ok) {
+        return await fallbackRes.json();
+      }
+    }
+    throw new Error(`EnfyJobs ATS rejected submission (${res.status}): ${errText}`);
   }
 
-  const data = await res.json();
-  enfyJobsToken = data.access_token;
-  enfyJobsTokenExpiresAt = now + (data.expires_in || 900) * 1000;
-  return enfyJobsToken;
+  return await res.json();
 }
 
 /**
@@ -333,8 +465,19 @@ function normalizeEnfyJob(raw, idx = 0) {
     salaryRange = budgetMatch[1].toUpperCase();
   }
 
+  let noticePeriod = raw.noticePeriod || raw.notice_period || raw.joiningTimeline || raw.joiningTime || "";
+  if (!noticePeriod && cleanText) {
+    const npMatch = cleanText.match(/(?:notice\s*period|joining\s*(?:time|timeline))[:\s]+([^.,\n\r]+)/i);
+    if (npMatch) {
+      noticePeriod = npMatch[1].trim();
+    }
+  }
+
+  const rawEnfyId = raw.id || raw._id || raw.slug || `enfy-ind-${idx + 1}`;
+
   return normalizeCeipalJob({
-    id: raw.id || raw.slug || `enfy-ind-${idx + 1}`,
+    id: rawEnfyId,
+    enfyJobId: rawEnfyId,
     jobCode: jobCode,
     cleanJobCode: jobCode.replace(/\s+/g, ""),
     division: "india",
@@ -347,15 +490,15 @@ function normalizeEnfyJob(raw, idx = 0) {
     jobType: raw.jobType || "Full Time",
     taxTerms: "Direct Hire",
     salaryRange: salaryRange,
-    noticePeriod: "Immediate to 30 Days",
-    startDate: "Immediate",
-    endDate: "N/A",
-    positionsCount: "1",
+    noticePeriod: noticePeriod,
+    startDate: raw.startDate || raw.start_date || "Immediate",
+    endDate: raw.endDate || raw.end_date || "N/A",
+    positionsCount: raw.positionsCount || raw.positions || "1",
     experience: expStr,
     skills: Array.isArray(raw.skillsRequired) && raw.skillsRequired.length > 0 ? raw.skillsRequired : [raw.jobTitle || "Indian Staffing"],
-    summary: summary,
     created: raw.createdAt ? raw.createdAt.replace("T", " ").slice(0, 19) : "",
-    dateTimestamp: raw.createdAt ? new Date(raw.createdAt).getTime() : Date.now(),
+    modified: raw.updatedAt ? raw.updatedAt.replace("T", " ").slice(0, 19) : (raw.modifiedAt ? raw.modifiedAt.replace("T", " ").slice(0, 19) : ""),
+    dateTimestamp: (raw.updatedAt || raw.modifiedAt || raw.createdAt) ? new Date(raw.updatedAt || raw.modifiedAt || raw.createdAt).getTime() : Date.now(),
     status: raw.status || "Active",
     applyUrl: "",
     rawDescription: raw.description || summary,
@@ -364,31 +507,157 @@ function normalizeEnfyJob(raw, idx = 0) {
 
 /**
  * Fetch and load Indian domestic staffing jobs directly from live EnfyJobs ATS API
+ * Supports multi-page dynamic traversal so all active Indian jobs are retrieved without 50-limit capping.
  */
 export async function fetchIndiaDomesticJobs() {
   // 1. Try Live EnfyJobs API
   try {
     const token = await getEnfyJobsToken();
-    const res = await fetch("https://api.enfyjobs.com/api/public/jobs?limit=250", {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-        "x-tenant-domain": "enfycon",
-      },
-      signal: AbortSignal.timeout(8000),
-    });
+    const configuredBase = (process.env.ENFYJOBS_API_BASE || "").replace(/\/+$/, "");
+    const candidateBases = Array.from(new Set([
+      "https://api.enfyjobs.com/api",
+      configuredBase,
+      "https://enfycon.enfyjobs.com/api",
+    ].filter(Boolean)));
 
-    if (res.ok) {
-      const body = await res.json();
-      const rawList = Array.isArray(body) ? body : (body.data || body.jobs || []);
-      const activeOnly = rawList.filter((j) => (j.status || "").toLowerCase() === "active");
-      if (activeOnly.length > 0) {
-        console.log(`[Careers] Live EnfyJobs returned ${activeOnly.length} active positions.`);
-        return activeOnly.map((j, idx) => normalizeEnfyJob(j, idx));
+    for (const apiBase of candidateBases) {
+      try {
+        // Fetch initial jobs batch: attempt limit=1000 & take=1000 first to fetch all active postings up to 1,000 in one request
+        let page1Res = await fetch(`${apiBase}/public/jobs?limit=1000&take=1000`, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+            "x-tenant-domain": "enfycon",
+          },
+          signal: AbortSignal.timeout(15000),
+        });
+
+        if (!page1Res.ok) {
+          page1Res = await fetch(`${apiBase}/public/jobs?limit=250`, {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+              "x-tenant-domain": "enfycon",
+            },
+            signal: AbortSignal.timeout(10000),
+          });
+        }
+
+        if (!page1Res.ok) {
+          page1Res = await fetch(`${apiBase}/public/jobs?page=1&limit=50`, {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+              "x-tenant-domain": "enfycon",
+            },
+            signal: AbortSignal.timeout(10000),
+          });
+        }
+
+        if (page1Res.ok) {
+          const page1Body = await page1Res.json();
+          const list1 = Array.isArray(page1Body) ? page1Body : (page1Body.data || page1Body.jobs || []);
+
+          const totalItems = page1Body.total || page1Body.totalCount || page1Body.meta?.total || page1Body.pagination?.total;
+          const totalPages = page1Body.totalPages || page1Body.meta?.totalPages || page1Body.pagination?.totalPages || (totalItems ? Math.ceil(totalItems / 50) : null);
+
+          let allRawJobs = [...list1];
+
+          // 1. CURSOR-BASED PAGINATION: EnfyJobs ATS natively returns { data: [...], nextCursor: "..." }
+          let currentCursor = page1Body.nextCursor || page1Body.meta?.nextCursor;
+          let cursorBatches = 0;
+          while (currentCursor && allRawJobs.length < 1000 && cursorBatches < 20) {
+            cursorBatches++;
+            try {
+              const nextRes = await fetch(`${apiBase}/public/jobs?cursor=${encodeURIComponent(currentCursor)}&limit=50`, {
+                method: "GET",
+                headers: {
+                  Authorization: `Bearer ${token}`,
+                  "Content-Type": "application/json",
+                  "x-tenant-domain": "enfycon",
+                },
+                signal: AbortSignal.timeout(10000),
+              });
+              if (!nextRes.ok) break;
+              const nextBody = await nextRes.json();
+              const nextList = Array.isArray(nextBody) ? nextBody : (nextBody.data || nextBody.jobs || []);
+              if (nextList.length === 0) break;
+              allRawJobs.push(...nextList);
+              currentCursor = nextBody.nextCursor || nextBody.meta?.nextCursor || null;
+            } catch (_) {
+              break;
+            }
+          }
+
+          // 2. FALLBACK PAGINATION: For page-based or totalPages if nextCursor is not present
+          if (!currentCursor && totalPages && totalPages > 1) {
+            const pagePromises = [];
+            for (let p = 2; p <= Math.min(totalPages, 20); p++) {
+              pagePromises.push(
+                fetch(`${apiBase}/public/jobs?page=${p}&limit=50`, {
+                  method: "GET",
+                  headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                    "x-tenant-domain": "enfycon",
+                  },
+                  signal: AbortSignal.timeout(10000),
+                })
+                  .then((r) => (r.ok ? r.json() : null))
+                  .then((b) => (b ? (Array.isArray(b) ? b : b.data || b.jobs || []) : []))
+                  .catch(() => [])
+              );
+            }
+            const remainingData = await Promise.all(pagePromises);
+            allRawJobs.push(...remainingData.flat());
+          } else if (!currentCursor && list1.length >= 50 && allRawJobs.length < 1000) {
+            // Traverse remaining pages using skip/take offset
+            for (let p = 2; p <= 20; p++) {
+              if (allRawJobs.length >= 1000) break;
+              try {
+                const skipVal = (p - 1) * 50;
+                const skipRes = await fetch(`${apiBase}/public/jobs?skip=${skipVal}&take=50`, {
+                  method: "GET",
+                  headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                    "x-tenant-domain": "enfycon",
+                  },
+                  signal: AbortSignal.timeout(8000),
+                });
+                if (!skipRes.ok) break;
+                const skipBody = await skipRes.json();
+                const skipList = Array.isArray(skipBody) ? skipBody : (skipBody.data || skipBody.jobs || []);
+                if (skipList.length === 0) break;
+                allRawJobs.push(...skipList);
+                if (skipList.length < 50) break;
+              } catch (_) {
+                break;
+              }
+            }
+          }
+
+          // Deduplicate by job id or slug
+          const seenIds = new Set();
+          const uniqueRawJobs = allRawJobs.filter((j) => {
+            const idKey = j.id || j._id || j.slug || j.jobCode;
+            if (!idKey || seenIds.has(idKey)) return false;
+            seenIds.add(idKey);
+            return true;
+          });
+
+          const activeOnly = uniqueRawJobs.filter((j) => (j.status || "").toLowerCase() === "active");
+          if (activeOnly.length > 0) {
+            console.log(`[Careers] Live EnfyJobs returned ${activeOnly.length} active positions across all pages from ${apiBase}.`);
+            return activeOnly.map((j, idx) => normalizeEnfyJob(j, idx));
+          }
+        }
+      } catch (baseErr) {
+        console.warn(`[Careers] Attempt to fetch jobs from ${apiBase} failed:`, baseErr.message);
       }
-    } else {
-      console.warn(`[Careers] EnfyJobs API returned status ${res.status}`);
     }
   } catch (err) {
     console.warn("[Careers] Could not fetch live from EnfyJobs API:", err.message);
@@ -428,7 +697,7 @@ async function refreshCeipalJobsFromApi(isForce = false) {
               "Content-Type": "application/json",
               Authorization: `Bearer ${token}`,
             },
-            signal: AbortSignal.timeout(8000),
+            signal: AbortSignal.timeout(10000),
           });
           if (!res.ok) {
             const errText = await res.text();
@@ -437,12 +706,21 @@ async function refreshCeipalJobsFromApi(isForce = false) {
           return res.json();
         };
 
-        const [page1Data, page2Data] = await Promise.all([
-          fetchPage(1),
-          fetchPage(2).catch(() => ({ results: [] })),
-        ]);
+        const page1Data = await fetchPage(1);
+        const totalRecords = page1Data?.total_records || page1Data?.totalCount || page1Data?.total || 100;
+        const totalPages = Math.min(Math.ceil(totalRecords / 50), 20);
 
-        const rawResults = [...(page1Data.results || []), ...(page2Data.results || [])];
+        const remainingPagesPromises = [];
+        for (let p = 2; p <= totalPages; p++) {
+          remainingPagesPromises.push(fetchPage(p).catch(() => ({ results: [] })));
+        }
+
+        const remainingPages = await Promise.all(remainingPagesPromises);
+        const rawResults = [
+          ...(page1Data.results || []),
+          ...remainingPages.flatMap((d) => d.results || []),
+        ];
+
         let normalized = rawResults.map((r) => normalizeCeipalJob({ ...r, division: "global", country: r.country || "United States" }));
         return normalized.filter((job) => {
           const s = (job.status || "").toLowerCase();

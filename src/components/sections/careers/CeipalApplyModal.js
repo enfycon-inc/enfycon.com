@@ -196,6 +196,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
       data.append("position", formData.jobTitle || job.title);
       data.append("jobCode", job.jobCode);
       data.append("jobId", job.id);
+      data.append("enfyJobId", job.enfyJobId || job.id || "");
       data.append("resume", resumeFile);
       data.append("photo", photoFile);
 

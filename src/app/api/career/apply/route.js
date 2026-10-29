@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendMail } from "@/libs/graphClient";
+import { submitCandidateToEnfyJobsSubmissions } from "@/libs/ceipalV2Client";
 
 export async function POST(request) {
   try {
@@ -26,6 +27,8 @@ export async function POST(request) {
     const qualification = (formData.get("qualification") || "").trim();
     const position = (formData.get("position") || "").trim();
     const jobCode = (formData.get("jobCode") || "").trim();
+    const jobId = (formData.get("jobId") || "").trim();
+    const enfyJobId = (formData.get("enfyJobId") || "").trim();
     const linkedin = (formData.get("linkedin") || "").trim();
     const message = (formData.get("message") || "").trim();
     const division = (formData.get("division") || "").trim().toLowerCase();
@@ -373,41 +376,91 @@ export async function POST(request) {
 
     const isIndia = division === "india" || country.toLowerCase() === "india" || jobCode.startsWith("IND");
 
-    // Recipient list for HR (Intelligent routing based on role division)
-    const getRecipients = () => {
-      const configured = isIndia
-        ? (process.env.INDIA_CAREER_EMAIL_RECIPIENTS || process.env.CAREER_EMAIL_RECIPIENTS || process.env.ADMIN_EMAIL_RECIPIENTS)
-        : (process.env.CAREER_EMAIL_RECIPIENTS || process.env.ADMIN_EMAIL_RECIPIENTS);
-      const defaultRecipients = ["info@enfycon.com", "sahadeb@enfycon.com", "ritu@enfycon.com"];
-      if (!configured) return defaultRecipients;
-
+    if (isIndia) {
+      // ── India Domestic Staffing: Push directly into assigned BDM's Submissions section in EnfyJobs ATS ──
+      // Note: Zero emails are sent to BDM's personal email inbox as per design requirements.
       try {
-        if (configured.startsWith("[") && configured.endsWith("]")) {
-          const parsed = JSON.parse(configured);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed[0].split(",").map((e) => e.trim()).filter((e) => e.includes("@"));
-          }
+        console.log(`[Careers /api/career/apply] Ingesting India application into EnfyJobs BDM Submissions pipeline for job: ${enfyJobId || jobCode || jobId}`);
+        await submitCandidateToEnfyJobsSubmissions({
+          jobId,
+          enfyJobId,
+          jobCode,
+          name,
+          firstName,
+          middleName,
+          lastName,
+          email,
+          phone,
+          currentCtc,
+          expectedCtc,
+          noticePeriod,
+          workAuthorization,
+          city,
+          state,
+          country,
+          location,
+          address,
+          zipCode,
+          experience,
+          qualification,
+          linkedin,
+          message,
+          resumeFile,
+          photoFile,
+        });
+        console.log(`✅ [Careers] Candidate ${name} successfully placed in BDM Submissions section on EnfyJobs ATS`);
+      } catch (enfyAtsErr) {
+        console.error("⚠️ [Careers] EnfyJobs ATS Submissions Ingestion error:", enfyAtsErr?.message || enfyAtsErr);
+        // Fail-safe audit email ONLY to admin backup (sahadeb@enfycon.com) if ATS API fails, so resume/data is never lost
+        try {
+          const fromEmail = process.env.AZURE_USER_ID || "info@enfycon.com";
+          await sendMail({
+            subject: `[ATS Sync Warning - India Staffing] ${displayPosition} — ${name}`,
+            content: `<p style="color:#dc2626;font-weight:bold;font-size:15px;">⚠️ Notice: Could not automatically create submission in EnfyJobs ATS (${String(enfyAtsErr?.message || enfyAtsErr).replace(/</g, "&lt;")}). Candidate details and attachments are backed up below:</p>` + htmlBody,
+            toRecipients: ["sahadeb@enfycon.com"],
+            attachments,
+            fromAddress: fromEmail,
+            mailboxUserId: fromEmail,
+            fromName: "EnfyJobs System Backup",
+          });
+        } catch (backupMailErr) {
+          console.error("Failed to dispatch backup admin email:", backupMailErr?.message || backupMailErr);
         }
-        return configured.split(",").map((e) => e.trim()).filter((e) => e.includes("@"));
-      } catch (e) {
-        return defaultRecipients;
       }
-    };
+    } else {
+      // ── US / Global / Ceipal Enterprise Applications: Standard HR Dispatch ──
+      const getRecipients = () => {
+        const configured = process.env.CAREER_EMAIL_RECIPIENTS || process.env.ADMIN_EMAIL_RECIPIENTS;
+        const defaultRecipients = ["info@enfycon.com", "sahadeb@enfycon.com", "ritu@enfycon.com"];
+        if (!configured) return defaultRecipients;
 
-    const recipients = getRecipients();
-    const fromEmail = process.env.AZURE_USER_ID || "info@enfycon.com";
-    const subjectPrefix = isIndia ? "[India Domestic Staffing]" : "[US Career Application]";
+        try {
+          if (configured.startsWith("[") && configured.endsWith("]")) {
+            const parsed = JSON.parse(configured);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return parsed[0].split(",").map((e) => e.trim()).filter((e) => e.includes("@"));
+            }
+          }
+          return configured.split(",").map((e) => e.trim()).filter((e) => e.includes("@"));
+        } catch (e) {
+          return defaultRecipients;
+        }
+      };
 
-    // 1. Dispatch Email to Enfycon HR Team (with Resume & Photo Attachments)
-    await sendMail({
-      subject: `${subjectPrefix} ${displayPosition} — ${name}`,
-      content: htmlBody,
-      toRecipients: recipients,
-      attachments,
-      fromAddress: fromEmail,
-      mailboxUserId: fromEmail,
-      fromName: isIndia ? "Enfycon India Careers" : "Enfycon Careers",
-    });
+      const recipients = getRecipients();
+      const fromEmail = process.env.AZURE_USER_ID || "info@enfycon.com";
+
+      // Dispatch Email to Enfycon US HR Team
+      await sendMail({
+        subject: `[US Career Application] ${displayPosition} — ${name}`,
+        content: htmlBody,
+        toRecipients: recipients,
+        attachments,
+        fromAddress: fromEmail,
+        mailboxUserId: fromEmail,
+        fromName: "Enfycon Careers",
+      });
+    }
 
     // 2. Dispatch Confirmation to Candidate (error-isolated so applicant never gets 500 if candidate mail delivery encounters an edge case)
     if (email) {
