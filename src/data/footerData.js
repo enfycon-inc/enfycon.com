@@ -18,7 +18,7 @@ export const footerData = {
     ],
     company: [
         { label: "About Us", link: "/about" },
-        { label: "Our Culture", link: "/our-culture" },
+        { label: "People & Culture", link: "/our-culture" },
         { label: "Sustainability", link: "/corporate-sustainability" },
         { label: "Careers", link: "/career" },
         { label: "Philosophy", link: "/philosophy" },
@@ -35,6 +35,7 @@ export const footerData = {
     ],
     products: [
         { label: "enfysync", link: "/products/enfysync" },
+        { label: "TenderLinked", link: "/products/tenderlinked" },
         { label: "iCognito.ai", link: "/products/icognito-ai" },
         { label: "iDental.ai", link: "/products/idental-ai" },
         { label: "lexGenie.ai", link: "/products/lexgenie-ai" },

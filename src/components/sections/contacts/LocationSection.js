@@ -45,18 +45,18 @@ const locations = [
         image: "/images/locations/dubai.jpg",
     },
     {
-        id: 4,
-        title: "BBSR (GCC), India",
+        id: 8,
+        title: "Bengaluru, India",
         region: "india",
         regionName: "India",
-        address: "N4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015",
+        address: "Tower D, IBC Knowledge Park, Bannerghatta Main Road, Bengaluru, Karnataka 560029",
         phone: "+91 6372770193",
-        email: "odc@enfycon.com",
-        image: "/images/locations/bhubaneswar.jpg",
+        email: "bengaluru@enfycon.com",
+        image: "/images/locations/bengaluru-office.jpg",
     },
     {
         id: 5,
-        title: "Vizag (AP), India",
+        title: "Visakhapatnam, India",
         region: "india",
         regionName: "India",
         address: "Hill No 2, Plot C2, IT PARK Rushikonda, Visakhapatnam, Andhra Pradesh 530048",
@@ -65,11 +65,21 @@ const locations = [
         image: "/images/locations/visakhapatnam.jpg",
     },
     {
-        id: 6,
-        title: "HYD (TG), India",
+        id: 4,
+        title: "Bhubaneswar, India",
         region: "india",
         regionName: "India",
-        address: "Unit No. 308 & 309, Jains Sadguru Image's Capital Park, Image Gardens Road, Madhapur, Hyderabad, Telangana 500084.",
+        address: "N4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015",
+        phone: "+91 6372770193",
+        email: "odc@enfycon.com",
+        image: "/images/locations/bhubaneswar.jpg",
+    },
+    {
+        id: 6,
+        title: "Hyderabad, India",
+        region: "india",
+        regionName: "India",
+        address: "Unit No. 308 & 309, Jains Sadguru Image's Capital Park, Image Gardens Road, Madhapur, Hyderabad, Telangana 500084",
         phone: "+91 6372770193",
         email: "hyderabad@enfycon.com",
         image: "/images/locations/hyderabad.jpg",
@@ -169,12 +179,14 @@ const LocationSection = ({ id }) => {
                     </div>
                 </div>
 
-                {/* Location Cards Grid (4 on row 1, 3 on row 2) */}
+                {/* Location Cards Grid (4 on row 1, 4 on row 2) */}
                 <div className="row row-gap-4 justify-content-center">
                     {filteredLocations.map((loc, index) => {
-                        const colClass = activeRegion === "all"
-                            ? (index < 4 ? "col-xl-3 col-lg-3 col-md-6" : "col-xl-4 col-lg-4 col-md-6")
-                            : (filteredLocations.length === 1 ? "col-xl-5 col-lg-6 col-md-8" : "col-xl-4 col-lg-4 col-md-6");
+                        const colClass = filteredLocations.length === 1
+                            ? "col-xl-5 col-lg-6 col-md-8"
+                            : (filteredLocations.length === 3
+                                ? "col-xl-4 col-lg-4 col-md-6"
+                                : "col-xl-3 col-lg-3 col-md-6");
 
                         return (
                             <div key={loc.id} className={colClass}>

@@ -7,8 +7,8 @@ const rawServiceCategories = [
         metaTitle: "Enterprise AI Solutions & Agentic AI Services | enfycon",
         metaDescription: "Transform your business with enfycon's Custom AI Services. We specialize in AI Agents (Agentic AI), Machine Learning capability, and AI-First Platform Engineering.",
         desc: "Transform your business with cutting-edge AI solutions. We harness machine learning and emerging technologies to build intelligent systems that automate processes, enhance decision-making, and drive innovation.",
-        img: "/images/service/custom-ai-services-banner.png",
-        img4: "/images/service/custom-ai-services-banner.png",
+        img: "/images/hero/ai.jpeg",
+        img4: "/images/hero/ai.jpeg",
         services: [
             {
                 id: "ai-agentic-solutions",

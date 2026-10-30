@@ -12,7 +12,6 @@ const FullScreenHero = ({
     currentName,
     image,
     bgImage,
-    productImage,
     id,
     ctaText,
     ctaLink,
@@ -175,8 +174,8 @@ const FullScreenHero = ({
                     backgroundImage: `url('${heroBg}')`,
                 }}
             ></div>
-            <div className="container">
-                <div className="row">
+            <div className="container" style={{ position: "relative", zIndex: 3 }}>
+                <div className="row align-items-center">
                     <div className="col-lg-12">
                         <div className="tj-industry-hero-content">
                             <div className="tj-industry-hero-breadcrumbs">
@@ -273,6 +272,7 @@ const FullScreenHero = ({
                     </div>
                 </div>
             </div>
+
             {trustPoints?.length ? (
                 <div className="tj-industry-hero-trust-strip">
                     <div className="container">

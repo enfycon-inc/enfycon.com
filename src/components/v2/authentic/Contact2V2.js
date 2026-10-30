@@ -167,6 +167,16 @@ const Contact2 = ({ isH1 = false }) => {
 										</Link>
 									</div>
 								</div>
+								<div className="location-indicator loc-8">
+									<div className="location-tooltip">
+										<span>Regional office:</span>
+										<p>Tower D, IBC Knowledge Park, Bannerghatta Main Road, Bengaluru 560029, India.</p>
+										<Link href="tel:+916372770193">P: +91 6372770193</Link>
+										<Link href="mailto:bengaluru@enfycon.com">
+											M: bengaluru@enfycon.com
+										</Link>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>

@@ -18,8 +18,8 @@ const ProductDetailsMain = ({ currentItemId }) => {
 				breadcrums={[{ name: "Products", path: "/products" }]}
 				currentName={title}
 				image={currentItem?.image}
-				ctaText={currentId === "enfysync" || currentId === "ivaak-ai" ? "Request Demo" : undefined}
-				ctaLink={currentId === "enfysync" || currentId === "ivaak-ai" ? "#demo-form" : undefined}
+				ctaText={currentId === "tenderlinked" ? "Request Subscription / Demo" : (currentId === "enfysync" || currentId === "ivaak-ai" ? "Request Demo" : undefined)}
+				ctaLink={currentId === "enfysync" || currentId === "tenderlinked" || currentId === "ivaak-ai" ? "#demo-form" : undefined}
 			/>
 			<ProductDetailsPrimary
 				option={{

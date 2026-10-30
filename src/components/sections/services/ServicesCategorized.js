@@ -4,13 +4,15 @@ import { serviceCategories } from "@/data/servicesData";
 import Link from "next/link";
 import { useState } from "react";
 
-const ServicesCategorized = ({ activeCategoryId }) => {
-    // Sort categories to put activeCategoryId first
-    const sortedCategories = [...serviceCategories].sort((a, b) => {
-        if (a.id === activeCategoryId) return -1;
-        if (b.id === activeCategoryId) return 1;
-        return 0;
-    });
+const ServicesCategorized = ({ activeCategoryId, singleCategoryOnly = false }) => {
+    // If singleCategoryOnly, filter to only the active category; otherwise sort active first
+    const categoriesToDisplay = singleCategoryOnly && activeCategoryId
+        ? serviceCategories.filter(c => c.id.toLowerCase() === activeCategoryId.toLowerCase() || (c.aliasId && c.aliasId.toLowerCase() === activeCategoryId.toLowerCase()))
+        : [...serviceCategories].sort((a, b) => {
+            if (a.id === activeCategoryId) return -1;
+            if (b.id === activeCategoryId) return 1;
+            return 0;
+        });
 
     // State for expanded categories
     const [expandedCategories, setExpandedCategories] = useState({});
@@ -42,7 +44,7 @@ const ServicesCategorized = ({ activeCategoryId }) => {
     return (
         <div className="tj-service-section service-4 section-gap">
             <div className="container">
-                {sortedCategories.map((category, categoryIdx) => {
+                {categoriesToDisplay.map((category, categoryIdx) => {
                     const isExpanded = expandedCategories[category.id];
                     const currentPage = categoryPages[category.id] || 1;
                     const totalPages = Math.ceil(

@@ -923,7 +923,7 @@ export const CULTURE_PAGE_SCHEMA = [
     "@type": "WebPage",
     "@id": "https://www.enfycon.com/our-culture/#webpage",
     "url": "https://www.enfycon.com/our-culture",
-    "name": "Our Culture | enfycon",
+    "name": "People & Culture | enfycon",
     "description": "Discover the culture that drives innovation at enfycon — built on collaboration, diversity, and a shared passion for technology.",
     "isPartOf": { "@id": "https://www.enfycon.com/#website" },
     "about": { "@id": "https://www.enfycon.com/#organization" },
@@ -931,7 +931,7 @@ export const CULTURE_PAGE_SCHEMA = [
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Our Culture", "item": "https://www.enfycon.com/our-culture" }
+        { "@type": "ListItem", "position": 2, "name": "People & Culture", "item": "https://www.enfycon.com/our-culture" }
       ]
     }
   },

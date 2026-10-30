@@ -33,13 +33,17 @@ const Contact2 = ({ isH1 = false }) => {
 				throw new Error("Please complete the verification.");
 			}
 
+			if (!phone) {
+				throw new Error("Please enter your phone number.");
+			}
+
 			const data = {
 				firstName: formData.get("cfName2"),
 				lastName: "",
 				email: email,
-				mobile: "N/A",
+				mobile: formattedPhone || phone || "N/A",
 				subject: `Inquiry: ${formData.get("cfRequirement2") || "Transformation"}`,
-				message: `Company: ${formData.get("cfCompany2")}\nCountry: ${formData.get("cfCountry2")}\nRequirement: ${formData.get("cfRequirement2")}\n\nNotes:\n${formData.get("cfMessage2") || ""}`,
+				message: `Company: ${formData.get("cfCompany2")}\nCountry: ${formData.get("cfCountry2")}\nPhone: ${formattedPhone || phone || "N/A"}\nRequirement: ${formData.get("cfRequirement2")}\n\nNotes:\n${formData.get("cfMessage2") || ""}`,
 				company: formData.get("cfCompany2"),
 				requirement: formData.get("cfRequirement2"),
 				turnstileToken,
@@ -167,6 +171,16 @@ const Contact2 = ({ isH1 = false }) => {
 										</Link>
 									</div>
 								</div>
+								<div className="location-indicator loc-8">
+									<div className="location-tooltip">
+										<span>Regional office:</span>
+										<p>Tower D, IBC Knowledge Park, Bannerghatta Main Road, Bengaluru 560029, India.</p>
+										<Link href="tel:+916372770193">P: +91 6372770193</Link>
+										<Link href="mailto:bengaluru@enfycon.com">
+											M: bengaluru@enfycon.com
+										</Link>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -244,6 +258,30 @@ const Contact2 = ({ isH1 = false }) => {
 										</div>
 									</div>
 									<div className="col-sm-6">
+										<div className="form-input contact2-phone">
+											<PhoneInput
+												country={"us"}
+												preferredCountries={["us", "in", "gb", "ae"]}
+												value={phone}
+												onChange={(rawPhone, country, event, formattedValue) => {
+													setPhone(rawPhone);
+													setFormattedPhone(formattedValue);
+												}}
+												enableSearch={true}
+												searchPlaceholder="Search country..."
+												dropdownClass="phone-dropdown-custom"
+												inputProps={{
+													name: "cfPhone2",
+													required: true,
+													placeholder: "Phone Number *"
+												}}
+												containerClass="phone-container"
+												inputClass="phone-input-field"
+												buttonClass="phone-dropdown-button"
+											/>
+										</div>
+									</div>
+									<div className="col-sm-6">
 										<div className="form-input">
 											<input
 												type="text"
@@ -263,7 +301,7 @@ const Contact2 = ({ isH1 = false }) => {
 											/>
 										</div>
 									</div>
-									<div className="col-sm-12">
+									<div className="col-sm-6">
 										<div className="form-input mb-3">
 											<select
 												name="cfRequirement2"

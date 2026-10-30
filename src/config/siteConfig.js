@@ -41,7 +41,7 @@ export const SHOW_GCC_SOLUTIONS = siteConfig.features.showGccSolutions;
 export const SHOW_ALL_PRODUCTS = siteConfig.features.showAllProducts;
 
 // Active products to keep visible when showAllProducts is false
-export const ACTIVE_PRODUCT_NAMES = ["enfysync", "ivaak", "truefix"];
+export const ACTIVE_PRODUCT_NAMES = ["enfysync", "tenderlinked"];
 
 export const isProductVisible = (product) => {
     if (SHOW_ALL_PRODUCTS) return true;

@@ -44,26 +44,43 @@
 			},
 			{
 				"id": 2,
-				"name": "Our Leaders",
-				"path": "/about#leadership",
+				"name": "People & Leadership",
 				"items": [
 					{
 						"id": 1,
+						"name": "People & Culture",
+						"icon": "fa-light fa-heart",
+						"path": "/our-culture"
+					},
+					{
+						"id": 2,
 						"name": "Leadership Team",
 						"icon": "fa-light fa-users",
-						"path": "/about#leadership"
+						"path": "/team"
 					}
 				]
 			},
 			{
 				"id": 3,
-				"name": "Our Commitments",
+				"name": "Responsibility & Impact",
 				"items": [
 					{
 						"id": 1,
-						"name": "Sustainability",
+						"name": "Corporate Sustainability",
 						"icon": "fa-light fa-leaf",
 						"path": "/corporate-sustainability"
+					},
+					{
+						"id": 2,
+						"name": "CSR Initiatives",
+						"icon": "fa-light fa-earth-americas",
+						"path": "/csr"
+					},
+					{
+						"id": 3,
+						"name": "Code of Ethics",
+						"icon": "fa-light fa-shield-check",
+						"path": "/code-of-ethics"
 					}
 				]
 			},
@@ -364,6 +381,12 @@
 			},
 			{
 				"id": 2,
+				"name": "TenderLinked",
+				"icon": "fa-regular fa-file-contract",
+				"path": "/products/tenderlinked"
+			},
+			{
+				"id": 3,
 				"name": "iVaak.ai",
 				"icon": "fa-regular fa-phone-volume",
 				"path": "/products/ivaak-ai"
@@ -497,34 +520,6 @@
 						"path": "/global-capability-center#gcc-clients"
 					}
 				]
-			}
-		]
-	},
-	{
-		"id": 7,
-		"name": "Company",
-		"path": "/our-culture",
-		"overview": "Join a culture of continuous innovation and learning. Read about our corporate social responsibilities, careers, and foundational principles.",
-		"ctaText": "Our Culture",
-		"ctaLink": "/our-culture",
-		"submenu": [
-			{
-				"id": 1,
-				"name": "Our Culture",
-				"icon": "fa-light fa-heart",
-				"path": "/our-culture"
-			},
-			{
-				"id": 2,
-				"name": "CSR Initiatives",
-				"icon": "fa-light fa-earth-americas",
-				"path": "/csr"
-			},
-			{
-				"id": 3,
-				"name": "Leadership Team",
-				"icon": "fa-light fa-users",
-				"path": "/team"
 			}
 		]
 	},

@@ -1552,5 +1552,162 @@ export const productsData = [
             buttonText: "Request Access",
             buttonLink: "/contact-us"
         }
+    },
+    {
+        id: "tenderlinked",
+        title: "TenderLinked",
+        tagline: "Intelligent Tender Discovery & Procurement Subscription Platform",
+        desc: "A centralized, subscription-based tender intelligence platform that aggregates government, PSU, and corporate procurement notices with automated alerts, BOQ parsing, and competitor bid analytics.",
+        image: "/images/product/tenderlinked.jpg",
+        category: "Procurement Intelligence",
+        metaTitle: "TenderLinked - Intelligent Tender Discovery & Procurement Subscription Platform | enfycon",
+        metaDescription: "Discover, track, and win tenders with TenderLinked. A subscription-based tender intelligence platform aggregating e-procurement notices, RFPs, BOQs, and real-time bid analytics.",
+        overviewTitle: "Intelligent Tender Discovery & Procurement Intelligence Platform",
+        longDesc: [
+            "Navigating government and corporate procurement requires tracking thousands of disparate portals, monitoring daily amendments, and deciphering complex tender eligibility criteria. TenderLinked is designed to transform this chaotic workflow into a high-precision, subscription-driven competitive advantage.",
+            "TenderLinked combines automated AI crawling across thousands of e-procurement portals with real-time corrigendum tracking, BOQ document extraction, and competitor bidding insights—giving bidding teams the intelligence they need to qualify faster, price smarter, and win more contracts."
+        ],
+        icon: "fa-regular fa-file-contract",
+        benefits: [
+            {
+                title: "Aggregated Tender Vault",
+                desc: "Single-pane access to public, private, PSU, and global procurement notices across central and state authorities.",
+                icon: "fa-regular fa-folder-tree"
+            },
+            {
+                title: "Real-Time Alert Engine",
+                desc: "Instant WhatsApp and email notifications customized to your industry, CPV/HSN codes, geography, and contract value.",
+                icon: "fa-regular fa-bell"
+            },
+            {
+                title: "Automated BOQ & Spec Parser",
+                desc: "Instant extraction and summarization of Bill of Quantities (BOQ), technical compliance sheets, and submission deadlines.",
+                icon: "fa-regular fa-file-magnifying-glass"
+            },
+            {
+                title: "Corrigendum & Addendum Alerts",
+                desc: "Never miss an amendment, scope revision, or deadline extension with automated delta tracking on every monitored tender.",
+                icon: "fa-regular fa-clock-rotate-left"
+            },
+            {
+                title: "Competitor Bid Intelligence",
+                desc: "Historical contract award analytics, participating bidder pricing patterns, and win-margin analysis to optimize your bid.",
+                icon: "fa-regular fa-chart-line-up"
+            },
+            {
+                title: "Collaborative Team Workspace",
+                desc: "Role-based bidding workspaces allowing estimators, technical leads, and executives to review, annotate, and approve bids.",
+                icon: "fa-regular fa-users-gear"
+            }
+        ],
+        transforms: [
+            {
+                title: "From Portal Hopping to Single Feed",
+                desc: "Eliminate hundreds of hours spent refreshing fragmented state, central, and PSU e-procurement portals.",
+                icon: "fa-regular fa-circle-nodes"
+            },
+            {
+                title: "From Missed Deadlines to Live Alerts",
+                desc: "Receive automated reminders for pre-bid meetings, submission deadlines, and technical document uploads.",
+                icon: "fa-regular fa-bell-exclamation"
+            },
+            {
+                title: "From Guesswork Pricing to Win Analytics",
+                desc: "Leverage historical contract award data and competitor pricing behavior to submit winning bids.",
+                icon: "fa-regular fa-bullseye-arrow"
+            },
+            {
+                title: "From Manual Reading to Instant Extraction",
+                desc: "Extract core eligibility criteria, earnest money deposits (EMD), and turnover requirements in seconds.",
+                icon: "fa-regular fa-bolt"
+            },
+            {
+                title: "From Disconnected Teams to Unified Workspace",
+                desc: "Centralize bid documents, technical queries, and manager sign-offs in one secure collaborative portal.",
+                icon: "fa-regular fa-shield-check"
+            },
+            {
+                title: "From Overhead Leakage to Subscription Value",
+                desc: "Flexible subscription tiers scale with your bidding volume, replacing expensive manual tender monitoring.",
+                icon: "fa-regular fa-coins"
+            }
+        ],
+        howItWorks: [
+            {
+                title: "Profile & Category Customization",
+                desc: "Configure your business sectors, CPV/HSN codes, geographic reach, and minimum/maximum contract value thresholds.",
+                icon: "fa-regular fa-sliders"
+            },
+            {
+                title: "AI Aggregation & Crawling",
+                desc: "Continuous automated scanning of national e-procurement portals, global development banks, and corporate RFPs.",
+                icon: "fa-regular fa-cloud-arrow-down"
+            },
+            {
+                title: "Eligibility & BOQ Matching",
+                desc: "Intelligent algorithms cross-reference your company profile with tender prerequisites to score bid viability.",
+                icon: "fa-regular fa-badge-check"
+            },
+            {
+                title: "Document Vault & Annotation",
+                desc: "Download complete tender dossiers, NIT documents, and schedule sheets in a single click with team annotation.",
+                icon: "fa-regular fa-file-arrow-down"
+            },
+            {
+                title: "Collaborative Bid Preparation",
+                desc: "Assign technical sections, review checklists, track task deadlines, and compile competitive submissions.",
+                icon: "fa-regular fa-briefcase"
+            },
+            {
+                title: "Award Tracking & Win Analytics",
+                desc: "Monitor tender results, review evaluation summaries, and refine bidding strategies for upcoming opportunities.",
+                icon: "fa-regular fa-trophy"
+            }
+        ],
+        useCases: [
+            {
+                title: "Infrastructure & EPC Contracting",
+                items: [
+                    "Monitor mega infrastructure, highway, metro, and civil construction projects.",
+                    "Track joint-venture (JV) opportunities and sub-contracting packages.",
+                    "Automate EMD, bank guarantee, and turnover qualification checks."
+                ],
+                icon: "fa-regular fa-trowel-bricks"
+            },
+            {
+                title: "IT, Cloud & Digital Engineering",
+                items: [
+                    "Discover state and central government digital transformation and smart city tenders.",
+                    "Identify enterprise software licenses, system integration (SI), and cyber security RFPs.",
+                    "Track consortium requirements and empanelment opportunities."
+                ],
+                icon: "fa-regular fa-laptop-code"
+            },
+            {
+                title: "Healthcare & Medical Supplies",
+                items: [
+                    "Access hospital procurement, medical device tenders, and pharmaceutical rate contracts.",
+                    "Track high-volume consumable replenishment and equipment maintenance bids.",
+                    "Stay updated on regulatory compliance requirements and tender amendments."
+                ],
+                icon: "fa-regular fa-hospital"
+            },
+            {
+                title: "Manufacturing, Energy & PSU Procurement",
+                items: [
+                    "Discover supply tenders across petroleum, defense, railways, power, and renewable energy.",
+                    "Real-time tracking of reverse auctions, e-bidding, and GeM requirements.",
+                    "Monitor public sector undertakings (PSUs) annual procurement calendars."
+                ],
+                icon: "fa-regular fa-industry"
+            }
+        ],
+        cta: {
+            title: "Ready to Win More High-Value Tenders?",
+            desc: "Stop losing opportunities to fragmented portal searching. Subscribe to TenderLinked for real-time tender intelligence and automated alerts.",
+            buttonText: "Request Subscription / Demo",
+            buttonLink: "#demo-form"
+        }
     }
 ];
+

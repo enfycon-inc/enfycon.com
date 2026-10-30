@@ -2,7 +2,7 @@ import Footer2 from "@/components/layout/footer/Footer2";
 import Header from "@/components/layout/header/Header";
 import Contact2 from "@/components/sections/contacts/Contact2";
 import HeroInner from "@/components/sections/hero/HeroInner";
-import ServicesCategorized from "@/components/sections/services/ServicesCategorized";
+import BranchShowcase from "@/components/sections/services/BranchShowcase";
 import BackToTop from "@/components/shared/others/BackToTop";
 import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
@@ -66,7 +66,11 @@ export default async function ServiceCategoryPage({ params }) {
 
     // Fallback title if category not found (though generateStaticParams handles valid paths)
     const pageTitle = category ? category.name : "Services";
-    const pageText = category ? category.title : "Services";
+    const pageText = category ? (category.desc || category.title) : "Explore our specialized services.";
+    const breadcrums = [
+        { name: "Services", path: "/services" },
+        { name: pageTitle, path: `/services/${id}` }
+    ];
 
     const schema = getServiceSchema(id);
 
@@ -79,8 +83,13 @@ export default async function ServiceCategoryPage({ params }) {
                 <div id="smooth-content">
                     <main>
                         <HeaderSpace />
-                        <HeroInner title={pageTitle} text={pageText} image={category ? (category.img || category.img4) : undefined} />
-                        <ServicesCategorized activeCategoryId={id} />
+                        <HeroInner 
+                            title={pageTitle} 
+                            text={pageText} 
+                            breadcrums={breadcrums} 
+                            image={category ? (category.img || category.img4) : undefined} 
+                        />
+                        <BranchShowcase category={category} />
                         <Contact2 />
                     </main>
                     <Footer2 />

@@ -14,7 +14,7 @@ import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import SplitImageQuote from "@/components/shared/sections/SplitImageQuote";
 
 export const metadata = constructMetadata({
-	title: "Our Culture & Core Values | Life at enfycon",
+	title: "People & Culture | Culture & Core Values",
 	description: "Discover the innovation-driven culture at enfycon. Learn about our people-first ethos, diversity, continuous learning, and collaborative engineering teams.",
 	pathname: "/our-culture",
 });
@@ -32,7 +32,10 @@ export default function OurCulture() {
 						<FullScreenHero
 							title={"A Culture of Innovation & Excellence"}
 							text={"At enfycon, we thrive on collaboration, diversity, and a shared passion for technology. We foster an environment where every idea matters, creativity knows no bounds, and our people are empowered to shape the future."}
-							breadcrums={[{ name: "Our Culture", path: "/our-culture" }]}
+							breadcrums={[
+								{ name: "About us", path: "/about" },
+								{ name: "People & Culture", path: "/our-culture" }
+							]}
 							image={"/images/culture/culture-banner.jpg"}
 						/>
 						{/* Core Values Section */}
@@ -54,18 +57,7 @@ export default function OurCulture() {
 						<SplitImageQuote data={{ image: "/images/culture/enfycon-event-team.jpg", title: "More than just work, we build meaningful connections", icon: "fa-light fa-users" }} />
 						{/* Enfycon Life Section */}
 						<EnfyconLife />
-						<ImpactSection
-							imageSrc="/images/csr/food-distribution-banner.jpg"
-							title="Driving Purposeful Impact"
-							texts={[
-								"At enfycon, we believe technology should serve a greater purpose. As a global leader in AI-driven digital transformation, we are committed to using our innovation to drive positive change. Our culture is built on integrity and responsibility, inspiring our team to create solutions that not only empower businesses but also uplift communities.",
-								"We actively support initiatives that foster digital inclusion, sustainability, and education. Through our corporate social responsibility programs, we empower our employees to contribute to causes they care about, ensuring that the future we build is accessible, equitable, and sustainable for everyone.",
-								"Together, we are shaping a better tomorrow."
-							]}
-							buttonText="Our CSR Initiatives"
-							buttonLink="/csr"
-							backgroundColor="linear-gradient(to right, #0c8b21ff, #797497ff)"
-						/>
+
 
 
 

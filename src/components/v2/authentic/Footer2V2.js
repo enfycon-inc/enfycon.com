@@ -41,16 +41,31 @@ const Footer2V2 = () => {
 
 								{/* Workforce Promise Badge */}
 								<div
-									className="p-3 rounded mb-4"
+									className="rounded-3 mb-3"
 									style={{
-										backgroundColor: "rgba(255, 255, 255, 0.05)",
-										border: "1px solid rgba(255, 255, 255, 0.1)"
+										backgroundColor: "rgba(255, 255, 255, 0.04)",
+										border: "1px solid rgba(255, 255, 255, 0.1)",
+										padding: "12px 16px"
 									}}
 								>
-									<small className="d-block text-uppercase mb-1" style={{ fontSize: "9.5px", letterSpacing: "0.08em", color: "rgba(255, 255, 255, 0.6)" }}>
-										Workforce Promise
+									<small
+										className="d-block text-uppercase mb-1"
+										style={{
+											fontSize: "11px",
+											letterSpacing: "1px",
+											color: "#60a5fa",
+											fontWeight: "700"
+										}}
+									>
+										WORKFORCE PROMISE
 									</small>
-									<span className="text-white fw-bold" style={{ fontSize: "12px", lineHeight: "1.35", display: "block" }}>
+									<span
+										className="text-white fw-semibold d-block"
+										style={{
+											fontSize: "13px",
+											lineHeight: "1.5"
+										}}
+									>
 										{BRAND_LINES.secondary}
 									</span>
 								</div>

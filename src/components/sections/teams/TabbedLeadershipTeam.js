@@ -7,8 +7,7 @@ import { createPortal } from "react-dom";
 const tabs = [
     { id: "all", label: "All Leadership" },
     { id: "board", label: "Board of Directors" },
-    { id: "executive", label: "Executive Leadership" },
-    { id: "business", label: "Business Leadership" }
+    { id: "executive", label: "Executive Leadership" }
 ];
 
 const teamMembers = [
@@ -36,10 +35,10 @@ const teamMembers = [
     },
     {
         id: 3,
-        category: "executive",
-        categoryName: "Executive Leadership",
+        category: "board",
+        categoryName: "Board of Directors",
         name: "Ashutosh Dash",
-        role: "Group Chief Executive Officer",
+        role: "Group CEO",
         bio: "Ashutosh Dash joined as CEO of enfycon in 2022 with the conviction that technology creates lasting value only when built on integrity, trust, and a genuine understanding of people.",
         fullBio: "Ashutosh Dash joined as CEO of enfycon in 2022 with the conviction that technology creates lasting value only when built on integrity, trust, and a genuine understanding of people. He has led the company's expansion across the USA, India, and the UAE, and continues to anchor enfycon's evolution into AI-led products and enterprise technology solutions.",
         image: "/images/team/ashutosh-dash.jpg",
@@ -47,11 +46,11 @@ const teamMembers = [
     },
     {
         id: 5,
-        category: "business",
-        categoryName: "Business Leadership",
+        category: "executive",
+        categoryName: "Executive Leadership",
         name: "Rohit Benedict",
         role: "Senior Vice President",
-        subtitle: "Business Leadership | India Operations",
+        subtitle: "Executive Leadership | India Operations",
         bio: "Rohit Benedict serves as Senior Vice President at enfycon, overseeing operations across all branches in India. He is responsible for driving operational excellence, strengthening regional leadership, and ensuring alignment across the organization's Indian offices. Through strategic leadership and cross-functional collaboration, he supports business growth, team development, and consistent execution of organizational objectives across the country.",
         fullBio: "Rohit Benedict serves as Senior Vice President at enfycon, overseeing operations across all branches in India. He is responsible for driving operational excellence, strengthening regional leadership, and ensuring alignment across the organization's Indian offices. Through strategic leadership and cross-functional collaboration, he supports business growth, team development, and consistent execution of organizational objectives across the country.",
         image: "/images/team/rohit-benedict.jpg",
@@ -114,8 +113,7 @@ const TabbedLeadershipTeam = () => {
     const categoriesToRender = activeTab === "all" 
         ? [
             { id: "board", name: "Board of Directors" },
-            { id: "executive", name: "Executive Leadership" },
-            { id: "business", name: "Business Leadership" }
+            { id: "executive", name: "Executive Leadership" }
           ]
         : [
             { 
@@ -393,9 +391,7 @@ const TabbedLeadershipTeam = () => {
                                         {selectedMember.subtitle}
                                     </p>
                                 )}
-                                <span className="badge rounded-pill mt-2 px-3 py-1" style={{ backgroundColor: "#f8fafc", color: "#475569", fontSize: "12px", border: "1px solid #cbd5e1" }}>
-                                    {selectedMember.categoryName}
-                                </span>
+
                             </div>
 
                             {/* Right Column: Full Biography & Focus Areas */}

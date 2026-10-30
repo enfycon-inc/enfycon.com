@@ -135,26 +135,28 @@ const MobileNavbar = () => {
 										: ""}
 								</MobileMenuItem>
 							)}
-							<MobileMenuItem
-								text={companyNav?.name}
-								url={companyNav?.path ? companyNav?.path : "#"}
-								submenuClass={"mega-menu-service"}
-							>
-								{companyNav?.submenu?.length
-									? companyNav?.submenu?.map((item, idx) => (
-											<li key={idx}>
-												<Link
-													className="mega-menu-service-single"
-													href={item?.path ? item?.path : "/"}
-												>
-													<span className="mega-menu-service-title">
-														{item?.name}
-													</span>{" "}
-												</Link>
-											</li>
-										))
-									: ""}
-							</MobileMenuItem>
+							{companyNav && (
+								<MobileMenuItem
+									text={companyNav?.name}
+									url={companyNav?.path ? companyNav?.path : "#"}
+									submenuClass={"mega-menu-service"}
+								>
+									{companyNav?.submenu?.length
+										? companyNav?.submenu?.map((item, idx) => (
+												<li key={idx}>
+													<Link
+														className="mega-menu-service-single"
+														href={item?.path ? item?.path : "/"}
+													>
+														<span className="mega-menu-service-title">
+															{item?.name}
+														</span>{" "}
+													</Link>
+												</li>
+											))
+										: ""}
+								</MobileMenuItem>
+							)}
 							<li>
 								<Link href={blogsNav?.path ? blogsNav?.path : "/blogs"}>
 									{blogsNav?.name ? blogsNav?.name : "Blogs"}

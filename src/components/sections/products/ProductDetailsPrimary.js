@@ -3,6 +3,7 @@ import IconFeatureGrid from "@/components/shared/sections/IconFeatureGrid";
 import ProductUseCaseSection2 from "@/components/sections/products/ProductUseCaseSection2";
 import EnfysyncDemoForm from "@/components/sections/products/EnfysyncDemoForm";
 import IvaakDemoForm from "@/components/sections/products/IvaakDemoForm";
+import TenderlinkedSubscriptionForm from "@/components/sections/products/TenderlinkedSubscriptionForm";
 
 const ProductDetailsPrimary = ({ option }) => {
     const {
@@ -37,11 +38,11 @@ const ProductDetailsPrimary = ({ option }) => {
                                         desc && <p className="overview-lead-text mb-4 text-lg">{desc}</p>
                                     )}
                                     
-                                    {/* Request Demo Button for enfysync / ivaak-ai */}
-                                    {(currentItem.id === "enfysync" || currentItem.id === "ivaak-ai") && (
+                                    {/* Request Demo / Subscription Button for enfysync / tenderlinked / ivaak-ai */}
+                                    {(currentItem.id === "enfysync" || currentItem.id === "tenderlinked" || currentItem.id === "ivaak-ai") && (
                                         <div className="mt-4">
                                             <a href="#demo-form" className="tj-btn-primary">
-                                                Request Demo <i className="tji-arrow-right"></i>
+                                                {currentItem.id === "tenderlinked" ? "Request Subscription / Demo" : "Request Demo"} <i className="tji-arrow-right"></i>
                                             </a>
                                         </div>
                                     )}
@@ -93,8 +94,12 @@ const ProductDetailsPrimary = ({ option }) => {
             {/* Enfysync Demo Form */}
             {currentItem.id === "enfysync" && <EnfysyncDemoForm />}
 
+            {/* Tenderlinked Subscription Form */}
+            {currentItem.id === "tenderlinked" && <TenderlinkedSubscriptionForm />}
+
             {/* Ivaak Demo Form */}
             {currentItem.id === "ivaak-ai" && <IvaakDemoForm />}
+
 
             {/* CTA & Navigation - Containerized */}
             <div className="container section-gap-bottom mt-5">

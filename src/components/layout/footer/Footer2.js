@@ -63,21 +63,30 @@ const Footer2 = () => {
 
 								{/* Workforce Promise Badge */}
 								<div
-									className="py-2.5 px-3 rounded mb-3"
+									className="rounded-3 mb-3"
 									style={{
 										backgroundColor: "rgba(255, 255, 255, 0.04)",
-										border: "1px solid rgba(255, 255, 255, 0.08)"
+										border: "1px solid rgba(255, 255, 255, 0.1)",
+										padding: "12px 16px"
 									}}
 								>
 									<small
-										className="d-block text-uppercase mb-0.5"
-										style={{ fontSize: "10px", letterSpacing: "0.08em", color: "#60a5fa", fontWeight: "600" }}
+										className="d-block text-uppercase mb-1"
+										style={{
+											fontSize: "11px",
+											letterSpacing: "1px",
+											color: "#60a5fa",
+											fontWeight: "700"
+										}}
 									>
 										WORKFORCE PROMISE
 									</small>
 									<span
 										className="text-white fw-semibold d-block"
-										style={{ fontSize: "12px", lineHeight: "1.4" }}
+										style={{
+											fontSize: "13px",
+											lineHeight: "1.5"
+										}}
 									>
 										The Right People. The Right Capabilities. The Right Time.
 									</span>

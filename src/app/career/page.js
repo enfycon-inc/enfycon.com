@@ -610,6 +610,31 @@ export default function CareerPage() {
     }, 40);
   };
 
+  // Sliding window pagination helper (matches enterprise 5-number window)
+  const getPageNumbers = (current, total, maxVisible = 5) => {
+    if (total <= 1) return [1];
+    if (total <= maxVisible) {
+      return Array.from({ length: total }, (_, i) => i + 1);
+    }
+    const half = Math.floor(maxVisible / 2);
+    let start = current - half;
+    let end = current + half;
+
+    if (start < 1) {
+      start = 1;
+      end = maxVisible;
+    } else if (end > total) {
+      end = total;
+      start = total - maxVisible + 1;
+    }
+
+    const pages = [];
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
+    return pages;
+  };
+
   // Open modal in View Details mode
   const handleOpenViewDetails = (job) => {
     setSelectedJob(job);
@@ -2396,7 +2421,7 @@ export default function CareerPage() {
               </div>
             )}
 
-            {/* Active Position Counter & Dynamic Page Size Selector (Placed at bottom of listings) */}
+            {/* Enterprise Pagination Bar matching user reference */}
             {filteredJobs.length > 0 && (
               <div
                 style={{
@@ -2404,9 +2429,9 @@ export default function CareerPage() {
                   justifyContent: "space-between",
                   alignItems: "center",
                   flexWrap: "wrap",
-                  gap: "14px",
+                  gap: "16px",
                   marginTop: "32px",
-                  padding: "16px 22px",
+                  padding: "16px 24px",
                   background: "#ffffff",
                   borderRadius: "14px",
                   border: "1px solid #e2e8f0",
@@ -2414,107 +2439,188 @@ export default function CareerPage() {
                   fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
                 }}
               >
-                <div style={{ fontSize: "14px", color: "#475569" }}>
-                  Showing{" "}
-                  <strong style={{ color: "#0f172a" }}>
-                    {`${(currentPage - 1) * effectivePageSize + 1}–${Math.min(
-                      currentPage * effectivePageSize,
-                      filteredJobs.length
-                    )}`}
-                  </strong>{" "}
-                  of <strong style={{ color: "#0284c7" }}>{filteredJobs.length}</strong> active positions
-                  {activeDivision === "india" ? (
-                    <span style={{ color: "rgb(14, 14, 41)", fontWeight: 600 }}> (India Roles)</span>
-                  ) : activeDivision === "global" ? (
-                    <span style={{ color: "#2563eb", fontWeight: 600 }}> (US &amp; Global Roles)</span>
-                  ) : (
-                    <span style={{ color: "#64748b" }}> (Global &amp; India)</span>
-                  )}
+                {/* Left Side: Showing Counter & Per-Page Controls */}
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "16px",
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <div style={{ fontSize: "14px", color: "#64748b" }}>
+                    Showing{" "}
+                    <span style={{ color: "#0f172a", fontWeight: 600 }}>
+                      {`${(currentPage - 1) * effectivePageSize + 1}–${Math.min(
+                        currentPage * effectivePageSize,
+                        filteredJobs.length
+                      )}`}
+                    </span>{" "}
+                    of{" "}
+                    <span style={{ color: "#0f172a", fontWeight: 600 }}>
+                      {filteredJobs.length}
+                    </span>
+                    {activeDivision === "india" ? (
+                      <span style={{ color: "rgb(14, 14, 41)", fontWeight: 600, marginLeft: "4px" }}> (India Roles)</span>
+                    ) : activeDivision === "global" ? (
+                      <span style={{ color: "#2563eb", fontWeight: 600, marginLeft: "4px" }}> (US &amp; Global Roles)</span>
+                    ) : null}
+                  </div>
+
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "6px",
+                      paddingLeft: "16px",
+                      borderLeft: "1px solid #e2e8f0",
+                    }}
+                  >
+                    <span style={{ fontSize: "12.5px", fontWeight: 500, color: "#94a3b8" }}>Per page:</span>
+                    {[10, 25, 50, "all"].map((size) => (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => {
+                          setPageSize(size);
+                          setCurrentPage(1);
+                          setTimeout(() => scrollToOpenings(), 40);
+                        }}
+                        style={{
+                          padding: "4px 10px",
+                          borderRadius: "6px",
+                          fontSize: "12px",
+                          fontWeight: pageSize === size ? 700 : 500,
+                          cursor: "pointer",
+                          border: pageSize === size ? "1px solid #1d4ed8" : "1px solid #e2e8f0",
+                          background: pageSize === size ? "#1d4ed8" : "#ffffff",
+                          color: pageSize === size ? "#ffffff" : "#64748b",
+                          transition: "all 0.15s ease",
+                        }}
+                      >
+                        {size === "all" ? "All" : size}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <span style={{ fontSize: "12.5px", fontWeight: 600, color: "#64748b" }}>Per page:</span>
-                  {[10, 25, 50, "all"].map((size) => (
+                {/* Right Side: Numbered Pagination with Sliding Window */}
+                {totalPages > 1 && (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "6px",
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    {/* Previous Button */}
                     <button
-                      key={size}
                       type="button"
-                      onClick={() => {
-                        setPageSize(size);
-                        setCurrentPage(1);
-                        setTimeout(() => scrollToOpenings(), 40);
-                      }}
+                      onClick={() => handlePageChange(currentPage - 1)}
+                      disabled={currentPage === 1}
+                      aria-label="Previous page"
                       style={{
-                        padding: "6px 14px",
+                        width: "38px",
+                        height: "38px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
                         borderRadius: "8px",
-                        fontSize: "12px",
-                        fontWeight: 700,
-                        cursor: "pointer",
-                        border: pageSize === size ? "1.5px solid #0284c7" : "1px solid #cbd5e1",
-                        background: pageSize === size ? "#0284c7" : "#ffffff",
-                        color: pageSize === size ? "#ffffff" : "#475569",
-                        boxShadow: pageSize === size ? "0 2px 6px rgba(2, 132, 199, 0.25)" : "none",
-                        fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                        border: "1px solid #e2e8f0",
+                        background: currentPage === 1 ? "#f8fafc" : "#ffffff",
+                        color: currentPage === 1 ? "#cbd5e1" : "#334155",
+                        cursor: currentPage === 1 ? "not-allowed" : "pointer",
                         transition: "all 0.15s ease",
+                        opacity: currentPage === 1 ? 0.6 : 1,
                       }}
                     >
-                      {size === "all" ? "All" : size}
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                      </svg>
                     </button>
-                  ))}
-                </div>
+
+                    {/* Sliding Window Numbered Buttons (e.g., 3, 4, 5, 6, 7) */}
+                    {getPageNumbers(currentPage, totalPages, 5).map((page) => {
+                      const isActive = page === currentPage;
+                      return (
+                        <button
+                          key={page}
+                          type="button"
+                          onClick={() => handlePageChange(page)}
+                          aria-label={`Page ${page}`}
+                          aria-current={isActive ? "page" : undefined}
+                          style={{
+                            minWidth: "38px",
+                            height: "38px",
+                            padding: "0 10px",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            borderRadius: "8px",
+                            border: isActive ? "1px solid #1d4ed8" : "1px solid #e2e8f0",
+                            background: isActive ? "#1d4ed8" : "#ffffff",
+                            color: isActive ? "#ffffff" : "#334155",
+                            cursor: "pointer",
+                            fontSize: "13.5px",
+                            fontWeight: isActive ? 700 : 500,
+                            boxShadow: isActive ? "0 2px 6px rgba(29, 78, 216, 0.25)" : "none",
+                            transition: "all 0.15s ease",
+                          }}
+                        >
+                          {page}
+                        </button>
+                      );
+                    })}
+
+                    {/* Next Button */}
+                    <button
+                      type="button"
+                      onClick={() => handlePageChange(currentPage + 1)}
+                      disabled={currentPage === totalPages}
+                      aria-label="Next page"
+                      style={{
+                        width: "38px",
+                        height: "38px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: "8px",
+                        border: "1px solid #e2e8f0",
+                        background: currentPage === totalPages ? "#f8fafc" : "#ffffff",
+                        color: currentPage === totalPages ? "#cbd5e1" : "#334155",
+                        cursor: currentPage === totalPages ? "not-allowed" : "pointer",
+                        transition: "all 0.15s ease",
+                        opacity: currentPage === totalPages ? 0.6 : 1,
+                      }}
+                    >
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
-            {/* Pagination */}
-            {totalPages > 1 && (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  gap: "12px",
-                  marginTop: "24px",
-                  fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
-                }}
-              >
-                <button
-                  onClick={() => handlePageChange(currentPage - 1)}
-                  disabled={currentPage === 1}
-                  style={{
-                    padding: "9px 18px",
-                    borderRadius: "10px",
-                    border: "1px solid #e2e8f0",
-                    background: currentPage === 1 ? "#f8fafc" : "#ffffff",
-                    color: currentPage === 1 ? "#94a3b8" : "#0f172a",
-                    cursor: currentPage === 1 ? "not-allowed" : "pointer",
-                    fontSize: "13.5px",
-                    fontWeight: 600,
-                  }}
-                >
-                  ← Previous
-                </button>
-
-                <span style={{ fontSize: "14px", color: "#64748b", padding: "0 6px" }}>
-                  Page <strong style={{ color: "#0f172a" }}>{currentPage}</strong> of <strong style={{ color: "#0f172a" }}>{totalPages}</strong>
-                </span>
-
-                <button
-                  onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                  style={{
-                    padding: "9px 18px",
-                    borderRadius: "10px",
-                    border: "1px solid #e2e8f0",
-                    background: currentPage === totalPages ? "#f8fafc" : "#ffffff",
-                    color: currentPage === totalPages ? "#94a3b8" : "#0f172a",
-                    cursor: currentPage === totalPages ? "not-allowed" : "pointer",
-                    fontSize: "13.5px",
-                    fontWeight: 600,
-                  }}
-                >
-                  Next →
-                </button>
-              </div>
-            )}
 
             {/* Enfycon Talent Community Banner */}
             <div

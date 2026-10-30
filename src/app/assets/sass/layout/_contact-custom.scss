@@ -529,5 +529,19 @@
             color: #fff !important; 
         } 
     } 
-} 
+}
+
+/* Bengaluru Pin */
+.location-indicator.loc-8 {
+    top: 57%;
+    inset-inline-start: 71.5%;
+
+    .location-tooltip {
+        transform: translateX(-35%);
+
+        &::after {
+            inset-inline-start: 35%;
+        }
+    }
+}
 

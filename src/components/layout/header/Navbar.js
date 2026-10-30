@@ -10,9 +10,15 @@ import { SHOW_INDUSTRIES, SHOW_GCC_SOLUTIONS } from "@/config/siteConfig";
 const PRODUCT_HIGHLIGHTS = {
 	"enfysync": {
 		badge: "Staffing & Ops",
-		desc: "Unified ATS, workforce monitoring, and secure role-based operational control.",
+		desc: "Unified ATS, workforce monitoring, and secure role-based operational control for modern staffing enterprises.",
 		icon: "fa-regular fa-id-card-clip",
 		themeClass: "product-theme-cyan"
+	},
+	"tenderlinked": {
+		badge: "Tender Intelligence",
+		desc: "Subscription-based tender discovery, real-time bid tracking, and intelligent AI procurement analytics.",
+		icon: "fa-regular fa-file-contract",
+		themeClass: "product-theme-amber"
 	},
 	"ivaak.ai": {
 		badge: "Voice AI Agent",
@@ -314,34 +320,36 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 					)}
 
 					{/* Company */}
-					<li className={`has-dropdown ${companyNav?.isActive ? "current-menu-ancestor" : ""}`}>
-						<Link href={companyNav?.path ? companyNav?.path : "#"}>
-							{companyNav?.name ? companyNav?.name : "Company"}
-						</Link>
-						<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
-							<li>
-								<div className="mega-menu-wrapper">
-									<div className="mega-menu-feature-col">
-										<h3 className="mega-menu-feature-title">{companyNav?.name}</h3>
-										<p className="mega-menu-feature-desc">{companyNav?.overview}</p>
-										<Link href={companyNav?.ctaLink || "#"} className="mega-menu-feature-cta">
-											<span>{companyNav?.ctaText}</span> <i className="fa-regular fa-arrow-right"></i>
-										</Link>
-									</div>
-									<div className="mega-menu-list-col">
-										<div className="mega-menu-list-group mega-menu-grid-2">
-											{companyNav?.submenu?.length ? companyNav?.submenu?.map((item, idx) => (
-												<Link key={idx} href={item?.path ? item?.path : "/"} className="mega-menu-link" onClick={closeMenu}>
-													<span className="mega-menu-link-title">{item?.name}</span>
-													<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
-												</Link>
-											)) : null}
+					{companyNav && (
+						<li className={`has-dropdown ${companyNav?.isActive ? "current-menu-ancestor" : ""}`}>
+							<Link href={companyNav?.path ? companyNav?.path : "#"}>
+								{companyNav?.name ? companyNav?.name : "Company"}
+							</Link>
+							<ul className="sub-menu mega-menu" style={isMenuForcedClosed ? { display: 'none' } : {}}>
+								<li>
+									<div className="mega-menu-wrapper">
+										<div className="mega-menu-feature-col">
+											<h3 className="mega-menu-feature-title">{companyNav?.name}</h3>
+											<p className="mega-menu-feature-desc">{companyNav?.overview}</p>
+											<Link href={companyNav?.ctaLink || "#"} className="mega-menu-feature-cta">
+												<span>{companyNav?.ctaText}</span> <i className="fa-regular fa-arrow-right"></i>
+											</Link>
+										</div>
+										<div className="mega-menu-list-col">
+											<div className="mega-menu-list-group mega-menu-grid-2">
+												{companyNav?.submenu?.length ? companyNav?.submenu?.map((item, idx) => (
+													<Link key={idx} href={item?.path ? item?.path : "/"} className="mega-menu-link" onClick={closeMenu}>
+														<span className="mega-menu-link-title">{item?.name}</span>
+														<i className="fa-regular fa-chevron-right mega-menu-link-icon"></i>
+													</Link>
+												)) : null}
+											</div>
 										</div>
 									</div>
-								</div>
-							</li>
-						</ul>
-					</li>
+								</li>
+							</ul>
+						</li>
+					)}
 
 					{/* Blogs */}
 					<li className={`${blogsNav?.isActive ? "current-menu-ancestor" : ""}`}>

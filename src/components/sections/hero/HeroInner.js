@@ -53,7 +53,18 @@ const HeroInner = ({ title, text, breadcrums = [], image, children, hideBreadcru
 									<span>
 										<Link href="/">Home</Link>
 									</span>
-									{title && (
+									{breadcrums && breadcrums.length > 0 ? (
+										breadcrums.map((crumb, idx) => (
+											<React.Fragment key={idx}>
+												<span>
+													<i className="tji-arrow-right"></i>
+												</span>
+												<span>
+													{crumb.path ? <Link href={crumb.path}>{crumb.name}</Link> : <span>{crumb.name}</span>}
+												</span>
+											</React.Fragment>
+										))
+									) : title && (
 										<>
 											<span>
 												<i className="tji-arrow-right"></i>
