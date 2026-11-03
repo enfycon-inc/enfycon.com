@@ -31,7 +31,7 @@ const ProductsPage = () => {
                 {/* Product Cards Grid - Reusing IndustryCard component */}
                 <div className="row row-gap-4">
                     {visibleProducts.map((product, idx) => (
-                        <div key={product.id} className="col-lg-4 col-md-6">
+                        <div key={product.id} className="col-lg-6 col-md-6">
                             <IndustryCard industry={product} idx={idx} basePath="/products" />
                         </div>
                     ))}

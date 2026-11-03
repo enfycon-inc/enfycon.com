@@ -8,14 +8,15 @@ const IndustryCard = ({ industry, idx, basePath = "/industries" }) => {
     return (
         <div className="industry-card">
             <div className="industry-image-wrapper">
-                <Link href={`${basePath}/${id}`}>
+                <Link href={`${basePath}/${id}`} className="w-100 h-100 d-block">
                     <Image
                         src={image || "/images/industries/default.png"}
                         alt={title || "Industry"}
-                        width={400}
-                        height={280}
-                        quality={85}
+                        width={600}
+                        height={340}
+                        quality={90}
                         className="industry-image"
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
                         priority={idx < 3}
                     />
                 </Link>
