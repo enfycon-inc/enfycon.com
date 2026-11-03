@@ -1,5 +1,8 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 
 const INDIAN_LOCATIONS = [
   "Bengaluru",
@@ -29,29 +32,89 @@ export default function IndiaStaffingApplyModal({
   onClose,
   onSwitchTrack,
 }) {
+  const [mounted, setMounted] = useState(false);
+  const [isDedicatedTab, setIsDedicatedTab] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    if (typeof window !== "undefined") {
+      setIsDedicatedTab(window.location.search.includes("apply=true"));
+    }
+  }, []);
+
+  const isContractRole = Boolean(
+    job?.jobType?.toLowerCase().includes("contract") ||
+    job?.jobType?.toLowerCase().includes("c2h") ||
+    job?.jobType?.toLowerCase().includes("c2c") ||
+    job?.payTerm?.toLowerCase().includes("month") ||
+    job?.payTerm?.toLowerCase().includes("hour")
+  );
+
+  const [isMaximized, setIsMaximized] = useState(false);
+  const [compensationUnit, setCompensationUnit] = useState(isContractRole ? "MONTH" : "LPA");
   const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
     fullName: "",
     email: "",
     phone: "",
+    currentCompany: "",
     currentLocation: "",
     preferredLocations: [],
     totalExperience: "",
     relevantExperience: "",
     currentCtc: "",
     expectedCtc: "",
+    contractDuration: "6-12 Months",
+    contractType: "Direct Contract (Payroll)",
     noticePeriod: "Immediate Joiner (0-7 Days)",
     lastWorkingDay: "",
-    skills: (Array.isArray(job?.skills) ? job.skills.slice(0, 4).join(", ") : ""),
     linkedinUrl: "",
     message: "",
   });
 
+  const [phone, setPhone] = useState("");
+  const [phoneCountry, setPhoneCountry] = useState("IN");
   const [resumeFile, setResumeFile] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  if (!isOpen || !job) return null;
+  useEffect(() => {
+    if (isOpen) {
+      const origOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = origOverflow;
+      };
+    }
+  }, [isOpen]);
+
+  if (!isOpen || !job || !mounted) return null;
+
+  const isFormDirty = Boolean(
+    formData.firstName.trim() ||
+    formData.lastName.trim() ||
+    formData.fullName.trim() ||
+    formData.email.trim() ||
+    phone.trim() ||
+    formData.phone.trim() ||
+    formData.currentCompany.trim() ||
+    formData.totalExperience ||
+    formData.currentCtc ||
+    formData.expectedCtc ||
+    resumeFile
+  );
+
+  const handleClose = () => {
+    if (!submitSuccess && isFormDirty) {
+      if (typeof window !== "undefined" && window.confirm("You have entered application details. Are you sure you want to close?")) {
+        onClose();
+      }
+    } else {
+      onClose();
+    }
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -73,13 +136,13 @@ export default function IndiaStaffingApplyModal({
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 5 * 1024 * 1024) {
-      setSubmitError("Resume file size exceeds 5MB limit. Please upload a smaller PDF or Word doc.");
+    if (file.size > 8 * 1024 * 1024) {
+      setSubmitError("Resume file size exceeds 8MB limit. Please upload a smaller PDF or Word doc.");
       return;
     }
     const ext = file.name.split(".").pop().toLowerCase();
-    if (!["pdf", "doc", "docx"].includes(ext)) {
-      setSubmitError("Please upload a valid resume in PDF or DOC/DOCX format.");
+    if (!["pdf", "docx"].includes(ext)) {
+      setSubmitError("Please upload a valid resume in PDF or DOCX format.");
       return;
     }
     setResumeFile(file);
@@ -89,24 +152,68 @@ export default function IndiaStaffingApplyModal({
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!formData.fullName.trim() || !formData.email.trim() || !formData.phone.trim()) {
-      setSubmitError("Please fill in your Full Name, Email, and Contact Number.");
+    const trimmedName = (formData.fullName || "").trim();
+
+    if (!trimmedName) {
+      setSubmitError("Please fill in your Full Name.");
       return;
     }
-
+    if (!formData.email.trim()) {
+      setSubmitError("Please fill in your Email Address.");
+      return;
+    }
+    const activePhone = (phone || formData.phone || "").trim();
+    if (!activePhone || activePhone.length < 8) {
+      setSubmitError("Please fill in your Mobile / Phone Number.");
+      return;
+    }
+    if (!formData.currentCompany.trim()) {
+      setSubmitError("Please enter your Current Employer / Organization.");
+      return;
+    }
+    if (!formData.totalExperience) {
+      setSubmitError("Please enter your Total Experience in years.");
+      return;
+    }
+    if (!formData.relevantExperience) {
+      setSubmitError("Please enter your Relevant Experience in stack.");
+      return;
+    }
+    if (!formData.currentCtc) {
+      setSubmitError(`Please enter your ${compensationUnit === "MONTH" ? "Current Rate (₹ / Mo)" : "Current CTC (₹ LPA)"}.`);
+      return;
+    }
+    if (!formData.expectedCtc) {
+      setSubmitError(`Please enter your ${compensationUnit === "MONTH" ? "Expected Rate (₹ / Mo)" : "Expected CTC (₹ LPA)"}.`);
+      return;
+    }
+    if (!formData.currentLocation.trim()) {
+      setSubmitError("Please enter your Current City.");
+      return;
+    }
+    if (!formData.linkedinUrl.trim()) {
+      setSubmitError("Please provide your LinkedIn profile URL.");
+      return;
+    }
     if (!resumeFile) {
       setSubmitError("Please attach your updated Resume / CV (PDF or DOC).");
       return;
     }
+
+    const nameParts = trimmedName.split(/\s+/);
+    const fName = nameParts[0] || trimmedName;
+    const lName = nameParts.length > 1 ? nameParts.slice(1).join(" ") : "";
 
     setIsSubmitting(true);
     setSubmitError("");
 
     try {
       const data = new FormData();
-      data.append("name", formData.fullName.trim());
+      data.append("firstName", fName);
+      data.append("lastName", lName);
+      data.append("name", trimmedName);
       data.append("email", formData.email.trim());
-      data.append("phone", formData.phone.trim().startsWith("+") ? formData.phone.trim() : `+91 ${formData.phone.trim()}`);
+      data.append("phone", activePhone.startsWith("+") ? activePhone : `+91 ${activePhone}`);
       data.append("country", "India");
       data.append("city", formData.currentLocation.trim() || "India");
       data.append("location", `${formData.currentLocation.trim() || "India"} (Preferred: ${formData.preferredLocations.join(", ") || "Open"})`);
@@ -114,12 +221,31 @@ export default function IndiaStaffingApplyModal({
       data.append("workAuthorization", "Indian Citizen / Work Permit");
       data.append("position", job.title || "Technical Professional");
       data.append("jobCode", job.jobCode || job.cleanJobCode || "IND-OPEN");
+      data.append("jobId", job.id || "");
+      data.append("enfyJobId", job.enfyJobId || job.slug || job.id || "");
+      data.append("jobSlug", job.slug || job.jobSlug || job.enfyJobId || job.id || "");
+      data.append("totalExperienceYears", formData.totalExperience || "");
+      data.append("relevantExperienceYears", formData.relevantExperience || formData.totalExperience || "");
+      data.append("currentCompany", formData.currentCompany || "Not Specified");
+      data.append("preferredLocations", formData.preferredLocations.join(",") || formData.currentLocation || "India");
       data.append("division", "india");
+      data.append("compensationInputUnit", compensationUnit);
+      if (isContractRole) {
+        data.append("contractDuration", formData.contractDuration);
+        data.append("contractType", formData.contractType);
+      }
       data.append("noticePeriod", formData.noticePeriod + (formData.lastWorkingDay ? ` (LWD: ${formData.lastWorkingDay})` : ""));
-      data.append("currentCtc", formData.currentCtc ? `₹${formData.currentCtc} LPA` : "Not Disclosed");
-      data.append("expectedCtc", formData.expectedCtc ? `₹${formData.expectedCtc} LPA` : "As per market standard");
-      data.append("linkedin", formData.linkedinUrl.trim());
-      data.append("message", formData.message.trim() || `Applied for ${job.title} (${job.jobCode}). Primary stack: ${formData.skills}`);
+      data.append("currentCtc", formData.currentCtc ? (compensationUnit === "MONTH" ? `₹${formData.currentCtc}/Mo` : `₹${formData.currentCtc} LPA`) : "Not Disclosed");
+      let rawLinkedin = formData.linkedinUrl.trim();
+      if (rawLinkedin) {
+        if (!/^https?:\/\//i.test(rawLinkedin)) {
+          rawLinkedin = `https://${rawLinkedin}`;
+        }
+        rawLinkedin = rawLinkedin.replace(/^http:\/\//i, "https://");
+        rawLinkedin = rawLinkedin.replace(/^https:\/\/([a-z0-9_-]+\.)?linkedin\.com/i, "https://www.linkedin.com");
+      }
+      data.append("linkedin", rawLinkedin);
+      data.append("message", formData.message.trim() || `Applied for ${job.title} (${job.jobCode}).${isContractRole ? ` | Preferred contract duration: ${formData.contractDuration} (${formData.contractType})` : ""}`);
       data.append("resume", resumeFile);
 
       const res = await fetch("/api/career/apply", {
@@ -141,14 +267,15 @@ export default function IndiaStaffingApplyModal({
     }
   };
 
-  return (
+  const targetApplyUrl = `/career/${encodeURIComponent(job.cleanJobCode || (job.jobCode || "").replace(/\s+/g, "") || job.id)}?apply=true`;
+
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
-      className="india-modal-backdrop"
-      onClick={onClose}
+      className={`india-modal-backdrop ${isMaximized ? "maximized-mode" : ""}`}
     >
-      <div className="india-modal-container" onClick={(e) => e.stopPropagation()}>
+      <div className={`india-modal-container ${isMaximized ? "is-maximized" : ""}`} onClick={(e) => e.stopPropagation()}>
         {/* Header Banner */}
         <div className="india-modal-header">
           <div className="india-header-content">
@@ -156,6 +283,10 @@ export default function IndiaStaffingApplyModal({
               <span className="india-badge-pill">
                 <i className="fa-regular fa-building-flag" style={{ fontSize: "11px" }}></i>
                 <span>India Roles</span>
+              </span>
+              <span className="india-badge-pill" style={{ background: (isContractRole || compensationUnit === "MONTH") ? "rgba(245, 158, 11, 0.3)" : "rgba(34, 197, 94, 0.3)" }}>
+                <i className={(isContractRole || compensationUnit === "MONTH") ? "fa-regular fa-handshake" : "fa-regular fa-briefcase"} style={{ fontSize: "11px" }}></i>
+                <span>{(isContractRole || compensationUnit === "MONTH") ? "Contract / C2H" : (job.jobType || "Direct Hire")}</span>
               </span>
               <span className="india-badge-code">
                 Job Code: {job.jobCode || job.cleanJobCode || "ENFY-IND-GEN"}
@@ -184,13 +315,50 @@ export default function IndiaStaffingApplyModal({
             </div>
           </div>
 
-          <button
-            onClick={onClose}
-            aria-label="Close dialog"
-            className="india-modal-close"
-          >
-            ✕
-          </button>
+          {/* Action buttons on top-right */}
+          <div className="india-header-actions">
+            {!isDedicatedTab ? (
+              <a
+                href={targetApplyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="india-header-action-btn"
+                title="Open application in a dedicated new tab"
+              >
+                <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: "11px" }}></i>
+                <span className="india-action-text">New Tab</span>
+              </a>
+            ) : (
+              <a
+                href={`/career/${encodeURIComponent(job.cleanJobCode || (job.jobCode || "").replace(/\s+/g, "") || job.id)}`}
+                className="india-header-action-btn"
+                title="View full job description"
+              >
+                <i className="fa-solid fa-arrow-left" style={{ fontSize: "11px" }}></i>
+                <span className="india-action-text">Job Details</span>
+              </a>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setIsMaximized((prev) => !prev)}
+              className="india-header-action-btn"
+              title={isMaximized ? "Restore window size" : "Expand to Full Screen"}
+            >
+              <i className={isMaximized ? "fa-solid fa-compress" : "fa-solid fa-expand"} style={{ fontSize: "11px" }}></i>
+              <span className="india-action-text">{isMaximized ? "Restore" : "Expand"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close dialog"
+              className="india-modal-close"
+              title="Close dialog"
+            >
+              ✕
+            </button>
+          </div>
         </div>
 
         {/* Switch Track Banner (if user wants US / Global) */}
@@ -217,7 +385,7 @@ export default function IndiaStaffingApplyModal({
               <div className="india-success-check">✓</div>
               <h3 className="india-success-title">Application Successfully Submitted!</h3>
               <p className="india-success-desc">
-                Thank you, <strong style={{ color: "#0f172a" }}>{formData.fullName}</strong>. Your candidate profile for{" "}
+                Thank you, <strong style={{ color: "#0f172a" }}>{formData.fullName.trim() || [formData.firstName, formData.lastName].filter(Boolean).join(" ") || "Candidate"}</strong>. Your candidate profile for{" "}
                 <strong style={{ color: "#0f172a" }}>{job.title}</strong> has been routed to our India Talent Acquisition team.
                 We review applications within <strong>24–48 hours</strong>.
               </p>
@@ -237,9 +405,18 @@ export default function IndiaStaffingApplyModal({
                 </div>
               )}
 
-              {/* Step 1: Candidate Basic Details */}
+              {/* Step 1: Personal Information */}
               <div className="india-form-section">
-                <h4 className="india-section-heading">1. Contact Information</h4>
+                <div className="india-section-header-clean">
+                  <span className="india-section-icon">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </span>
+                  <h4 className="india-section-title">Personal Information</h4>
+                </div>
+
                 <div className="india-grid-3">
                   <div className="india-field">
                     <label>
@@ -263,7 +440,7 @@ export default function IndiaStaffingApplyModal({
                       type="email"
                       name="email"
                       required
-                      placeholder="rahul.sharma@example.com"
+                      placeholder="e.g. rahul.sharma@example.com"
                       value={formData.email}
                       onChange={handleInputChange}
                     />
@@ -271,25 +448,79 @@ export default function IndiaStaffingApplyModal({
 
                   <div className="india-field">
                     <label>
-                      Mobile Number (+91) <span className="req-star">*</span>
+                      Mobile Number <span className="req-star">*</span>
                     </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      required
-                      placeholder="9876543210"
-                      value={formData.phone}
-                      onChange={handleInputChange}
-                    />
+                    <div className="india-phone-box">
+                      <PhoneInput
+                        international
+                        defaultCountry="IN"
+                        country={phoneCountry}
+                        onCountryChange={(c) => {
+                          if (c) setPhoneCountry(c);
+                        }}
+                        value={phone}
+                        onChange={(val) => {
+                          setPhone(val || "");
+                          setFormData((prev) => ({ ...prev, phone: val || "" }));
+                          if (submitError) setSubmitError("");
+                        }}
+                        placeholder="e.g. 98765 43210"
+                        className="india-phone-input-field"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Step 2: Experience & CTC */}
+              {/* Step 2: Experience & Compensation */}
               <div className="india-form-section">
-                <h4 className="india-section-heading">
-                  2. Professional Background & Compensation (₹ LPA)
-                </h4>
+                <div className="india-section-header-clean">
+                  <span className="india-section-icon">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                  </span>
+                  <h4 className="india-section-title">
+                    {isContractRole || compensationUnit === "MONTH"
+                      ? "Professional Background & Contract Compensation"
+                      : "Professional Background & Compensation"}
+                  </h4>
+                  <div className="india-unit-toggle" style={{ marginLeft: "auto" }}>
+                    <span className="unit-toggle-label">Pay Unit:</span>
+                    <button
+                      type="button"
+                      onClick={() => setCompensationUnit("MONTH")}
+                      className={`unit-pill ${compensationUnit === "MONTH" ? "active" : ""}`}
+                    >
+                      ₹ / Month
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCompensationUnit("LPA")}
+                      className={`unit-pill ${compensationUnit === "LPA" ? "active" : ""}`}
+                    >
+                      ₹ LPA (Annual)
+                    </button>
+                  </div>
+                </div>
+
+                <div className="india-grid-notice" style={{ marginBottom: "14px" }}>
+                  <div className="india-field" style={{ gridColumn: "span 2" }}>
+                    <label>
+                      Current Employer / Organization <span className="req-star">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="currentCompany"
+                      required
+                      placeholder="e.g. Infosys / TCS / Wipro / Tech Mahindra / Product Co"
+                      value={formData.currentCompany}
+                      onChange={handleInputChange}
+                    />
+                  </div>
+                </div>
+
                 <div className="india-grid-4">
                   <div className="india-field">
                     <label>
@@ -309,13 +540,16 @@ export default function IndiaStaffingApplyModal({
                   </div>
 
                   <div className="india-field">
-                    <label>Relevant Exp in Stack</label>
+                    <label>
+                      Relevant Exp in Stack <span className="req-star">*</span>
+                    </label>
                     <input
                       type="number"
                       step="0.5"
                       min="0"
                       max="35"
                       name="relevantExperience"
+                      required
                       placeholder="e.g. 4.0"
                       value={formData.relevantExperience}
                       onChange={handleInputChange}
@@ -324,14 +558,15 @@ export default function IndiaStaffingApplyModal({
 
                   <div className="india-field">
                     <label>
-                      Current CTC (₹ LPA) <span className="req-star">*</span>
+                      {compensationUnit === "MONTH" ? "Current Rate (₹ / Mo)" : "Current CTC (₹ LPA)"}{" "}
+                      <span className="req-star">*</span>
                     </label>
                     <input
                       type="number"
-                      step="0.5"
+                      step={compensationUnit === "MONTH" ? "1000" : "0.5"}
                       name="currentCtc"
                       required
-                      placeholder="e.g. 18.0"
+                      placeholder={compensationUnit === "MONTH" ? "e.g. 85000" : "e.g. 18.0"}
                       value={formData.currentCtc}
                       onChange={handleInputChange}
                     />
@@ -339,24 +574,65 @@ export default function IndiaStaffingApplyModal({
 
                   <div className="india-field">
                     <label>
-                      Expected CTC (₹ LPA) <span className="req-star">*</span>
+                      {compensationUnit === "MONTH" ? "Expected Rate (₹ / Mo)" : "Expected CTC (₹ LPA)"}{" "}
+                      <span className="req-star">*</span>
                     </label>
                     <input
                       type="number"
-                      step="0.5"
+                      step={compensationUnit === "MONTH" ? "1000" : "0.5"}
                       name="expectedCtc"
                       required
-                      placeholder="e.g. 25.0"
+                      placeholder={compensationUnit === "MONTH" ? "e.g. 95000" : "e.g. 25.0"}
                       value={formData.expectedCtc}
                       onChange={handleInputChange}
                     />
                   </div>
                 </div>
+
+                {/* Additional Contract-Specific Options */}
+                {(isContractRole || compensationUnit === "MONTH") && (
+                  <div className="india-grid-notice" style={{ marginTop: "14px", paddingTop: "14px", borderTop: "1px dashed #e2e8f0" }}>
+                    <div className="india-field">
+                      <label>Available for Contract Duration</label>
+                      <select
+                        name="contractDuration"
+                        value={formData.contractDuration}
+                        onChange={handleInputChange}
+                      >
+                        <option value="3-6 Months">3–6 Months</option>
+                        <option value="6-12 Months">6–12 Months</option>
+                        <option value="12+ Months / Long Term">12+ Months / Long-Term</option>
+                        <option value="Open to Any Contract Duration">Open to Any Contract Duration</option>
+                      </select>
+                    </div>
+
+                    <div className="india-field">
+                      <label>Engagement / Payroll Model</label>
+                      <select
+                        name="contractType"
+                        value={formData.contractType}
+                        onChange={handleInputChange}
+                      >
+                        <option value="Direct Contract (Payroll)">Direct Contract (Payroll)</option>
+                        <option value="C2C / Agency (Corp-to-Corp)">C2C / Agency (Corp-to-Corp)</option>
+                        <option value="Independent Consultant / Freelancer">Independent Consultant / Freelancer</option>
+                      </select>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Step 3: Notice Period & Location */}
               <div className="india-form-section">
-                <h4 className="india-section-heading">3. Notice Period & Mobility</h4>
+                <div className="india-section-header-clean">
+                  <span className="india-section-icon">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </span>
+                  <h4 className="india-section-title">Notice Period & Mobility</h4>
+                </div>
                 <div className="india-grid-notice">
                   <div className="india-field">
                     <label>
@@ -364,6 +640,7 @@ export default function IndiaStaffingApplyModal({
                     </label>
                     <select
                       name="noticePeriod"
+                      required
                       value={formData.noticePeriod}
                       onChange={handleInputChange}
                     >
@@ -398,7 +675,7 @@ export default function IndiaStaffingApplyModal({
                       type="text"
                       name="currentLocation"
                       required
-                      placeholder="e.g. Bengaluru / Hyderabad / Pune"
+                      placeholder="e.g. Bengaluru / Hyderabad / Pune / Delhi-NCR"
                       value={formData.currentLocation}
                       onChange={handleInputChange}
                     />
@@ -428,16 +705,26 @@ export default function IndiaStaffingApplyModal({
 
               {/* Step 4: Resume / CV Upload & Profile */}
               <div className="india-form-section">
-                <h4 className="india-section-heading">4. Resume & Profile Links</h4>
+                <div className="india-section-header-clean">
+                  <span className="india-section-icon">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                  </span>
+                  <h4 className="india-section-title">Resume & Profile Links</h4>
+                </div>
                 <div className="india-grid-resume">
                   <div className="india-field">
                     <label>
-                      Upload Resume / CV (PDF, DOC, DOCX - max 5MB) <span className="req-star">*</span>
+                      Upload Resume / CV (PDF or DOCX - max 8MB) <span className="req-star">*</span>
                     </label>
                     <div className="india-dropzone">
                       <input
                         type="file"
-                        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                        accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                         onChange={handleFileChange}
                         className="india-dropzone-input"
                       />
@@ -452,7 +739,7 @@ export default function IndiaStaffingApplyModal({
                             Click or tap to upload resume
                           </div>
                           <div style={{ fontSize: "12px", color: "#94a3b8" }}>
-                            Supported: PDF, DOCX (Max 5MB)
+                            Supported: PDF, DOCX (Max 8MB)
                           </div>
                         </div>
                       )}
@@ -461,22 +748,25 @@ export default function IndiaStaffingApplyModal({
 
                   <div className="india-field-stack">
                     <div className="india-field">
-                      <label>LinkedIn / Portfolio URL (Optional)</label>
+                      <label>
+                        LinkedIn / Portfolio URL <span className="req-star">*</span>
+                      </label>
                       <input
                         type="url"
                         name="linkedinUrl"
-                        placeholder="https://linkedin.com/in/username"
+                        required
+                        placeholder="e.g. https://linkedin.com/in/rahul-sharma"
                         value={formData.linkedinUrl}
                         onChange={handleInputChange}
                       />
                     </div>
                     <div className="india-field">
-                      <label>Key Skills</label>
+                      <label>Brief Cover Note / Remarks (Optional)</label>
                       <input
                         type="text"
-                        name="skills"
-                        placeholder="e.g. React, Node.js, AWS, Kafka"
-                        value={formData.skills}
+                        name="message"
+                        placeholder="e.g. 5+ yrs in Java & Spring Boot, immediate joiner in Bengaluru"
+                        value={formData.message}
                         onChange={handleInputChange}
                       />
                     </div>
@@ -510,32 +800,56 @@ export default function IndiaStaffingApplyModal({
       <style jsx>{`
         .india-modal-backdrop {
           position: fixed;
-          inset: 0;
-          background-color: rgba(15, 23, 42, 0.78);
-          backdrop-filter: blur(6px);
-          z-index: 10000;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          width: 100vw;
+          height: 100vh;
+          background-color: rgba(5, 8, 22, 0.94);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          z-index: 999999;
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 16px;
+          padding: 20px;
+          box-sizing: border-box;
           overflow-y: auto;
           -webkit-overflow-scrolling: touch;
           font-family: var(--tj-ff-body, "Mona Sans", sans-serif);
-          animation: modalFade 0.18s ease-out;
+          animation: modalFade 0.2s ease-out;
+        }
+
+        .india-modal-backdrop.maximized-mode {
+          padding: 0;
         }
 
         .india-modal-container {
           background-color: #ffffff;
           border-radius: 20px;
           width: 100%;
-          max-width: 820px;
-          max-height: 92vh;
+          max-width: 840px;
+          max-height: calc(100vh - 40px);
+          height: auto;
           display: flex;
           flex-direction: column;
-          box-shadow: 0 25px 65px -15px rgba(0, 0, 0, 0.45);
-          border: 1px solid #e2e8f0;
+          box-shadow: 0 25px 65px -15px rgba(0, 0, 0, 0.65);
+          border: 1px solid rgba(255, 255, 255, 0.15);
           overflow: hidden;
           animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: all 0.2s ease-in-out;
+          margin: auto;
+          position: relative;
+        }
+
+        .india-modal-container.is-maximized {
+          max-width: 100vw;
+          width: 100vw;
+          height: 100vh;
+          max-height: 100vh;
+          border-radius: 0;
+          border: none;
         }
 
         .india-modal-header {
@@ -582,6 +896,40 @@ export default function IndiaStaffingApplyModal({
           font-weight: 600;
         }
 
+        .india-header-actions {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-shrink: 0;
+        }
+
+        .india-header-action-btn {
+          background: rgba(255, 255, 255, 0.15);
+          border: 1px solid rgba(255, 255, 255, 0.25);
+          color: #ffffff;
+          padding: 7px 12px;
+          border-radius: 8px;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 12px;
+          font-weight: 700;
+          text-decoration: none;
+          transition: all 0.15s ease;
+          line-height: 1;
+        }
+
+        .india-header-action-btn:hover {
+          background: rgba(255, 255, 255, 0.3);
+          border-color: rgba(255, 255, 255, 0.45);
+          color: #ffffff;
+        }
+
+        .india-action-text {
+          display: inline-block;
+        }
+
         .india-modal-title {
           font-size: 21px;
           font-weight: 800;
@@ -609,7 +957,7 @@ export default function IndiaStaffingApplyModal({
 
         .india-modal-close {
           background: rgba(255, 255, 255, 0.15);
-          border: none;
+          border: 1px solid rgba(255, 255, 255, 0.25);
           color: #ffffff;
           width: 34px;
           height: 34px;
@@ -625,6 +973,52 @@ export default function IndiaStaffingApplyModal({
 
         .india-modal-close:hover {
           background: rgba(255, 255, 255, 0.3);
+        }
+
+        .india-section-header-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-bottom: 12px;
+        }
+
+        .india-unit-toggle {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          background: #f1f5f9;
+          border: 1px solid #e2e8f0;
+          border-radius: 8px;
+          padding: 3px;
+        }
+
+        .unit-toggle-label {
+          font-size: 11px;
+          font-weight: 700;
+          color: #64748b;
+          text-transform: uppercase;
+          margin-right: 4px;
+          margin-left: 4px;
+        }
+
+        .unit-pill {
+          background: transparent;
+          border: none;
+          padding: 4px 10px;
+          border-radius: 6px;
+          font-size: 12px;
+          font-weight: 700;
+          color: #475569;
+          cursor: pointer;
+          transition: all 0.15s ease;
+        }
+
+        .unit-pill.active {
+          background: #ffffff;
+          color: #0f172a;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
 
         .india-switch-track-bar {
@@ -654,22 +1048,44 @@ export default function IndiaStaffingApplyModal({
         .india-modal-body {
           padding: 24px 28px;
           overflow-y: auto;
-          flex: 1;
+          flex: 1 1 auto;
+          min-height: 0;
           background-color: #ffffff;
           -webkit-overflow-scrolling: touch;
         }
 
         .india-form-section {
-          margin-bottom: 22px;
+          margin-bottom: 26px;
         }
 
-        .india-section-heading {
-          font-size: 13.5px;
+        .india-section-header-clean {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 16px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid #f1f5f9;
+        }
+
+        .india-section-icon {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          color: #2563eb;
+        }
+
+        .india-section-title {
+          font-size: 16px;
           font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          color: rgb(14, 14, 41);
-          margin: 0 0 12px 0;
+          color: #0f172a;
+          margin: 0;
+          letter-spacing: -0.01em;
+        }
+
+        .india-grid-2 {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 18px;
         }
 
         .india-grid-3 {
@@ -705,36 +1121,167 @@ export default function IndiaStaffingApplyModal({
 
         .india-field label {
           display: block;
-          font-size: 13px;
+          font-size: 13.5px;
           font-weight: 600;
-          color: #334155;
-          margin-bottom: 6px;
+          color: #0f172a;
+          margin-bottom: 7px;
+          line-height: 1.2;
         }
 
         .req-star {
           color: #ef4444;
           font-weight: 700;
+          margin-left: 3px;
         }
 
         .india-field input,
         .india-field select {
           width: 100%;
-          min-height: 42px;
-          padding: 9px 13px;
-          border-radius: 8px;
-          border: 1px solid #cbd5e1;
-          font-size: 14px;
+          min-height: 46px;
+          height: 46px;
+          padding: 11px 16px;
+          border-radius: 10px;
+          border: 1px solid #e2e8f0;
+          font-size: 14.5px;
+          font-weight: 500;
           outline: none;
-          background: #ffffff;
+          background: #f8fafc;
           color: #0f172a;
           box-sizing: border-box;
-          transition: border-color 0.15s, box-shadow 0.15s;
+          transition: all 0.15s ease-in-out;
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+        }
+
+        .india-field input::placeholder {
+          color: #94a3b8;
+          font-weight: 400;
+        }
+
+        .india-field input:hover,
+        .india-field select:hover {
+          border-color: #cbd5e1;
+          background: #ffffff;
         }
 
         .india-field input:focus,
         .india-field select:focus {
-          border-color: rgb(14, 14, 41);
-          box-shadow: 0 0 0 2px rgba(14, 14, 41, 0.15);
+          border-color: #2563eb;
+          background: #ffffff;
+          box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.12);
+        }
+
+        .india-phone-box {
+          width: 100%;
+        }
+
+        :global(.india-phone-input-field.PhoneInput) {
+          display: flex !important;
+          align-items: center !important;
+          width: 100% !important;
+          min-height: 46px !important;
+          height: 46px !important;
+          padding: 0 16px !important;
+          border-radius: 10px !important;
+          border: 1px solid #e2e8f0 !important;
+          background: #f8fafc !important;
+          color: #0f172a !important;
+          box-sizing: border-box !important;
+          transition: all 0.15s ease-in-out !important;
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+        }
+
+        :global(.india-phone-input-field.PhoneInput:hover) {
+          border-color: #cbd5e1 !important;
+          background: #ffffff !important;
+        }
+
+        :global(.india-phone-input-field.PhoneInput:focus-within) {
+          border-color: #2563eb !important;
+          background: #ffffff !important;
+          box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.12) !important;
+        }
+
+        :global(.india-phone-input-field .PhoneInputCountry) {
+          position: relative !important;
+          display: flex !important;
+          align-items: center !important;
+          margin-right: 12px !important;
+          cursor: pointer !important;
+        }
+
+        :global(.india-phone-input-field .PhoneInputCountrySelect) {
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          height: 100% !important;
+          width: 100% !important;
+          z-index: 2 !important;
+          border: 0 !important;
+          opacity: 0 !important;
+          cursor: pointer !important;
+          font-size: 14.5px !important;
+        }
+
+        :global(.india-phone-input-field .PhoneInputCountryIcon) {
+          width: 26px !important;
+          height: 18px !important;
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+          display: flex !important;
+          align-items: center !important;
+          border-radius: 3px !important;
+          overflow: hidden !important;
+        }
+
+        :global(.india-phone-input-field .PhoneInputCountryIcon--border) {
+          box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12) !important;
+        }
+
+        :global(.india-phone-input-field .PhoneInputCountryIconImg) {
+          display: block !important;
+          width: 100% !important;
+          height: 100% !important;
+        }
+
+        :global(.india-phone-input-field .PhoneInputCountrySelectArrow) {
+          display: block !important;
+          content: '' !important;
+          width: 0.35em !important;
+          height: 0.35em !important;
+          margin-left: 0.4rem !important;
+          border-style: solid !important;
+          border-color: #64748b !important;
+          border-top-width: 0 !important;
+          border-bottom-width: 1.5px !important;
+          border-left-width: 0 !important;
+          border-right-width: 1.5px !important;
+          transform: rotate(45deg) !important;
+          opacity: 0.8 !important;
+        }
+
+        :global(.india-phone-input-field .PhoneInputInput) {
+          flex: 1 !important;
+          min-width: 0 !important;
+          height: 100% !important;
+          border: none !important;
+          outline: none !important;
+          padding: 0 !important;
+          font-size: 14.5px !important;
+          font-weight: 500 !important;
+          color: #0f172a !important;
+          background: transparent !important;
+          font-family: inherit !important;
+          box-shadow: none !important;
+        }
+
+        :global(.india-phone-input-field .PhoneInputInput::placeholder) {
+          color: #94a3b8 !important;
+          font-weight: 400 !important;
+        }
+
+        :global(.india-phone-input-field .PhoneInputInput:focus) {
+          outline: none !important;
+          box-shadow: none !important;
+          border: none !important;
         }
 
         .india-locations-wrapper {
@@ -983,6 +1530,7 @@ export default function IndiaStaffingApplyModal({
             padding: 16px 14px;
           }
 
+          .india-grid-2,
           .india-grid-3 {
             grid-template-columns: 1fr;
             gap: 12px;
@@ -1043,6 +1591,7 @@ export default function IndiaStaffingApplyModal({
           }
         }
       `}</style>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -1,5 +1,6 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 
@@ -50,6 +51,22 @@ const COUNTRIES_LIST = [
 ];
 
 export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      const origOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = origOverflow;
+      };
+    }
+  }, [isOpen]);
+
   const isIndiaRole = job?.division === "india" || job?.country?.toLowerCase() === "india" || (job?.jobCode || "").includes("IND");
 
   const [formData, setFormData] = useState({
@@ -80,7 +97,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
   const [submitError, setSubmitError] = useState("");
   const [showTermsPanel, setShowTermsPanel] = useState(false);
 
-  if (!isOpen || !job) return null;
+  if (!isOpen || !job || !mounted) return null;
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -197,6 +214,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
       data.append("jobCode", job.jobCode);
       data.append("jobId", job.id);
       data.append("enfyJobId", job.enfyJobId || job.id || "");
+      data.append("jobSlug", job.slug || job.jobSlug || job.enfyJobId || job.id || "");
       data.append("resume", resumeFile);
       data.append("photo", photoFile);
 
@@ -228,8 +246,8 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
     onClose();
   };
 
-  return (
-    <div className="ceipal-modal-backdrop" onClick={(e) => e.target === e.currentTarget && handleClose()}>
+  return createPortal(
+    <div className="ceipal-modal-backdrop">
       <div className="ceipal-modal-container">
         {/* ── Modal Header ── */}
         <div className="ceipal-modal-header">
@@ -659,14 +677,22 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
       <style jsx>{`
         .ceipal-modal-backdrop {
           position: fixed;
-          inset: 0;
-          background-color: rgba(15, 23, 42, 0.65);
-          backdrop-filter: blur(4px);
-          z-index: 10000;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          width: 100vw;
+          height: 100vh;
+          background-color: rgba(5, 8, 22, 0.94);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          z-index: 999999;
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 16px;
+          padding: 20px;
+          box-sizing: border-box;
+          overflow-y: auto;
           animation: fadeIn 0.15s ease-out;
         }
 
@@ -675,13 +701,16 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
           border-radius: 12px;
           width: 100%;
           max-width: 880px;
-          max-height: 92vh;
+          max-height: calc(100vh - 40px);
+          height: auto;
           display: flex;
           flex-direction: column;
           box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35);
           overflow: hidden;
           font-family: inherit;
           animation: slideUp 0.15s ease-out;
+          margin: auto;
+          position: relative;
         }
 
         .ceipal-modal-header {
@@ -724,7 +753,8 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
         .ceipal-modal-body {
           padding: 24px;
           overflow-y: auto;
-          flex: 1;
+          flex: 1 1 auto;
+          min-height: 0;
         }
 
         .ceipal-form-grid {
@@ -1213,6 +1243,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
           }
         }
       `}</style>
-    </div>
+    </div>,
+    document.body
   );
 }

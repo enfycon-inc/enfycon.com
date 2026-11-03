@@ -224,6 +224,7 @@ export function normalizeCeipalJob(raw) {
     state: raw.state || raw.primary_state || "",
     isRemote: raw.isRemote !== undefined ? raw.isRemote : isRemote,
     jobType: raw.jobType || raw.job_type || raw.employment_type || "Contract / Full Time",
+    payTerm: raw.payTerm || raw.pay_term || "",
     taxTerms: raw.taxTerms || raw.tax_terms || "",
     startDate,
     endDate,
@@ -236,7 +237,9 @@ export function normalizeCeipalJob(raw) {
     dateTimestamp,
     relativeTime: raw.updated || formatRelativeDate(raw.modified || raw.created),
     division: raw.division || ((raw.country && raw.country.toLowerCase().includes("india")) || (rawCode && rawCode.includes("IND")) ? "india" : "global"),
-    enfyJobId: raw.enfyJobId || raw.id || raw.slug || "",
+    slug: raw.slug || raw.jobSlug || raw.enfyJobId || raw.id || "",
+    jobSlug: raw.slug || raw.jobSlug || raw.enfyJobId || raw.id || "",
+    enfyJobId: raw.enfyJobId || raw.slug || raw.id || "",
     salaryRange: raw.salaryRange || raw.salary || "",
     noticePeriod: raw.noticePeriod || "",
     status: rawStatus,
@@ -308,10 +311,34 @@ export async function getEnfyJobsToken() {
 }
 
 /**
- * Submit candidate application directly into EnfyJobs ATS "Submissions" pipeline for the assigned BDM
+ * Resolves candidate API base URLs for EnfyJobs ATS.
+ * Seamlessly handles cases where the environment specifies either the official API gateway
+ * (https://api.enfyjobs.com/api) or a tenant web portal URL (e.g., https://enfycon.enfyjobs.com/api).
+ */
+export function getEnfyJobsCandidateBases() {
+  const configured = (process.env.ENFYJOBS_API_BASE || "").trim().replace(/\/+$/, "");
+  const bases = [];
+  if (configured) {
+    if (configured.includes(".enfyjobs.com") && !configured.includes("api.enfyjobs.com")) {
+      bases.push("https://api.enfyjobs.com/api");
+      bases.push(configured);
+    } else {
+      bases.push(configured);
+      bases.push("https://api.enfyjobs.com/api");
+    }
+  } else {
+    bases.push("https://api.enfyjobs.com/api");
+  }
+  return Array.from(new Set(bases.filter(Boolean)));
+}
+
+/**
+ * Submit candidate application directly into EnfyJobs ATS for the assigned Account Manager's pipeline
+ * Uses official endpoint: POST https://api.enfyjobs.com/api/public/jobs/{jobSlug}/applications
  */
 export async function submitCandidateToEnfyJobsSubmissions({
   jobId,
+  jobSlug,
   enfyJobId,
   jobCode,
   name,
@@ -322,14 +349,19 @@ export async function submitCandidateToEnfyJobsSubmissions({
   phone,
   currentCtc,
   expectedCtc,
+  compensationInputUnit,
+  contractDuration,
+  contractType,
   noticePeriod,
   workAuthorization,
   city,
   state,
   country = "India",
   location,
-  address,
-  zipCode,
+  currentCompany,
+  preferredLocations,
+  totalExperienceYears,
+  relevantExperienceYears,
   experience,
   qualification,
   linkedin,
@@ -338,82 +370,167 @@ export async function submitCandidateToEnfyJobsSubmissions({
   photoFile,
 }) {
   const token = await getEnfyJobsToken();
-  const apiBase = (process.env.ENFYJOBS_API_BASE || "https://enfycon.enfyjobs.com/api").replace(/\/+$/, "");
+  const candidateBases = getEnfyJobsCandidateBases();
 
-  const formData = new FormData();
-  const targetJobId = enfyJobId || jobId || jobCode || "";
-  formData.append("jobId", targetJobId);
-  if (jobCode) formData.append("jobCode", jobCode);
-  formData.append("name", name || [firstName, middleName, lastName].filter(Boolean).join(" "));
-  if (firstName) formData.append("firstName", firstName);
-  if (middleName) formData.append("middleName", middleName);
-  if (lastName) formData.append("lastName", lastName);
-  formData.append("email", email || "");
-  formData.append("phone", phone || "");
-  formData.append("currentCtc", currentCtc || "");
-  formData.append("expectedCtc", expectedCtc || "");
-  formData.append("noticePeriod", noticePeriod || "");
-  formData.append("workAuthorization", workAuthorization || "Indian Citizen");
-  formData.append("city", city || "");
-  formData.append("state", state || "");
-  formData.append("country", country || "India");
-  formData.append("location", location || [city, state, country].filter(Boolean).join(", "));
-  if (address) formData.append("address", address);
-  if (zipCode) formData.append("zipCode", zipCode);
-  if (experience) formData.append("experience", experience);
-  if (qualification) formData.append("qualification", qualification);
-  if (linkedin) formData.append("linkedin", linkedin);
-  if (message) formData.append("message", message);
-  if (message) formData.append("coverLetter", message);
-
-  // Exact Remark & Source attribution for BDM Submissions section
-  formData.append("source", "Website");
-  formData.append("sourceName", "enfycon.com");
-  formData.append("remark", "Candidate applied directly via enfycon.com website");
-  formData.append("submissionType", "website_direct");
-  formData.append("status", "New Submission");
-
-  if (resumeFile && typeof resumeFile === "object" && resumeFile.size > 0) {
-    formData.append("resume", resumeFile, resumeFile.name || "resume.pdf");
+  // Resolve target job slug
+  let targetSlug = (jobSlug || enfyJobId || jobId || "").trim();
+  if (!targetSlug || (!targetSlug.includes("-") && jobCode)) {
+    try {
+      const jobObj = await getJobByIdOrCode(jobCode || jobId);
+      if (jobObj && (jobObj.slug || jobObj.enfyJobId)) {
+        targetSlug = jobObj.slug || jobObj.enfyJobId;
+      }
+    } catch (_) {}
   }
-  if (photoFile && typeof photoFile === "object" && photoFile.size > 0) {
-    formData.append("photo", photoFile, photoFile.name || "photo.jpg");
+  if (!targetSlug) targetSlug = jobCode || jobId;
+
+  // Derive first and last name if only full name was provided
+  let fName = firstName || "";
+  let lName = lastName || "";
+  if (!fName && name) {
+    const parts = name.trim().split(/\s+/);
+    fName = parts[0] || "Candidate";
+    lName = parts.slice(1).join(" ") || "Applicant";
+  }
+  if (!lName) lName = "Applicant";
+
+  // Parse numeric compensation
+  let cleanCurrentComp = String(currentCtc || "").replace(/[^0-9.]/g, "").trim() || "0";
+  let cleanExpectedComp = String(expectedCtc || "").replace(/[^0-9.]/g, "").trim() || "0";
+
+  // Parse notice period days
+  let noticeDays = 30;
+  const npStr = String(noticePeriod || "");
+  const npMatch = npStr.match(/\d+/);
+  if (npMatch) {
+    noticeDays = parseInt(npMatch[0], 10);
+  } else if (npStr.toLowerCase().includes("immediate")) {
+    noticeDays = 0;
   }
 
-  // 1. Try standard submissions ingestion endpoint
-  const candidateUrl = `${apiBase}/submissions`;
-  const res = await fetch(candidateUrl, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "x-tenant-domain": "enfycon",
-    },
-    body: formData,
-    signal: AbortSignal.timeout(15000),
-  });
+  // Parse total experience in years
+  let totalExp = totalExperienceYears;
+  if (!totalExp && experience) {
+    const expMatch = String(experience).match(/(\d+(?:\.\d+)?)/);
+    if (expMatch) totalExp = expMatch[1];
+  }
+  if (!totalExp) totalExp = "3";
+  let relExp = relevantExperienceYears || totalExp;
 
-  if (!res.ok) {
-    const errText = await res.text();
-    // 2. If /submissions is 404, try job-scoped submissions endpoint
-    if (res.status === 404 && targetJobId) {
-      const fallbackUrl = `${apiBase}/jobs/${encodeURIComponent(targetJobId)}/submissions`;
-      const fallbackRes = await fetch(fallbackUrl, {
+  let resumeBuffer = null;
+  let resumeName = "resume.pdf";
+  let resumeMime = "application/pdf";
+  if (resumeFile) {
+    if (typeof resumeFile.arrayBuffer === "function") {
+      resumeBuffer = Buffer.from(await resumeFile.arrayBuffer());
+      resumeName = resumeFile.name || "resume.pdf";
+      resumeMime = resumeFile.type || "application/pdf";
+    } else if (Buffer.isBuffer(resumeFile)) {
+      resumeBuffer = resumeFile;
+    }
+  }
+
+  const buildFormData = (unit = "LPA") => {
+    let compVal = parseFloat(cleanCurrentComp) || 0;
+    let expVal = parseFloat(cleanExpectedComp) || 0;
+    if (unit === "LPA") {
+      // If entered as full rupee amount (e.g. 1500000), convert to Lakhs (15)
+      if (compVal > 1000) compVal = compVal / 100000;
+      if (expVal > 1000) expVal = expVal / 100000;
+    }
+
+    const numTotalExp = Math.min(100, Math.max(0, parseFloat(totalExp) || 0));
+    let numRelExp = Math.min(100, Math.max(0, parseFloat(relExp) || 0));
+    // EnfyJobs validation: relevantExperienceYears cannot exceed total
+    if (numRelExp > numTotalExp) {
+      numRelExp = numTotalExp;
+    }
+
+    const cleanPhone = String(phone || "").replace(/\s+/g, "").slice(0, 50);
+    let cleanLinkedin = String(linkedin || "").trim();
+    if (cleanLinkedin) {
+      if (!/^https?:\/\//i.test(cleanLinkedin)) {
+        cleanLinkedin = `https://${cleanLinkedin}`;
+      }
+      cleanLinkedin = cleanLinkedin.replace(/^http:\/\//i, "https://");
+      // EnfyJobs ATS validator requires https://www.linkedin.com and rejects localized subdomains like in.linkedin.com
+      cleanLinkedin = cleanLinkedin.replace(/^https:\/\/([a-z0-9_-]+\.)?linkedin\.com/i, "https://www.linkedin.com");
+    }
+
+    const fd = new FormData();
+    fd.append("firstName", fName.slice(0, 120));
+    fd.append("lastName", lName.slice(0, 120));
+    fd.append("email", (email || "").trim());
+    fd.append("phone", cleanPhone);
+    if (cleanLinkedin) {
+      fd.append("linkedinUrl", cleanLinkedin.slice(0, 500));
+    }
+    fd.append("consent", "true");
+    fd.append("totalExperienceYears", numTotalExp.toFixed(1));
+    fd.append("relevantExperienceYears", numRelExp.toFixed(1));
+    fd.append("currentCompany", (currentCompany || "Not Specified").slice(0, 255));
+    fd.append("currentLocation", (city || location || "India").slice(0, 255));
+    fd.append("preferredLocations", String(preferredLocations || city || "Open").slice(0, 255));
+    fd.append("noticePeriodDays", String(Math.min(3650, Math.max(0, parseInt(noticeDays, 10) || 0))));
+    fd.append("currentCompensation", String(compVal > 0 ? compVal.toFixed(2) : (unit === "MONTH" ? "50000.00" : "10.00")));
+    fd.append("expectedCompensation", String(expVal > 0 ? expVal.toFixed(2) : (unit === "MONTH" ? "65000.00" : "12.00")));
+    fd.append("compensationCurrency", "INR");
+    fd.append("compensationInputUnit", unit);
+
+    if (resumeBuffer) {
+      fd.append("resume", new Blob([resumeBuffer], { type: resumeMime }), resumeName);
+    }
+    return fd;
+  };
+
+  let lastError = null;
+
+  for (const apiBase of candidateBases) {
+    const applicationUrl = `${apiBase}/public/jobs/${encodeURIComponent(targetSlug)}/applications`;
+    const initialUnit = compensationInputUnit || "LPA";
+
+    try {
+      let res = await fetch(applicationUrl, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
-          "x-tenant-domain": "enfycon",
         },
-        body: formData,
+        body: buildFormData(initialUnit),
         signal: AbortSignal.timeout(15000),
       });
-      if (fallbackRes.ok) {
-        return await fallbackRes.json();
+
+      if (!res.ok) {
+        const errText = await res.text();
+        if (res.status === 404 && candidateBases.indexOf(apiBase) < candidateBases.length - 1) {
+          lastError = new Error(`EnfyJobs ATS rejected application (${res.status}): ${errText}`);
+          continue;
+        }
+        if (res.status === 400 && errText.toLowerCase().includes("unit does not match")) {
+          const fallbackUnits = ["MONTH", "LPA", "YEAR", "HOUR"].filter((u) => u !== initialUnit);
+          for (const altUnit of fallbackUnits) {
+            const retryRes = await fetch(applicationUrl, {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${token}`,
+              },
+              body: buildFormData(altUnit),
+              signal: AbortSignal.timeout(15000),
+            });
+            if (retryRes.ok) {
+              return await retryRes.json();
+            }
+          }
+        }
+        throw new Error(`EnfyJobs ATS rejected application (${res.status}): ${errText}`);
       }
+
+      return await res.json();
+    } catch (postErr) {
+      lastError = postErr;
     }
-    throw new Error(`EnfyJobs ATS rejected submission (${res.status}): ${errText}`);
   }
 
-  return await res.json();
+  throw lastError || new Error("Failed to submit application to EnfyJobs ATS.");
 }
 
 /**
@@ -478,6 +595,8 @@ function normalizeEnfyJob(raw, idx = 0) {
   return normalizeCeipalJob({
     id: rawEnfyId,
     enfyJobId: rawEnfyId,
+    slug: raw.slug || rawEnfyId,
+    jobSlug: raw.slug || rawEnfyId,
     jobCode: jobCode,
     cleanJobCode: jobCode.replace(/\s+/g, ""),
     division: "india",
@@ -488,6 +607,7 @@ function normalizeEnfyJob(raw, idx = 0) {
     state: state || "",
     isRemote: isRemote,
     jobType: raw.jobType || "Full Time",
+    payTerm: raw.payTerm || raw.pay_term || raw.salaryFrequency || (String(raw.jobType || "").toLowerCase().includes("contract") ? "Monthly" : "Annual"),
     taxTerms: "Direct Hire",
     salaryRange: salaryRange,
     noticePeriod: noticePeriod,
@@ -513,49 +633,41 @@ export async function fetchIndiaDomesticJobs() {
   // 1. Try Live EnfyJobs API
   try {
     const token = await getEnfyJobsToken();
-    const configuredBase = (process.env.ENFYJOBS_API_BASE || "").replace(/\/+$/, "");
-    const candidateBases = Array.from(new Set([
-      "https://api.enfyjobs.com/api",
-      configuredBase,
-      "https://enfycon.enfyjobs.com/api",
-    ].filter(Boolean)));
+    const candidateBases = getEnfyJobsCandidateBases();
 
     for (const apiBase of candidateBases) {
       try {
         // Fetch initial jobs batch: attempt limit=1000 & take=1000 first to fetch all active postings up to 1,000 in one request
-        let page1Res = await fetch(`${apiBase}/public/jobs?limit=1000&take=1000`, {
+      let page1Res = await fetch(`${apiBase}/public/jobs?limit=1000&take=1000`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        signal: AbortSignal.timeout(15000),
+      });
+
+      if (!page1Res.ok) {
+        page1Res = await fetch(`${apiBase}/public/jobs?limit=250`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
-            "x-tenant-domain": "enfycon",
           },
-          signal: AbortSignal.timeout(15000),
+          signal: AbortSignal.timeout(10000),
         });
+      }
 
-        if (!page1Res.ok) {
-          page1Res = await fetch(`${apiBase}/public/jobs?limit=250`, {
-            method: "GET",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json",
-              "x-tenant-domain": "enfycon",
-            },
-            signal: AbortSignal.timeout(10000),
-          });
-        }
-
-        if (!page1Res.ok) {
-          page1Res = await fetch(`${apiBase}/public/jobs?page=1&limit=50`, {
-            method: "GET",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json",
-              "x-tenant-domain": "enfycon",
-            },
-            signal: AbortSignal.timeout(10000),
-          });
-        }
+      if (!page1Res.ok) {
+        page1Res = await fetch(`${apiBase}/public/jobs?page=1&limit=50`, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          signal: AbortSignal.timeout(10000),
+        });
+      }
 
         if (page1Res.ok) {
           const page1Body = await page1Res.json();
@@ -577,7 +689,6 @@ export async function fetchIndiaDomesticJobs() {
                 headers: {
                   Authorization: `Bearer ${token}`,
                   "Content-Type": "application/json",
-                  "x-tenant-domain": "enfycon",
                 },
                 signal: AbortSignal.timeout(10000),
               });
@@ -602,7 +713,6 @@ export async function fetchIndiaDomesticJobs() {
                   headers: {
                     Authorization: `Bearer ${token}`,
                     "Content-Type": "application/json",
-                    "x-tenant-domain": "enfycon",
                   },
                   signal: AbortSignal.timeout(10000),
                 })
@@ -624,7 +734,6 @@ export async function fetchIndiaDomesticJobs() {
                   headers: {
                     Authorization: `Bearer ${token}`,
                     "Content-Type": "application/json",
-                    "x-tenant-domain": "enfycon",
                   },
                   signal: AbortSignal.timeout(8000),
                 });

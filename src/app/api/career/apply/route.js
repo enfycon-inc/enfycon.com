@@ -29,14 +29,36 @@ export async function POST(request) {
     const jobCode = (formData.get("jobCode") || "").trim();
     const jobId = (formData.get("jobId") || "").trim();
     const enfyJobId = (formData.get("enfyJobId") || "").trim();
-    const linkedin = (formData.get("linkedin") || "").trim();
+    const jobSlug = (formData.get("jobSlug") || formData.get("slug") || "").trim();
+    let linkedin = (formData.get("linkedin") || "").trim();
+    if (linkedin) {
+      if (!/^https?:\/\//i.test(linkedin)) {
+        linkedin = `https://${linkedin}`;
+      }
+      linkedin = linkedin.replace(/^http:\/\//i, "https://");
+      linkedin = linkedin.replace(/^https:\/\/([a-z0-9_-]+\.)?linkedin\.com/i, "https://www.linkedin.com");
+    }
     const message = (formData.get("message") || "").trim();
     const division = (formData.get("division") || "").trim().toLowerCase();
     const noticePeriod = (formData.get("noticePeriod") || "").trim();
     const currentCtc = (formData.get("currentCtc") || "").trim();
     const expectedCtc = (formData.get("expectedCtc") || "").trim();
+    const compensationInputUnit = (formData.get("compensationInputUnit") || "").trim();
+    const contractDuration = (formData.get("contractDuration") || "").trim();
+    const contractType = (formData.get("contractType") || "").trim();
+    const totalExperienceYears = (formData.get("totalExperienceYears") || "").trim();
+    const relevantExperienceYears = (formData.get("relevantExperienceYears") || "").trim();
+    const currentCompany = (formData.get("currentCompany") || "").trim();
+    const preferredLocations = (formData.get("preferredLocations") || "").trim();
     const resumeFile = formData.get("resume"); // File object
     const photoFile = formData.get("photo");   // File object
+
+    const isIndia =
+      division === "india" ||
+      country.toLowerCase() === "india" ||
+      jobCode.toUpperCase().includes("IND") ||
+      jobCode.toUpperCase().startsWith("KOL") ||
+      jobCode.toUpperCase().startsWith("ENFY");
 
     if (!name || !email || !phone) {
       return NextResponse.json(
@@ -48,18 +70,58 @@ export async function POST(request) {
     // Build attachments array for Microsoft Graph
     const attachments = [];
 
-    // 1. Resume File Attachment
+    // 1. Resume File Validation & Attachment
     let resumeFileName = "Not Attached";
-    if (resumeFile && resumeFile.size > 0 && resumeFile.name && resumeFile.name !== "undefined") {
+    if (resumeFile && typeof resumeFile === "object" && resumeFile.size > 0 && resumeFile.name && resumeFile.name !== "undefined") {
+      // 1. Size check: maximum 8 MB
+      if (resumeFile.size > 8 * 1024 * 1024) {
+        return NextResponse.json(
+          { success: false, error: "Resume file size exceeds the 8 MB limit. Please upload a smaller document." },
+          { status: 400 }
+        );
+      }
+
+      // 2. Extension check: .pdf or .docx
+      const fileNameLower = (resumeFile.name || "").toLowerCase();
+      const isPdfExt = fileNameLower.endsWith(".pdf");
+      const isDocxExt = fileNameLower.endsWith(".docx");
+
+      if (!isPdfExt && !isDocxExt) {
+        return NextResponse.json(
+          { success: false, error: "Please upload a valid PDF or DOCX resume document." },
+          { status: 400 }
+        );
+      }
+
+      // 3. Inspect binary magic bytes
       const resumeBytes = await resumeFile.arrayBuffer();
+      const uint8 = new Uint8Array(resumeBytes);
+
+      // PDF magic bytes: '%PDF' (0x25 0x50 0x44 0x46)
+      const hasPdfHeader = uint8.length >= 4 && uint8[0] === 0x25 && uint8[1] === 0x50 && uint8[2] === 0x44 && uint8[3] === 0x46;
+      // DOCX magic bytes (ZIP header): 'PK\x03\x04' (0x50 0x4B 0x03 0x04)
+      const hasDocxHeader = uint8.length >= 4 && uint8[0] === 0x50 && uint8[1] === 0x4B && uint8[2] === 0x03 && uint8[3] === 0x04;
+
+      if (!hasPdfHeader && !hasDocxHeader) {
+        return NextResponse.json(
+          { success: false, error: "The uploaded file is not a valid PDF or DOCX document. Please choose a valid resume file." },
+          { status: 400 }
+        );
+      }
+
       const resumeBase64 = Buffer.from(resumeBytes).toString("base64");
       resumeFileName = resumeFile.name || `${name.replace(/\s+/g, "_")}_Resume.pdf`;
       attachments.push({
         "@odata.type": "#microsoft.graph.fileAttachment",
         name: resumeFileName,
-        contentType: resumeFile.type || "application/pdf",
+        contentType: hasPdfHeader ? "application/pdf" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         contentBytes: resumeBase64,
       });
+    } else if (isIndia) {
+      return NextResponse.json(
+        { success: false, error: "Resume is required. Please upload a valid PDF or DOCX resume document." },
+        { status: 400 }
+      );
     }
 
     // 2. Photo Copy File Attachment
@@ -151,14 +213,42 @@ export async function POST(request) {
                     <a href="tel:${phone}" style="color: #0284c7; text-decoration: none;">${phone}</a>
                   </td>
                 </tr>
+                ${workAuthorization ? `
                 <tr>
                   <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
                     Work Authorization
                   </td>
                   <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0f172a; font-weight: 600;">
-                    ${workAuthorization || "Not specified"}
+                    ${workAuthorization}
                   </td>
-                </tr>
+                </tr>` : ""}
+                ${currentCompany ? `
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Current Employer / Company
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0f172a; font-weight: 600;">
+                    ${currentCompany}
+                  </td>
+                </tr>` : ""}
+                ${totalExperienceYears ? `
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Total Experience
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0f172a; font-weight: 600;">
+                    ${totalExperienceYears} Years
+                  </td>
+                </tr>` : ""}
+                ${relevantExperienceYears ? `
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Relevant Experience
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0f172a; font-weight: 600;">
+                    ${relevantExperienceYears} Years
+                  </td>
+                </tr>` : ""}
                 ${noticePeriod ? `
                 <tr>
                   <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
@@ -171,19 +261,37 @@ export async function POST(request) {
                 ${currentCtc ? `
                 <tr>
                   <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
-                    Current CTC
+                    ${compensationInputUnit === "MONTH" ? "Current Rate" : "Current CTC"}
                   </td>
                   <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0f172a; font-weight: 500;">
-                    ${currentCtc}
+                    ${currentCtc} ${compensationInputUnit === "MONTH" ? "₹ / Month" : "LPA"}
                   </td>
                 </tr>` : ""}
                 ${expectedCtc ? `
                 <tr>
                   <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
-                    Expected CTC
+                    ${compensationInputUnit === "MONTH" ? "Expected Rate" : "Expected CTC"}
                   </td>
                   <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0284c7; font-weight: 700;">
-                    ${expectedCtc}
+                    ${expectedCtc} ${compensationInputUnit === "MONTH" ? "₹ / Month" : "LPA"}
+                  </td>
+                </tr>` : ""}
+                ${contractDuration ? `
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Contract Availability
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0f172a; font-weight: 500;">
+                    ${contractDuration}
+                  </td>
+                </tr>` : ""}
+                ${contractType ? `
+                <tr>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Engagement Model
+                  </td>
+                  <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0f172a; font-weight: 500;">
+                    ${contractType}
                   </td>
                 </tr>` : ""}
                 <tr>
@@ -191,7 +299,7 @@ export async function POST(request) {
                     Current Location
                   </td>
                   <td style="padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #0f172a; font-weight: 500;">
-                    ${location || "Not specified"}
+                    ${location || city || "Not specified"}
                   </td>
                 </tr>
                 ${address ? `
@@ -333,7 +441,7 @@ export async function POST(request) {
                       ✓ Position Applied: ${displayPosition}
                     </div>
                     <div style="font-size: 13px; color: #0284c7;">
-                      ✓ Status: Application Materials &amp; Photo Copy Received
+                      ✓ Status: Application &amp; Profile Documents Received
                     </div>
                   </td>
                 </tr>
@@ -344,7 +452,7 @@ export async function POST(request) {
               </p>
 
               <p style="margin: 0 0 24px 0;">
-                We appreciate your interest in joining Enfycon and building high-impact technology solutions together.
+                Thank you for exploring career opportunities with Enfycon. We are excited about your potential and our talent team will reach out to discuss the next steps.
               </p>
 
               <!-- Sign-off Block -->
@@ -374,15 +482,15 @@ export async function POST(request) {
 </body>
 </html>`;
 
-    const isIndia = division === "india" || country.toLowerCase() === "india" || jobCode.startsWith("IND");
+    const fromEmail = process.env.AZURE_USER_ID || "info@enfycon.com";
 
     if (isIndia) {
-      // ── India Domestic Staffing: Push directly into assigned BDM's Submissions section in EnfyJobs ATS ──
-      // Note: Zero emails are sent to BDM's personal email inbox as per design requirements.
+      // ── India Domestic Staffing: Push directly into Account Manager's pipeline in EnfyJobs ATS ──
       try {
-        console.log(`[Careers /api/career/apply] Ingesting India application into EnfyJobs BDM Submissions pipeline for job: ${enfyJobId || jobCode || jobId}`);
-        await submitCandidateToEnfyJobsSubmissions({
+        console.log(`[Careers /api/career/apply] Ingesting India application into EnfyJobs Account Manager ATS pipeline for job: ${jobSlug || enfyJobId || jobCode || jobId}`);
+        const atsResult = await submitCandidateToEnfyJobsSubmissions({
           jobId,
+          jobSlug,
           enfyJobId,
           jobCode,
           name,
@@ -393,6 +501,9 @@ export async function POST(request) {
           phone,
           currentCtc,
           expectedCtc,
+          compensationInputUnit,
+          contractDuration,
+          contractType,
           noticePeriod,
           workAuthorization,
           city,
@@ -402,30 +513,109 @@ export async function POST(request) {
           address,
           zipCode,
           experience,
+          totalExperienceYears,
+          relevantExperienceYears,
+          currentCompany,
+          preferredLocations,
           qualification,
           linkedin,
           message,
           resumeFile,
           photoFile,
         });
-        console.log(`✅ [Careers] Candidate ${name} successfully placed in BDM Submissions section on EnfyJobs ATS`);
+        console.log(`✅ [Careers] Candidate ${name} successfully placed in Account Manager ATS pipeline on EnfyJobs (Reference: ${atsResult?.reference || JSON.stringify(atsResult)})`);
+
+        // On SUCCESS: Do NOT email INDIA_CAREER_EMAIL_RECIPIENTS (they will see candidate directly in EnfyJobs ATS pipeline)
+        // Only dispatch the acknowledgment confirmation email to the candidate:
+        if (email) {
+          try {
+            await sendMail({
+              subject: `Application Received: ${displayPosition} — Enfycon Inc`,
+              content: candidateHtmlBody,
+              toRecipients: [email],
+              fromAddress: fromEmail,
+              mailboxUserId: fromEmail,
+              fromName: "Enfycon Careers",
+            });
+            console.log(`✅ Candidate confirmation email dispatched to: ${email}`);
+          } catch (candidateMailErr) {
+            console.error("⚠️ Failed to dispatch candidate confirmation email:", candidateMailErr);
+          }
+        }
+
+        return NextResponse.json(
+          {
+            success: true,
+            message: "Application submitted successfully.",
+            reference: atsResult?.reference || undefined,
+          },
+          { status: 200 }
+        );
+
       } catch (enfyAtsErr) {
         console.error("⚠️ [Careers] EnfyJobs ATS Submissions Ingestion error:", enfyAtsErr?.message || enfyAtsErr);
-        // Fail-safe audit email ONLY to admin backup (sahadeb@enfycon.com) if ATS API fails, so resume/data is never lost
+        
+        // ONLY on FAILURE / ATS error: Dispatch full candidate application & resume to INDIA_CAREER_EMAIL_RECIPIENTS
         try {
-          const fromEmail = process.env.AZURE_USER_ID || "info@enfycon.com";
+          const getIndiaRecipients = () => {
+            const configured = process.env.INDIA_CAREER_EMAIL_RECIPIENTS || process.env.ADMIN_EMAIL_RECIPIENTS;
+            const defaultRecipients = ["sahadeb@enfycon.com", "info@enfycon.com"];
+            if (!configured) return defaultRecipients;
+            try {
+              if (configured.startsWith("[") && configured.endsWith("]")) {
+                const parsed = JSON.parse(configured);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                  return parsed
+                    .flatMap((e) => (typeof e === "string" ? e.split(",") : [e]))
+                    .map((e) => String(e).trim())
+                    .filter((e) => e.includes("@"));
+                }
+              }
+              return configured.split(",").map((e) => e.trim()).filter((e) => e.includes("@"));
+            } catch (e) {
+              return defaultRecipients;
+            }
+          };
+
+          const indiaRecipients = getIndiaRecipients();
           await sendMail({
-            subject: `[ATS Sync Warning - India Staffing] ${displayPosition} — ${name}`,
-            content: `<p style="color:#dc2626;font-weight:bold;font-size:15px;">⚠️ Notice: Could not automatically create submission in EnfyJobs ATS (${String(enfyAtsErr?.message || enfyAtsErr).replace(/</g, "&lt;")}). Candidate details and attachments are backed up below:</p>` + htmlBody,
-            toRecipients: ["sahadeb@enfycon.com"],
+            subject: `[ATS Submission Failed - India Staffing] ${displayPosition} — ${name}`,
+            content: `<div style="background:#fee2e2;border:1px solid #f87171;padding:12px 18px;border-radius:8px;margin-bottom:16px;color:#991b1b;font-size:14px;"><strong>⚠️ ATS Ingestion Error:</strong> Direct submission into EnfyJobs ATS failed (${String(enfyAtsErr?.message || enfyAtsErr).replace(/</g, "&lt;")}).<br/>The candidate was <strong>NOT</strong> sent a confirmation email. Full candidate profile and resume have been delivered below for manual review and entry:</div>` + htmlBody,
+            toRecipients: indiaRecipients,
             attachments,
             fromAddress: fromEmail,
             mailboxUserId: fromEmail,
-            fromName: "EnfyJobs System Backup",
+            fromName: "Enfycon Staffing Alert",
           });
+          console.log(`⚠️ [Careers] Fallback notification with resume dispatched to India HR recipients: ${indiaRecipients.join(", ")}`);
         } catch (backupMailErr) {
           console.error("Failed to dispatch backup admin email:", backupMailErr?.message || backupMailErr);
         }
+
+        // Parse user-friendly error from ATS response
+        let userErrorMessage = "Application could not be processed by ATS. Please check your details and try again.";
+        if (enfyAtsErr?.message) {
+          try {
+            const rawMsg = enfyAtsErr.message;
+            const jsonStart = rawMsg.indexOf("{");
+            if (jsonStart !== -1) {
+              const parsed = JSON.parse(rawMsg.slice(jsonStart));
+              if (parsed?.message) {
+                userErrorMessage = Array.isArray(parsed.message) ? parsed.message.join(", ") : parsed.message;
+              }
+            } else {
+              userErrorMessage = rawMsg;
+            }
+          } catch {
+            userErrorMessage = enfyAtsErr.message;
+          }
+        }
+
+        // Return HTTP 400 error to candidate and DO NOT send candidate confirmation email
+        return NextResponse.json(
+          { success: false, error: userErrorMessage },
+          { status: 400 }
+        );
       }
     } else {
       // ── US / Global / Ceipal Enterprise Applications: Standard HR Dispatch ──
@@ -448,7 +638,6 @@ export async function POST(request) {
       };
 
       const recipients = getRecipients();
-      const fromEmail = process.env.AZURE_USER_ID || "info@enfycon.com";
 
       // Dispatch Email to Enfycon US HR Team
       await sendMail({
@@ -460,26 +649,26 @@ export async function POST(request) {
         mailboxUserId: fromEmail,
         fromName: "Enfycon Careers",
       });
-    }
 
-    // 2. Dispatch Confirmation to Candidate (error-isolated so applicant never gets 500 if candidate mail delivery encounters an edge case)
-    if (email) {
-      try {
-        await sendMail({
-          subject: `Application Received: ${displayPosition} — Enfycon Inc`,
-          content: candidateHtmlBody,
-          toRecipients: [email],
-          fromAddress: fromEmail,
-          mailboxUserId: fromEmail,
-          fromName: "Enfycon Careers",
-        });
-        console.log(`✅ Candidate confirmation email dispatched to: ${email}`);
-      } catch (candidateMailErr) {
-        console.error("⚠️ Failed to dispatch candidate confirmation email:", candidateMailErr);
+      // Dispatch Confirmation to Candidate
+      if (email) {
+        try {
+          await sendMail({
+            subject: `Application Received: ${displayPosition} — Enfycon Inc`,
+            content: candidateHtmlBody,
+            toRecipients: [email],
+            fromAddress: fromEmail,
+            mailboxUserId: fromEmail,
+            fromName: "Enfycon Careers",
+          });
+          console.log(`✅ Candidate confirmation email dispatched to: ${email}`);
+        } catch (candidateMailErr) {
+          console.error("⚠️ Failed to dispatch candidate confirmation email:", candidateMailErr);
+        }
       }
-    }
 
-    return NextResponse.json({ success: true, message: "Application submitted successfully." }, { status: 200 });
+      return NextResponse.json({ success: true, message: "Application submitted successfully." }, { status: 200 });
+    }
 
   } catch (err) {
     console.error("❌ /api/career/apply error:", err);

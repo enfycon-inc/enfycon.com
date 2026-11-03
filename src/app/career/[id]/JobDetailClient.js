@@ -1,11 +1,21 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import JobDetailView from "@/components/sections/careers/JobDetailView";
 import CeipalApplyModal from "@/components/sections/careers/CeipalApplyModal";
+import IndiaStaffingApplyModal from "@/components/sections/careers/IndiaStaffingApplyModal";
 
 export default function JobDetailClient({ job }) {
-  const [showApplyModal, setShowApplyModal] = useState(false);
+  const searchParams = useSearchParams();
+  const shouldAutoApply = searchParams.get("apply") === "true";
+  const [showApplyModal, setShowApplyModal] = useState(shouldAutoApply);
+
+  useEffect(() => {
+    if (shouldAutoApply) {
+      setShowApplyModal(true);
+    }
+  }, [shouldAutoApply]);
 
   if (!job) {
     return (
@@ -35,6 +45,10 @@ export default function JobDetailClient({ job }) {
     );
   }
 
+  const isIndiaJob =
+    job?.division === "india" ||
+    (job?.country && job.country.toLowerCase().includes("india")) ||
+    (job?.jobCode && job.jobCode.includes("IND"));
 
   return (
     <div style={{ backgroundColor: "#f0f2f5", minHeight: "100vh", padding: "30px 20px 80px" }}>
@@ -68,12 +82,20 @@ export default function JobDetailClient({ job }) {
         onApply={() => setShowApplyModal(true)}
       />
 
-      {/* ── Exact Ceipal Easy Apply Modal ── */}
-      <CeipalApplyModal
-        job={job}
-        isOpen={showApplyModal}
-        onClose={() => setShowApplyModal(false)}
-      />
+      {/* Render appropriate modal based on job track */}
+      {isIndiaJob ? (
+        <IndiaStaffingApplyModal
+          job={job}
+          isOpen={showApplyModal}
+          onClose={() => setShowApplyModal(false)}
+        />
+      ) : (
+        <CeipalApplyModal
+          job={job}
+          isOpen={showApplyModal}
+          onClose={() => setShowApplyModal(false)}
+        />
+      )}
     </div>
   );
 }
