@@ -1,8 +1,32 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
+
+const validateLinkedinUrl = (url) => {
+  if (!url || !url.trim()) {
+    return "LinkedIn profile URL is required.";
+  }
+  const clean = url.trim();
+  const linkedinPattern = /^(https?:\/\/)?(([\w-]+\.)?linkedin\.com\/(in|pub)\/[a-zA-Z0-9_\-%\/]+(\?[\w=&%-]*)?)$/i;
+  if (!linkedinPattern.test(clean)) {
+    return "Please enter a valid LinkedIn URL (e.g. https://www.linkedin.com/in/username).";
+  }
+  return "";
+};
+
+const validateEmail = (email) => {
+  if (!email || !email.trim()) {
+    return "Email address is required.";
+  }
+  const clean = email.trim();
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (!emailPattern.test(clean)) {
+    return "Please enter a valid email address (e.g. name@example.com).";
+  }
+  return "";
+};
 
 const INDIAN_LOCATIONS = [
   "Bengaluru",
@@ -76,9 +100,22 @@ export default function IndiaStaffingApplyModal({
   const [phone, setPhone] = useState("");
   const [phoneCountry, setPhoneCountry] = useState("IN");
   const [resumeFile, setResumeFile] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [linkedinError, setLinkedinError] = useState("");
+  const [emailError, setEmailError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const fileInputRef = useRef(null);
+
+  const totalExpNum = parseFloat(formData.totalExperience);
+  const relExpNum = parseFloat(formData.relevantExperience);
+  const hasExpValues = formData.totalExperience !== "" && formData.relevantExperience !== "";
+  const isExpInvalid =
+    hasExpValues &&
+    !isNaN(totalExpNum) &&
+    !isNaN(relExpNum) &&
+    relExpNum > totalExpNum;
 
   useEffect(() => {
     if (isOpen) {
@@ -132,8 +169,7 @@ export default function IndiaStaffingApplyModal({
     });
   };
 
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
+  const processResumeFile = (file) => {
     if (!file) return;
 
     if (file.size > 8 * 1024 * 1024) {
@@ -149,6 +185,50 @@ export default function IndiaStaffingApplyModal({
     setSubmitError("");
   };
 
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      processResumeFile(file);
+    }
+  };
+
+  const handleRemoveFile = () => {
+    setResumeFile(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
+  const handleEmailChange = (e) => {
+    const val = e.target.value;
+    setFormData((prev) => ({ ...prev, email: val }));
+    if (emailError) {
+      const err = validateEmail(val);
+      setEmailError(err);
+    }
+    if (submitError) setSubmitError("");
+  };
+
+  const handleEmailBlur = (e) => {
+    const err = validateEmail(e.target.value);
+    setEmailError(err);
+  };
+
+  const handleLinkedinChange = (e) => {
+    const val = e.target.value;
+    setFormData((prev) => ({ ...prev, linkedinUrl: val }));
+    if (linkedinError) {
+      const err = validateLinkedinUrl(val);
+      setLinkedinError(err);
+    }
+    if (submitError) setSubmitError("");
+  };
+
+  const handleLinkedinBlur = (e) => {
+    const err = validateLinkedinUrl(e.target.value);
+    setLinkedinError(err);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -158,8 +238,10 @@ export default function IndiaStaffingApplyModal({
       setSubmitError("Please fill in your Full Name.");
       return;
     }
-    if (!formData.email.trim()) {
-      setSubmitError("Please fill in your Email Address.");
+    const emailValidationMsg = validateEmail(formData.email);
+    if (emailValidationMsg) {
+      setEmailError(emailValidationMsg);
+      setSubmitError(emailValidationMsg);
       return;
     }
     const activePhone = (phone || formData.phone || "").trim();
@@ -179,6 +261,10 @@ export default function IndiaStaffingApplyModal({
       setSubmitError("Please enter your Relevant Experience in stack.");
       return;
     }
+    if (isExpInvalid) {
+      setSubmitError(`Relevant experience (${relExpNum} yrs) cannot exceed Total experience (${totalExpNum} yrs).`);
+      return;
+    }
     if (!formData.currentCtc) {
       setSubmitError(`Please enter your ${compensationUnit === "MONTH" ? "Current Rate (₹ / Mo)" : "Current CTC (₹ LPA)"}.`);
       return;
@@ -191,10 +277,15 @@ export default function IndiaStaffingApplyModal({
       setSubmitError("Please enter your Current City.");
       return;
     }
-    if (!formData.linkedinUrl.trim()) {
-      setSubmitError("Please provide your LinkedIn profile URL.");
+    
+    // Strict LinkedIn profile validation
+    const linkedInValidationMsg = validateLinkedinUrl(formData.linkedinUrl);
+    if (linkedInValidationMsg) {
+      setLinkedinError(linkedInValidationMsg);
+      setSubmitError(linkedInValidationMsg);
       return;
     }
+
     if (!resumeFile) {
       setSubmitError("Please attach your updated Resume / CV (PDF or DOC).");
       return;
@@ -273,326 +364,374 @@ export default function IndiaStaffingApplyModal({
     <div
       role="dialog"
       aria-modal="true"
-      className={`india-modal-backdrop ${isMaximized ? "maximized-mode" : ""}`}
+      className="ceipal-modal-backdrop"
     >
-      <div className={`india-modal-container ${isMaximized ? "is-maximized" : ""}`} onClick={(e) => e.stopPropagation()}>
-        {/* Header Banner */}
-        <div className="india-modal-header">
-          <div className="india-header-content">
-            <div className="india-header-badges">
-              <span className="india-badge-pill">
-                <i className="fa-regular fa-building-flag" style={{ fontSize: "11px" }}></i>
-                <span>India Roles</span>
-              </span>
-              <span className="india-badge-pill" style={{ background: (isContractRole || compensationUnit === "MONTH") ? "rgba(245, 158, 11, 0.3)" : "rgba(34, 197, 94, 0.3)" }}>
-                <i className={(isContractRole || compensationUnit === "MONTH") ? "fa-regular fa-handshake" : "fa-regular fa-briefcase"} style={{ fontSize: "11px" }}></i>
-                <span>{(isContractRole || compensationUnit === "MONTH") ? "Contract / C2H" : (job.jobType || "Direct Hire")}</span>
-              </span>
-              <span className="india-badge-code">
-                Job Code: {job.jobCode || job.cleanJobCode || "ENFY-IND-GEN"}
-              </span>
-            </div>
-
-            <h2 className="india-modal-title">{job.title}</h2>
-
-            <div className="india-modal-meta">
-              <span className="meta-item">
-                <i className="fa-regular fa-location-dot" style={{ fontSize: "12px" }}></i>
-                <span>{job.location || "India / Pan-India"}</span>
-              </span>
-              {job.salaryRange && (
-                <span className="meta-item">
-                  <i className="fa-solid fa-indian-rupee-sign" style={{ fontSize: "11px" }}></i>
-                  <span>{job.salaryRange}</span>
-                </span>
-              )}
-              {job.noticePeriod && (
-                <span className="meta-item">
-                  <i className="fa-regular fa-clock" style={{ fontSize: "11px" }}></i>
-                  <span>{job.noticePeriod}</span>
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Action buttons on top-right */}
-          <div className="india-header-actions">
-            {!isDedicatedTab ? (
+      <div className={`ceipal-modal-container ${isMaximized ? "is-maximized" : ""}`} onClick={(e) => e.stopPropagation()}>
+        {/* ── Modal Header (Clean White Ceipal Style with Controls) ── */}
+        <div className="ceipal-modal-header">
+          <h3 className="ceipal-modal-title">
+            Apply for {job.title}
+          </h3>
+          <div className="ceipal-header-actions">
+            {!isDedicatedTab && (
               <a
                 href={targetApplyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="india-header-action-btn"
+                className="ceipal-header-action-btn"
                 title="Open application in a dedicated new tab"
               >
                 <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: "11px" }}></i>
-                <span className="india-action-text">New Tab</span>
-              </a>
-            ) : (
-              <a
-                href={`/career/${encodeURIComponent(job.cleanJobCode || (job.jobCode || "").replace(/\s+/g, "") || job.id)}`}
-                className="india-header-action-btn"
-                title="View full job description"
-              >
-                <i className="fa-solid fa-arrow-left" style={{ fontSize: "11px" }}></i>
-                <span className="india-action-text">Job Details</span>
+                <span>New Tab</span>
               </a>
             )}
-
             <button
               type="button"
               onClick={() => setIsMaximized((prev) => !prev)}
-              className="india-header-action-btn"
+              className="ceipal-header-action-btn"
               title={isMaximized ? "Restore window size" : "Expand to Full Screen"}
             >
               <i className={isMaximized ? "fa-solid fa-compress" : "fa-solid fa-expand"} style={{ fontSize: "11px" }}></i>
-              <span className="india-action-text">{isMaximized ? "Restore" : "Expand"}</span>
+              <span>{isMaximized ? "Restore" : "Expand"}</span>
             </button>
-
             <button
               type="button"
+              className="ceipal-modal-close"
               onClick={handleClose}
               aria-label="Close dialog"
-              className="india-modal-close"
-              title="Close dialog"
             >
               ✕
             </button>
           </div>
         </div>
 
-        {/* Switch Track Banner (if user wants US / Global) */}
+        {/* ── Switch Track Bar ── */}
         {onSwitchTrack && (
-          <div className="india-switch-track-bar">
+          <div className="ceipal-switch-track-bar">
             <span>Looking for US or Global opportunities instead?</span>
             <button
               type="button"
               onClick={() => {
-                onClose();
+                handleClose();
                 onSwitchTrack("global");
               }}
-              className="india-switch-btn"
+              className="ceipal-switch-btn"
             >
               Switch to US & Global Form ↗
             </button>
           </div>
         )}
 
-        {/* Content Body */}
-        <div className="india-modal-body">
+        {/* ── Modal Body ── */}
+        <div className="ceipal-modal-body">
           {submitSuccess ? (
-            <div className="india-success-box">
-              <div className="india-success-check">✓</div>
-              <h3 className="india-success-title">Application Successfully Submitted!</h3>
-              <p className="india-success-desc">
-                Thank you, <strong style={{ color: "#0f172a" }}>{formData.fullName.trim() || [formData.firstName, formData.lastName].filter(Boolean).join(" ") || "Candidate"}</strong>. Your candidate profile for{" "}
-                <strong style={{ color: "#0f172a" }}>{job.title}</strong> has been routed to our India Talent Acquisition team.
+            <div className="ceipal-success-box">
+              <div className="ceipal-success-icon">✓</div>
+              <h4>Application Submitted Successfully!</h4>
+              <p>
+                Thank you, <strong>{formData.fullName.trim() || [formData.firstName, formData.lastName].filter(Boolean).join(" ") || "Candidate"}</strong>.
+                Your candidate profile for <strong>{job.title}</strong> has been routed to our India Talent Acquisition team.
                 We review applications within <strong>24–48 hours</strong>.
               </p>
-              <button
-                onClick={onClose}
-                className="india-success-btn"
-              >
-                Done / Back to Jobs
+              {formData.email && (
+                <div className="ceipal-email-notice">
+                  <span className="ceipal-email-notice-icon">
+                    <i className="fa-regular fa-envelope"></i>
+                  </span>
+                  <span>
+                    A confirmation email has been dispatched to <strong>{formData.email}</strong>.
+                    Please check your inbox (and spam folder).
+                  </span>
+                </div>
+              )}
+              <button type="button" className="ceipal-btn-apply" onClick={handleClose}>
+                Done
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate>
               {submitError && (
-                <div className="india-error-box">
-                  <span style={{ fontSize: "16px", flexShrink: 0 }}>⚠️</span>
+                <div className="ceipal-error-alert">
+                  <span style={{ fontSize: "15px", flexShrink: 0 }}>⚠️</span>
                   <span>{submitError}</span>
                 </div>
               )}
 
-              {/* Step 1: Personal Information */}
-              <div className="india-form-section">
-                <div className="india-section-header-clean">
-                  <span className="india-section-icon">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                      <circle cx="12" cy="7" r="4"></circle>
-                    </svg>
-                  </span>
-                  <h4 className="india-section-title">Personal Information</h4>
-                </div>
-
-                <div className="india-grid-3">
-                  <div className="india-field">
-                    <label>
-                      Full Name <span className="req-star">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="fullName"
-                      required
-                      placeholder="e.g. Rahul Sharma"
-                      value={formData.fullName}
-                      onChange={handleInputChange}
-                    />
-                  </div>
-
-                  <div className="india-field">
-                    <label>
-                      Email Address <span className="req-star">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      placeholder="e.g. rahul.sharma@example.com"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                    />
-                  </div>
-
-                  <div className="india-field">
-                    <label>
-                      Mobile Number <span className="req-star">*</span>
-                    </label>
-                    <div className="india-phone-box">
-                      <PhoneInput
-                        international
-                        defaultCountry="IN"
-                        country={phoneCountry}
-                        onCountryChange={(c) => {
-                          if (c) setPhoneCountry(c);
-                        }}
-                        value={phone}
-                        onChange={(val) => {
-                          setPhone(val || "");
-                          setFormData((prev) => ({ ...prev, phone: val || "" }));
-                          if (submitError) setSubmitError("");
-                        }}
-                        placeholder="e.g. 98765 43210"
-                        className="india-phone-input-field"
-                      />
+              {/* 3-Column Responsive Grid matching 1st Screenshot */}
+              <div className="ceipal-form-grid">
+                {/* Row 1 */}
+                <div className="ceipal-field-group">
+                  <label>
+                    Email <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="Email"
+                    value={formData.email}
+                    onChange={handleEmailChange}
+                    onBlur={handleEmailBlur}
+                    style={
+                      emailError
+                        ? { borderColor: "#ef4444", backgroundColor: "#fef2f2" }
+                        : undefined
+                    }
+                  />
+                  {emailError && (
+                    <div style={{ fontSize: "11.5px", color: "#dc2626", marginTop: "4px", fontWeight: 600 }}>
+                      ⚠️ {emailError}
                     </div>
+                  )}
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>
+                    Full Name <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="fullName"
+                    required
+                    placeholder="Full Name"
+                    value={formData.fullName}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>
+                    Mobile Number <span className="req-star">*</span>
+                  </label>
+                  <div className="ceipal-phone-box">
+                    <PhoneInput
+                      international
+                      defaultCountry="IN"
+                      country={phoneCountry}
+                      onCountryChange={(c) => {
+                        if (c) setPhoneCountry(c);
+                      }}
+                      value={phone}
+                      onChange={(val) => {
+                        setPhone(val || "");
+                        if (submitError) setSubmitError("");
+                      }}
+                      placeholder="Mobile Number"
+                      className="ceipal-phone-input-field"
+                    />
                   </div>
                 </div>
-              </div>
 
-              {/* Step 2: Experience & Compensation */}
-              <div className="india-form-section">
-                <div className="india-section-header-clean">
-                  <span className="india-section-icon">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                    </svg>
-                  </span>
-                  <h4 className="india-section-title">
-                    {isContractRole || compensationUnit === "MONTH"
-                      ? "Professional Background & Contract Compensation"
-                      : "Professional Background & Compensation"}
-                  </h4>
-                  <div className="india-unit-toggle" style={{ marginLeft: "auto" }}>
-                    <span className="unit-toggle-label">Pay Unit:</span>
+                {/* Row 2 */}
+                <div className="ceipal-field-group">
+                  <label>
+                    Current Employer / Organization <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="currentCompany"
+                    required
+                    placeholder="Current Employer"
+                    value={formData.currentCompany}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>
+                    Total Experience (Yrs) <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    step="0.5"
+                    min="0"
+                    max="35"
+                    name="totalExperience"
+                    required
+                    placeholder="e.g. 5.5"
+                    value={formData.totalExperience}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>
+                    Relevant Exp in Stack <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    step="0.5"
+                    min="0"
+                    max={formData.totalExperience || "35"}
+                    name="relevantExperience"
+                    required
+                    placeholder="e.g. 4.0"
+                    value={formData.relevantExperience}
+                    onChange={handleInputChange}
+                    style={
+                      isExpInvalid
+                        ? { borderColor: "#ef4444", backgroundColor: "#fef2f2" }
+                        : undefined
+                    }
+                  />
+                  {isExpInvalid && (
+                    <div style={{ fontSize: "11.5px", color: "#dc2626", marginTop: "4px", fontWeight: 600 }}>
+                      ⚠️ Relevant exp ({relExpNum} yrs) cannot exceed total exp ({totalExpNum} yrs)
+                    </div>
+                  )}
+                </div>
+
+                {/* Row 3 */}
+                <div className="ceipal-field-group">
+                  <label>
+                    {compensationUnit === "MONTH" ? "Current Rate (₹ / Mo)" : "Current CTC (₹ LPA)"}{" "}
+                    <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step={compensationUnit === "MONTH" ? "1000" : "0.5"}
+                    name="currentCtc"
+                    required
+                    placeholder={compensationUnit === "MONTH" ? "e.g. 85000" : "e.g. 18.0"}
+                    value={formData.currentCtc}
+                    onChange={handleInputChange}
+                    onKeyDown={(e) => {
+                      if (["-", "+", "e", "E"].includes(e.key)) e.preventDefault();
+                    }}
+                  />
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>
+                    {compensationUnit === "MONTH" ? "Expected Rate (₹ / Mo)" : "Expected CTC (₹ LPA)"}{" "}
+                    <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step={compensationUnit === "MONTH" ? "1000" : "0.5"}
+                    name="expectedCtc"
+                    required
+                    placeholder={compensationUnit === "MONTH" ? "e.g. 95000" : "e.g. 25.0"}
+                    value={formData.expectedCtc}
+                    onChange={handleInputChange}
+                    onKeyDown={(e) => {
+                      if (["-", "+", "e", "E"].includes(e.key)) e.preventDefault();
+                    }}
+                  />
+                </div>
+
+                <div className="ceipal-field-group">
+                  <label>Pay Unit</label>
+                  <div className="ceipal-unit-pills-row">
                     <button
                       type="button"
                       onClick={() => setCompensationUnit("MONTH")}
-                      className={`unit-pill ${compensationUnit === "MONTH" ? "active" : ""}`}
+                      className={`ceipal-unit-pill ${compensationUnit === "MONTH" ? "active" : ""}`}
                     >
                       ₹ / Month
                     </button>
                     <button
                       type="button"
                       onClick={() => setCompensationUnit("LPA")}
-                      className={`unit-pill ${compensationUnit === "LPA" ? "active" : ""}`}
+                      className={`ceipal-unit-pill ${compensationUnit === "LPA" ? "active" : ""}`}
                     >
                       ₹ LPA (Annual)
                     </button>
                   </div>
                 </div>
 
-                <div className="india-grid-notice" style={{ marginBottom: "14px" }}>
-                  <div className="india-field" style={{ gridColumn: "span 2" }}>
-                    <label>
-                      Current Employer / Organization <span className="req-star">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="currentCompany"
-                      required
-                      placeholder="e.g. Infosys / TCS / Wipro / Tech Mahindra / Product Co"
-                      value={formData.currentCompany}
-                      onChange={handleInputChange}
-                    />
-                  </div>
+                {/* Row 4 */}
+                <div className="ceipal-field-group">
+                  <label>
+                    Notice Period <span className="req-star">*</span>
+                  </label>
+                  <select
+                    name="noticePeriod"
+                    required
+                    value={formData.noticePeriod}
+                    onChange={handleInputChange}
+                  >
+                    {NOTICE_PERIOD_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
-                <div className="india-grid-4">
-                  <div className="india-field">
+                {formData.noticePeriod.includes("Serving") && (
+                  <div className="ceipal-field-group">
                     <label>
-                      Total Experience (Yrs) <span className="req-star">*</span>
+                      Last Working Day (LWD) <span className="req-star">*</span>
                     </label>
                     <input
-                      type="number"
-                      step="0.5"
-                      min="0"
-                      max="35"
-                      name="totalExperience"
+                      type="date"
+                      name="lastWorkingDay"
                       required
-                      placeholder="e.g. 5.5"
-                      value={formData.totalExperience}
+                      min={new Date().toISOString().split("T")[0]}
+                      value={formData.lastWorkingDay}
                       onChange={handleInputChange}
                     />
                   </div>
+                )}
 
-                  <div className="india-field">
-                    <label>
-                      Relevant Exp in Stack <span className="req-star">*</span>
-                    </label>
-                    <input
-                      type="number"
-                      step="0.5"
-                      min="0"
-                      max="35"
-                      name="relevantExperience"
-                      required
-                      placeholder="e.g. 4.0"
-                      value={formData.relevantExperience}
-                      onChange={handleInputChange}
-                    />
-                  </div>
+                <div className="ceipal-field-group">
+                  <label>
+                    Current City <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="currentLocation"
+                    required
+                    placeholder="City (e.g. Bengaluru / Pune)"
+                    value={formData.currentLocation}
+                    onChange={handleInputChange}
+                  />
+                </div>
 
-                  <div className="india-field">
-                    <label>
-                      {compensationUnit === "MONTH" ? "Current Rate (₹ / Mo)" : "Current CTC (₹ LPA)"}{" "}
-                      <span className="req-star">*</span>
-                    </label>
-                    <input
-                      type="number"
-                      step={compensationUnit === "MONTH" ? "1000" : "0.5"}
-                      name="currentCtc"
-                      required
-                      placeholder={compensationUnit === "MONTH" ? "e.g. 85000" : "e.g. 18.0"}
-                      value={formData.currentCtc}
-                      onChange={handleInputChange}
-                    />
-                  </div>
+                {/* Row 5 */}
+                <div className="ceipal-field-group">
+                  <label>
+                    LinkedIn / Portfolio URL <span className="req-star">*</span>
+                  </label>
+                  <input
+                    type="url"
+                    name="linkedinUrl"
+                    required
+                    placeholder="e.g. https://linkedin.com/in/username"
+                    value={formData.linkedinUrl}
+                    onChange={handleLinkedinChange}
+                    onBlur={handleLinkedinBlur}
+                    style={
+                      linkedinError
+                        ? { borderColor: "#ef4444", backgroundColor: "#fef2f2" }
+                        : undefined
+                    }
+                  />
+                  {linkedinError && (
+                    <div style={{ fontSize: "11.5px", color: "#dc2626", marginTop: "4px", fontWeight: 600 }}>
+                      ⚠️ {linkedinError}
+                    </div>
+                  )}
+                </div>
 
-                  <div className="india-field">
-                    <label>
-                      {compensationUnit === "MONTH" ? "Expected Rate (₹ / Mo)" : "Expected CTC (₹ LPA)"}{" "}
-                      <span className="req-star">*</span>
-                    </label>
-                    <input
-                      type="number"
-                      step={compensationUnit === "MONTH" ? "1000" : "0.5"}
-                      name="expectedCtc"
-                      required
-                      placeholder={compensationUnit === "MONTH" ? "e.g. 95000" : "e.g. 25.0"}
-                      value={formData.expectedCtc}
-                      onChange={handleInputChange}
-                    />
-                  </div>
+                <div className="ceipal-field-group" style={{ gridColumn: formData.noticePeriod.includes("Serving") ? "span 1" : "span 2" }}>
+                  <label>Brief Cover Note / Remarks (Optional)</label>
+                  <input
+                    type="text"
+                    name="message"
+                    placeholder="e.g. 5+ yrs in Java & Spring Boot, immediate joiner"
+                    value={formData.message}
+                    onChange={handleInputChange}
+                  />
                 </div>
 
                 {/* Additional Contract-Specific Options */}
                 {(isContractRole || compensationUnit === "MONTH") && (
-                  <div className="india-grid-notice" style={{ marginTop: "14px", paddingTop: "14px", borderTop: "1px dashed #e2e8f0" }}>
-                    <div className="india-field">
+                  <>
+                    <div className="ceipal-field-group">
                       <label>Available for Contract Duration</label>
                       <select
                         name="contractDuration"
@@ -606,7 +745,7 @@ export default function IndiaStaffingApplyModal({
                       </select>
                     </div>
 
-                    <div className="india-field">
+                    <div className="ceipal-field-group">
                       <label>Engagement / Payroll Model</label>
                       <select
                         name="contractType"
@@ -618,74 +757,13 @@ export default function IndiaStaffingApplyModal({
                         <option value="Independent Consultant / Freelancer">Independent Consultant / Freelancer</option>
                       </select>
                     </div>
-                  </div>
+                  </>
                 )}
-              </div>
 
-              {/* Step 3: Notice Period & Location */}
-              <div className="india-form-section">
-                <div className="india-section-header-clean">
-                  <span className="india-section-icon">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="12" r="10"></circle>
-                      <polyline points="12 6 12 12 16 14"></polyline>
-                    </svg>
-                  </span>
-                  <h4 className="india-section-title">Notice Period & Mobility</h4>
-                </div>
-                <div className="india-grid-notice">
-                  <div className="india-field">
-                    <label>
-                      Notice Period <span className="req-star">*</span>
-                    </label>
-                    <select
-                      name="noticePeriod"
-                      required
-                      value={formData.noticePeriod}
-                      onChange={handleInputChange}
-                    >
-                      {NOTICE_PERIOD_OPTIONS.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {formData.noticePeriod.includes("Serving") && (
-                    <div className="india-field">
-                      <label>
-                        Last Working Day (LWD) <span className="req-star">*</span>
-                      </label>
-                      <input
-                        type="date"
-                        name="lastWorkingDay"
-                        required
-                        value={formData.lastWorkingDay}
-                        onChange={handleInputChange}
-                      />
-                    </div>
-                  )}
-
-                  <div className="india-field">
-                    <label>
-                      Current City <span className="req-star">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="currentLocation"
-                      required
-                      placeholder="e.g. Bengaluru / Hyderabad / Pune / Delhi-NCR"
-                      value={formData.currentLocation}
-                      onChange={handleInputChange}
-                    />
-                  </div>
-                </div>
-
-                {/* Preferred Locations Pills */}
-                <div className="india-locations-wrapper">
-                  <label className="india-sublabel">Preferred Work Location(s):</label>
-                  <div className="india-pills-row">
+                {/* Preferred Locations Row */}
+                <div className="ceipal-field-group" style={{ gridColumn: "1 / -1" }}>
+                  <label>Preferred Work Location(s):</label>
+                  <div className="ceipal-pills-row">
                     {INDIAN_LOCATIONS.map((loc) => {
                       const isSelected = formData.preferredLocations.includes(loc);
                       return (
@@ -693,7 +771,7 @@ export default function IndiaStaffingApplyModal({
                           type="button"
                           key={loc}
                           onClick={() => togglePreferredLocation(loc)}
-                          className={`india-pill-btn ${isSelected ? "selected" : ""}`}
+                          className={`ceipal-pill-btn ${isSelected ? "selected" : ""}`}
                         >
                           {isSelected ? `✓ ${loc}` : loc}
                         </button>
@@ -703,93 +781,62 @@ export default function IndiaStaffingApplyModal({
                 </div>
               </div>
 
-              {/* Step 4: Resume / CV Upload & Profile */}
-              <div className="india-form-section">
-                <div className="india-section-header-clean">
-                  <span className="india-section-icon">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                      <polyline points="14 2 14 8 20 8"></polyline>
-                      <line x1="16" y1="13" x2="8" y2="13"></line>
-                      <line x1="16" y1="17" x2="8" y2="17"></line>
-                    </svg>
-                  </span>
-                  <h4 className="india-section-title">Resume & Profile Links</h4>
-                </div>
-                <div className="india-grid-resume">
-                  <div className="india-field">
-                    <label>
-                      Upload Resume / CV (PDF or DOCX - max 8MB) <span className="req-star">*</span>
+              {/* ── Resume Upload Section (Exact 1st Screenshot Style) ── */}
+              <div className="ceipal-upload-grid">
+                <div className="ceipal-upload-section">
+                  <label className="ceipal-upload-label">
+                    Resume <span className="req-star">*</span>
+                  </label>
+                  <div className="ceipal-upload-wrapper">
+                    <label htmlFor="india-resume-upload-input" className="ceipal-btn-upload">
+                      <i className="fa-solid fa-arrow-up-from-bracket"></i>
+                      <span>Upload</span>
                     </label>
-                    <div className="india-dropzone">
-                      <input
-                        type="file"
-                        accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                        onChange={handleFileChange}
-                        className="india-dropzone-input"
-                      />
-                      {resumeFile ? (
-                        <div className="india-dropzone-file">
-                          ✓ {resumeFile.name} ({(resumeFile.size / 1024 / 1024).toFixed(2)} MB)
-                        </div>
-                      ) : (
-                        <div className="india-dropzone-prompt">
-                          <div style={{ fontSize: "24px", marginBottom: "4px" }}>📄</div>
-                          <div style={{ fontSize: "14px", fontWeight: 700, color: "#0284c7" }}>
-                            Click or tap to upload resume
-                          </div>
-                          <div style={{ fontSize: "12px", color: "#94a3b8" }}>
-                            Supported: PDF, DOCX (Max 8MB)
-                          </div>
-                        </div>
-                      )}
-                    </div>
+                    <input
+                      id="india-resume-upload-input"
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                      required
+                      onChange={handleFileChange}
+                      style={{ display: "none" }}
+                    />
+                    <span className="ceipal-file-name" title={resumeFile ? resumeFile.name : ""}>
+                      {resumeFile ? `${resumeFile.name} (${(resumeFile.size / 1024 / 1024).toFixed(2)} MB)` : "No file chosen"}
+                    </span>
+                    {resumeFile && (
+                      <button
+                        type="button"
+                        onClick={handleRemoveFile}
+                        className="ceipal-btn-remove-mini"
+                        title="Remove resume"
+                      >
+                        ✕
+                      </button>
+                    )}
                   </div>
-
-                  <div className="india-field-stack">
-                    <div className="india-field">
-                      <label>
-                        LinkedIn / Portfolio URL <span className="req-star">*</span>
-                      </label>
-                      <input
-                        type="url"
-                        name="linkedinUrl"
-                        required
-                        placeholder="e.g. https://linkedin.com/in/rahul-sharma"
-                        value={formData.linkedinUrl}
-                        onChange={handleInputChange}
-                      />
-                    </div>
-                    <div className="india-field">
-                      <label>Brief Cover Note / Remarks (Optional)</label>
-                      <input
-                        type="text"
-                        name="message"
-                        placeholder="e.g. 5+ yrs in Java & Spring Boot, immediate joiner in Bengaluru"
-                        value={formData.message}
-                        onChange={handleInputChange}
-                      />
-                    </div>
+                  <div className="ceipal-file-types">
+                    Supported formats: .pdf, .docx (Max 8MB)
                   </div>
                 </div>
               </div>
 
-              {/* Submit CTA */}
-              <div className="india-modal-footer">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="india-footer-btn-cancel"
-                >
-                  Cancel
-                </button>
-
+              {/* ── Modal Footer (Exact 1st Screenshot Style) ── */}
+              <div className="ceipal-modal-footer">
                 <button
                   type="submit"
+                  className="ceipal-btn-apply"
                   disabled={isSubmitting}
-                  className="india-footer-btn-submit"
                 >
-                  {isSubmitting ? "Submitting Application..." : "Submit Application ➔"}
+                  {isSubmitting ? "Applying..." : "Apply"}
+                </button>
+                <button
+                  type="button"
+                  className="ceipal-btn-cancel"
+                  onClick={handleClose}
+                  disabled={isSubmitting}
+                >
+                  Cancel
                 </button>
               </div>
             </form>
@@ -797,8 +844,9 @@ export default function IndiaStaffingApplyModal({
         </div>
       </div>
 
+      {/* ── Ceipal Styling System (Exact match to 1st Screenshot) ── */}
       <style jsx>{`
-        .india-modal-backdrop {
+        .ceipal-modal-backdrop {
           position: fixed;
           top: 0;
           left: 0;
@@ -816,212 +864,103 @@ export default function IndiaStaffingApplyModal({
           padding: 20px;
           box-sizing: border-box;
           overflow-y: auto;
-          -webkit-overflow-scrolling: touch;
-          font-family: var(--tj-ff-body, "Mona Sans", sans-serif);
-          animation: modalFade 0.2s ease-out;
+          animation: fadeIn 0.15s ease-out;
         }
 
-        .india-modal-backdrop.maximized-mode {
-          padding: 0;
-        }
-
-        .india-modal-container {
-          background-color: #ffffff;
-          border-radius: 20px;
+        .ceipal-modal-container {
+          background: #ffffff;
+          border-radius: 12px;
           width: 100%;
-          max-width: 840px;
+          max-width: 880px;
           max-height: calc(100vh - 40px);
           height: auto;
           display: flex;
           flex-direction: column;
-          box-shadow: 0 25px 65px -15px rgba(0, 0, 0, 0.65);
-          border: 1px solid rgba(255, 255, 255, 0.15);
+          box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35);
           overflow: hidden;
-          animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-          transition: all 0.2s ease-in-out;
+          font-family: inherit;
+          animation: slideUp 0.15s ease-out;
           margin: auto;
           position: relative;
+          transition: max-width 0.2s ease, max-height 0.2s ease;
         }
 
-        .india-modal-container.is-maximized {
-          max-width: 100vw;
-          width: 100vw;
-          height: 100vh;
-          max-height: 100vh;
-          border-radius: 0;
-          border: none;
+        .ceipal-modal-container.is-maximized {
+          max-width: 98vw !important;
+          max-height: 96vh !important;
+          height: 96vh !important;
         }
 
-        .india-modal-header {
-          background: linear-gradient(135deg, rgb(14, 14, 41) 0%, #1e1e4a 60%, #0f172a 100%);
-          color: #ffffff;
-          padding: 22px 28px;
-          position: relative;
+        .ceipal-modal-header {
+          padding: 16px 24px;
+          border-bottom: 1px solid #e2e8f0;
           display: flex;
           justify-content: space-between;
-          align-items: flex-start;
-          gap: 16px;
-          flex-shrink: 0;
+          align-items: center;
+          background: #ffffff;
+          gap: 12px;
         }
 
-        .india-header-content {
+        .ceipal-modal-title {
+          font-size: 17px;
+          font-weight: 700;
+          color: #0f172a;
+          margin: 0;
+          letter-spacing: -0.01em;
           flex: 1;
           min-width: 0;
         }
 
-        .india-header-badges {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 6px;
-          flex-wrap: wrap;
-        }
-
-        .india-badge-pill {
-          font-size: 11px;
-          font-weight: 800;
-          text-transform: uppercase;
-          letter-spacing: 0.08em;
-          background: rgba(255, 255, 255, 0.2);
-          padding: 3px 10px;
-          border-radius: 999px;
-          display: inline-flex;
-          align-items: center;
-          gap: 5px;
-        }
-
-        .india-badge-code {
-          font-size: 12px;
-          opacity: 0.85;
-          font-weight: 600;
-        }
-
-        .india-header-actions {
+        .ceipal-header-actions {
           display: flex;
           align-items: center;
           gap: 8px;
           flex-shrink: 0;
         }
 
-        .india-header-action-btn {
-          background: rgba(255, 255, 255, 0.15);
-          border: 1px solid rgba(255, 255, 255, 0.25);
-          color: #ffffff;
-          padding: 7px 12px;
-          border-radius: 8px;
-          cursor: pointer;
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          font-size: 12px;
-          font-weight: 700;
-          text-decoration: none;
-          transition: all 0.15s ease;
-          line-height: 1;
-        }
-
-        .india-header-action-btn:hover {
-          background: rgba(255, 255, 255, 0.3);
-          border-color: rgba(255, 255, 255, 0.45);
-          color: #ffffff;
-        }
-
-        .india-action-text {
-          display: inline-block;
-        }
-
-        .india-modal-title {
-          font-size: 21px;
-          font-weight: 800;
-          margin: 0 0 6px 0;
-          letter-spacing: -0.01em;
-          color: #ffffff;
-          line-height: 1.3;
-          word-break: break-word;
-        }
-
-        .india-modal-meta {
-          font-size: 13px;
-          opacity: 0.9;
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          flex-wrap: wrap;
-        }
-
-        .meta-item {
+        .ceipal-header-action-btn {
           display: inline-flex;
           align-items: center;
           gap: 5px;
+          background: #f8fafc;
+          border: 1px solid #cbd5e1;
+          color: #475569;
+          font-size: 11.5px;
+          font-weight: 600;
+          padding: 5px 10px;
+          border-radius: 6px;
+          text-decoration: none;
+          cursor: pointer;
+          transition: background 0.15s, color 0.15s, border-color 0.15s;
         }
 
-        .india-modal-close {
-          background: rgba(255, 255, 255, 0.15);
-          border: 1px solid rgba(255, 255, 255, 0.25);
-          color: #ffffff;
-          width: 34px;
-          height: 34px;
-          border-radius: 50%;
+        .ceipal-header-action-btn:hover {
+          background: #eff6ff;
+          border-color: #93c5fd;
+          color: #2563eb;
+        }
+
+        .ceipal-modal-close {
+          background: transparent;
+          border: none;
+          color: #64748b;
+          font-size: 18px;
           cursor: pointer;
+          width: 32px;
+          height: 32px;
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 16px;
-          flex-shrink: 0;
-          transition: background 0.15s;
-        }
-
-        .india-modal-close:hover {
-          background: rgba(255, 255, 255, 0.3);
-        }
-
-        .india-section-header-row {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 10px;
-          margin-bottom: 12px;
-        }
-
-        .india-unit-toggle {
-          display: inline-flex;
-          align-items: center;
-          gap: 4px;
-          background: #f1f5f9;
-          border: 1px solid #e2e8f0;
-          border-radius: 8px;
-          padding: 3px;
-        }
-
-        .unit-toggle-label {
-          font-size: 11px;
-          font-weight: 700;
-          color: #64748b;
-          text-transform: uppercase;
-          margin-right: 4px;
-          margin-left: 4px;
-        }
-
-        .unit-pill {
-          background: transparent;
-          border: none;
-          padding: 4px 10px;
           border-radius: 6px;
-          font-size: 12px;
-          font-weight: 700;
-          color: #475569;
-          cursor: pointer;
-          transition: all 0.15s ease;
+          transition: background 0.15s, color 0.15s;
         }
 
-        .unit-pill.active {
-          background: #ffffff;
+        .ceipal-modal-close:hover {
+          background: #f1f5f9;
           color: #0f172a;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
 
-        .india-switch-track-bar {
+        .ceipal-switch-track-bar {
           background: #eff6ff;
           border-bottom: 1px solid #bfdbfe;
           padding: 8px 24px;
@@ -1034,7 +973,7 @@ export default function IndiaStaffingApplyModal({
           gap: 8px;
         }
 
-        .india-switch-btn {
+        .ceipal-switch-btn {
           background: transparent;
           border: none;
           color: #2563eb;
@@ -1045,171 +984,172 @@ export default function IndiaStaffingApplyModal({
           padding: 0;
         }
 
-        .india-modal-body {
-          padding: 24px 28px;
+        .ceipal-modal-body {
+          padding: 24px;
           overflow-y: auto;
           flex: 1 1 auto;
           min-height: 0;
-          background-color: #ffffff;
-          -webkit-overflow-scrolling: touch;
         }
 
-        .india-form-section {
-          margin-bottom: 26px;
-        }
-
-        .india-section-header-clean {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          margin-bottom: 16px;
-          padding-bottom: 8px;
-          border-bottom: 1px solid #f1f5f9;
-        }
-
-        .india-section-icon {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          color: #2563eb;
-        }
-
-        .india-section-title {
-          font-size: 16px;
-          font-weight: 700;
-          color: #0f172a;
-          margin: 0;
-          letter-spacing: -0.01em;
-        }
-
-        .india-grid-2 {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 18px;
-        }
-
-        .india-grid-3 {
+        .ceipal-form-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
-          gap: 16px;
+          gap: 16px 20px;
         }
 
-        .india-grid-4 {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 14px;
+        @media (max-width: 900px) {
+          .ceipal-form-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
         }
 
-        .india-grid-notice {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          gap: 16px;
-          margin-bottom: 14px;
+        @media (max-width: 640px) {
+          .ceipal-modal-backdrop {
+            padding: 8px 6px !important;
+            align-items: center !important;
+          }
+          .ceipal-modal-container {
+            border-radius: 16px !important;
+            max-height: 94vh !important;
+          }
+          .ceipal-modal-header {
+            padding: 14px 16px !important;
+          }
+          .ceipal-switch-track-bar {
+            padding: 8px 16px !important;
+            font-size: 12px !important;
+          }
+          .ceipal-modal-title {
+            font-size: 15px !important;
+          }
+          .ceipal-modal-body {
+            padding: 16px 14px !important;
+          }
+          .ceipal-form-grid {
+            grid-template-columns: 1fr !important;
+            gap: 12px !important;
+          }
+          .ceipal-field-group input,
+          .ceipal-field-group select {
+            height: 44px !important;
+            font-size: 15px !important;
+          }
+          :global(.ceipal-phone-input-field.PhoneInput) {
+            height: 44px !important;
+          }
+          :global(.ceipal-phone-input-field .PhoneInputInput) {
+            font-size: 15px !important;
+          }
+          .ceipal-modal-footer {
+            flex-direction: column-reverse !important;
+            gap: 10px !important;
+          }
+          .ceipal-btn-apply,
+          .ceipal-btn-cancel {
+            width: 100% !important;
+            height: 44px !important;
+            font-size: 14.5px !important;
+          }
+          .ceipal-upload-grid {
+            grid-template-columns: 1fr !important;
+          }
+          .ceipal-upload-wrapper {
+            height: 42px !important;
+          }
+          .ceipal-btn-upload {
+            height: 42px !important;
+          }
         }
 
-        .india-grid-resume {
-          display: grid;
-          grid-template-columns: 1.2fr 0.8fr;
-          gap: 16px;
-        }
-
-        .india-field-stack {
+        .ceipal-field-group {
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          gap: 5px;
         }
 
-        .india-field label {
-          display: block;
-          font-size: 13.5px;
+        .ceipal-field-group label {
+          font-size: 12.5px;
           font-weight: 600;
-          color: #0f172a;
-          margin-bottom: 7px;
-          line-height: 1.2;
+          color: #334155;
         }
 
         .req-star {
           color: #ef4444;
           font-weight: 700;
-          margin-left: 3px;
         }
 
-        .india-field input,
-        .india-field select {
-          width: 100%;
-          min-height: 46px;
-          height: 46px;
-          padding: 11px 16px;
-          border-radius: 10px;
-          border: 1px solid #e2e8f0;
-          font-size: 14.5px;
-          font-weight: 500;
-          outline: none;
-          background: #f8fafc;
+        .ceipal-field-group input,
+        .ceipal-field-group select {
+          height: 38px;
+          padding: 6px 12px;
+          border: 1px solid #cbd5e1;
+          border-radius: 6px;
+          font-size: 13px;
           color: #0f172a;
-          box-sizing: border-box;
-          transition: all 0.15s ease-in-out;
-          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-        }
-
-        .india-field input::placeholder {
-          color: #94a3b8;
-          font-weight: 400;
-        }
-
-        .india-field input:hover,
-        .india-field select:hover {
-          border-color: #cbd5e1;
           background: #ffffff;
+          outline: none;
+          transition: border-color 0.15s, box-shadow 0.15s;
         }
 
-        .india-field input:focus,
-        .india-field select:focus {
+        .ceipal-field-group input::placeholder,
+        .ceipal-field-group textarea::placeholder,
+        :global(.ceipal-phone-input-field .PhoneInputInput::placeholder) {
+          color: #94a3b8 !important;
+          opacity: 0.65 !important;
+          font-weight: 400 !important;
+        }
+
+        .ceipal-field-group input::-webkit-input-placeholder,
+        .ceipal-field-group textarea::-webkit-input-placeholder,
+        :global(.ceipal-phone-input-field .PhoneInputInput::-webkit-input-placeholder) {
+          color: #94a3b8 !important;
+          opacity: 0.65 !important;
+          font-weight: 400 !important;
+        }
+
+        .ceipal-field-group input::-moz-placeholder,
+        .ceipal-field-group textarea::-moz-placeholder,
+        :global(.ceipal-phone-input-field .PhoneInputInput::-moz-placeholder) {
+          color: #94a3b8 !important;
+          opacity: 0.65 !important;
+          font-weight: 400 !important;
+        }
+
+        .ceipal-field-group input:focus,
+        .ceipal-field-group select:focus {
           border-color: #2563eb;
-          background: #ffffff;
-          box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.12);
+          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
         }
 
-        .india-phone-box {
+        .ceipal-phone-box {
           width: 100%;
         }
 
-        :global(.india-phone-input-field.PhoneInput) {
+        :global(.ceipal-phone-input-field.PhoneInput) {
           display: flex !important;
           align-items: center !important;
-          width: 100% !important;
-          min-height: 46px !important;
-          height: 46px !important;
-          padding: 0 16px !important;
-          border-radius: 10px !important;
-          border: 1px solid #e2e8f0 !important;
-          background: #f8fafc !important;
-          color: #0f172a !important;
-          box-sizing: border-box !important;
-          transition: all 0.15s ease-in-out !important;
-          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
-        }
-
-        :global(.india-phone-input-field.PhoneInput:hover) {
-          border-color: #cbd5e1 !important;
+          height: 38px !important;
+          padding: 0 10px !important;
+          border: 1px solid #cbd5e1 !important;
+          border-radius: 6px !important;
           background: #ffffff !important;
+          transition: border-color 0.15s, box-shadow 0.15s !important;
         }
 
-        :global(.india-phone-input-field.PhoneInput:focus-within) {
+        :global(.ceipal-phone-input-field.PhoneInput:focus-within) {
           border-color: #2563eb !important;
-          background: #ffffff !important;
-          box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.12) !important;
+          box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) !important;
         }
 
-        :global(.india-phone-input-field .PhoneInputCountry) {
+        :global(.ceipal-phone-input-field .PhoneInputCountry) {
           position: relative !important;
           display: flex !important;
           align-items: center !important;
-          margin-right: 12px !important;
+          margin-right: 10px !important;
           cursor: pointer !important;
         }
 
-        :global(.india-phone-input-field .PhoneInputCountrySelect) {
+        :global(.ceipal-phone-input-field .PhoneInputCountrySelect) {
           position: absolute !important;
           top: 0 !important;
           left: 0 !important;
@@ -1219,35 +1159,35 @@ export default function IndiaStaffingApplyModal({
           border: 0 !important;
           opacity: 0 !important;
           cursor: pointer !important;
-          font-size: 14.5px !important;
+          font-size: 14px !important;
         }
 
-        :global(.india-phone-input-field .PhoneInputCountryIcon) {
-          width: 26px !important;
-          height: 18px !important;
+        :global(.ceipal-phone-input-field .PhoneInputCountryIcon) {
+          width: 24px !important;
+          height: 16px !important;
           box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
           display: flex !important;
           align-items: center !important;
-          border-radius: 3px !important;
+          border-radius: 2px !important;
           overflow: hidden !important;
         }
 
-        :global(.india-phone-input-field .PhoneInputCountryIcon--border) {
-          box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12) !important;
+        :global(.ceipal-phone-input-field .PhoneInputCountryIcon--border) {
+          box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) !important;
         }
 
-        :global(.india-phone-input-field .PhoneInputCountryIconImg) {
+        :global(.ceipal-phone-input-field .PhoneInputCountryIconImg) {
           display: block !important;
           width: 100% !important;
           height: 100% !important;
         }
 
-        :global(.india-phone-input-field .PhoneInputCountrySelectArrow) {
+        :global(.ceipal-phone-input-field .PhoneInputCountrySelectArrow) {
           display: block !important;
           content: '' !important;
-          width: 0.35em !important;
-          height: 0.35em !important;
-          margin-left: 0.4rem !important;
+          width: 0.32em !important;
+          height: 0.32em !important;
+          margin-left: 0.35rem !important;
           border-style: solid !important;
           border-color: #64748b !important;
           border-top-width: 0 !important;
@@ -1258,55 +1198,38 @@ export default function IndiaStaffingApplyModal({
           opacity: 0.8 !important;
         }
 
-        :global(.india-phone-input-field .PhoneInputInput) {
+        :global(.ceipal-phone-input-field .PhoneInputInput) {
           flex: 1 !important;
           min-width: 0 !important;
           height: 100% !important;
           border: none !important;
           outline: none !important;
           padding: 0 !important;
-          font-size: 14.5px !important;
-          font-weight: 500 !important;
+          font-size: 13px !important;
           color: #0f172a !important;
           background: transparent !important;
           font-family: inherit !important;
           box-shadow: none !important;
         }
 
-        :global(.india-phone-input-field .PhoneInputInput::placeholder) {
-          color: #94a3b8 !important;
-          font-weight: 400 !important;
-        }
-
-        :global(.india-phone-input-field .PhoneInputInput:focus) {
+        :global(.ceipal-phone-input-field .PhoneInputInput:focus) {
           outline: none !important;
           box-shadow: none !important;
           border: none !important;
         }
 
-        .india-locations-wrapper {
-          margin-top: 10px;
-        }
-
-        .india-sublabel {
-          display: block;
-          font-size: 12.5px;
-          font-weight: 600;
-          color: #64748b;
-          margin-bottom: 8px;
-        }
-
-        .india-pills-row {
+        .ceipal-unit-pills-row {
           display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
+          gap: 6px;
+          height: 38px;
+          align-items: center;
         }
 
-        .india-pill-btn {
-          min-height: 34px;
-          padding: 6px 14px;
-          border-radius: 20px;
-          font-size: 12.5px;
+        .ceipal-unit-pill {
+          flex: 1;
+          height: 38px;
+          border-radius: 6px;
+          font-size: 12px;
           font-weight: 600;
           border: 1px solid #cbd5e1;
           background: #ffffff;
@@ -1316,278 +1239,253 @@ export default function IndiaStaffingApplyModal({
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          touch-action: manipulation;
         }
 
-        .india-pill-btn.selected {
-          border-color: rgb(14, 14, 41);
-          background: rgb(14, 14, 41);
+        .ceipal-unit-pill.active {
+          border-color: #2563eb;
+          background: #eff6ff;
+          color: #2563eb;
+          font-weight: 700;
+        }
+
+        .ceipal-pills-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          margin-top: 4px;
+        }
+
+        .ceipal-pill-btn {
+          min-height: 28px;
+          padding: 4px 10px;
+          border-radius: 14px;
+          font-size: 11.5px;
+          font-weight: 600;
+          border: 1px solid #cbd5e1;
+          background: #ffffff;
+          color: #475569;
+          cursor: pointer;
+          transition: all 0.15s ease;
+        }
+
+        .ceipal-pill-btn.selected {
+          border-color: #2563eb;
+          background: #2563eb;
           color: #ffffff;
         }
 
-        .india-dropzone {
-          border: 2px dashed #cbd5e1;
-          border-radius: 10px;
-          padding: 16px;
-          text-align: center;
-          background-color: #f8fafc;
-          cursor: pointer;
-          position: relative;
-          min-height: 120px;
+        .ceipal-upload-grid {
+          margin-top: 16px;
+        }
+
+        .ceipal-upload-section {
+          margin-top: 0;
+        }
+
+        .ceipal-upload-label {
+          display: block;
+          font-size: 12.5px;
+          font-weight: 600;
+          color: #334155;
+          margin-bottom: 6px;
+          line-height: 1.4;
+          white-space: nowrap;
+        }
+
+        .ceipal-upload-wrapper {
           display: flex;
           align-items: center;
+          gap: 10px;
+          height: 36px;
+        }
+
+        .ceipal-btn-upload {
+          display: inline-flex;
+          align-items: center;
           justify-content: center;
+          gap: 7px;
+          min-width: 96px;
+          height: 36px;
+          background: #2563eb;
+          color: #ffffff;
+          font-size: 13px;
+          font-weight: 600;
+          padding: 0 16px;
+          border-radius: 6px;
+          cursor: pointer;
+          white-space: nowrap;
+          transition: background 0.15s;
           box-sizing: border-box;
         }
 
-        .india-dropzone:hover {
-          border-color: #38bdf8;
-          background-color: #f0f9ff;
+        .ceipal-btn-upload:hover {
+          background: #1d4ed8;
         }
 
-        .india-dropzone-input {
-          position: absolute;
-          inset: 0;
-          opacity: 0;
-          cursor: pointer;
-          width: 100%;
-          height: 100%;
-          z-index: 2;
+        .ceipal-file-name {
+          font-size: 12.5px;
+          color: #475569;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          max-width: 350px;
         }
 
-        .india-dropzone-file {
-          color: #059669;
+        .ceipal-btn-remove-mini {
+          background: #fee2e2;
+          border: 1px solid #fecaca;
+          color: #b91c1c;
+          font-size: 11px;
           font-weight: 700;
-          font-size: 14px;
-          word-break: break-all;
-        }
-
-        .india-dropzone-prompt {
-          pointer-events: none;
-        }
-
-        .india-modal-footer {
-          display: flex;
-          justify-content: space-between;
+          width: 22px;
+          height: 22px;
+          border-radius: 50%;
+          cursor: pointer;
+          display: inline-flex;
           align-items: center;
-          padding-top: 18px;
-          border-top: 1px solid #e2e8f0;
-          margin-top: 10px;
+          justify-content: center;
+          padding: 0;
+          transition: background 0.15s;
         }
 
-        .india-footer-btn-cancel {
-          min-height: 42px;
-          padding: 10px 22px;
+        .ceipal-btn-remove-mini:hover {
+          background: #fca5a5;
+        }
+
+        .ceipal-file-types {
+          font-size: 11px;
+          color: #94a3b8;
+          margin-top: 4px;
+        }
+
+        .ceipal-error-alert {
+          background-color: #fef2f2;
+          border: 1px solid #fecaca;
+          color: #b91c1c;
+          padding: 10px 14px;
+          border-radius: 8px;
+          font-size: 13px;
+          margin-bottom: 16px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .ceipal-modal-footer {
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+          gap: 12px;
+          margin-top: 24px;
+          padding-top: 16px;
+          border-top: 1px solid #f1f5f9;
+        }
+
+        .ceipal-btn-apply {
+          background: #2563eb;
+          color: #ffffff;
+          border: none;
+          padding: 8px 24px;
+          border-radius: 6px;
+          font-size: 13.5px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: background 0.15s;
+        }
+
+        .ceipal-btn-apply:hover {
+          background: #1d4ed8;
+        }
+
+        .ceipal-btn-apply:disabled {
+          background: #94a3b8;
+          cursor: not-allowed;
+        }
+
+        .ceipal-btn-cancel {
           background: #f1f5f9;
           color: #475569;
           border: none;
-          border-radius: 8px;
-          font-size: 14px;
+          padding: 8px 20px;
+          border-radius: 6px;
+          font-size: 13.5px;
           font-weight: 600;
           cursor: pointer;
           transition: background 0.15s;
         }
 
-        .india-footer-btn-cancel:hover {
+        .ceipal-btn-cancel:hover {
           background: #e2e8f0;
         }
 
-        .india-footer-btn-submit {
-          min-height: 44px;
-          padding: 11px 30px;
-          background: linear-gradient(135deg, rgb(14, 14, 41) 0%, #1e1e4a 100%);
-          color: #ffffff;
-          border: none;
-          border-radius: 8px;
-          font-size: 14.5px;
-          font-weight: 700;
-          cursor: pointer;
-          box-shadow: 0 4px 14px rgba(14, 14, 41, 0.35);
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          transition: all 0.2s ease;
-        }
-
-        .india-footer-btn-submit:disabled {
-          background: #94a3b8;
-          cursor: not-allowed;
-          box-shadow: none;
-        }
-
-        .india-error-box {
-          background-color: #fef2f2;
-          border: 1px solid #fecaca;
-          color: #b91c1c;
-          padding: 12px 16px;
-          border-radius: 10px;
-          font-size: 13.5px;
-          margin-bottom: 20px;
-          display: flex;
-          align-items: center;
-          gap: 8px;
-        }
-
-        .india-success-box {
+        .ceipal-success-box {
           text-align: center;
-          padding: 40px 10px;
+          padding: 30px 16px;
         }
 
-        .india-success-check {
-          width: 68px;
-          height: 68px;
+        .ceipal-success-icon {
+          width: 56px;
+          height: 56px;
           border-radius: 50%;
           background: #ecfdf5;
-          border: 2px solid #a7f3d0;
           color: #059669;
-          font-size: 32px;
+          font-size: 28px;
           display: flex;
           align-items: center;
           justify-content: center;
-          margin: 0 auto 18px;
+          margin: 0 auto 16px;
+          border: 2px solid #a7f3d0;
         }
 
-        .india-success-title {
-          font-size: 22px;
-          font-weight: 800;
-          color: #065f46;
-          margin: 0 0 10px 0;
-        }
-
-        .india-success-desc {
-          color: #475569;
-          font-size: 15px;
-          max-width: 520px;
-          margin: 0 auto 24px;
-          line-height: 1.6;
-        }
-
-        .india-success-btn {
-          min-height: 44px;
-          padding: 12px 36px;
-          background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-          color: #ffffff;
-          border: none;
-          border-radius: 10px;
+        .ceipal-success-box h4 {
+          font-size: 20px;
           font-weight: 700;
-          font-size: 15px;
-          cursor: pointer;
-          box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+          color: #0f172a;
+          margin: 0 0 10px;
         }
 
-        @keyframes modalFade {
+        .ceipal-success-box p {
+          color: #64748b;
+          font-size: 14px;
+          line-height: 1.6;
+          max-width: 480px;
+          margin: 0 auto 20px;
+        }
+
+        .ceipal-email-notice {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          background: #eff6ff;
+          border: 1px solid #bfdbfe;
+          color: #1e40af;
+          border-radius: 8px;
+          padding: 12px 16px;
+          font-size: 13px;
+          max-width: 520px;
+          margin: 0 auto 22px;
+          text-align: left;
+          line-height: 1.5;
+        }
+
+        .ceipal-email-notice-icon {
+          font-size: 18px;
+          flex-shrink: 0;
+        }
+
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
           from {
             opacity: 0;
+            transform: translateY(16px);
           }
           to {
             opacity: 1;
-          }
-        }
-
-        @keyframes modalPop {
-          from {
-            opacity: 0;
-            transform: scale(0.97) translateY(8px);
-          }
-          to {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-          }
-        }
-
-        /* ── MOBILE OPTIMIZATION (< 768px) ── */
-        @media (max-width: 768px) {
-          .india-modal-backdrop {
-            padding: 8px 6px;
-            align-items: center;
-          }
-
-          .india-modal-container {
-            border-radius: 16px;
-            max-height: 94vh;
-          }
-
-          .india-modal-header {
-            padding: 16px 18px;
-          }
-
-          .india-modal-title {
-            font-size: 17.5px;
-          }
-
-          .india-modal-meta {
-            font-size: 12px;
-            gap: 8px;
-          }
-
-          .india-switch-track-bar {
-            padding: 8px 16px;
-            font-size: 12px;
-          }
-
-          .india-modal-body {
-            padding: 16px 14px;
-          }
-
-          .india-grid-2,
-          .india-grid-3 {
-            grid-template-columns: 1fr;
-            gap: 12px;
-          }
-
-          .india-grid-4 {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-          }
-
-          .india-grid-notice {
-            grid-template-columns: 1fr;
-            gap: 12px;
-          }
-
-          .india-grid-resume {
-            grid-template-columns: 1fr;
-            gap: 14px;
-          }
-
-          .india-dropzone {
-            min-height: 105px;
-            padding: 14px;
-          }
-
-          .india-field input,
-          .india-field select {
-            min-height: 44px;
-            font-size: 15px;
-          }
-
-          .india-modal-footer {
-            flex-direction: column-reverse;
-            gap: 10px;
-            padding-top: 14px;
-          }
-
-          .india-footer-btn-cancel,
-          .india-footer-btn-submit {
-            width: 100%;
-            min-height: 46px;
-          }
-
-          .india-success-btn {
-            width: 100%;
-          }
-        }
-
-        @media (max-width: 480px) {
-          .india-grid-4 {
-            grid-template-columns: 1fr;
-          }
-
-          .india-pill-btn {
-            min-height: 36px;
-            padding: 8px 12px;
-            font-size: 12px;
+            transform: translateY(0);
           }
         }
       `}</style>

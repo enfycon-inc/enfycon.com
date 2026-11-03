@@ -2123,108 +2123,52 @@ export default function CareerPage() {
                       </div>
 
                       <div style={{ flex: 1 }}>
-                        {/* Division & Job Code Badges */}
-                        <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "8px" }}>
-                          {job.division === "india" ? (
-                            <span
-                              style={{
-                                fontSize: "11px",
-                                fontWeight: 700,
-                                textTransform: "uppercase",
-                                letterSpacing: "0.06em",
-                                color: "rgb(14, 14, 41)",
-                                background: "#f8fafc",
-                                border: "1px solid #cbd5e1",
-                                padding: "3px 10px",
-                                borderRadius: "6px",
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "6px",
-                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
-                              }}
-                            >
-                              <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "rgb(14, 14, 41)" }}></span>
-                              India Roles
-                            </span>
-                          ) : (
-                            <span
-                              style={{
-                                fontSize: "11px",
-                                fontWeight: 700,
-                                textTransform: "uppercase",
-                                letterSpacing: "0.06em",
-                                color: "#1e40af",
-                                background: "#eff6ff",
-                                border: "1px solid #bfdbfe",
-                                padding: "3px 10px",
-                                borderRadius: "6px",
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "6px",
-                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
-                              }}
-                            >
-                              <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#2563eb" }}></span>
-                              US &amp; Global Roles
-                            </span>
-                          )}
+                        {/* Meta Badges (Salary & Notice Period if present) */}
+                        {(job.salaryRange || job.noticePeriod) && (
+                          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "8px" }}>
+                            {job.salaryRange && (
+                              <span
+                                style={{
+                                  fontSize: "11px",
+                                  fontWeight: 700,
+                                  color: job.division === "india" ? "rgb(14, 14, 41)" : "#1e40af",
+                                  background: job.division === "india" ? "#f8fafc" : "#eff6ff",
+                                  border: job.division === "india" ? "1px solid #cbd5e1" : "1px solid #bfdbfe",
+                                  padding: "3px 8px",
+                                  borderRadius: "6px",
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: "4px",
+                                  fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                                }}
+                              >
+                                <i className={job.division === "india" ? "fa-regular fa-indian-rupee-sign" : "fa-regular fa-dollar-sign"} style={{ fontSize: "11px" }}></i>
+                                <span>{job.salaryRange}</span>
+                              </span>
+                            )}
 
-                          <span
-                            style={{
-                              fontSize: "11px",
-                              fontWeight: 700,
-                              color: "#64748b",
-                              background: "#f8fafc",
-                              border: "1px solid #e2e8f0",
-                              padding: "3px 8px",
-                              borderRadius: "6px",
-                            }}
-                          >
-                            {job.jobCode || job.cleanJobCode}
-                          </span>
-
-                          {job.salaryRange && (
-                            <span
-                              style={{
-                                fontSize: "11px",
-                                fontWeight: 700,
-                                color: job.division === "india" ? "rgb(14, 14, 41)" : "#1e40af",
-                                background: job.division === "india" ? "#f8fafc" : "#eff6ff",
-                                border: job.division === "india" ? "1px solid #cbd5e1" : "1px solid #bfdbfe",
-                                padding: "3px 8px",
-                                borderRadius: "6px",
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "4px",
-                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
-                              }}
-                            >
-                              <i className={job.division === "india" ? "fa-regular fa-indian-rupee-sign" : "fa-regular fa-dollar-sign"} style={{ fontSize: "11px" }}></i>
-                              <span>{job.salaryRange}</span>
-                            </span>
-                          )}
-
-                          {job.noticePeriod && (
-                            <span
-                              style={{
-                                fontSize: "11px",
-                                fontWeight: 600,
-                                color: "#0284c7",
-                                background: "#f0f9ff",
-                                border: "1px solid #bae6fd",
-                                padding: "3px 8px",
-                                borderRadius: "6px",
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "4px",
-                                fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
-                              }}
-                            >
-                              <i className="fa-regular fa-clock" style={{ fontSize: "11px" }}></i>
-                              <span>{job.noticePeriod}</span>
-                            </span>
-                          )}
-                        </div>
+                            {job.noticePeriod && (
+                              <span
+                                style={{
+                                  fontSize: "11px",
+                                  fontWeight: 600,
+                                  color: "#0284c7",
+                                  background: "#f0f9ff",
+                                  border: "1px solid #bae6fd",
+                                  padding: "3px 8px",
+                                  borderRadius: "6px",
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: "4px",
+                                  fontFamily: "var(--tj-ff-body, 'Mona Sans', sans-serif)",
+                                }}
+                              >
+                                <i className="fa-regular fa-clock" style={{ fontSize: "11px" }}></i>
+                                <span>{job.noticePeriod}</span>
+                              </span>
+                            )}
+                          </div>
+                        )}
 
                         {/* Title (Opens in-page Job Details Modal) */}
                         <h3

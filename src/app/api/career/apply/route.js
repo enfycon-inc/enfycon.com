@@ -67,6 +67,52 @@ export async function POST(request) {
       );
     }
 
+    // Email format validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!emailPattern.test(email)) {
+      return NextResponse.json(
+        { success: false, error: "Please enter a valid email address (e.g. name@example.com)." },
+        { status: 400 }
+      );
+    }
+
+    // CTC non-negative validation
+    if (currentCtc && parseFloat(currentCtc) < 0) {
+      return NextResponse.json(
+        { success: false, error: "Current compensation cannot be a negative value." },
+        { status: 400 }
+      );
+    }
+    if (expectedCtc && parseFloat(expectedCtc) < 0) {
+      return NextResponse.json(
+        { success: false, error: "Expected compensation cannot be a negative value." },
+        { status: 400 }
+      );
+    }
+
+    // LinkedIn URL validation
+    if (isIndia || linkedin) {
+      const linkedinPattern = /^(https?:\/\/)?(([\w-]+\.)?linkedin\.com\/(in|pub)\/[a-zA-Z0-9_\-%\/]+(\?[\w=&%-]*)?)$/i;
+      if (!linkedin || !linkedinPattern.test(linkedin)) {
+        return NextResponse.json(
+          { success: false, error: "Please enter a valid LinkedIn profile URL (e.g. https://www.linkedin.com/in/username)." },
+          { status: 400 }
+        );
+      }
+    }
+
+    // Experience edge case validation: relevant <= total
+    if (totalExperienceYears && relevantExperienceYears) {
+      const tExp = parseFloat(totalExperienceYears);
+      const rExp = parseFloat(relevantExperienceYears);
+      if (!isNaN(tExp) && !isNaN(rExp) && rExp > tExp) {
+        return NextResponse.json(
+          { success: false, error: `Relevant experience (${rExp} yrs) cannot exceed Total experience (${tExp} yrs).` },
+          { status: 400 }
+        );
+      }
+    }
+
     // Build attachments array for Microsoft Graph
     const attachments = [];
 

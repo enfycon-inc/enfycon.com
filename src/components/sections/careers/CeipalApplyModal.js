@@ -50,11 +50,28 @@ const COUNTRIES_LIST = [
   "Other",
 ];
 
+const validateEmail = (email) => {
+  if (!email || !email.trim()) {
+    return "Email address is required.";
+  }
+  const clean = email.trim();
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (!emailPattern.test(clean)) {
+    return "Please enter a valid Email address.";
+  }
+  return "";
+};
+
 export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }) {
   const [mounted, setMounted] = useState(false);
+  const [isMaximized, setIsMaximized] = useState(false);
+  const [isDedicatedTab, setIsDedicatedTab] = useState(false);
 
   useEffect(() => {
     setMounted(true);
+    if (typeof window !== "undefined") {
+      setIsDedicatedTab(window.location.search.includes("apply=true"));
+    }
   }, []);
 
   useEffect(() => {
@@ -92,6 +109,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
   const [phoneCountry, setPhoneCountry] = useState(isIndiaRole ? "IN" : "US");
   const [resumeFile, setResumeFile] = useState(null);
   const [photoFile, setPhotoFile] = useState(null);
+  const [emailError, setEmailError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -141,13 +159,30 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
     }
   };
 
+  const handleEmailChange = (e) => {
+    const val = e.target.value;
+    setFormData((prev) => ({ ...prev, email: val }));
+    if (emailError) {
+      const err = validateEmail(val);
+      setEmailError(err);
+    }
+    if (submitError) setSubmitError("");
+  };
+
+  const handleEmailBlur = (e) => {
+    const err = validateEmail(e.target.value);
+    setEmailError(err);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitError("");
 
     // Client-side validations
-    if (!formData.email || !formData.email.includes("@")) {
-      setSubmitError("Please provide a valid Email address.");
+    const emailValidationMsg = validateEmail(formData.email);
+    if (emailValidationMsg) {
+      setEmailError(emailValidationMsg);
+      setSubmitError(emailValidationMsg);
       return;
     }
     if (!formData.firstName.trim()) {
@@ -246,22 +281,47 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
     onClose();
   };
 
+  const targetApplyUrl = `/career/${encodeURIComponent(job.cleanJobCode || (job.jobCode || "").replace(/\s+/g, "") || job.id)}?apply=true`;
+
   return createPortal(
     <div className="ceipal-modal-backdrop">
-      <div className="ceipal-modal-container">
+      <div className={`ceipal-modal-container ${isMaximized ? "is-maximized" : ""}`} onClick={(e) => e.stopPropagation()}>
         {/* ── Modal Header ── */}
         <div className="ceipal-modal-header">
           <h3 className="ceipal-modal-title">
             Apply for {job.title}
           </h3>
-          <button
-            type="button"
-            className="ceipal-modal-close"
-            onClick={handleClose}
-            aria-label="Close dialog"
-          >
-            ✕
-          </button>
+          <div className="ceipal-header-actions">
+            {!isDedicatedTab && (
+              <a
+                href={targetApplyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ceipal-header-action-btn"
+                title="Open application in a dedicated new tab"
+              >
+                <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: "11px" }}></i>
+                <span>New Tab</span>
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => setIsMaximized((prev) => !prev)}
+              className="ceipal-header-action-btn"
+              title={isMaximized ? "Restore window size" : "Expand to Full Screen"}
+            >
+              <i className={isMaximized ? "fa-solid fa-compress" : "fa-solid fa-expand"} style={{ fontSize: "11px" }}></i>
+              <span>{isMaximized ? "Restore" : "Expand"}</span>
+            </button>
+            <button
+              type="button"
+              className="ceipal-modal-close"
+              onClick={handleClose}
+              aria-label="Close dialog"
+            >
+              ✕
+            </button>
+          </div>
         </div>
 
         {/* ── Switch Track Bar ── */}
@@ -328,8 +388,19 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
                     required
                     placeholder="Email"
                     value={formData.email}
-                    onChange={handleInputChange}
+                    onChange={handleEmailChange}
+                    onBlur={handleEmailBlur}
+                    style={
+                      emailError
+                        ? { borderColor: "#ef4444", backgroundColor: "#fef2f2" }
+                        : undefined
+                    }
                   />
+                  {emailError && (
+                    <div style={{ fontSize: "11.5px", color: "#dc2626", marginTop: "4px", fontWeight: 600 }}>
+                      ⚠️ {emailError}
+                    </div>
+                  )}
                 </div>
 
                 <div className="ceipal-field-group">
@@ -713,6 +784,13 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
           position: relative;
         }
 
+        .ceipal-modal-container.is-maximized {
+          width: 98vw !important;
+          max-width: 98vw !important;
+          max-height: 96vh !important;
+          height: 96vh !important;
+        }
+
         .ceipal-modal-header {
           padding: 16px 24px;
           border-bottom: 1px solid #e2e8f0;
@@ -720,6 +798,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
           justify-content: space-between;
           align-items: center;
           background: #ffffff;
+          gap: 12px;
         }
 
         .ceipal-modal-title {
@@ -728,6 +807,37 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
           color: #0f172a;
           margin: 0;
           letter-spacing: -0.01em;
+          flex: 1;
+          min-width: 0;
+        }
+
+        .ceipal-header-actions {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-shrink: 0;
+        }
+
+        .ceipal-header-action-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          background: #f8fafc;
+          border: 1px solid #cbd5e1;
+          color: #475569;
+          font-size: 11.5px;
+          font-weight: 600;
+          padding: 5px 10px;
+          border-radius: 6px;
+          text-decoration: none;
+          cursor: pointer;
+          transition: background 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .ceipal-header-action-btn:hover {
+          background: #eff6ff;
+          border-color: #93c5fd;
+          color: #2563eb;
         }
 
         .ceipal-modal-close {
@@ -879,6 +989,30 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
           background: #ffffff;
           outline: none;
           transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .ceipal-field-group input::placeholder,
+        .ceipal-field-group textarea::placeholder,
+        :global(.ceipal-phone-input-field .PhoneInputInput::placeholder) {
+          color: #94a3b8 !important;
+          opacity: 0.65 !important;
+          font-weight: 400 !important;
+        }
+
+        .ceipal-field-group input::-webkit-input-placeholder,
+        .ceipal-field-group textarea::-webkit-input-placeholder,
+        :global(.ceipal-phone-input-field .PhoneInputInput::-webkit-input-placeholder) {
+          color: #94a3b8 !important;
+          opacity: 0.65 !important;
+          font-weight: 400 !important;
+        }
+
+        .ceipal-field-group input::-moz-placeholder,
+        .ceipal-field-group textarea::-moz-placeholder,
+        :global(.ceipal-phone-input-field .PhoneInputInput::-moz-placeholder) {
+          color: #94a3b8 !important;
+          opacity: 0.65 !important;
+          font-weight: 400 !important;
         }
 
         .ceipal-field-group input:focus,
