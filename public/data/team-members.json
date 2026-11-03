@@ -8,9 +8,8 @@
 		"categoryName": "Board of Directors",
 		"img": "/images/team/bijayalaxmi-dash.jpg",
 		"image": "/images/team/bijayalaxmi-dash.jpg",
-		"bio": "Bijayalaxmi Dash serves as Managing Director of enfycon, providing senior leadership across the organization's business operations and playing a key role in the company's growth and stakeholder engagement.",
-		"fullBio": "Bijayalaxmi Dash serves as Managing Director of enfycon, providing senior leadership across the organization's business operations and playing a key role in the company's growth and stakeholder engagement.",
-		"expertise": ["Executive leadership", "Business operations oversight", "Organizational growth", "Stakeholder relations"]
+		"bio": "Bijayalaxmi Dash serves as Managing Director of enfycon, providing senior executive leadership across the organization's business operations and strategic initiatives.",
+		"fullBio": "Bijayalaxmi Dash serves as Managing Director of enfycon, providing senior executive leadership across the organization's corporate governance and strategic business operations. She plays an instrumental role in guiding the company's long-term growth roadmap and fostering enduring relationships with global enterprise partners.\n\nWith extensive expertise in institutional leadership and operational stewardship, Bijayalaxmi oversees corporate compliance, resource optimization, and organizational resilience. Her strategic oversight ensures that enfycon maintains the highest standards of integrity, transparency, and operational excellence as it scales internationally."
 	},
 	{
 		"id": 2,
@@ -21,9 +20,8 @@
 		"categoryName": "Board of Directors",
 		"img": "/images/team/rashmita-das.jpg",
 		"image": "/images/team/rashmita-das.jpg",
-		"bio": "Rashmita Das serves as Director of enfycon, providing senior leadership across the organization's business operations and playing a key role in the company's growth and stakeholder engagement.",
-		"fullBio": "Rashmita Das serves as Director of enfycon, providing senior leadership across the organization's business operations and playing a key role in the company's growth and stakeholder engagement.",
-		"expertise": ["Leadership", "Business operations oversight", "Organizational growth", "Stakeholder relations"]
+		"bio": "Rashmita Das serves as Director of enfycon, guiding strategic operations, institutional governance, and cross-border business execution.",
+		"fullBio": "Rashmita Das serves as Director of enfycon, guiding strategic operations, institutional governance, and cross-border business execution. She provides vital leadership in aligning corporate priorities with operational capabilities, playing a key role in the company's sustainable global expansion.\n\nHer focus centers on building strong stakeholder networks, strengthening internal corporate structures, and nurturing a collaborative company culture. Through hands-on guidance, Rashmita ensures operational consistency and long-term value creation across all global offices and business units."
 	},
 	{
 		"id": 3,
@@ -35,28 +33,18 @@
 		"img": "/images/team/ashutosh-dash.jpg",
 		"image": "/images/team/ashutosh-dash.jpg",
 		"bio": "Ashutosh Dash joined as CEO of enfycon in 2022 with the conviction that technology creates lasting value only when built on integrity, trust, and a genuine understanding of people.",
-		"fullBio": "Ashutosh Dash joined as CEO of enfycon in 2022 with the conviction that technology creates lasting value only when built on integrity, trust, and a genuine understanding of people. He has led the company's expansion across the USA, India, and the UAE, and continues to anchor enfycon's evolution into AI-led products and enterprise technology solutions.",
-		"expertise": ["Corporate strategy", "Business growth", "Global operations", "Innovation leadership", "Strategic partnerships"]
+		"fullBio": "Ashutosh Dash joined as CEO of enfycon in 2022 with the conviction that technology creates lasting value only when built on integrity, trust, and a genuine understanding of people. He has spearheaded the company's global expansion across the USA, India, and the UAE, while steering enfycon's strategic focus toward enterprise AI platforms, cloud modernization, and next-generation digital engineering.\n\nUnder his stewardship, enfycon has forged landmark public-private technology partnerships, expanded international delivery centers, and built proprietary AI products. Ashutosh continues to guide the company's long-term vision, anchoring organizational culture around client empathy, technological innovation, and sustainable enterprise scale."
 	},
 	{
 		"id": 5,
 		"name": "Rohit Benedict",
 		"desig": "Senior Vice President",
 		"role": "Senior Vice President",
-		"subtitle": "Executive Leadership | India Operations",
 		"category": "executive",
 		"categoryName": "Executive Leadership",
 		"img": "/images/team/rohit-benedict.jpg",
 		"image": "/images/team/rohit-benedict.jpg",
-		"bio": "Rohit Benedict serves as Senior Vice President at enfycon, overseeing operations across all branches in India. He is responsible for driving operational excellence, strengthening regional leadership, and ensuring alignment across the organization's Indian offices. Through strategic leadership and cross-functional collaboration, he supports business growth, team development, and consistent execution of organizational objectives across the country.",
-		"fullBio": "Rohit Benedict serves as Senior Vice President at enfycon, overseeing operations across all branches in India. He is responsible for driving operational excellence, strengthening regional leadership, and ensuring alignment across the organization's Indian offices. Through strategic leadership and cross-functional collaboration, he supports business growth, team development, and consistent execution of organizational objectives across the country.",
-		"expertise": [
-			"National Operations Leadership: Overseeing enfycon's branches and operations across India.",
-			"Strategic Business Management: Aligning regional operations with organizational goals and growth priorities.",
-			"Regional Leadership: Coordinating branch leaders and ensuring operational consistency across locations.",
-			"Team Development: Strengthening leadership capabilities, employee engagement, and team performance.",
-			"Cross-Functional Collaboration: Facilitating coordination across departments and regional teams.",
-			"Business Growth & Operational Excellence: Driving efficiency, accountability, and sustainable growth across Indian operations."
-		]
+		"bio": "Rohit Benedict serves as Senior Vice President at enfycon, leading global operational strategy and overseeing delivery operations across international branches.",
+		"fullBio": "Rohit Benedict serves as Senior Vice President at enfycon, leading global operational strategy and overseeing delivery operations across the organization's international branches, with key executive focus spanning India, the USA, and the UAE. He is responsible for driving cross-border operational excellence, strengthening regional leadership, and ensuring seamless strategic alignment across enfycon's global offices and client delivery centers.\n\nThrough visionary leadership and multi-region collaboration, Rohit directs international workforce development, streamlines global delivery workflows, and elevates organizational capabilities worldwide. He works closely with enterprise stakeholders and international partners to scale operations, foster high-performing talent ecosystems, and champion sustainable, accountable growth across global markets."
 	}
 ]

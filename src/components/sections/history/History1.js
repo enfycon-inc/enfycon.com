@@ -43,6 +43,14 @@ const History1 = () => {
 			],
 			year: 2025,
 		},
+		{
+			title: "Global Expansion & Resource Augmentation",
+			desc: "Scaled our international footprint with new branches and delivery centers across the USA, India, and the UAE. Strengthening enterprise partnerships through specialized Resource Augmentation, dedicated engineering talent, and cutting-edge digital solutions tailored for global scale.",
+			images: [
+				"/images/history/history-branches-2026.png",
+			],
+			year: 2026,
+		},
 	];
 	return (
 		<section id="history" className="tj-history-area section-gap bg-gray-1">

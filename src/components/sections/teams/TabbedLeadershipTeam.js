@@ -17,10 +17,9 @@ const teamMembers = [
         categoryName: "Board of Directors",
         name: "Bijayalaxmi Dash",
         role: "Managing Director",
-        bio: "Bijayalaxmi Dash serves as Managing Director of enfycon, providing senior leadership across the organization's business operations and playing a key role in the company's growth and stakeholder engagement.",
-        fullBio: "Bijayalaxmi Dash serves as Managing Director of enfycon, providing senior leadership across the organization's business operations and playing a key role in the company's growth and stakeholder engagement.",
-        image: "/images/team/bijayalaxmi-dash.jpg",
-        expertise: ["Executive leadership", "Business operations oversight", "Organizational growth", "Stakeholder relations"]
+        bio: "Bijayalaxmi Dash serves as Managing Director of enfycon, providing senior executive leadership across the organization's business operations and strategic initiatives.",
+        fullBio: "Bijayalaxmi Dash serves as Managing Director of enfycon, providing senior executive leadership across the organization's corporate governance and strategic business operations. She plays an instrumental role in guiding the company's long-term growth roadmap and fostering enduring relationships with global enterprise partners.\n\nWith extensive expertise in institutional leadership and operational stewardship, Bijayalaxmi oversees corporate compliance, resource optimization, and organizational resilience. Her strategic oversight ensures that enfycon maintains the highest standards of integrity, transparency, and operational excellence as it scales internationally.",
+        image: "/images/team/bijayalaxmi-dash.jpg"
     },
     {
         id: 2,
@@ -28,10 +27,9 @@ const teamMembers = [
         categoryName: "Board of Directors",
         name: "Rashmita Das",
         role: "Director",
-        bio: "Rashmita Das serves as Director of enfycon, providing senior leadership across the organization's business operations and playing a key role in the company's growth and stakeholder engagement.",
-        fullBio: "Rashmita Das serves as Director of enfycon, providing senior leadership across the organization's business operations and playing a key role in the company's growth and stakeholder engagement.",
-        image: "/images/team/rashmita-das.jpg",
-        expertise: ["Leadership", "Business operations oversight", "Organizational growth", "Stakeholder relations"]
+        bio: "Rashmita Das serves as Director of enfycon, guiding strategic operations, institutional governance, and cross-border business execution.",
+        fullBio: "Rashmita Das serves as Director of enfycon, guiding strategic operations, institutional governance, and cross-border business execution. She provides vital leadership in aligning corporate priorities with operational capabilities, playing a key role in the company's sustainable global expansion.\n\nHer focus centers on building strong stakeholder networks, strengthening internal corporate structures, and nurturing a collaborative company culture. Through hands-on guidance, Rashmita ensures operational consistency and long-term value creation across all global offices and business units.",
+        image: "/images/team/rashmita-das.jpg"
     },
     {
         id: 3,
@@ -40,9 +38,8 @@ const teamMembers = [
         name: "Ashutosh Dash",
         role: "Group CEO",
         bio: "Ashutosh Dash joined as CEO of enfycon in 2022 with the conviction that technology creates lasting value only when built on integrity, trust, and a genuine understanding of people.",
-        fullBio: "Ashutosh Dash joined as CEO of enfycon in 2022 with the conviction that technology creates lasting value only when built on integrity, trust, and a genuine understanding of people. He has led the company's expansion across the USA, India, and the UAE, and continues to anchor enfycon's evolution into AI-led products and enterprise technology solutions.",
-        image: "/images/team/ashutosh-dash.jpg",
-        expertise: ["Corporate strategy", "Business growth", "Global operations", "Innovation leadership", "Strategic partnerships"]
+        fullBio: "Ashutosh Dash joined as CEO of enfycon in 2022 with the conviction that technology creates lasting value only when built on integrity, trust, and a genuine understanding of people. He has spearheaded the company's global expansion across the USA, India, and the UAE, while steering enfycon's strategic focus toward enterprise AI platforms, cloud modernization, and next-generation digital engineering.\n\nUnder his stewardship, enfycon has forged landmark public-private technology partnerships, expanded international delivery centers, and built proprietary AI products. Ashutosh continues to guide the company's long-term vision, anchoring organizational culture around client empathy, technological innovation, and sustainable enterprise scale.",
+        image: "/images/team/ashutosh-dash.jpg"
     },
     {
         id: 5,
@@ -50,18 +47,9 @@ const teamMembers = [
         categoryName: "Executive Leadership",
         name: "Rohit Benedict",
         role: "Senior Vice President",
-        subtitle: "Executive Leadership | India Operations",
-        bio: "Rohit Benedict serves as Senior Vice President at enfycon, overseeing operations across all branches in India. He is responsible for driving operational excellence, strengthening regional leadership, and ensuring alignment across the organization's Indian offices. Through strategic leadership and cross-functional collaboration, he supports business growth, team development, and consistent execution of organizational objectives across the country.",
-        fullBio: "Rohit Benedict serves as Senior Vice President at enfycon, overseeing operations across all branches in India. He is responsible for driving operational excellence, strengthening regional leadership, and ensuring alignment across the organization's Indian offices. Through strategic leadership and cross-functional collaboration, he supports business growth, team development, and consistent execution of organizational objectives across the country.",
-        image: "/images/team/rohit-benedict.jpg",
-        expertise: [
-            "National Operations Leadership: Overseeing enfycon's branches and operations across India.",
-            "Strategic Business Management: Aligning regional operations with organizational goals and growth priorities.",
-            "Regional Leadership: Coordinating branch leaders and ensuring operational consistency across locations.",
-            "Team Development: Strengthening leadership capabilities, employee engagement, and team performance.",
-            "Cross-Functional Collaboration: Facilitating coordination across departments and regional teams.",
-            "Business Growth & Operational Excellence: Driving efficiency, accountability, and sustainable growth across Indian operations."
-        ]
+        bio: "Rohit Benedict serves as Senior Vice President at enfycon, leading global operational strategy and overseeing delivery operations across international branches.",
+        fullBio: "Rohit Benedict serves as Senior Vice President at enfycon, leading global operational strategy and overseeing delivery operations across the organization's international branches, with key executive focus spanning India, the USA, and the UAE. He is responsible for driving cross-border operational excellence, strengthening regional leadership, and ensuring seamless strategic alignment across enfycon's global offices and client delivery centers.\n\nThrough visionary leadership and multi-region collaboration, Rohit directs international workforce development, streamlines global delivery workflows, and elevates organizational capabilities worldwide. He works closely with enterprise stakeholders and international partners to scale operations, foster high-performing talent ecosystems, and champion sustainable, accountable growth across global markets.",
+        image: "/images/team/rohit-benedict.jpg"
     }
 ];
 
@@ -247,11 +235,6 @@ const TabbedLeadershipTeam = () => {
                                                 <span className="member-role d-block text-secondary small fw-medium mt-1" style={{ color: "#475569", fontSize: "14px" }}>
                                                     {member.role}
                                                 </span>
-                                                {member.subtitle && (
-                                                    <span className="d-block text-muted small mt-1" style={{ fontSize: "12.5px" }}>
-                                                        {member.subtitle}
-                                                    </span>
-                                                )}
                                             </div>
                                         </div>
                                     </div>
@@ -262,114 +245,77 @@ const TabbedLeadershipTeam = () => {
                 })}
             </div>
 
-            {/* DHI-Style Executive Bio Detail Modal rendered via React Portal */}
+            {/* Synechron-Style Executive Leadership Modal rendered via React Portal */}
             {isMounted && selectedMember && createPortal(
                 <div
                     className="modal-backdrop-custom position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3 p-md-4"
                     style={{
-                        backgroundColor: isFullscreen ? "rgba(0, 0, 0, 0.96)" : "rgba(0, 0, 0, 0.70)",
-                        backdropFilter: "blur(6px)",
+                        backgroundColor: isFullscreen ? "rgba(0, 0, 0, 0.94)" : "rgba(15, 23, 42, 0.65)",
+                        backdropFilter: "blur(8px)",
                         zIndex: 99999999,
                         overflowY: "auto"
                     }}
                     onClick={handleCloseModal}
                 >
-                    {/* Viewport Top-Right Toolbar [ ❐ | ✕ ] */}
-                    <div
-                        className="position-fixed top-0 end-0 d-flex align-items-center"
-                        style={{
-                            zIndex: 100000000,
-                            backgroundColor: "rgba(25, 25, 25, 0.95)",
-                            padding: "4px 8px",
-                            borderBottomLeftRadius: "4px"
-                        }}
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        {/* Fullscreen Square Toggle Button */}
-                        <button
-                            onClick={toggleFullscreen}
-                            className="btn btn-link text-white p-2 border-0 shadow-none d-flex align-items-center justify-content-center"
-                            style={{
-                                cursor: "pointer",
-                                fontSize: "15px",
-                                opacity: 0.9,
-                                transition: "opacity 0.2s ease"
-                            }}
-                            title={isFullscreen ? "Exit Fullscreen" : "Full Screen Option"}
-                        >
-                            <i className={`fa-regular ${isFullscreen ? "fa-square-minus" : "fa-square"}`}></i>
-                        </button>
-
-                        <div style={{ width: "1px", height: "16px", backgroundColor: "rgba(255, 255, 255, 0.25)", margin: "0 4px" }}></div>
-
-                        {/* Close X Button */}
-                        <button
-                            onClick={handleCloseModal}
-                            className="btn btn-link text-white p-2 border-0 shadow-none d-flex align-items-center justify-content-center"
-                            style={{
-                                cursor: "pointer",
-                                fontSize: "16px",
-                                opacity: 0.9,
-                                transition: "opacity 0.2s ease"
-                            }}
-                            title="Close"
-                        >
-                            <i className="fa-solid fa-xmark"></i>
-                        </button>
-                    </div>
-
-                    {/* Main White Modal Card Container */}
+                    {/* Main Curved White Modal Card Container */}
                     <div
                         className="modal-card-custom bg-white position-relative shadow-lg w-100"
                         style={{
-                            maxWidth: isFullscreen ? "960px" : "840px",
-                            borderRadius: "12px",
+                            maxWidth: isFullscreen ? "1020px" : "880px",
+                            borderRadius: "28px",
                             backgroundColor: "#ffffff",
-                            border: "1px solid #e2e8f0",
-                            padding: "36px",
+                            border: "1px solid rgba(0, 0, 0, 0.06)",
+                            padding: "44px 40px",
                             margin: "auto",
                             maxHeight: "90vh",
                             overflowY: "auto",
-                            boxShadow: "0 25px 50px -12px rgba(15, 23, 42, 0.25)"
+                            boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.25)"
                         }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {/* Inner Close Button X */}
+                        {/* Synechron-Style Floating Yellow Circular Close Button */}
                         <button
                             onClick={handleCloseModal}
-                            className="position-absolute top-0 end-0 m-3 btn p-0 border-0"
+                            className="position-absolute d-flex align-items-center justify-content-center border-0 shadow-sm"
                             style={{
-                                fontSize: "32px",
-                                fontWeight: "300",
-                                color: "#2563eb",
-                                backgroundColor: "transparent",
+                                top: "18px",
+                                right: "18px",
+                                width: "36px",
+                                height: "36px",
+                                borderRadius: "50%",
+                                backgroundColor: "#facc15",
+                                color: "#0f172a",
+                                fontSize: "15px",
+                                fontWeight: "700",
                                 cursor: "pointer",
-                                lineHeight: "1"
+                                transition: "all 0.2s ease",
+                                zIndex: 10
+                            }}
+                            onMouseEnter={(e) => {
+                                e.currentTarget.style.transform = "scale(1.1)";
+                                e.currentTarget.style.backgroundColor = "#eab308";
+                            }}
+                            onMouseLeave={(e) => {
+                                e.currentTarget.style.transform = "scale(1)";
+                                e.currentTarget.style.backgroundColor = "#facc15";
                             }}
                             title="Close"
+                            aria-label="Close leader modal"
                         >
                             <i className="fa-solid fa-xmark"></i>
                         </button>
 
-                        {/* Modal Header Title */}
-                        <div className="text-start mb-4">
-                            <h2 className="h3 fw-bold mb-2" style={{ color: "#0f172a", fontSize: "26px" }}>
-                                {selectedMember.name}
-                            </h2>
-                            {/* Navbar Brand Accent Blue Line */}
-                            <div className="w-100 mt-2" style={{ height: "3px", backgroundColor: "#2563eb" }}></div>
-                        </div>
-
                         {/* Modal Content Body Grid */}
                         <div className="row g-4 align-items-start text-start">
-                            {/* Left Column: Photo & Role */}
-                            <div className="col-md-4">
+                            {/* Left Column: Photo, Name, Role, & LinkedIn */}
+                            <div className="col-md-4 d-flex flex-column align-items-center text-center">
                                 <div
-                                    className="rounded-3 overflow-hidden mb-3 shadow-sm"
+                                    className="overflow-hidden mb-3 shadow-sm w-100"
                                     style={{
-                                        width: "100%",
+                                        maxWidth: "230px",
                                         aspectRatio: "1 / 1",
-                                        backgroundColor: "#f1f5f9",
+                                        borderRadius: "16px",
+                                        backgroundColor: "#f8fafc",
                                         position: "relative",
                                         border: "1px solid #e2e8f0"
                                     }}
@@ -379,85 +325,59 @@ const TabbedLeadershipTeam = () => {
                                         alt={selectedMember.name}
                                         fill
                                         quality={95}
-                                        sizes="(max-width: 768px) 100vw, 400px"
+                                        sizes="(max-width: 768px) 100vw, 260px"
                                         style={{ objectFit: "cover", objectPosition: "center 18%" }}
                                     />
                                 </div>
-                                <h4 className="fw-bold mb-1" style={{ color: "#0f172a", fontSize: "16px" }}>
-                                    {selectedMember.role}
-                                </h4>
-                                {selectedMember.subtitle && (
-                                    <p className="text-muted small mb-1" style={{ fontSize: "13px" }}>
-                                        {selectedMember.subtitle}
-                                    </p>
-                                )}
 
+                                <h3 className="fw-bold mb-1" style={{ color: "#0f172a", fontSize: "19px", letterSpacing: "-0.2px" }}>
+                                    {selectedMember.name}
+                                </h3>
+
+                                <p className="mb-0" style={{ color: "#475569", fontSize: "14.5px", fontWeight: "500" }}>
+                                    {selectedMember.role}
+                                </p>
                             </div>
 
-                            {/* Right Column: Full Biography & Focus Areas */}
-                            <div className="col-md-8">
-                                <p className="mb-4" style={{ fontSize: "15px", lineHeight: "1.75", color: "#475569", whitespace: "pre-line" }}>
-                                    {selectedMember.fullBio || selectedMember.bio}
-                                </p>
+                            {/* Right Column: Full Editorial Executive Narrative */}
+                            <div className="col-md-8 text-start ps-md-4 pt-1">
+                                {(selectedMember.fullBio || selectedMember.bio || "")
+                                    .split("\n\n")
+                                    .filter(Boolean)
+                                    .map((paragraph, pIdx) => {
+                                        const isFirst = pIdx === 0;
+                                        const trimmed = paragraph.trim();
 
-                                {selectedMember.expertise && (
-                                    <div className="mt-4 pt-3 border-top" style={{ borderColor: "#f1f5f9" }}>
-                                        <h5 className="h6 fw-bold mb-3" style={{ color: "#0f172a", fontSize: "15px", letterSpacing: "-0.2px" }}>
-                                            Key Responsibilities & Focus Areas
-                                        </h5>
-                                        {selectedMember.expertise.some(t => t.includes(":")) ? (
-                                            <div className="d-flex flex-column gap-3">
-                                                {selectedMember.expertise.map((tag, idx) => {
-                                                    const colonIdx = tag.indexOf(":");
-                                                    const title = colonIdx > -1 ? tag.substring(0, colonIdx) : "";
-                                                    const desc = colonIdx > -1 ? tag.substring(colonIdx + 1).trim() : tag;
-
-                                                    return (
-                                                        <div
-                                                            key={idx}
-                                                            className="d-flex align-items-start"
-                                                        >
-                                                            <span
-                                                                className="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0 mt-0.5"
-                                                                style={{
-                                                                    width: "22px",
-                                                                    height: "22px",
-                                                                    backgroundColor: "#eff6ff",
-                                                                    color: "#2563eb",
-                                                                    border: "1px solid #bfdbfe",
-                                                                    fontSize: "11px",
-                                                                    marginRight: "14px"
-                                                                }}
-                                                            >
-                                                                <i className="fa-solid fa-check"></i>
-                                                            </span>
-                                                            <div className="flex-grow-1" style={{ fontSize: "14px", lineHeight: "1.6" }}>
-                                                                {title && (
-                                                                    <span style={{ color: "#0f172a", fontWeight: "700" }}>
-                                                                        {title}:{" "}
-                                                                    </span>
-                                                                )}
-                                                                <span style={{ color: "#475569" }}>{desc}</span>
-                                                            </div>
-                                                        </div>
-                                                    );
-                                                })}
-                                            </div>
-                                        ) : (
-                                            <div className="d-flex flex-wrap gap-2">
-                                                {selectedMember.expertise.map((tag, idx) => (
-                                                    <span
-                                                        key={idx}
-                                                        className="px-3 py-1 rounded-pill small fw-medium"
-                                                        style={{ backgroundColor: "#f8fafc", color: "#111827", fontSize: "12.5px", border: "1px solid #e5e7eb" }}
-                                                    >
-                                                        <i className="fa-solid fa-check me-1.5 text-success" style={{ fontSize: "11px" }}></i> {tag}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
+                                        return (
+                                            <p
+                                                key={pIdx}
+                                                className="mb-4"
+                                                style={{
+                                                    fontSize: "15.5px",
+                                                    lineHeight: "1.8",
+                                                    color: "#334155"
+                                                }}
+                                            >
+                                                {isFirst && trimmed.startsWith(selectedMember.name) ? (
+                                                    <>
+                                                        <strong style={{ color: "#0f172a" }}>
+                                                            {selectedMember.name}
+                                                        </strong>
+                                                        {trimmed.substring(selectedMember.name.length)}
+                                                    </>
+                                                ) : isFirst ? (
+                                                    <>
+                                                        <strong style={{ color: "#0f172a" }}>
+                                                            {selectedMember.name}
+                                                        </strong>{" "}
+                                                        {trimmed}
+                                                    </>
+                                                ) : (
+                                                    trimmed
+                                                )}
+                                            </p>
+                                        );
+                                    })}
                             </div>
                         </div>
                     </div>
