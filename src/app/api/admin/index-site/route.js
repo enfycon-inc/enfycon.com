@@ -4,7 +4,7 @@ import crypto from "crypto";
 import { createClient } from "@supabase/supabase-js";
 import { generateBatchEmbeddings } from "@/libs/gemini";
 import sitemap from "@/app/sitemap";
-import { syncCompanyKnowledge } from "../sync-knowledge/route";
+import { syncCompanyKnowledge } from "@/libs/knowledgeExtractor";
 
 export async function GET(request) {
     const authHeader = request.headers.get("authorization");

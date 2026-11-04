@@ -1,22 +1,16 @@
 "use client";
 import React, { useEffect } from "react";
 import Image from "next/image";
+import { ScrollTrigger } from "@/libs/gsap.config";
 
 const OfficeOpening = () => {
     useEffect(() => {
-        // Initialize WOW.js animations dynamically
-        if (typeof window !== "undefined") {
-            import("wow.js").then(({ default: WOW }) => {
-                new WOW().init();
-            }).catch(() => {});
-
-            // Refresh ScrollSmoother / ScrollTrigger height
-            setTimeout(() => {
-                import("gsap/dist/ScrollTrigger").then(({ ScrollTrigger }) => {
-                    ScrollTrigger?.refresh?.();
-                }).catch(() => {});
-            }, 300);
-        }
+        const timer = setTimeout(() => {
+            if (typeof window !== "undefined" && ScrollTrigger?.refresh) {
+                ScrollTrigger.refresh();
+            }
+        }, 300);
+        return () => clearTimeout(timer);
     }, []);
 
     const galleryItems = [
