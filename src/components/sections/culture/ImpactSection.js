@@ -35,9 +35,11 @@ const ImpactSection = ({
             >
               <Image
                 src={imageSrc}
-                alt="Impact and Culture"
+                alt={title || "The enfycon Touch - People & Culture"}
                 fill
+                sizes="(max-width: 991px) 100vw, 50vw"
                 className="img-fluid"
+                style={{ objectFit: "cover" }}
                 priority
               />
             </div>

@@ -10,7 +10,7 @@ const SplitImageQuote = ({ data }) => {
                         <div className="impact-image h-100" style={{ position: 'relative' }}>
                             <Image
                                 src={data.image}
-                                alt="CSR Impact"
+                                alt={data?.title || "Enfycon Team Connection"}
                                 width={800}
                                 height={600}
                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}

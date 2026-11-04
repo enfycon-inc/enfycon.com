@@ -12,11 +12,22 @@ import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { CULTURE_PAGE_SCHEMA, getUnifiedSchema } from "@/data/schema";
 import FullScreenHero from "@/components/sections/hero/FullScreenHero";
 import SplitImageQuote from "@/components/shared/sections/SplitImageQuote";
+import OfficeOpening from "@/components/sections/culture/OfficeOpening";
 
 export const metadata = constructMetadata({
-	title: "People & Culture | Culture & Core Values",
-	description: "Discover the innovation-driven culture at enfycon. Learn about our people-first ethos, diversity, continuous learning, and collaborative engineering teams.",
+	title: "People & Culture | Life at enfycon | Culture & Core Values",
+	description: "Discover the innovation-driven culture at enfycon. Explore our modern collaborative workspaces, team milestones, employee-first values, and global diversity.",
 	pathname: "/our-culture",
+	image: "/images/culture/office-opening/new-office-team.jpg",
+	keywords: [
+		"enfycon People and Culture",
+		"Life at enfycon",
+		"enfycon work culture",
+		"enfycon new office opening",
+		"tech company culture",
+		"collaborative engineering culture",
+		"employee growth and values"
+	],
 });
 
 export default function OurCulture() {
@@ -53,6 +64,9 @@ export default function OurCulture() {
 							buttonLink="/csr"
 							backgroundColor="linear-gradient(to right,  #CF43DB, #F188FA)"
 						/>
+
+						{/* New Office Opening Milestone Section */}
+						<OfficeOpening />
 
 						<SplitImageQuote data={{ image: "/images/culture/enfycon-event-team.jpg", title: "More than just work, we build meaningful connections", icon: "fa-light fa-users" }} />
 						{/* Enfycon Life Section */}
