@@ -128,6 +128,12 @@ const CookieConsent = () => {
         setIsVisible(false);
     };
 
+    const handleClose = () => {
+        localStorage.setItem("cookie_consent", "dismissed");
+        localStorage.setItem("cookie_consent_timestamp", Date.now().toString());
+        setIsVisible(false);
+    };
+
     const handleSavePreferences = () => {
         localStorage.setItem("cookie_consent", "custom");
         localStorage.setItem("cookie_preferences", JSON.stringify(preferences));
@@ -297,27 +303,49 @@ const CookieConsent = () => {
         <div className="cookie-consent-overlay">
             <div className="cookie-consent-modal">
                 <div className="content-wrapper">
-                    {/* Logo */}
-                    <div className="logo-wrapper">
-                        <Image src="/images/logos/enfycon-white.png" alt="Logo" width={120} height={40} className="white-logo" style={{ height: "auto" }} />
+                    {/* Header with Logo and Close */}
+                    <div className="cookie-consent-header">
+                        <div className="logo-wrapper">
+                            <Image
+                                src="/images/logos/enfycon-white.png"
+                                alt="enfycon"
+                                width={120}
+                                height={28}
+                                className="white-logo"
+                                style={{ height: "24px", width: "auto" }}
+                            />
+                        </div>
+                        <button
+                            type="button"
+                            className="close-btn"
+                            onClick={handleClose}
+                            aria-label="Close"
+                        >
+                            &times;
+                        </button>
                     </div>
 
                     {/* Heading */}
-                    <h2>
-                        We use cookies to enhance your experience on our website
-                    </h2>
+                    <h2>We value your privacy and security</h2>
 
                     {/* Description */}
                     <p>
-                        When you visit our website, it might store or access information on your browser, typically in the form of cookies. This data may include details about you, your preferences, or your device, and is mainly used to ensure the site functions as expected. While this information doesn't usually identify you personally, it can provide a more tailored browsing experience. We value your privacy, so you have the option to reject certain cookies. However, disabling some cookies could affect your experience and limit the services we can offer. For further details, please review our updated Cookie Policy. <Link href="/cookie-policy">Cookie Policy</Link>
+                        We use cookies and similar technologies to enhance your browsing experience, deliver personalized content, ensure site security, and analyze website performance. To provide you with the best digital experience, please confirm your preferences. For full details, see our{" "}
+                        <Link href="/cookie-policy">Cookie Policy</Link> and{" "}
+                        <Link href="/privacy-policy">Privacy Policy</Link>.
                     </p>
 
                     {/* Buttons */}
                     <div className="button-group">
-                        <button className="btn-customize" onClick={() => setShowCustomize(true)}>
-                            Customize Cookies
+                        <button
+                            type="button"
+                            className="btn-customize"
+                            onClick={() => setShowCustomize(true)}
+                        >
+                            Customize Preferences
                         </button>
                         <button
+                            type="button"
                             onClick={handleAcceptAll}
                             className="btn-accept"
                         >
