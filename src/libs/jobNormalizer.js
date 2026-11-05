@@ -255,7 +255,7 @@ export function normalizeJobRecord(raw, sourceOrigin = "ceipal") {
   }
 
   const rawLocationStr = raw.location || [city, state, countryName].filter(Boolean).join(", ");
-  const location = (city || state || countryCode) ? {
+  const locationObj = (city || state || countryCode) ? {
     locality: city,
     region: state,
     countryCode,
@@ -292,7 +292,12 @@ export function normalizeJobRecord(raw, sourceOrigin = "ceipal") {
     employmentType,
     division,
     remoteStatus,
-    location,
+    location: rawLocationStr || [city, state, countryName].filter(Boolean).join(", ") || (division === "india" ? "India" : "United States"),
+    city: city || "",
+    state: state || "",
+    country: countryName || (division === "india" ? "India" : "United States"),
+    countryCode: countryCode || (division === "india" ? "IN" : "US"),
+    locationObj,
     compensation,
     skills,
     experienceRequirements: raw.experience || null,
@@ -338,16 +343,20 @@ export function validateJobPostingSchema(job) {
   }
 
   // 5. Valid Location / Telecommute
+  const loc = job.locationObj || (typeof job.location === "object" ? job.location : null);
+  const effectiveCountryCode = loc?.countryCode || job.countryCode || (job.division === "india" ? "IN" : (job.division === "global" ? "US" : null));
+  const effectiveLocality = loc?.locality || job.city;
+
   if (job.remoteStatus === "remote") {
-    if (!job.location?.countryCode) {
+    if (!effectiveCountryCode) {
       reasons.push("Remote job lacks applicantLocationRequirements country code");
     }
   } else if (job.remoteStatus === "onsite" || job.remoteStatus === "hybrid") {
-    if (!job.location?.locality || !job.location?.countryCode) {
+    if (!effectiveLocality || !effectiveCountryCode) {
       reasons.push("Onsite/hybrid job lacks physical locality (city) or country");
     }
   } else if (job.remoteStatus === "unknown") {
-    if (!job.location?.countryCode) {
+    if (!effectiveCountryCode) {
       reasons.push("Location is completely unknown");
     }
   }

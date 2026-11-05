@@ -45,9 +45,10 @@ export default function JobDetailClient({ job }) {
     );
   }
 
+  const countryStr = typeof job?.country === "string" ? job.country : (job?.country?.name || "");
   const isIndiaJob =
     job?.division === "india" ||
-    (job?.country && job.country.toLowerCase().includes("india")) ||
+    countryStr.toLowerCase().includes("india") ||
     (job?.jobCode && job.jobCode.includes("IND"));
 
   return (

@@ -89,6 +89,13 @@ const PERKS = [
   },
 ];
 
+const safeStr = (val) => {
+  if (!val) return "";
+  if (typeof val === "string") return val;
+  if (typeof val === "object") return val.name || val.rawLocationString || val.locality || val.code || "";
+  return String(val);
+};
+
 const sanitizeLocations = (locList) => {
   if (!Array.isArray(locList)) return ["All Locations", "Remote"];
   return locList.filter(
@@ -228,8 +235,8 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
       const data = await res.json();
       if (data.success && Array.isArray(data.jobs) && data.jobs.length > 0) {
         setAllJobs(data.jobs);
-        const inC = data.jobs.filter((j) => j.division === "india" || (j.country || "").toLowerCase() === "india").length;
-        const usC = data.jobs.filter((j) => j.division === "global" || (j.division !== "india" && (j.country || "").toLowerCase() !== "india")).length;
+        const inC = data.jobs.filter((j) => j.division === "india" || safeStr(j.country).toLowerCase() === "india").length;
+        const usC = data.jobs.filter((j) => j.division === "global" || (j.division !== "india" && safeStr(j.country).toLowerCase() !== "india")).length;
         setCounts({
           all: data.jobs.length,
           india: inC,
@@ -291,7 +298,7 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
         result = result.filter(
           (j) =>
             j?.division === "india" ||
-            (j?.country || "").toLowerCase() === "india" ||
+            safeStr(j?.country).toLowerCase() === "india" ||
             (j?.jobCode || "").includes("IND")
         );
       } else {
@@ -299,7 +306,7 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
           (j) =>
             j?.division === "global" ||
             (j?.division !== "india" &&
-              (j?.country || "").toLowerCase() !== "india" &&
+              safeStr(j?.country).toLowerCase() !== "india" &&
               !(j?.jobCode || "").includes("IND"))
         );
       }
@@ -309,7 +316,7 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
     if (selectedLocation && selectedLocation !== "All Locations") {
       if (selectedLocation === "Remote") {
         result = result.filter(
-          (j) => j?.isRemote || (j?.location || "").toLowerCase().includes("remote") || (j?.city || "").toLowerCase().includes("remote")
+          (j) => j?.isRemote || safeStr(j?.location).toLowerCase().includes("remote") || safeStr(j?.city).toLowerCase().includes("remote")
         );
       } else {
         const stateConfig = ALL_INDIA_STATES.find(
@@ -317,9 +324,9 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
         );
         const locLower = selectedLocation.toLowerCase();
         result = result.filter((j) => {
-          const locText = `${j?.location || ""} ${j?.city || ""} ${j?.state || ""} ${j?.country || ""} ${j?.title || ""}`.toLowerCase();
+          const locText = `${safeStr(j?.location)} ${safeStr(j?.city)} ${safeStr(j?.state)} ${safeStr(j?.country)} ${j?.title || ""}`.toLowerCase();
           if (selectedLocation === "Across India" || locLower === "across india" || locLower === "india") {
-            return j?.division === "india" || (j?.country || "").toLowerCase() === "india";
+            return j?.division === "india" || safeStr(j?.country).toLowerCase() === "india";
           }
           if (stateConfig && stateConfig.match && stateConfig.match.length > 0) {
             return stateConfig.match.some((m) => locText.includes(m));
@@ -331,7 +338,7 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
             return locText.includes("california");
           }
           if (locLower.includes("united states") || locLower === "us") {
-            return (j?.country || "").toLowerCase().includes("united states") || j?.division === "global";
+            return safeStr(j?.country).toLowerCase().includes("united states") || j?.division === "global";
           }
           return locText.includes(locLower);
         });
@@ -423,8 +430,8 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
   // Dynamic, Division-Adaptive & Distinguished Location Groups with live counters
   const locationGroups = useMemo(() => {
     const relevantJobs = allJobs.filter((j) => {
-      if (activeDivision === "india") return j?.division === "india" || (j?.country || "").toLowerCase() === "india";
-      if (activeDivision === "global") return j?.division === "global" || (j?.division !== "india" && (j?.country || "").toLowerCase() !== "india");
+      if (activeDivision === "india") return j?.division === "india" || safeStr(j?.country).toLowerCase() === "india";
+      if (activeDivision === "global") return j?.division === "global" || (j?.division !== "india" && safeStr(j?.country).toLowerCase() !== "india");
       return true;
     });
 
@@ -446,22 +453,22 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
 
     const getCount = (matches, isIndia = false, isUs = false) => {
       return relevantJobs.filter((j) => {
-        if (isIndia && j?.division !== "india" && (j?.country || "").toLowerCase() === "india") return false;
-        if (isUs && (j?.division === "india" || (j?.country || "").toLowerCase() === "india")) return false;
+        if (isIndia && j?.division !== "india" && safeStr(j?.country).toLowerCase() === "india") return false;
+        if (isUs && (j?.division === "india" || safeStr(j?.country).toLowerCase() === "india")) return false;
         if (j?.isRemote) return false;
-        const text = `${j?.location || ""} ${j?.city || ""} ${j?.state || ""} ${j?.country || ""} ${j?.title || ""}`.toLowerCase();
+        const text = `${safeStr(j?.location)} ${safeStr(j?.city)} ${safeStr(j?.state)} ${safeStr(j?.country)} ${j?.title || ""}`.toLowerCase();
         return matches.some((m) => text.includes(m));
       }).length;
     };
 
     const remoteCount = relevantJobs.filter(
-      (j) => j?.isRemote || (j?.location || "").toLowerCase().includes("remote") || (j?.city || "").toLowerCase().includes("remote")
+      (j) => j?.isRemote || safeStr(j?.location).toLowerCase().includes("remote") || safeStr(j?.city).toLowerCase().includes("remote")
     ).length;
 
     const populatedIndia = ALL_INDIA_STATES.map((state) => ({
       ...state,
       count: state.id === "Across India"
-        ? relevantJobs.filter((j) => j?.division === "india" || (j?.country || "").toLowerCase() === "india").length
+        ? relevantJobs.filter((j) => j?.division === "india" || safeStr(j?.country).toLowerCase() === "india").length
         : getCount(state.match, true, false),
     }));
 
@@ -2682,7 +2689,7 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
       {/* ── 6. DEDICATED APPLICATION MODAL (INDIA DOMESTIC vs US GLOBAL) ── */}
       {selectedJob && showApplyModal && (
         selectedJob.division === "india" ||
-        (selectedJob.country || "").toLowerCase() === "india" ||
+        safeStr(selectedJob.country).toLowerCase() === "india" ||
         (selectedJob.jobCode || "").includes("IND") ? (
           <IndiaStaffingApplyModal
             job={selectedJob}

@@ -1530,20 +1530,22 @@ export function generateJobSchema(rawJob) {
     }
 
     // Location & Telecommute
+    // Location & Telecommute
+    const locObj = job.locationObj || (typeof job.location === "object" ? job.location : null);
     if (job.remoteStatus === "remote") {
       jobPostingSchema.jobLocationType = "TELECOMMUTE";
       jobPostingSchema.applicantLocationRequirements = {
         "@type": "Country",
-        "name": job.location?.countryName || countryName
+        "name": locObj?.countryName || job.country || countryName
       };
-    } else if (job.location) {
+    } else if (locObj || job.location) {
       jobPostingSchema.jobLocation = {
         "@type": "Place",
         "address": {
           "@type": "PostalAddress",
-          ...(job.location.locality && { "addressLocality": job.location.locality }),
-          ...(job.location.region && { "addressRegion": job.location.region }),
-          "addressCountry": job.location.countryCode || (isUS ? "US" : "IN")
+          ...((locObj?.locality || job.city) && { "addressLocality": locObj?.locality || job.city }),
+          ...((locObj?.region || job.state) && { "addressRegion": locObj?.region || job.state }),
+          "addressCountry": locObj?.countryCode || job.countryCode || (isUS ? "US" : "IN")
         }
       };
     }
