@@ -1,3 +1,5 @@
+import { normalizeJobRecord, validateJobPostingSchema } from "@/libs/jobNormalizer";
+
 export const ORGANIZATION_SCHEMA = {
   "@type": "Organization",
   "@id": "https://www.enfycon.com/#organization",
@@ -1452,66 +1454,27 @@ export function getUnifiedSchema(pageSchema = []) {
  * @param {Object} job - The job data object from Ceipal API
  * @returns {Object} The unified schema object
  */
-export function generateJobSchema(job) {
+export function generateJobSchema(rawJob) {
+  if (!rawJob) return getUnifiedSchema([]);
+
+  // Ensure job conforms to NormalizedJob model
+  const job = rawJob.sourceQualifiedId ? rawJob : normalizeJobRecord(rawJob);
   if (!job) return getUnifiedSchema([]);
 
-  // Use cleanJobCode for canonical SEO URL
-  const cleanCode = job.cleanJobCode || (job.jobCode || "").replace(/\s+/g, "") || job.id;
-  const url = `https://www.enfycon.com/career/${cleanCode}`;
-
-  // Use real posting date from API, fall back to today
-  const rawDate = job.created || job.datePosted;
-  let datePosted;
-  try {
-    datePosted = rawDate
-      ? new Date(rawDate).toISOString().split("T")[0]
-      : new Date().toISOString().split("T")[0];
-  } catch {
-    datePosted = new Date().toISOString().split("T")[0];
-  }
-
-  // validThrough = 90 days from datePosted
-  const validDate = new Date(datePosted);
-  validDate.setDate(validDate.getDate() + 90);
-  const validThrough = validDate.toISOString().split("T")[0];
-
-  // Detect remote
-  const locLower = (job.location || "").toLowerCase();
-  const isRemote = job.isRemote || locLower.includes("remote");
-
-  // Map Ceipal jobType → Google for Jobs employmentType enum
-  const typeLower = (job.jobType || "").toLowerCase();
-  let employmentType = "CONTRACTOR";
-  if (typeLower.includes("full")) employmentType = "FULL_TIME";
-  else if (typeLower.includes("part")) employmentType = "PART_TIME";
-  else if (typeLower.includes("temp")) employmentType = "TEMPORARY";
-  else if (typeLower.includes("intern")) employmentType = "INTERN";
-
-  // Strip HTML tags from description for clean plain-text
-  const cleanDesc = (job.rawDescription || job.summary || `Exciting opportunity for a ${job.title} at enfycon.`)
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  // Skills list for schema
-  const skillsList = Array.isArray(job.skills) && job.skills.length > 0
-    ? job.skills.join(", ")
-    : "";
-
-  // Location details
-  const isIndia = job.division === "india" || locLower.includes("india") || locLower.includes("bhubaneswar") || locLower.includes("hyderabad") || locLower.includes("bengaluru") || locLower.includes("pune") || locLower.includes("mumbai") || locLower.includes("chennai") || locLower.includes("gurugram");
+  const url = job.canonicalUrl || `https://www.enfycon.com/career/${job.cleanJobCode}`;
+  const isIndia = job.division === "india";
   const isUS = !isIndia;
-  const city = isRemote ? "Remote" : (job.city || (isUS ? "Flower Mound" : "Bengaluru"));
-  const region = isUS ? (job.state || "TX") : (job.state || "KA");
-  const country = isUS ? "US" : "IN";
-  const countryName = isUS ? "United States" : "India";
+  const countryName = isIndia ? "India" : "United States";
+  const displayTitle = job.title || "Career Opportunity";
+  const cleanDesc = job.description || job.summary || "Career opportunity at enfycon.";
+  const skillsList = Array.isArray(job.skills) && job.skills.length > 0 ? job.skills.join(", ") : "";
 
-  return getUnifiedSchema([
+  const schemas = [
     {
       "@type": "WebPage",
       "@id": `${url}/#webpage`,
       "url": url,
-      "name": `${job.title} | Careers at enfycon`,
+      "name": `${displayTitle} | Careers at enfycon`,
       "description": cleanDesc.slice(0, 300),
       "inLanguage": isUS ? "en-US" : "en-IN",
       "isPartOf": { "@id": "https://www.enfycon.com/#website" },
@@ -1527,23 +1490,25 @@ export function generateJobSchema(job) {
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.enfycon.com/" },
           { "@type": "ListItem", "position": 2, "name": "Careers", "item": "https://www.enfycon.com/career" },
-          { "@type": "ListItem", "position": 3, "name": job.title, "item": url }
+          { "@type": "ListItem", "position": 3, "name": displayTitle, "item": url }
         ]
       }
-    },
-    {
+    }
+  ];
+
+  // ONLY generate JobPosting schema if the job passes strict Google eligibility validation
+  if (job.isEligibleForJobPosting && job.title && job.datePosted) {
+    const jobPostingSchema = {
       "@type": "JobPosting",
       "@id": `${url}/#jobposting`,
       "title": job.title,
-      "description": cleanDesc,
-      "datePosted": datePosted,
-      "validThrough": validThrough,
+      "description": job.description,
+      "datePosted": job.datePosted,
       "directApply": true,
-      "employmentType": employmentType,
       "identifier": {
         "@type": "PropertyValue",
-        "name": isIndia ? "enfycon / EnfyJobs" : "enfycon",
-        "value": job.jobCode || cleanCode,
+        "name": isIndia ? "enfycon Domestic Staffing" : "enfycon Inc",
+        "value": job.rawJobCode || job.cleanJobCode,
       },
       "hiringOrganization": {
         "@type": "Organization",
@@ -1551,72 +1516,86 @@ export function generateJobSchema(job) {
         "sameAs": "https://www.enfycon.com",
         "logo": "https://www.enfycon.com/images/logos/logo-large.webp"
       },
-      ...(isRemote
-        ? {
-            "jobLocationType": "TELECOMMUTE",
-            "applicantLocationRequirements": {
-              "@type": "Country",
-              "name": countryName
-            },
-            "jobLocation": {
-              "@type": "Place",
-              "address": {
-                "@type": "PostalAddress",
-                "addressCountry": country
-              }
-            }
-          }
-        : {
-            "jobLocation": {
-              "@type": "Place",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": city,
-                "addressRegion": region,
-                "addressCountry": country
-              }
-            }
-          }
-      ),
-      ...(job.salaryRange && {
-        "baseSalary": {
-          "@type": "MonetaryAmount",
-          "currency": isIndia ? "INR" : "USD",
-          "value": {
-            "@type": "QuantitativeValue",
-            "value": job.salaryRange,
-            "unitText": "YEAR"
-          }
-        }
-      }),
-      ...(skillsList && { "skills": skillsList }),
-      ...(job.qualification && { "qualifications": job.qualification }),
       "url": url,
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": `What is the interview process for the ${job.title} position at enfycon?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `The hiring process for the ${job.title} role at enfycon includes: (1) Application review, (2) an HR screening call to discuss your background and expectations, (3) a technical or skills-based interview specific to the ${job.title} role, (4) a final interview with the hiring team, and (5) an offer discussion. The process typically takes 1–2 weeks end-to-end.`
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `What skills are required for the ${job.title} role at enfycon?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": skillsList
-              ? `The ${job.title} position at enfycon requires expertise in: ${skillsList}. enfycon values both technical proficiency and a collaborative, growth-oriented mindset.`
-              : `The ${job.title} position at enfycon requires relevant experience and demonstrated expertise in the core competencies of the role. Specific qualifications and preferred experience are detailed in the job description.`
-          }
-        }
-      ]
+    };
+
+    // Expiry date (only if authoritative date exists)
+    if (job.validThrough) {
+      jobPostingSchema.validThrough = job.validThrough;
     }
-  ]);
+
+    // Employment type (only if explicit)
+    if (job.employmentType) {
+      jobPostingSchema.employmentType = job.employmentType;
+    }
+
+    // Location & Telecommute
+    if (job.remoteStatus === "remote") {
+      jobPostingSchema.jobLocationType = "TELECOMMUTE";
+      jobPostingSchema.applicantLocationRequirements = {
+        "@type": "Country",
+        "name": job.location?.countryName || countryName
+      };
+    } else if (job.location) {
+      jobPostingSchema.jobLocation = {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          ...(job.location.locality && { "addressLocality": job.location.locality }),
+          ...(job.location.region && { "addressRegion": job.location.region }),
+          "addressCountry": job.location.countryCode || (isUS ? "US" : "IN")
+        }
+      };
+    }
+
+    // Verified baseSalary (only if explicit currency & pay period exist)
+    if (job.compensation && job.compensation.currency && job.compensation.unitText) {
+      jobPostingSchema.baseSalary = {
+        "@type": "MonetaryAmount",
+        "currency": job.compensation.currency,
+        "value": {
+          "@type": "QuantitativeValue",
+          ...(job.compensation.minValue && job.compensation.maxValue
+            ? { "minValue": job.compensation.minValue, "maxValue": job.compensation.maxValue }
+            : { "value": job.compensation.value }),
+          "unitText": job.compensation.unitText
+        }
+      };
+    }
+
+    if (skillsList) {
+      jobPostingSchema.skills = skillsList;
+    }
+
+    schemas.push(jobPostingSchema);
+  }
+
+  // FAQ Schema for the role
+  schemas.push({
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": `What is the interview process for the ${displayTitle} position at enfycon?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `The hiring process for the ${displayTitle} role at enfycon includes: (1) Application review, (2) an HR screening call to discuss your background and expectations, (3) a technical or skills-based interview specific to the role, (4) a final interview with the hiring team, and (5) an offer discussion. The process typically takes 1–2 weeks end-to-end.`
+        }
+      },
+      {
+        "@type": "Question",
+        "name": `What skills are required for the ${displayTitle} role at enfycon?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": skillsList
+            ? `The ${displayTitle} position at enfycon requires expertise in: ${skillsList}. enfycon values both technical proficiency and a collaborative, growth-oriented mindset.`
+            : `The ${displayTitle} position at enfycon requires relevant experience and demonstrated expertise in the core competencies of the role.`
+        }
+      }
+    ]
+  });
+
+  return getUnifiedSchema(schemas);
 }
 
 

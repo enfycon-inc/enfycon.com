@@ -2,7 +2,8 @@ import { getAllBlogs, getSitemapPosts } from "@/libs/wpBlogs";
 import { serviceCategories } from "@/data/servicesData";
 import { productsData } from "@/data/productsData";
 import { industriesData } from "@/data/industriesData";
-import { getLiveCeipalJobs } from "@/libs/ceipalV2Client";
+import { getNormalizedCareerJobs } from "@/libs/jobNormalizer";
+import { SHOW_GCC_SOLUTIONS, SHOW_INDUSTRIES, isProductVisible } from "@/config/siteConfig";
 
 export const revalidate = 3600;
 
@@ -44,52 +45,68 @@ export default async function sitemap() {
         priority: 0.8,
     }));
 
-    // 3. Map Dynamic Product Pages
-    const productUrls = productsData.map((product) => ({
+    // 3. Map Dynamic Product Pages — strictly active visible products
+    const visibleProducts = productsData.filter(isProductVisible);
+    const productUrls = visibleProducts.map((product) => ({
         url: `${baseUrl}/products/${product.id}`,
         lastModified: new Date(),
         changeFrequency: "monthly",
         priority: 0.8,
     }));
 
-    // 4. Map Dynamic Industry Pages
-    const industryUrls = industriesData.map((industry) => ({
-        url: `${baseUrl}/industries/${industry.id}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-    }));
+    // 4. Map Dynamic Industry Pages — only when industries feature is enabled
+    const industryUrls = SHOW_INDUSTRIES
+        ? industriesData.map((industry) => ({
+            url: `${baseUrl}/industries/${industry.id}`,
+            lastModified: new Date(),
+            changeFrequency: "monthly",
+            priority: 0.8,
+        }))
+        : [];
 
-    // 5. Dynamic Job Listing URLs — fetch live jobs from Ceipal directly (works at build time and runtime)
+    // 5. Dynamic Job Listing URLs — strictly active, verified requisitions
     let jobUrls = [];
     try {
-        const jobsData = await getLiveCeipalJobs();
+        const jobsData = await getNormalizedCareerJobs();
         const jobs = Array.isArray(jobsData?.jobs) ? jobsData.jobs : [];
+        const seenSlugs = new Set();
+
         jobUrls = jobs
-            .filter(job => job && (job.cleanJobCode || job.jobCode || job.id))
+            .filter(job => job && job.status === "active" && job.isEligibleForJobPosting && job.cleanJobCode)
+            .filter(job => {
+                if (seenSlugs.has(job.cleanJobCode)) return false;
+                seenSlugs.add(job.cleanJobCode);
+                return true;
+            })
             .map((job) => {
-                const code = job.cleanJobCode || (job.jobCode || "").replace(/\s+/g, "") || job.id;
-                const lastMod = job.created ? new Date(job.created) : new Date();
-                return {
-                    url: `${baseUrl}/career/${code}`,
-                    lastModified: lastMod,
+                const entry = {
+                    url: `${baseUrl}/career/${job.cleanJobCode}`,
                     changeFrequency: "weekly",
                     priority: 0.85,
                 };
+                // Only provide lastModified if verified timestamp exists; never invent Date.now()
+                const rawTimestamp = job.dateModified || job.datePosted;
+                if (rawTimestamp) {
+                    const parsed = new Date(rawTimestamp);
+                    if (!isNaN(parsed.getTime())) {
+                        entry.lastModified = parsed;
+                    }
+                }
+                return entry;
             });
         if (jobUrls.length > 0) {
-            console.log(`[Sitemap] Added ${jobUrls.length} live job URLs from Ceipal.`);
+            console.log(`[Sitemap] Added ${jobUrls.length} verified active job URLs.`);
         }
     } catch (error) {
         console.warn("[Sitemap] Could not fetch live job listings for sitemap:", error?.message || error);
     }
 
-    // 6. Static Routes
-    const staticRoutes = [
+    // 6. Static Routes — strictly active, publicly visible pages
+    const rawStaticRoutes = [
         "",
         "/about",
         "/blogs",
-        "/industries",
+        ...(SHOW_INDUSTRIES ? ["/industries"] : []),
         "/services",
         "/products",
         "/contact-us",
@@ -102,7 +119,7 @@ export default async function sitemap() {
         "/cookie-policy",
         "/terms-and-conditions",
         "/team",
-        "/global-capability-center",
+        ...(SHOW_GCC_SOLUTIONS ? ["/global-capability-center"] : []),
         "/media-kit",
         "/candidate-awareness-notice",
         "/code-of-ethics",
@@ -125,12 +142,12 @@ export default async function sitemap() {
     const sitelinkPriorities = {
         "/about": 0.95,
         "/services": 0.94,
-        "/global-capability-center": 0.93,
         "/products": 0.92,
         "/career": 0.92,         // Career is a key conversion page — high priority
-        "/industries": 0.91,
         "/blogs": 0.89,
         "/contact-us": 0.88,
+        ...(SHOW_GCC_SOLUTIONS ? { "/global-capability-center": 0.93 } : {}),
+        ...(SHOW_INDUSTRIES ? { "/industries": 0.91 } : {}),
     };
 
     const sitelinkFrequencies = {
@@ -139,7 +156,7 @@ export default async function sitemap() {
         "/blogs": "weekly",
     };
 
-    const staticRouteObjects = staticRoutes.map((route) => ({
+    const staticRouteObjects = rawStaticRoutes.map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date(),
         changeFrequency: sitelinkFrequencies[route] || (sitelinkPriorities[route] ? "weekly" : "monthly"),

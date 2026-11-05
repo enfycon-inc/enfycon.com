@@ -1,0 +1,59 @@
+# Enfycon Inc — Comprehensive Enterprise Knowledge Base
+
+## Corporate Profile
+- **Company Name:** Enfycon Inc
+- **Legal Entity (India):** Enfycon India Private Limited
+- **Founded:** 2018
+- **Founder & CEO:** Ashutosh Dash
+- **Corporate Headquarters:** 3921 Long Prairie Road, Building 5, Flower Mound, TX 75028, USA
+- **Contact:** +1 201.201.7078 | office@enfycon.com
+- **India Delivery Centers:**
+  - Bhubaneswar, Odisha, India
+  - Hyderabad, Telangana, India
+- **Primary Website:** https://www.enfycon.com
+
+---
+
+## 1. Enterprise Technology Staffing Practice
+Enfycon operates dedicated talent acquisition divisions serving both North American and Indian technology ecosystems:
+
+### US Enterprise Staffing Division
+- **Engagement Models:** W2 Hourly, Corp-to-Corp (C2C), Contract-to-Hire (C2H), 1099 Independent Contractors, Direct Hire.
+- **Focus Roles:** Cloud Architects (AWS / Azure / GCP), Data Engineers, Java / Go / Python Microservices Developers, DevOps & Site Reliability Engineers, Salesforce / Workday Consultants, Cybersecurity Analysts.
+- **Compliance:** Rigorous right-to-represent (RTR) verification, employment background screening, and strict work authorization validation.
+
+### India Domestic IT Staffing Division
+- **Engagement Models:** Direct Contract (Payroll / Third-Party Staffing) and Full-Time Enterprise Placement.
+- **Focus Roles:** Full-Stack Engineers (React, Next.js, Node.js), Java Spring Boot Developers, Data Platform Engineers, SAP / ERP Specialists, Mobile Developers.
+- **Operational Policy:** Transparent candidate compensation benchmarks, strict job-description minimum experience gating, and candidate application verification.
+
+Canonical URL: https://www.enfycon.com/career
+
+---
+
+## 2. Active Proprietary Enterprise Platforms
+1. **enfysync** (https://www.enfycon.com/products/enfysync)
+   - Cloud-native enterprise data synchronization and workflow automation platform.
+   - Real-time event streaming, heterogeneous database sync, and bi-directional API orchestration.
+2. **TenderLinked** (https://www.enfycon.com/products/tenderlinked)
+   - AI-driven procurement intelligence platform for tracking, analyzing, and forecasting government and commercial tenders.
+   - Natural language tender document analysis, bid match scoring, and competitor intelligence.
+
+Canonical URL: https://www.enfycon.com/products
+
+---
+
+## 3. Digital Engineering & Consulting Practices
+- **Cloud Infrastructure & DevOps:** Automated Terraform / OpenTofu landing zones, Kubernetes (EKS / GKE / AKS) cluster engineering, GitOps CI/CD pipelines.
+- **Data Engineering & Analytics:** Enterprise data warehouse migration (Snowflake, Databricks, BigQuery), ETL/ELT pipelines, real-time Kafka streaming architectures.
+- **Cybersecurity & Compliance:** Zero-Trust architecture assessments, identity governance (IAM / Okta), vulnerability management, and SOC 2 / HIPAA compliance enablement.
+
+Canonical URL: https://www.enfycon.com/services
+
+---
+
+## 4. Candidate Application & Ingestion Process
+1. Candidates explore verified active requisitions at https://www.enfycon.com/career.
+2. Applications are submitted via secure web forms with Cloudflare Turnstile bot verification and binary resume header validation.
+3. India applications route directly to EnfyJobs ATS (`api.enfyjobs.com`); US/Global applications route to Microsoft 365 talent acquisition review.
+4. Candidates receive an immediate confirmation email and status tracking updates.

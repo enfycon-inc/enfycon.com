@@ -1,10 +1,38 @@
 import { NextResponse } from "next/server";
 import { sendMail } from "@/libs/graphClient";
-import { submitCandidateToEnfyJobsSubmissions } from "@/libs/ceipalV2Client";
+import { submitCandidateToEnfyJobsSubmissions, getJobByIdOrCode } from "@/libs/ceipalV2Client";
+import { getJobMinExperience } from "@/libs/experienceParser";
+import { verifyTurnstileToken } from "@/libs/turnstile";
+import { validatePhoneNumber } from "@/libs/phoneValidator";
+
+// In-memory sliding window double-submission guard (Zero Database)
+if (!globalThis.__active_career_submissions) {
+  globalThis.__active_career_submissions = new Map();
+}
+const activeSubmissions = globalThis.__active_career_submissions;
 
 export async function POST(request) {
   try {
     const formData = await request.formData();
+
+    // 0. Cloudflare Turnstile Bot Shield Verification
+    const turnstileToken = (formData.get("cf-turnstile-response") || "").trim();
+    const forwarded = request.headers.get("x-forwarded-for") || request.headers.get("cf-connecting-ip") || "127.0.0.1";
+    const clientIp = forwarded.split(",")[0].trim();
+
+    const turnstileCheck = await verifyTurnstileToken({
+      token: turnstileToken,
+      ip: clientIp,
+      expectedAction: "career_apply",
+      expectedHostname: ["enfycon.com", "www.enfycon.com"],
+    });
+
+    if (!turnstileCheck.success) {
+      return NextResponse.json(
+        { success: false, error: turnstileCheck.error },
+        { status: 403 }
+      );
+    }
 
     const firstName = (formData.get("firstName") || "").trim();
     const middleName = (formData.get("middleName") || "").trim();
@@ -48,6 +76,7 @@ export async function POST(request) {
     const contractType = (formData.get("contractType") || "").trim();
     const totalExperienceYears = (formData.get("totalExperienceYears") || "").trim();
     const relevantExperienceYears = (formData.get("relevantExperienceYears") || "").trim();
+    const jdMinExperienceParam = (formData.get("jdMinExperience") || "").trim();
     const currentCompany = (formData.get("currentCompany") || "").trim();
     const preferredLocations = (formData.get("preferredLocations") || "").trim();
     const resumeFile = formData.get("resume"); // File object
@@ -76,6 +105,34 @@ export async function POST(request) {
       );
     }
 
+    // Phone number format validation (Server-side defense against dummy / garbage input)
+    const phoneValidationError = validatePhoneNumber(phone, isIndia ? "IN" : (country === "India" ? "IN" : "US"));
+    if (phoneValidationError) {
+      return NextResponse.json(
+        { success: false, error: phoneValidationError },
+        { status: 400 }
+      );
+    }
+
+    // In-flight duplicate check (protects against rapid multi-clicks within 15 seconds)
+    const subKey = `${email.toLowerCase()}:${(jobCode || jobId || jobSlug || "gen").toLowerCase()}`;
+    const now = Date.now();
+    const lastSubTime = activeSubmissions.get(subKey);
+    if (lastSubTime && now - lastSubTime < 15000) {
+      return NextResponse.json(
+        { success: false, error: "Your application is currently being submitted. Please do not submit repeatedly." },
+        { status: 429 }
+      );
+    }
+    activeSubmissions.set(subKey, now);
+
+    // Prune stale in-memory deduplication entries (older than 10 mins)
+    if (activeSubmissions.size > 200) {
+      for (const [k, v] of activeSubmissions.entries()) {
+        if (now - v > 10 * 60 * 1000) activeSubmissions.delete(k);
+      }
+    }
+
     // CTC non-negative validation
     if (currentCtc && parseFloat(currentCtc) < 0) {
       return NextResponse.json(
@@ -101,7 +158,19 @@ export async function POST(request) {
       }
     }
 
-    // Experience edge case validation: relevant <= total
+    // Experience validation: relevant <= total & enforce JD minimum requirement
+    let requiredMinExp = parseFloat(jdMinExperienceParam || "0");
+    if ((!requiredMinExp || isNaN(requiredMinExp)) && (jobCode || jobId || jobSlug)) {
+      try {
+        const jobObj = await getJobByIdOrCode(jobCode || jobId || jobSlug);
+        if (jobObj) {
+          requiredMinExp = getJobMinExperience(jobObj);
+        }
+      } catch (err) {
+        console.warn("[/api/career/apply] Could not lookup job for min experience:", err.message);
+      }
+    }
+
     if (totalExperienceYears && relevantExperienceYears) {
       const tExp = parseFloat(totalExperienceYears);
       const rExp = parseFloat(relevantExperienceYears);
@@ -110,6 +179,33 @@ export async function POST(request) {
           { success: false, error: `Relevant experience (${rExp} yrs) cannot exceed Total experience (${tExp} yrs).` },
           { status: 400 }
         );
+      }
+    }
+
+    if (requiredMinExp > 0) {
+      if (relevantExperienceYears) {
+        const rExp = parseFloat(relevantExperienceYears);
+        if (!isNaN(rExp) && rExp < requiredMinExp) {
+          return NextResponse.json(
+            {
+              success: false,
+              error: `Application cannot be submitted: This position requires a minimum of ${requiredMinExp} years of relevant experience in this stack as specified in the Job Description. (You entered ${rExp} yrs)`
+            },
+            { status: 400 }
+          );
+        }
+      }
+      if (totalExperienceYears) {
+        const tExp = parseFloat(totalExperienceYears);
+        if (!isNaN(tExp) && tExp < requiredMinExp) {
+          return NextResponse.json(
+            {
+              success: false,
+              error: `Application cannot be submitted: This position requires a minimum of ${requiredMinExp} years of total experience as specified in the Job Description. (You entered ${tExp} yrs)`
+            },
+            { status: 400 }
+          );
+        }
       }
     }
 
@@ -155,8 +251,32 @@ export async function POST(request) {
         );
       }
 
+      // 4. Detailed Office OpenXML structure check for DOCX (prevents arbitrary renamed ZIPs/executables)
+      if (hasDocxHeader) {
+        const headSample = Buffer.from(resumeBytes.slice(0, Math.min(resumeBytes.byteLength, 4096))).toString("latin1");
+        const tailSample = Buffer.from(resumeBytes.slice(Math.max(0, resumeBytes.byteLength - 4096))).toString("latin1");
+        const isGenuineDocx =
+          headSample.includes("[Content_Types].xml") ||
+          headSample.includes("word/") ||
+          tailSample.includes("[Content_Types].xml") ||
+          tailSample.includes("word/");
+
+        if (!isGenuineDocx) {
+          return NextResponse.json(
+            { success: false, error: "The uploaded document is not a valid Word (.docx) document. Please upload a genuine DOCX or PDF resume." },
+            { status: 400 }
+          );
+        }
+      }
+
       const resumeBase64 = Buffer.from(resumeBytes).toString("base64");
-      resumeFileName = resumeFile.name || `${name.replace(/\s+/g, "_")}_Resume.pdf`;
+      // Sanitize filename to prevent path traversal or control characters
+      const rawSafeName = (resumeFile.name || `${name.replace(/\s+/g, "_")}_Resume.pdf`)
+        .replace(/\.\./g, "")
+        .replace(/[/\\]/g, "_")
+        .replace(/[\x00-\x1f\x7f]/g, "")
+        .trim();
+      resumeFileName = rawSafeName.slice(0, 100) || "Candidate_Resume.pdf";
       attachments.push({
         "@odata.type": "#microsoft.graph.fileAttachment",
         name: resumeFileName,

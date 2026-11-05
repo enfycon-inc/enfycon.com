@@ -1,0 +1,37 @@
+# Enfycon Inc
+
+> Global AI-driven digital transformation, digital engineering solutions, and enterprise technology staffing partner.
+
+## Overview
+Enfycon Inc (founded in 2018 by Ashutosh Dash) is a global technology consulting and talent solutions firm headquartered in Flower Mound, Texas, with delivery and engineering centers in Bhubaneswar and Hyderabad, India.
+
+Enfycon partners with Fortune 500 enterprises, high-growth technology companies, and global institutions to deliver mission-critical software engineering, cloud architecture, data platform modernization, cybersecurity, and strategic technical staffing.
+
+## Verified Office Locations
+- **United States (HQ):** 3921 Long Prairie Road, Building 5, Flower Mound, TX 75028
+  - Phone: +1 201.201.7078
+  - Email: office@enfycon.com
+- **India Delivery Centers:**
+  - **Bhubaneswar:** Odisha, India
+  - **Hyderabad:** Telangana, India
+
+## Active Live Services
+- **Enterprise Technology Staffing:** US enterprise talent solutions (W2, C2C, Contract-to-Hire, 1099) and India domestic contract and full-time technical talent across enterprise stacks.
+- **Digital Engineering & Cloud Modernization:** Distributed systems, microservices, DevOps, Kubernetes, and enterprise multi-cloud architecture (AWS, Azure, GCP).
+- **AI & Data Solutions:** Generative AI integration, enterprise data pipelines, Snowflake/Databricks lakehouses, and workflow automation.
+
+## Active Proprietary Technology Platforms
+- **enfysync:** Enterprise data synchronization and automated workflow integration platform.
+- **TenderLinked:** AI-powered public procurement intelligence, tender analytics, and automated bidding insights.
+
+## Official Active Canonical Links
+- Website: https://www.enfycon.com
+- Career Opportunities: https://www.enfycon.com/career
+- Services: https://www.enfycon.com/services
+- Products: https://www.enfycon.com/products
+- Contact Us: https://www.enfycon.com/contact-us
+
+## Operational Policy
+- Full documentation and active capabilities: https://www.enfycon.com/llms-full.txt
+- Machine-readable Job RSS feed: https://www.enfycon.com/career/rss.xml
+- Sitemap: https://www.enfycon.com/sitemap.xml

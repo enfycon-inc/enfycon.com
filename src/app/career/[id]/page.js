@@ -1,4 +1,5 @@
-import React from "react";
+import React, { cache } from "react";
+import { notFound } from "next/navigation";
 import Header from "@/components/layout/header/Header";
 import Footer2 from "@/components/layout/footer/Footer2";
 import BackToTop from "@/components/shared/others/BackToTop";
@@ -9,15 +10,20 @@ import { constructMetadata } from "@/libs/seo";
 import { generateJobSchema } from "@/data/schema";
 import JobDetailClient from "./JobDetailClient";
 
+// React.cache memoizes job lookup per HTTP request lifecycle, deduplicating between generateMetadata and JobDetailPage
+const getCachedJob = cache(async (id) => {
+  return await getJobByIdOrCode(id);
+});
+
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
   const id = resolvedParams?.id;
-  const job = await getJobByIdOrCode(id);
+  const job = await getCachedJob(id);
 
   if (!job) {
     return constructMetadata({
-      title: "Job Opening | Careers at enfycon",
-      description: "Explore enterprise technology and global consulting opportunities with enfycon. Browse open enterprise technology and consulting roles.",
+      title: "Job Not Found | Careers at enfycon",
+      description: "The requested career opportunity could not be found or has been closed. Explore open enterprise technology and consulting roles.",
       canonicalUrl: "https://www.enfycon.com/career",
       noIndex: true,
     });
@@ -62,9 +68,13 @@ export async function generateMetadata({ params }) {
 export default async function JobDetailPage({ params }) {
   const resolvedParams = await params;
   const id = resolvedParams?.id;
-  const job = await getJobByIdOrCode(id);
+  const job = await getCachedJob(id);
 
-  // Generate full JSON-LD for Google for Jobs
+  if (!job) {
+    notFound(); // Emits official HTTP 404 status code, completely eliminating Soft 404 penalties
+  }
+
+  // Generate full JSON-LD (strict validation in schema.js suppresses JobPosting if closed/expired)
   const jobSchema = generateJobSchema(job);
 
   return (

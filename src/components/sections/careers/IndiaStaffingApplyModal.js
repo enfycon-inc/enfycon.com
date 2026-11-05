@@ -3,6 +3,9 @@ import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
+import { getJobMinExperience } from "@/libs/experienceParser";
+import TurnstileWidget from "@/components/shared/form/TurnstileWidget";
+import { validatePhoneNumber, formatPhoneNumberE164 } from "@/libs/phoneValidator";
 
 const validateLinkedinUrl = (url) => {
   if (!url || !url.trim()) {
@@ -70,12 +73,25 @@ export default function IndiaStaffingApplyModal({
     job?.jobType?.toLowerCase().includes("contract") ||
     job?.jobType?.toLowerCase().includes("c2h") ||
     job?.jobType?.toLowerCase().includes("c2c") ||
+    job?.taxTerms?.toLowerCase().includes("contract") ||
     job?.payTerm?.toLowerCase().includes("month") ||
     job?.payTerm?.toLowerCase().includes("hour")
   );
 
+  const minRequiredExp = getJobMinExperience(job);
+
   const [isMaximized, setIsMaximized] = useState(false);
   const [compensationUnit, setCompensationUnit] = useState(isContractRole ? "MONTH" : "LPA");
+
+  // Keep compensation unit strictly in sync with the job type (Contract = MONTH only, Full Time = LPA default)
+  useEffect(() => {
+    if (isContractRole) {
+      setCompensationUnit("MONTH");
+    } else {
+      setCompensationUnit("LPA");
+    }
+  }, [job?.id, isContractRole]);
+
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -103,25 +119,41 @@ export default function IndiaStaffingApplyModal({
   const [isDragging, setIsDragging] = useState(false);
   const [linkedinError, setLinkedinError] = useState("");
   const [emailError, setEmailError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const fileInputRef = useRef(null);
+  const turnstileRef = useRef(null);
+  const modalBodyRef = useRef(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
 
   const totalExpNum = parseFloat(formData.totalExperience);
   const relExpNum = parseFloat(formData.relevantExperience);
-  const hasExpValues = formData.totalExperience !== "" && formData.relevantExperience !== "";
-  const isExpInvalid =
-    hasExpValues &&
-    !isNaN(totalExpNum) &&
-    !isNaN(relExpNum) &&
-    relExpNum > totalExpNum;
+  const hasTotalExp = formData.totalExperience !== "" && !isNaN(totalExpNum);
+  const hasRelExp = formData.relevantExperience !== "" && !isNaN(relExpNum);
+
+  const isRelExceedsTotal = hasTotalExp && hasRelExp && relExpNum > totalExpNum;
+  const isRelBelowJdMin = minRequiredExp > 0 && hasRelExp && relExpNum < minRequiredExp;
+  const isTotalBelowJdMin = minRequiredExp > 0 && hasTotalExp && totalExpNum < minRequiredExp;
+  const isExpInvalid = isRelExceedsTotal || isRelBelowJdMin || isTotalBelowJdMin;
 
   useEffect(() => {
     if (isOpen) {
+      if (modalBodyRef.current) {
+        modalBodyRef.current.scrollTop = 0;
+      }
+      const t1 = setTimeout(() => {
+        if (modalBodyRef.current) modalBodyRef.current.scrollTop = 0;
+      }, 50);
+      const t2 = setTimeout(() => {
+        if (modalBodyRef.current) modalBodyRef.current.scrollTop = 0;
+      }, 300);
       const origOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       return () => {
+        clearTimeout(t1);
+        clearTimeout(t2);
         document.body.style.overflow = origOverflow;
       };
     }
@@ -229,6 +261,43 @@ export default function IndiaStaffingApplyModal({
     setLinkedinError(err);
   };
 
+  const handlePhoneKeyDown = (e) => {
+    const allowedKeys = [
+      "Backspace",
+      "Delete",
+      "Tab",
+      "Escape",
+      "Enter",
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown",
+      "Home",
+      "End",
+    ];
+    if (allowedKeys.includes(e.key)) return;
+    if (e.ctrlKey || e.metaKey) return; // Allow Ctrl+A, Ctrl+C, Ctrl+V
+    // Only allow digits, spaces, plus, hyphens, and parentheses
+    if (!/[\d\s\-\+\(\)]/.test(e.key)) {
+      e.preventDefault();
+    }
+  };
+
+  const handlePhoneChange = (val) => {
+    const raw = val || "";
+    setPhone(raw);
+    if (phoneError) {
+      const err = validatePhoneNumber(raw, phoneCountry);
+      setPhoneError(err);
+    }
+    if (submitError) setSubmitError("");
+  };
+
+  const handlePhoneBlur = () => {
+    const err = validatePhoneNumber(phone, phoneCountry);
+    setPhoneError(err);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -245,8 +314,10 @@ export default function IndiaStaffingApplyModal({
       return;
     }
     const activePhone = (phone || formData.phone || "").trim();
-    if (!activePhone || activePhone.length < 8) {
-      setSubmitError("Please fill in your Mobile / Phone Number.");
+    const phoneValidationMsg = validatePhoneNumber(activePhone, phoneCountry);
+    if (phoneValidationMsg) {
+      setPhoneError(phoneValidationMsg);
+      setSubmitError(phoneValidationMsg);
       return;
     }
     if (!formData.currentCompany.trim()) {
@@ -261,16 +332,24 @@ export default function IndiaStaffingApplyModal({
       setSubmitError("Please enter your Relevant Experience in stack.");
       return;
     }
-    if (isExpInvalid) {
+    if (isRelBelowJdMin) {
+      setSubmitError(`This role requires a minimum of ${minRequiredExp} years of relevant experience in this stack as specified in the Job Description. (You entered: ${relExpNum} yrs)`);
+      return;
+    }
+    if (isTotalBelowJdMin) {
+      setSubmitError(`This role requires a minimum of ${minRequiredExp} years of total experience as specified in the Job Description. (You entered: ${totalExpNum} yrs)`);
+      return;
+    }
+    if (isRelExceedsTotal) {
       setSubmitError(`Relevant experience (${relExpNum} yrs) cannot exceed Total experience (${totalExpNum} yrs).`);
       return;
     }
     if (!formData.currentCtc) {
-      setSubmitError(`Please enter your ${compensationUnit === "MONTH" ? "Current Rate (₹ / Mo)" : "Current CTC (₹ LPA)"}.`);
+      setSubmitError(`Please enter your ${isContractRole || compensationUnit === "MONTH" ? "Current Rate (₹ / Mo)" : "Current CTC (₹ LPA)"}.`);
       return;
     }
     if (!formData.expectedCtc) {
-      setSubmitError(`Please enter your ${compensationUnit === "MONTH" ? "Expected Rate (₹ / Mo)" : "Expected CTC (₹ LPA)"}.`);
+      setSubmitError(`Please enter your ${isContractRole || compensationUnit === "MONTH" ? "Expected Rate (₹ / Mo)" : "Expected CTC (₹ LPA)"}.`);
       return;
     }
     if (!formData.currentLocation.trim()) {
@@ -304,7 +383,7 @@ export default function IndiaStaffingApplyModal({
       data.append("lastName", lName);
       data.append("name", trimmedName);
       data.append("email", formData.email.trim());
-      data.append("phone", activePhone.startsWith("+") ? activePhone : `+91 ${activePhone}`);
+      data.append("phone", formatPhoneNumberE164(activePhone, phoneCountry));
       data.append("country", "India");
       data.append("city", formData.currentLocation.trim() || "India");
       data.append("location", `${formData.currentLocation.trim() || "India"} (Preferred: ${formData.preferredLocations.join(", ") || "Open"})`);
@@ -317,16 +396,17 @@ export default function IndiaStaffingApplyModal({
       data.append("jobSlug", job.slug || job.jobSlug || job.enfyJobId || job.id || "");
       data.append("totalExperienceYears", formData.totalExperience || "");
       data.append("relevantExperienceYears", formData.relevantExperience || formData.totalExperience || "");
+      data.append("jdMinExperience", String(minRequiredExp || 0));
       data.append("currentCompany", formData.currentCompany || "Not Specified");
       data.append("preferredLocations", formData.preferredLocations.join(",") || formData.currentLocation || "India");
       data.append("division", "india");
-      data.append("compensationInputUnit", compensationUnit);
+      data.append("compensationInputUnit", isContractRole ? "MONTH" : compensationUnit);
       if (isContractRole) {
         data.append("contractDuration", formData.contractDuration);
         data.append("contractType", formData.contractType);
       }
       data.append("noticePeriod", formData.noticePeriod + (formData.lastWorkingDay ? ` (LWD: ${formData.lastWorkingDay})` : ""));
-      data.append("currentCtc", formData.currentCtc ? (compensationUnit === "MONTH" ? `₹${formData.currentCtc}/Mo` : `₹${formData.currentCtc} LPA`) : "Not Disclosed");
+      data.append("currentCtc", formData.currentCtc ? ((isContractRole || compensationUnit === "MONTH") ? `₹${formData.currentCtc}/Mo` : `₹${formData.currentCtc} LPA`) : "Not Disclosed");
       let rawLinkedin = formData.linkedinUrl.trim();
       if (rawLinkedin) {
         if (!/^https?:\/\//i.test(rawLinkedin)) {
@@ -338,6 +418,9 @@ export default function IndiaStaffingApplyModal({
       data.append("linkedin", rawLinkedin);
       data.append("message", formData.message.trim() || `Applied for ${job.title} (${job.jobCode}).${isContractRole ? ` | Preferred contract duration: ${formData.contractDuration} (${formData.contractType})` : ""}`);
       data.append("resume", resumeFile);
+      if (turnstileToken) {
+        data.append("cf-turnstile-response", turnstileToken);
+      }
 
       const res = await fetch("/api/career/apply", {
         method: "POST",
@@ -353,6 +436,8 @@ export default function IndiaStaffingApplyModal({
     } catch (err) {
       console.error("[IndiaStaffingApply] Submission error:", err);
       setSubmitError(err.message || "Submission failed. Please check your connection and retry.");
+      turnstileRef.current?.reset();
+      setTurnstileToken("");
     } finally {
       setIsSubmitting(false);
     }
@@ -423,7 +508,7 @@ export default function IndiaStaffingApplyModal({
         )}
 
         {/* ── Modal Body ── */}
-        <div className="ceipal-modal-body">
+        <div className="ceipal-modal-body" ref={modalBodyRef}>
           {submitSuccess ? (
             <div className="ceipal-success-box">
               <div className="ceipal-success-icon">✓</div>
@@ -509,16 +594,26 @@ export default function IndiaStaffingApplyModal({
                       defaultCountry="IN"
                       country={phoneCountry}
                       onCountryChange={(c) => {
-                        if (c) setPhoneCountry(c);
+                        if (c) {
+                          setPhoneCountry(c);
+                          if (phone) {
+                            const err = validatePhoneNumber(phone, c);
+                            setPhoneError(err);
+                          }
+                        }
                       }}
                       value={phone}
-                      onChange={(val) => {
-                        setPhone(val || "");
-                        if (submitError) setSubmitError("");
-                      }}
-                      placeholder="Mobile Number"
-                      className="ceipal-phone-input-field"
+                      onChange={handlePhoneChange}
+                      onBlur={handlePhoneBlur}
+                      onKeyDown={handlePhoneKeyDown}
+                      placeholder="10-digit mobile number"
+                      className={`ceipal-phone-input-field ${phoneError ? "has-error" : ""}`}
                     />
+                    {phoneError && (
+                      <div style={{ fontSize: "11.5px", color: "#dc2626", marginTop: "4px", fontWeight: 600 }}>
+                        ⚠️ {phoneError}
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -540,41 +635,66 @@ export default function IndiaStaffingApplyModal({
                 <div className="ceipal-field-group">
                   <label>
                     Total Experience (Yrs) <span className="req-star">*</span>
+                    {minRequiredExp > 0 && (
+                      <span className="ceipal-jd-min-pill">
+                        Min {minRequiredExp} Yrs (JD)
+                      </span>
+                    )}
                   </label>
                   <input
                     type="number"
                     step="0.5"
-                    min="0"
+                    min={minRequiredExp > 0 ? minRequiredExp : 0}
                     max="35"
                     name="totalExperience"
                     required
-                    placeholder="e.g. 5.5"
+                    placeholder={`e.g. ${minRequiredExp > 0 ? (minRequiredExp + 1).toFixed(1) : "5.0"}`}
                     value={formData.totalExperience}
                     onChange={handleInputChange}
+                    style={
+                      isTotalBelowJdMin
+                        ? { borderColor: "#ef4444", backgroundColor: "#fef2f2" }
+                        : undefined
+                    }
                   />
+                  {isTotalBelowJdMin && (
+                    <div style={{ fontSize: "11.5px", color: "#dc2626", marginTop: "4px", fontWeight: 600 }}>
+                      ⚠️ Total experience ({totalExpNum} yrs) is below JD requirement (min {minRequiredExp} yrs)
+                    </div>
+                  )}
                 </div>
 
                 <div className="ceipal-field-group">
                   <label>
                     Relevant Exp in Stack <span className="req-star">*</span>
+                    {minRequiredExp > 0 && (
+                      <span className="ceipal-jd-min-pill">
+                        Min {minRequiredExp} Yrs (JD)
+                      </span>
+                    )}
                   </label>
                   <input
                     type="number"
                     step="0.5"
-                    min="0"
+                    min={minRequiredExp > 0 ? minRequiredExp : 0}
                     max={formData.totalExperience || "35"}
                     name="relevantExperience"
                     required
-                    placeholder="e.g. 4.0"
+                    placeholder={`e.g. ${minRequiredExp > 0 ? minRequiredExp.toFixed(1) : "4.0"}`}
                     value={formData.relevantExperience}
                     onChange={handleInputChange}
                     style={
-                      isExpInvalid
+                      isRelBelowJdMin || isRelExceedsTotal
                         ? { borderColor: "#ef4444", backgroundColor: "#fef2f2" }
                         : undefined
                     }
                   />
-                  {isExpInvalid && (
+                  {isRelBelowJdMin && (
+                    <div style={{ fontSize: "11.5px", color: "#dc2626", marginTop: "4px", fontWeight: 600 }}>
+                      ⚠️ Minimum {minRequiredExp} years relevant experience required as per JD (You entered: {relExpNum} yrs)
+                    </div>
+                  )}
+                  {isRelExceedsTotal && (
                     <div style={{ fontSize: "11.5px", color: "#dc2626", marginTop: "4px", fontWeight: 600 }}>
                       ⚠️ Relevant exp ({relExpNum} yrs) cannot exceed total exp ({totalExpNum} yrs)
                     </div>
@@ -584,16 +704,16 @@ export default function IndiaStaffingApplyModal({
                 {/* Row 3 */}
                 <div className="ceipal-field-group">
                   <label>
-                    {compensationUnit === "MONTH" ? "Current Rate (₹ / Mo)" : "Current CTC (₹ LPA)"}{" "}
+                    {isContractRole || compensationUnit === "MONTH" ? "Current Rate (₹ / Mo)" : "Current CTC (₹ LPA)"}{" "}
                     <span className="req-star">*</span>
                   </label>
                   <input
                     type="number"
                     min="0"
-                    step={compensationUnit === "MONTH" ? "1000" : "0.5"}
+                    step={isContractRole || compensationUnit === "MONTH" ? "1000" : "0.5"}
                     name="currentCtc"
                     required
-                    placeholder={compensationUnit === "MONTH" ? "e.g. 85000" : "e.g. 18.0"}
+                    placeholder={isContractRole || compensationUnit === "MONTH" ? "e.g. 85000" : "e.g. 18.0"}
                     value={formData.currentCtc}
                     onChange={handleInputChange}
                     onKeyDown={(e) => {
@@ -604,16 +724,16 @@ export default function IndiaStaffingApplyModal({
 
                 <div className="ceipal-field-group">
                   <label>
-                    {compensationUnit === "MONTH" ? "Expected Rate (₹ / Mo)" : "Expected CTC (₹ LPA)"}{" "}
+                    {isContractRole || compensationUnit === "MONTH" ? "Expected Rate (₹ / Mo)" : "Expected CTC (₹ LPA)"}{" "}
                     <span className="req-star">*</span>
                   </label>
                   <input
                     type="number"
                     min="0"
-                    step={compensationUnit === "MONTH" ? "1000" : "0.5"}
+                    step={isContractRole || compensationUnit === "MONTH" ? "1000" : "0.5"}
                     name="expectedCtc"
                     required
-                    placeholder={compensationUnit === "MONTH" ? "e.g. 95000" : "e.g. 25.0"}
+                    placeholder={isContractRole || compensationUnit === "MONTH" ? "e.g. 95000" : "e.g. 25.0"}
                     value={formData.expectedCtc}
                     onChange={handleInputChange}
                     onKeyDown={(e) => {
@@ -622,25 +742,36 @@ export default function IndiaStaffingApplyModal({
                   />
                 </div>
 
-                <div className="ceipal-field-group">
-                  <label>Pay Unit</label>
-                  <div className="ceipal-unit-pills-row">
-                    <button
-                      type="button"
-                      onClick={() => setCompensationUnit("MONTH")}
-                      className={`ceipal-unit-pill ${compensationUnit === "MONTH" ? "active" : ""}`}
-                    >
-                      ₹ / Month
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setCompensationUnit("LPA")}
-                      className={`ceipal-unit-pill ${compensationUnit === "LPA" ? "active" : ""}`}
-                    >
-                      ₹ LPA (Annual)
-                    </button>
+                {/* Contract roles: Do not display LPA option at all! */}
+                {isContractRole ? (
+                  <div className="ceipal-field-group">
+                    <label>Contract Pay Model</label>
+                    <div className="ceipal-contract-badge">
+                      <i className="fa-solid fa-file-contract" style={{ marginRight: "6px", color: "#2563eb" }}></i>
+                      Monthly Billing (₹ / Month)
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="ceipal-field-group">
+                    <label>Pay Unit</label>
+                    <div className="ceipal-unit-pills-row">
+                      <button
+                        type="button"
+                        onClick={() => setCompensationUnit("LPA")}
+                        className={`ceipal-unit-pill ${compensationUnit === "LPA" ? "active" : ""}`}
+                      >
+                        ₹ LPA (Annual)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCompensationUnit("MONTH")}
+                        className={`ceipal-unit-pill ${compensationUnit === "MONTH" ? "active" : ""}`}
+                      >
+                        ₹ / Month
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 {/* Row 4 */}
                 <div className="ceipal-field-group">
@@ -821,23 +952,49 @@ export default function IndiaStaffingApplyModal({
                 </div>
               </div>
 
-              {/* ── Modal Footer (Exact 1st Screenshot Style) ── */}
+              {/* ── Modal Footer ── */}
               <div className="ceipal-modal-footer">
-                <button
-                  type="submit"
-                  className="ceipal-btn-apply"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? "Applying..." : "Apply"}
-                </button>
-                <button
-                  type="button"
-                  className="ceipal-btn-cancel"
-                  onClick={handleClose}
-                  disabled={isSubmitting}
-                >
-                  Cancel
-                </button>
+                <div className="ceipal-turnstile-footer-slot">
+                  <TurnstileWidget
+                    ref={turnstileRef}
+                    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+                    action="career_apply"
+                    onSuccess={(token) => {
+                      setTurnstileToken(token);
+                      if (submitError) setSubmitError("");
+                    }}
+                    onExpire={() => setTurnstileToken("")}
+                    onError={(err) => console.warn("[IndiaStaffingApplyModal] Turnstile error:", err)}
+                    theme="light"
+                    size="normal"
+                  />
+                </div>
+                <div className="ceipal-footer-btn-group">
+                  <button
+                    type="submit"
+                    className="ceipal-btn-apply"
+                    disabled={isSubmitting || isRelBelowJdMin || isTotalBelowJdMin || isRelExceedsTotal}
+                    title={
+                      isRelBelowJdMin
+                        ? `Minimum ${minRequiredExp} years relevant experience required as per JD`
+                        : isTotalBelowJdMin
+                        ? `Minimum ${minRequiredExp} years total experience required as per JD`
+                        : isRelExceedsTotal
+                        ? "Relevant experience cannot exceed total experience"
+                        : "Submit Application"
+                    }
+                  >
+                    {isSubmitting ? "Applying..." : "Apply"}
+                  </button>
+                  <button
+                    type="button"
+                    className="ceipal-btn-cancel"
+                    onClick={handleClose}
+                    disabled={isSubmitting}
+                  >
+                    Cancel
+                  </button>
+                </div>
               </div>
             </form>
           )}
@@ -1041,6 +1198,16 @@ export default function IndiaStaffingApplyModal({
             font-size: 15px !important;
           }
           .ceipal-modal-footer {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 12px !important;
+          }
+          .ceipal-turnstile-footer-slot {
+            justify-content: center !important;
+          }
+          .ceipal-footer-btn-group {
+            width: 100% !important;
+            margin-left: 0 !important;
             flex-direction: column-reverse !important;
             gap: 10px !important;
           }
@@ -1139,6 +1306,11 @@ export default function IndiaStaffingApplyModal({
         :global(.ceipal-phone-input-field.PhoneInput:focus-within) {
           border-color: #2563eb !important;
           box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) !important;
+        }
+
+        :global(.ceipal-phone-input-field.PhoneInput.has-error) {
+          border-color: #ef4444 !important;
+          background-color: #fef2f2 !important;
         }
 
         :global(.ceipal-phone-input-field .PhoneInputCountry) {
@@ -1246,6 +1418,35 @@ export default function IndiaStaffingApplyModal({
           background: #eff6ff;
           color: #2563eb;
           font-weight: 700;
+        }
+
+        .ceipal-contract-badge {
+          height: 38px;
+          border-radius: 6px;
+          font-size: 12.5px;
+          font-weight: 600;
+          border: 1px solid #bfdbfe;
+          background: #f0f7ff;
+          color: #1e40af;
+          display: flex;
+          align-items: center;
+          padding: 0 12px;
+          user-select: none;
+        }
+
+        .ceipal-jd-min-pill {
+          font-size: 10.5px;
+          font-weight: 700;
+          color: #1d4ed8;
+          background: #eff6ff;
+          border: 1px solid #bfdbfe;
+          padding: 1px 7px;
+          border-radius: 999px;
+          margin-left: 6px;
+          display: inline-flex;
+          align-items: center;
+          vertical-align: middle;
+          letter-spacing: 0.2px;
         }
 
         .ceipal-pills-row {
@@ -1373,12 +1574,26 @@ export default function IndiaStaffingApplyModal({
 
         .ceipal-modal-footer {
           display: flex;
-          justify-content: flex-end;
+          justify-content: space-between;
           align-items: center;
-          gap: 12px;
-          margin-top: 24px;
+          gap: 16px;
+          margin-top: 20px;
           padding-top: 16px;
           border-top: 1px solid #f1f5f9;
+          flex-wrap: wrap;
+        }
+
+        .ceipal-turnstile-footer-slot {
+          display: flex;
+          align-items: center;
+          min-height: 65px;
+        }
+
+        .ceipal-footer-btn-group {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-left: auto;
         }
 
         .ceipal-btn-apply {

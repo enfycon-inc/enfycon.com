@@ -1,8 +1,10 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
+import TurnstileWidget from "@/components/shared/form/TurnstileWidget";
+import { validatePhoneNumber, formatPhoneNumberE164 } from "@/libs/phoneValidator";
 
 const COUNTRY_TO_ISO = {
   "United States": "US",
@@ -110,10 +112,32 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
   const [resumeFile, setResumeFile] = useState(null);
   const [photoFile, setPhotoFile] = useState(null);
   const [emailError, setEmailError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [showTermsPanel, setShowTermsPanel] = useState(false);
+  const turnstileRef = useRef(null);
+  const modalBodyRef = useRef(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+
+  useEffect(() => {
+    if (isOpen) {
+      if (modalBodyRef.current) {
+        modalBodyRef.current.scrollTop = 0;
+      }
+      const t1 = setTimeout(() => {
+        if (modalBodyRef.current) modalBodyRef.current.scrollTop = 0;
+      }, 50);
+      const t2 = setTimeout(() => {
+        if (modalBodyRef.current) modalBodyRef.current.scrollTop = 0;
+      }, 300);
+      return () => {
+        clearTimeout(t1);
+        clearTimeout(t2);
+      };
+    }
+  }, [isOpen]);
 
   if (!isOpen || !job || !mounted) return null;
 
@@ -174,6 +198,42 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
     setEmailError(err);
   };
 
+  const handlePhoneKeyDown = (e) => {
+    const allowedKeys = [
+      "Backspace",
+      "Delete",
+      "Tab",
+      "Escape",
+      "Enter",
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown",
+      "Home",
+      "End",
+    ];
+    if (allowedKeys.includes(e.key)) return;
+    if (e.ctrlKey || e.metaKey) return;
+    if (!/[\d\s\-\+\(\)]/.test(e.key)) {
+      e.preventDefault();
+    }
+  };
+
+  const handlePhoneChange = (val) => {
+    const raw = val || "";
+    setPhone(raw);
+    if (phoneError) {
+      const err = validatePhoneNumber(raw, phoneCountry);
+      setPhoneError(err);
+    }
+    if (submitError) setSubmitError("");
+  };
+
+  const handlePhoneBlur = () => {
+    const err = validatePhoneNumber(phone, phoneCountry);
+    setPhoneError(err);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitError("");
@@ -193,8 +253,10 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
       setSubmitError("Last Name is required.");
       return;
     }
-    if (!phone || phone.replace(/\D/g, "").length < 6) {
-      setSubmitError("Please provide a valid Phone Number with country code.");
+    const phoneValidationMsg = validatePhoneNumber(phone, phoneCountry);
+    if (phoneValidationMsg) {
+      setPhoneError(phoneValidationMsg);
+      setSubmitError(phoneValidationMsg);
       return;
     }
     if (!formData.city.trim()) {
@@ -226,7 +288,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
         .filter(Boolean)
         .join(" ");
 
-      const fullPhone = phone.startsWith("+") ? phone : `+${phone}`;
+      const fullPhone = formatPhoneNumberE164(phone, phoneCountry);
 
       data.append("name", fullName);
       data.append("firstName", formData.firstName);
@@ -252,6 +314,9 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
       data.append("jobSlug", job.slug || job.jobSlug || job.enfyJobId || job.id || "");
       data.append("resume", resumeFile);
       data.append("photo", photoFile);
+      if (turnstileToken) {
+        data.append("cf-turnstile-response", turnstileToken);
+      }
 
       const res = await fetch("/api/career/apply", {
         method: "POST",
@@ -266,6 +331,8 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
       setSubmitSuccess(true);
     } catch (err) {
       setSubmitError(err.message || "An unexpected error occurred. Please try again.");
+      turnstileRef.current?.reset();
+      setTurnstileToken("");
     } finally {
       setIsSubmitting(false);
     }
@@ -278,6 +345,8 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
     setPhotoFile(null);
     setPhone("");
     setPhoneCountry("US");
+    turnstileRef.current?.reset();
+    setTurnstileToken("");
     onClose();
   };
 
@@ -342,7 +411,7 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
         )}
 
         {/* ── Modal Body ── */}
-        <div className="ceipal-modal-body">
+        <div className="ceipal-modal-body" ref={modalBodyRef}>
           {submitSuccess ? (
             <div className="ceipal-success-box">
               <div className="ceipal-success-icon">✓</div>
@@ -453,16 +522,26 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
                       defaultCountry="US"
                       country={phoneCountry}
                       onCountryChange={(c) => {
-                        if (c) setPhoneCountry(c);
+                        if (c) {
+                          setPhoneCountry(c);
+                          if (phone) {
+                            const err = validatePhoneNumber(phone, c);
+                            setPhoneError(err);
+                          }
+                        }
                       }}
                       value={phone}
-                      onChange={(val) => {
-                        setPhone(val || "");
-                        if (submitError) setSubmitError("");
-                      }}
-                      placeholder="Phone Number"
-                      className="ceipal-phone-input-field"
+                      onChange={handlePhoneChange}
+                      onBlur={handlePhoneBlur}
+                      onKeyDown={handlePhoneKeyDown}
+                      placeholder="Phone Number with Country Code"
+                      className={`ceipal-phone-input-field ${phoneError ? "has-error" : ""}`}
                     />
+                    {phoneError && (
+                      <div style={{ fontSize: "11.5px", color: "#dc2626", marginTop: "4px", fontWeight: 600 }}>
+                        ⚠️ {phoneError}
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -722,22 +801,39 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
 
               {/* ── Modal Footer ── */}
               <div className="ceipal-modal-footer">
-                <button
-                  type="submit"
-                  className="ceipal-btn-apply"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? "Applying..." : "Apply"}
-                </button>
+                <div className="ceipal-turnstile-footer-slot">
+                  <TurnstileWidget
+                    ref={turnstileRef}
+                    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+                    action="career_apply"
+                    onSuccess={(token) => {
+                      setTurnstileToken(token);
+                      if (submitError) setSubmitError("");
+                    }}
+                    onExpire={() => setTurnstileToken("")}
+                    onError={(err) => console.warn("[CeipalApplyModal] Turnstile error:", err)}
+                    theme="light"
+                    size="normal"
+                  />
+                </div>
+                <div className="ceipal-footer-btn-group">
+                  <button
+                    type="submit"
+                    className="ceipal-btn-apply"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? "Applying..." : "Apply"}
+                  </button>
 
-                <button
-                  type="button"
-                  className="ceipal-btn-cancel"
-                  onClick={handleClose}
-                  disabled={isSubmitting}
-                >
-                  Cancel
-                </button>
+                  <button
+                    type="button"
+                    className="ceipal-btn-cancel"
+                    onClick={handleClose}
+                    disabled={isSubmitting}
+                  >
+                    Cancel
+                  </button>
+                </div>
               </div>
             </form>
           )}
@@ -941,6 +1037,16 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
             font-size: 15px !important;
           }
           .ceipal-modal-footer {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 12px !important;
+          }
+          .ceipal-turnstile-footer-slot {
+            justify-content: center !important;
+          }
+          .ceipal-footer-btn-group {
+            width: 100% !important;
+            margin-left: 0 !important;
             flex-direction: column-reverse !important;
             gap: 10px !important;
           }
@@ -1039,6 +1145,11 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
         :global(.ceipal-phone-input-field.PhoneInput:focus-within) {
           border-color: #6366f1 !important;
           box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18) !important;
+        }
+
+        :global(.ceipal-phone-input-field.PhoneInput.has-error) {
+          border-color: #ef4444 !important;
+          background-color: #fef2f2 !important;
         }
 
         :global(.ceipal-phone-input-field .PhoneInputCountry) {
@@ -1271,12 +1382,26 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
 
         .ceipal-modal-footer {
           display: flex;
-          justify-content: flex-end;
+          justify-content: space-between;
           align-items: center;
-          gap: 12px;
-          margin-top: 24px;
+          gap: 16px;
+          margin-top: 20px;
           padding-top: 16px;
           border-top: 1px solid #f1f5f9;
+          flex-wrap: wrap;
+        }
+
+        .ceipal-turnstile-footer-slot {
+          display: flex;
+          align-items: center;
+          min-height: 65px;
+        }
+
+        .ceipal-footer-btn-group {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-left: auto;
         }
 
         .ceipal-btn-apply {
