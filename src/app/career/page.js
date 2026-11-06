@@ -46,8 +46,8 @@ export default async function CareerPage() {
       <div style={{ display: "none" }} aria-hidden="true">
         <h2>Open Technology Requisitions at Enfycon</h2>
         <ul>
-          {jobs.slice(0, 50).map((job) => (
-            <li key={job.cleanJobCode}>
+          {jobs.slice(0, 50).map((job, idx) => (
+            <li key={job.cleanJobCode || job.sourceQualifiedId || job.id || idx}>
               <a href={`https://www.enfycon.com/career/${job.cleanJobCode}`}>
                 {job.title} — {job.location?.rawLocationString || (job.remoteStatus === "remote" ? "Remote" : "Hybrid / Onsite")}
               </a>

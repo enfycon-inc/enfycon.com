@@ -1,5 +1,6 @@
 "use client";
 import { memo, useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ButtonPrimary from "@/components/shared/buttons/ButtonPrimary";
@@ -8,7 +9,8 @@ import ContactMenu from "./ContactMenu";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import Navbar from "./Navbar";
-import Search from "@/components/Search/Search";
+
+const Search = dynamic(() => import("@/components/Search/Search"), { ssr: false });
 
 const Header = ({ isStickyHeader = false }) => {
 	const pathname = usePathname();

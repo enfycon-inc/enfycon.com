@@ -277,6 +277,7 @@ export function normalizeJobRecord(raw, sourceOrigin = "ceipal") {
   }
 
   const normalized = {
+    id: rawId || sourceQualifiedId || cleanJobCode,
     sourceQualifiedId,
     source: sourceOrigin,
     rawJobCode: rawCode,

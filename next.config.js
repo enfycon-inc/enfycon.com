@@ -1,6 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	reactStrictMode: false,
+	compress: true,
+	experimental: {
+		optimizePackageImports: [
+			"lucide-react",
+			"motion",
+			"sweetalert2",
+			"swiper",
+			"@google/generative-ai",
+		],
+	},
 	allowedDevOrigins: ["192.168.1.41", "localhost", "127.0.0.1"],
 	turbopack: {
 		root: __dirname,
@@ -32,6 +42,19 @@ const nextConfig = {
 			process.env.NODE_ENV === "production"
 				? { exclude: ["error", "warn"] }
 				: false,
+	},
+	async headers() {
+		return [
+			{
+				source: "/:all*(svg|jpg|jpeg|png|webp|avif|woff2|woff|ico)",
+				headers: [
+					{
+						key: "Cache-Control",
+						value: "public, max-age=31536000, immutable",
+					},
+				],
+			},
+		];
 	},
 	async redirects() {
 		return [

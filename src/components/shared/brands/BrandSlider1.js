@@ -15,6 +15,7 @@ const BrandSlider1 = ({ className }) => {
 			freeMode={true}
 			centeredSlides={true}
 			loop={true}
+			loopAdditionalSlides={5}
 			speed={5000}
 			allowTouchMove={false}
 			autoplay={{

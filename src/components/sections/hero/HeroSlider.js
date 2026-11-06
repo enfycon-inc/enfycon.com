@@ -68,7 +68,7 @@ const HeroSlider = ({ slides }) => {
                         loop
                         playsInline
                         preload="metadata"
-                        poster="/images/hero/hero-poster.png"
+                        poster="/images/hero/hero-poster.webp"
                         disablePictureInPicture
                         x-webkit-airplay="deny"
                         controlsList="nodownload nofullscreen noremoteplayback"
@@ -385,6 +385,10 @@ const HeroSlider = ({ slides }) => {
                 inset: 0;
                 z-index: 0;
                 overflow: hidden;
+                background-color: #050a14;
+                background-image: url('/images/hero/hero-poster.webp');
+                background-size: cover;
+                background-position: center;
             }
 
             /* ─── Kill ALL browser-native video overlay controls ─── */

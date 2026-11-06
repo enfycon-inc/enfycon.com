@@ -46,22 +46,31 @@ const ClientWrapper = ({ disableWow = false }) => {
 		titleAnim2();
 		titleAnim3();
 		textReavealAnim();
-		sidebarSticky();
-		arrangeAnim();
-		arrangeAnim2();
-		animateInvertText();
-		fadeInRightOnScrollAnim();
 		onePageNavAnim(contextSafe);
-		progressBar();
-		tjStackAnimation();
-		tjScrollSlider();
-		tjStackAnimation2();
-		tjImageParallex();
-		tjProgressAnimation();
-		tjZoomInScroll();
-		tjStackAnimation3();
+
+		let rafId = null;
+		let isCancelled = false;
+
+		rafId = requestAnimationFrame(() => {
+			if (isCancelled) return;
+			sidebarSticky();
+			arrangeAnim();
+			arrangeAnim2();
+			animateInvertText();
+			fadeInRightOnScrollAnim();
+			progressBar();
+			tjStackAnimation();
+			tjScrollSlider();
+			tjStackAnimation2();
+			tjImageParallex();
+			tjProgressAnimation();
+			tjZoomInScroll();
+			tjStackAnimation3();
+		});
 
 		return () => {
+			isCancelled = true;
+			if (rafId) cancelAnimationFrame(rafId);
 			if (cleanupSmoother) cleanupSmoother();
 		};
 	});

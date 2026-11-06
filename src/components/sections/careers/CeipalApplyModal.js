@@ -1028,13 +1028,13 @@ export default function CeipalApplyModal({ job, isOpen, onClose, onSwitchTrack }
           .ceipal-field-group input,
           .ceipal-field-group select {
             height: 44px !important;
-            font-size: 15px !important;
+            font-size: 16px !important;
           }
           :global(.ceipal-phone-input-field.PhoneInput) {
             height: 44px !important;
           }
           :global(.ceipal-phone-input-field .PhoneInputInput) {
-            font-size: 15px !important;
+            font-size: 16px !important;
           }
           .ceipal-modal-footer {
             flex-direction: column !important;

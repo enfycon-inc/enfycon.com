@@ -382,3 +382,9 @@ img {
 		font-size: 16px !important;
 	}
 }
+
+/* Modern native render optimization for deep off-screen footer area */
+.tj-footer-section {
+	content-visibility: auto;
+	contain-intrinsic-size: 1px 700px;
+}

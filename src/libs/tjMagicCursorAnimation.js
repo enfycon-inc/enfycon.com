@@ -1,6 +1,10 @@
 const tjMagicCursorAnimation = () => {
 	if (typeof window === "undefined") return;
 
+	// Exit early on touch-only mobile devices to save memory & CPU cycles
+	const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+	if (isTouch && window.innerWidth < 992) return;
+
 	// Keep track of all listeners we add
 	const listeners = [];
 

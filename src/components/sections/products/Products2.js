@@ -19,10 +19,12 @@ const Products2 = () => {
 			link: `/products/${product.id}`
 		}));
 
-	// Ensure sufficient slides for smooth Swiper infinite loop when products are filtered
-	const sliderProducts = activeProducts.length > 0 && activeProducts.length <= 4
-		? [...activeProducts, ...activeProducts, ...activeProducts]
-		: activeProducts;
+	// Ensure sufficient slides for smooth Swiper infinite loop without loop warnings
+	let sliderProducts = activeProducts;
+	if (activeProducts.length > 0 && activeProducts.length < 8) {
+		const repeatCount = Math.ceil(8 / activeProducts.length);
+		sliderProducts = Array.from({ length: repeatCount }, () => activeProducts).flat();
+	}
 
 	return (
 		<section className="tj-project-section-2 section-gap">
@@ -48,6 +50,7 @@ const Products2 = () => {
 								slidesPerView={1.2}
 								spaceBetween={15}
 								loop={true}
+								loopAdditionalSlides={2}
 								speed={1000}
 								centeredSlides={true}
 								autoplay={{

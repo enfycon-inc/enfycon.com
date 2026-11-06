@@ -171,9 +171,9 @@ function getJobSortTimestamp(job) {
 export default function CareerPageClient({ initialJobs = [], initialLocations = [], initialCounts = null }) {
   const [allJobs, setAllJobs] = useState(() => {
     if (Array.isArray(initialJobs) && initialJobs.length > 0) return initialJobs;
-    const inJobs = (initialIndiaJobsData?.jobs || []).map((j) => ({ ...j, division: "india", country: j.country || "India" }));
+    const inJobs = (initialIndiaJobsData?.jobs || []).map((j, idx) => ({ ...j, id: j.id || j.cleanJobCode || `in-${idx}`, division: "india", country: j.country || "India" }));
     const usRaw = Array.isArray(fallbackCeipalJobsData) ? fallbackCeipalJobsData : (fallbackCeipalJobsData?.jobs || []);
-    const usJobs = usRaw.map((j) => ({ ...j, division: "global", country: j.country || "United States" }));
+    const usJobs = usRaw.map((j, idx) => ({ ...j, id: j.id || j.cleanJobCode || `us-${idx}`, division: "global", country: j.country || "United States" }));
     return [...inJobs, ...usJobs].sort((a, b) => {
       const timeA = getJobSortTimestamp(a);
       const timeB = getJobSortTimestamp(b);
@@ -2064,9 +2064,9 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
               </div>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-                {jobs.map((job) => (
+                {jobs.map((job, idx) => (
                   <div
-                    key={job.id}
+                    key={job.id || job.sourceQualifiedId || job.cleanJobCode || `job-${idx}`}
                     id={`job-${(job.cleanJobCode || job.jobCode || "").toLowerCase().replace(/[^a-z0-9]/g, "")}`}
                     style={{
                       backgroundColor: "#ffffff",
@@ -2759,6 +2759,9 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
             padding: 18px 16px !important;
             border-radius: 14px !important;
             gap: 16px !important;
+          }
+          .filter-console-box input {
+            font-size: 16px !important;
           }
           .filter-console-box {
             padding: 16px 14px !important;

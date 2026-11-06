@@ -23,15 +23,15 @@ import { Analytics } from "@vercel/analytics/next"
 const bodyFont = Mona_Sans({
 	variable: "--tj-ff-body",
 	subsets: ["latin"],
-	weight: ["200", "300", "400", "500", "600", "700", "800", "900"],
-	style: ["normal", "italic"],
+	weight: ["400", "500", "600", "700"],
+	style: ["normal"],
 	display: "swap",
 });
 const headingFont = Mona_Sans({
 	variable: "--tj-ff-heading",
 	subsets: ["latin"],
-	weight: ["200", "300", "400", "500", "600", "700", "800", "900"],
-	style: ["normal", "italic"],
+	weight: ["400", "500", "600", "700"],
+	style: ["normal"],
 	display: "swap",
 });
 
@@ -74,11 +74,14 @@ export const viewport = {
 import { LoadingProvider } from "@/components/shared/others/LoadingProvider";
 import CookieConsent from "@/components/shared/CookieConsent";
 import FloatingSocialShare from "@/components/shared/others/FloatingSocialShare";
-import ChatBot from "@/components/shared/ChatBot";
+import ChatBotDeferred from "@/components/shared/ChatBotDeferred";
 
 export default function RootLayout({ children }) {
 	return (
 		<html lang="en" dir="ltr">
+			<head>
+				<link rel="preload" as="image" href="/images/hero/hero-poster.webp" type="image/webp" fetchPriority="high" />
+			</head>
 			<body className={`${bodyFont.variable} ${headingFont.variable} ${cormorantGaramond.variable} ${dmSans.variable} ${notoDevaragari.variable}`} suppressHydrationWarning>
 				<noscript>
 					<iframe
@@ -117,7 +120,7 @@ export default function RootLayout({ children }) {
 				<LoadingProvider>
 					{children}
 					<FloatingSocialShare />
-					<ChatBot />
+					<ChatBotDeferred />
 					<CookieConsent />
 					<SpeedInsights />
 					<Analytics />
