@@ -25,10 +25,12 @@ const smoothScrollToTop = () => {
       return;
     }
 
-    if (smoother) {
-      smoother.scrollTo(0, true);
-    } else {
-      window.scroll({ top: 0, left: 0, behavior: "smooth" });
+    if (href === "#top" || href === "#page-top") {
+      if (smoother) {
+        smoother.scrollTo(0, true);
+      } else {
+        window.scroll({ top: 0, left: 0, behavior: "smooth" });
+      }
     }
   };
 

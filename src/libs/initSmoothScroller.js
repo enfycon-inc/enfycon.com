@@ -6,16 +6,15 @@ const initSmoothScroller = () => {
 	// Expose ScrollSmoother on window for components (like TOCScrollHandler)
 	window.ScrollSmoother = ScrollSmoother;
 
-	// 1. Cleanly kill any existing instance FIRST before checking DOM
-	// This ensures smooth transitions when navigating between pages
+	const wrapper = document.querySelector("#smooth-wrapper");
+	const content = document.querySelector("#smooth-content");
+	if (!wrapper || !content) return () => {};
+
+	// 1. Cleanly kill any existing instance first
 	const existingSmoother = ScrollSmoother.get();
 	if (existingSmoother) {
 		existingSmoother.kill();
 	}
-
-	const wrapper = document.querySelector("#smooth-wrapper");
-	const content = document.querySelector("#smooth-content");
-	if (!wrapper || !content) return () => {};
 
 	gsap.config({
 		nullTargetWarn: false,
@@ -38,6 +37,7 @@ const initSmoothScroller = () => {
 		effects: true,
 		smoothTouch: 0.1,
 		ignoreMobileResize: true,
+		autoResize: false, // Critical: Disable GSAP's internal ResizeObserver which measures _maxScroll(wrapper) as 0 and resets scrollTop to 0 whenever content height changes!
 	});
 
 	// 3. Keep scroll height synchronized when dynamic content or images load

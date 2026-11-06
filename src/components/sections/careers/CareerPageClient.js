@@ -263,6 +263,9 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
 
   useEffect(() => {
     if (typeof window !== "undefined") {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
       const params = new URLSearchParams(window.location.search);
       const divParam = params.get("division");
       if (divParam === "india" || divParam === "global" || divParam === "us") {
@@ -276,15 +279,11 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
     setActiveDivision(div);
     setCurrentPage(1);
     setSelectedLocation("All Locations");
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      if (div === "all") {
-        url.searchParams.delete("division");
-      } else {
-        url.searchParams.set("division", div);
-      }
-      window.history.replaceState({}, "", url.toString());
-    }
+
+    // Smoothly scroll down to show the open roles without URL mutation / Next.js navigation resets
+    setTimeout(() => {
+      scrollToOpenings();
+    }, 40);
   };
 
   // Filter & Sort All Jobs Instantly (0ms latency, safe null handling)
@@ -577,16 +576,21 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
     setCurrentPage(1);
   };
 
-  const scrollToOpenings = () => {
+  const scrollToOpenings = (targetId = "openings-section") => {
     if (typeof window === "undefined") return;
-    const el = document.getElementById("openings-section");
+    const el = document.getElementById(targetId) || document.getElementById("openings-section");
     if (!el) return;
 
-    // 1. GSAP ScrollSmoother (if active on desktop)
+    const navOffset = 80;
+
+    // 1. GSAP ScrollSmoother (if active on desktop/laptop)
     if (window.ScrollSmoother && typeof window.ScrollSmoother.get === "function") {
       const smoother = window.ScrollSmoother.get();
-      if (smoother) {
-        smoother.scrollTo(el, true, "top 70px");
+      if (smoother && typeof smoother.scrollTop === "function" && typeof smoother.scrollTo === "function") {
+        const currentY = smoother.scrollTop();
+        const elTop = el.getBoundingClientRect().top;
+        const targetY = Math.max(0, currentY + elTop - navOffset);
+        smoother.scrollTo(targetY, true);
         setTimeout(() => {
           if (smoother.refresh) smoother.refresh();
         }, 150);
@@ -595,12 +599,12 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
     }
 
     // 2. Direct window.scrollTo calculation with sticky header offset
-    const navOffset = 80;
-    const elementPosition = el.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + (window.pageYOffset || document.documentElement.scrollTop || 0) - navOffset;
+    const currentY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    const elTop = el.getBoundingClientRect().top;
+    const offsetPosition = Math.max(0, currentY + elTop - navOffset);
 
     window.scrollTo({
-      top: Math.max(0, offsetPosition),
+      top: offsetPosition,
       behavior: "smooth",
     });
 
@@ -968,6 +972,10 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
                 </div>
 
                 <div
+                  onClick={() => scrollToOpenings()}
+                  role="button"
+                  tabIndex={0}
+                  title="Explore direct candidate openings"
                   style={{
                     position: "absolute",
                     top: "-16px",
@@ -981,7 +989,11 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
                     alignItems: "center",
                     gap: "10px",
                     backdropFilter: "blur(12px)",
+                    cursor: "pointer",
+                    transition: "transform 0.2s ease, border-color 0.2s ease",
                   }}
+                  onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.borderColor = "#818cf8"; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.borderColor = "rgba(99,120,255,0.35)"; }}
                 >
                   <div
                     style={{
@@ -1003,6 +1015,10 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
                 </div>
 
                 <div
+                  onClick={() => handleDivisionChange("india")}
+                  role="button"
+                  tabIndex={0}
+                  title="Click to view India domestic openings"
                   style={{
                     position: "absolute",
                     bottom: "-18px",
@@ -1016,7 +1032,11 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
                     alignItems: "center",
                     gap: "10px",
                     backdropFilter: "blur(12px)",
+                    cursor: "pointer",
+                    transition: "transform 0.2s ease, border-color 0.2s ease",
                   }}
+                  onMouseEnter={(e) => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.borderColor = "#38bdf8"; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.borderColor = "rgba(56,189,248,0.35)"; }}
                 >
                   <div
                     style={{
@@ -1384,6 +1404,8 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
                 <button
                   type="button"
                   onClick={() => handleDivisionChange("india")}
+                  aria-label="Filter by India Openings"
+                  title="View all India domestic staffing openings"
                   style={{
                     padding: "8px 18px",
                     borderRadius: "999px",
@@ -1401,7 +1423,7 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
                     gap: "8px",
                   }}
                 >
-                  <span>India Roles</span>
+                  <span>India Openings</span>
                   <span
                     style={{
                       background: activeDivision === "india" ? "rgba(255,255,255,0.22)" : "#f1f5f9",
@@ -2413,7 +2435,7 @@ export default function CareerPageClient({ initialJobs = [], initialLocations = 
                       {filteredJobs.length}
                     </span>
                     {activeDivision === "india" ? (
-                      <span style={{ color: "rgb(14, 14, 41)", fontWeight: 600, marginLeft: "4px" }}> (India Roles)</span>
+                      <span style={{ color: "rgb(14, 14, 41)", fontWeight: 600, marginLeft: "4px" }}> (India Openings)</span>
                     ) : activeDivision === "global" ? (
                       <span style={{ color: "#2563eb", fontWeight: 600, marginLeft: "4px" }}> (US &amp; Global Roles)</span>
                     ) : null}

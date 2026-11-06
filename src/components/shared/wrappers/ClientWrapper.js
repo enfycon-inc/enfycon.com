@@ -23,7 +23,8 @@ import tjStackAnimation from "@/libs/tjStackAnimation";
 import tjStackAnimation2 from "@/libs/tjStackAnimation2";
 import tjStackAnimation3 from "@/libs/tjStackAnimation3";
 import tjZoomInScroll from "@/libs/tjZoomInScroll";
-import { useEffect } from "react";
+import { useEffect, memo } from "react";
+
 const ClientWrapper = ({ disableWow = false }) => {
 	useEffect(() => {
 		if (!disableWow && typeof window !== "undefined") {
@@ -38,6 +39,7 @@ const ClientWrapper = ({ disableWow = false }) => {
 			if (cleanupHashScroll) cleanupHashScroll();
 		};
 	}, [disableWow]);
+
 	useGSAP((context, contextSafe) => {
 		const cleanupSmoother = initSmoothScroller();
 		tjRightSwipeAnimation();
@@ -73,8 +75,9 @@ const ClientWrapper = ({ disableWow = false }) => {
 			if (rafId) cancelAnimationFrame(rafId);
 			if (cleanupSmoother) cleanupSmoother();
 		};
-	});
+	}, []);
+
 	return null;
 };
 
-export default ClientWrapper;
+export default memo(ClientWrapper);
