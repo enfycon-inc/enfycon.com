@@ -23,19 +23,11 @@ export const ORGANIZATION_SCHEMA = {
   "address": [
     {
       "@type": "PostalAddress",
-      "streetAddress": "3921 Long Prairie Road, Building 5",
-      "addressLocality": "Flower Mound",
-      "addressRegion": "TX",
-      "postalCode": "75028",
+      "streetAddress": "6500 Emerald Parkway, Suite 100",
+      "addressLocality": "Dublin",
+      "addressRegion": "OH",
+      "postalCode": "43016",
       "addressCountry": "US"
-    },
-    {
-      "@type": "PostalAddress",
-      "streetAddress": "N4/345, Block N4, IRC Village",
-      "addressLocality": "Bhubaneswar",
-      "addressRegion": "Odisha",
-      "postalCode": "751015",
-      "addressCountry": "IN"
     },
     {
       "@type": "PostalAddress",
@@ -43,14 +35,6 @@ export const ORGANIZATION_SCHEMA = {
       "addressLocality": "Visakhapatnam",
       "addressRegion": "Andhra Pradesh",
       "postalCode": "530048",
-      "addressCountry": "IN"
-    },
-    {
-      "@type": "PostalAddress",
-      "streetAddress": "Unit No. 308 & 309, Jains Sadguru Image's Capital Park, Madhapur",
-      "addressLocality": "Hyderabad",
-      "addressRegion": "Telangana",
-      "postalCode": "500084",
       "addressCountry": "IN"
     }
   ],
@@ -140,7 +124,7 @@ export const HOMEPAGE_SCHEMA = [
         "name": "Where does enfycon operate?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "enfycon operates across three major regions — USA (Flower Mound, TX), India (Bhubaneswar and Hyderabad), and UAE. We serve global clients across these and other markets."
+          "text": "enfycon operates across USA (Dublin, Ohio) and India (Visakhapatnam). We serve global clients across North America, India, and international markets."
         }
       },
       {
@@ -148,7 +132,7 @@ export const HOMEPAGE_SCHEMA = [
         "name": "What is enfycon's track record?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "With over 20 years of experience, enfycon has achieved a 98% client satisfaction rate and serves clients across USA, India, and UAE, with a mission to digitally transform over a million businesses worldwide."
+          "text": "With over 20 years of experience, enfycon has achieved a 98% client satisfaction rate and serves clients across the USA, India, and global markets, with a mission to digitally transform over a million businesses worldwide."
         }
       },
       {
@@ -298,10 +282,10 @@ export const GCC_PAGE_SCHEMA = [
       },
       {
         "@type": "Question",
-        "name": "Where are enfycon's GCC facilities located in India?",
+        "name": "Where are enfycon's facilities located in India?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "enfycon operates GCC facilities in Bhubaneswar (N4/345, Block N4, IRC Village, Odisha 751015) and Hyderabad (Unit No. 308 & 309, Jains Sadguru Image's Capital Park, Madhapur, Hyderabad 500084)."
+          "text": "enfycon operates facilities in Visakhapatnam (Hill No 2, Plot C2, IT PARK Rushikonda, Andhra Pradesh 530048)."
         }
       },
       {
@@ -1159,16 +1143,16 @@ export const CONTACT_PAGE_SCHEMA = [
     "email": "office@enfycon.com",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "3921 Long Prairie Road, Building 5",
-      "addressLocality": "Flower Mound",
-      "addressRegion": "TX",
-      "postalCode": "75028",
+      "streetAddress": "6500 Emerald Parkway, Suite 100",
+      "addressLocality": "Dublin",
+      "addressRegion": "OH",
+      "postalCode": "43016",
       "addressCountry": "US"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 33.0537,
-      "longitude": -97.0701
+      "latitude": 40.0992,
+      "longitude": -83.1141
     },
     "url": "https://www.enfycon.com/contact-us",
     "priceRange": "$$"
@@ -1181,7 +1165,7 @@ export const CONTACT_PAGE_SCHEMA = [
         "name": "How can I get in touch with enfycon?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can reach enfycon by phone at +1 201.201.7078, by email at office@enfycon.com, or by submitting the contact form on this page. Our global offices are located in Flower Mound, TX (USA), Bhubaneswar and Hyderabad (India). We typically respond within one business day."
+          "text": "You can reach enfycon by phone at +1 216.888.3007, by email at office@enfycon.com, or by submitting the contact form on this page. Our global offices are located in Dublin, OH (USA) and Visakhapatnam (India). We typically respond within one business day."
         }
       },
       {
@@ -1287,7 +1271,7 @@ export function buildJobPostingSchemas(jobs = []) {
         "@type": "Place",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": job.location || (isIndia ? "Bengaluru" : "Flower Mound"),
+          "addressLocality": job.location || (isIndia ? "Visakhapatnam" : "Dublin"),
           "addressCountry": isIndia ? "IN" : "US"
         }
       },

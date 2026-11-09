@@ -104,6 +104,16 @@ const nextConfig = {
 				destination: "/contact-us",
 				permanent: true,
 			},
+			{
+				source: "/team",
+				destination: "/about",
+				permanent: false,
+			},
+			{
+				source: "/team/:id*",
+				destination: "/about",
+				permanent: false,
+			},
 
 			{
 				source: "/services/digital-engineering/us-it-staffing",

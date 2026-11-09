@@ -4,22 +4,16 @@
     "mission": "Empowering global organizations through AI-driven digital transformation, GCC enablement, and Digital Engineering.",
     "locations": [
       {
-        "city": "Flower Mound",
-        "state": "Texas",
-        "type": "Global HQ"
+        "city": "Dublin",
+        "state": "Ohio",
+        "country": "USA",
+        "type": "USA Office"
       },
       {
-        "city": "Bhubaneswar",
+        "city": "Visakhapatnam",
+        "state": "Andhra Pradesh",
         "country": "India",
-        "type": "India Offshore Development Center (ODC)"
-      },
-      {
-        "city": "Hyderabad",
-        "country": "India"
-      },
-      {
-        "city": "Dubai",
-        "country": "UAE"
+        "type": "India Office"
       }
     ],
     "contact": {

@@ -6,83 +6,23 @@ import Link from "next/link";
 const locations = [
     {
         id: 1,
-        title: "Texas(HQ), USA",
-        region: "usa",
-        regionName: "USA (North America)",
-        address: "3921 Long Prairie Road, Building 5, Flower Mound, TX 75208",
-        phone: "+1 201.201.7878",
-        email: "texas@enfycon.com",
-        image: "/images/locations/texas.png",
-    },
-    {
-        id: 2,
         title: "Ohio, USA",
         region: "usa",
         regionName: "USA (North America)",
-        address: "6500 Emerald Parkway, Suite 100 Dublin, Ohio 43016",
+        address: "6500 Emerald Parkway, Suite 100, Dublin, Ohio 43016",
         phone: "+1 216.888.3007",
         email: "ohio@enfycon.com",
         image: "/images/locations/ohio.png",
     },
     {
-        id: 3,
-        title: "Delaware, USA",
-        region: "usa",
-        regionName: "USA (North America)",
-        address: "112 Capitol Trail, Suite A33, Newark DE 19711",
-        phone: "+1 302.273.1130",
-        email: "delaware@enfycon.com",
-        image: "/images/locations/delaware.png",
-    },
-    {
-        id: 7,
-        title: "Dubai, UAE",
-        region: "uae",
-        regionName: "UAE (Middle East)",
-        address: "Dubai / Abu Dhabi, United Arab Emirates",
-        phone: "+1 201.201.7078",
-        email: "uae@enfycon.com",
-        image: "/images/locations/dubai.jpg",
-    },
-    {
-        id: 8,
-        title: "Bengaluru, India",
-        region: "india",
-        regionName: "India",
-        address: "Tower D, IBC Knowledge Park, Bannerghatta Main Road, Bengaluru, Karnataka 560029",
-        phone: "+91 6372770193",
-        email: "bengaluru@enfycon.com",
-        image: "/images/locations/bengaluru-office.jpg",
-    },
-    {
-        id: 5,
-        title: "Visakhapatnam, India",
+        id: 2,
+        title: "Visakhapatnam (Vizag), India",
         region: "india",
         regionName: "India",
         address: "Hill No 2, Plot C2, IT PARK Rushikonda, Visakhapatnam, Andhra Pradesh 530048",
         phone: "+91 6372770193",
         email: "vizag@enfycon.com",
         image: "/images/locations/visakhapatnam.jpg",
-    },
-    {
-        id: 4,
-        title: "Bhubaneswar, India",
-        region: "india",
-        regionName: "India",
-        address: "N4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015",
-        phone: "+91 6372770193",
-        email: "odc@enfycon.com",
-        image: "/images/locations/bhubaneswar.jpg",
-    },
-    {
-        id: 6,
-        title: "Hyderabad, India",
-        region: "india",
-        regionName: "India",
-        address: "Unit No. 308 & 309, Jains Sadguru Image's Capital Park, Image Gardens Road, Madhapur, Hyderabad, Telangana 500084",
-        phone: "+91 6372770193",
-        email: "hyderabad@enfycon.com",
-        image: "/images/locations/hyderabad.jpg",
     },
 ];
 
@@ -98,8 +38,6 @@ const LocationSection = ({ id }) => {
                 setActiveRegion("usa");
             } else if (hash.includes("india")) {
                 setActiveRegion("india");
-            } else if (hash.includes("uae")) {
-                setActiveRegion("uae");
             } else if (hash.includes("locations")) {
                 setActiveRegion("all");
             }
@@ -159,34 +97,25 @@ const LocationSection = ({ id }) => {
                                 onClick={() => setActiveRegion("usa")}
                                 style={{ fontSize: "0.95rem" }}
                             >
-                                USA
+                                Ohio, USA
                             </button>
                             <button
                                 className={`btn px-4 py-2 rounded-pill font-weight-bold transition-all ${activeRegion === "india" ? "btn-primary text-white shadow-sm" : "btn-link text-dark text-decoration-none"}`}
                                 onClick={() => setActiveRegion("india")}
                                 style={{ fontSize: "0.95rem" }}
                             >
-                                India
-                            </button>
-                            <button
-                                className={`btn px-4 py-2 rounded-pill font-weight-bold transition-all ${activeRegion === "uae" ? "btn-primary text-white shadow-sm" : "btn-link text-dark text-decoration-none"}`}
-                                onClick={() => setActiveRegion("uae")}
-                                style={{ fontSize: "0.95rem" }}
-                            >
-                                UAE
+                                Vizag, India
                             </button>
                         </div>
                     </div>
                 </div>
 
-                {/* Location Cards Grid (4 on row 1, 4 on row 2) */}
+                {/* Location Cards Grid */}
                 <div className="row row-gap-4 justify-content-center">
                     {filteredLocations.map((loc, index) => {
                         const colClass = filteredLocations.length === 1
-                            ? "col-xl-5 col-lg-6 col-md-8"
-                            : (filteredLocations.length === 3
-                                ? "col-xl-4 col-lg-4 col-md-6"
-                                : "col-xl-3 col-lg-3 col-md-6");
+                            ? "col-xl-6 col-lg-7 col-md-9"
+                            : "col-xl-5 col-lg-6 col-md-6";
 
                         return (
                             <div key={loc.id} className={colClass}>

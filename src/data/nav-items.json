@@ -44,19 +44,13 @@
 			},
 			{
 				"id": 2,
-				"name": "People & Leadership",
+				"name": "People & Culture",
 				"items": [
 					{
 						"id": 1,
 						"name": "People & Culture",
 						"icon": "fa-light fa-heart",
 						"path": "/our-culture"
-					},
-					{
-						"id": 2,
-						"name": "Leadership Team",
-						"icon": "fa-light fa-users",
-						"path": "/team"
 					}
 				]
 			},
@@ -100,12 +94,6 @@
 						"name": "India",
 						"icon": "fa-light fa-globe-asia",
 						"path": "/about#locations-india"
-					},
-					{
-						"id": 3,
-						"name": "UAE",
-						"icon": "fa-light fa-earth-middle-east",
-						"path": "/about#locations-uae"
 					}
 				]
 			}

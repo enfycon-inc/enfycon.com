@@ -59,8 +59,8 @@ export const footerData = {
     ],
     contactInfo: {
         description: "Accelerating your digital future with AI-driven innovation and engineering excellence.",
-        address: "3921 Long Prairie Road, Building 5, Flower Mound, TX 75028, United States",
-        phone: "+1 201.201.7078",
+        address: "6500 Emerald Parkway, Suite 100, Dublin, OH 43016, USA | IT PARK Rushikonda, Visakhapatnam, India",
+        phone: "+1 216.888.3007",
         email: "office@enfycon.com"
     }
 };

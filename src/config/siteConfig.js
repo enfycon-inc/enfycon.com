@@ -23,7 +23,7 @@ export const siteConfig = {
     },
 
     // Operating Regions
-    regions: ["USA", "India", "UAE"],
+    regions: ["USA", "India"],
 
     // API Configuration
     blogApiUrl: (process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://wp.enfycon.com").replace(/\/$/, ""),

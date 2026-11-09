@@ -79,20 +79,14 @@ function buildKnowledgeItems() {
       topic: "Global Locations & Offices",
       content:
         "enfycon operates global office locations across North America and India:\n" +
-        "• Texas HQ (USA): 3921 Long Prairie Road, Building 5, Flower Mound, TX 75208 | Phone: +1 201.201.7878 | Email: texas@enfycon.com / office@enfycon.com\n" +
-        "• Vizag Office (India): Hill No 2, Plot C2, IT PARK Rushikonda, Visakhapatnam, Andhra Pradesh 530048 | Phone: +91 6372770193 | Email: vizag@enfycon.com\n" +
-        "• Bhubaneswar ODC (India): N4/345, Block N4, IRC Village, Bhubaneswar, Odisha 751015 | Phone: +91 6372770193 | Email: odc@enfycon.com\n" +
-        "• Hyderabad Office (India): Unit 308 & 309, Jains Sadguru Capital Park, Madhapur, Hyderabad, Telangana 500084 | Phone: +91 6372770193 | Email: hyderabad@enfycon.com\n" +
         "• Ohio Office (USA): 6500 Emerald Parkway, Suite 100, Dublin, OH 43016 | Phone: +1 216.888.3007 | Email: ohio@enfycon.com\n" +
-        "• Delaware Office (USA): 112 Capitol Trail, Suite A33, Newark, DE 19711 | Phone: +1 302.273.1130 | Email: delaware@enfycon.com\n" +
-        "• UAE Presence: Middle East expansion serving regional enterprise clients.",
+        "• Vizag Office (India): Hill No 2, Plot C2, IT PARK Rushikonda, Visakhapatnam, Andhra Pradesh 530048 | Phone: +91 6372770193 | Email: vizag@enfycon.com\n",
     },
     {
       topic: "Contact Information",
       content:
-        "General Inquiries: office@enfycon.com | USA Phone: +1 (201) 201-7078\n" +
-        "India ODC & Operations: odc@enfycon.com | India Phone: +91 6372770193 / +91 674 351 3070\n" +
-        "Vizag Office: vizag@enfycon.com | Hyderabad Office: hyderabad@enfycon.com\n" +
+        "General Inquiries: office@enfycon.com | USA Phone: +1 216.888.3007\n" +
+        "India Office: vizag@enfycon.com | India Phone: +91 6372770193\n" +
         "Website: https://www.enfycon.com",
     },
     {
@@ -206,6 +200,7 @@ async function sync() {
 
   console.log(`✅ [SyncKnowledge] Successfully synchronized ${inserted?.length || 0} knowledge records to Supabase!`);
   console.log('🔒 Leads and sessions remained 100% untouched.');
+  process.exit(0);
 }
 
 sync().catch(err => {
@@ -214,5 +209,6 @@ sync().catch(err => {
     process.exit(1);
   } else {
     console.warn('[SyncKnowledge] Non-fatal in postbuild — deployment will proceed.');
+    process.exit(0);
   }
 });

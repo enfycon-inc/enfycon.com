@@ -99,9 +99,12 @@ const Footer2 = () => {
 											className="d-block text-uppercase mb-1"
 											style={{ fontSize: "10px", letterSpacing: "0.08em", color: "rgba(255, 255, 255, 0.55)", fontWeight: "600" }}
 										>
-											HEADQUARTERS
+											GLOBAL OFFICES
 										</small>
-										<p className="address mb-0" style={{ fontSize: "13px", lineHeight: "1.4", color: "rgba(255, 255, 255, 0.75)" }}>{footerData.contactInfo.address}</p>
+										<p className="address mb-0" style={{ fontSize: "13px", lineHeight: "1.4", color: "rgba(255, 255, 255, 0.75)" }}>
+											<strong>USA:</strong> 6500 Emerald Parkway, Suite 100, Dublin, OH 43016<br />
+											<strong>India:</strong> Hill No 2, Plot C2, IT PARK Rushikonda, Visakhapatnam 530048
+										</p>
 									</div>
 									<ul className="list-unstyled mb-0">
 										<li className="mb-1.5">
@@ -210,7 +213,7 @@ const Footer2 = () => {
 									GLOBAL
 								</span>
 								<h6 className="text-white fw-bold mb-1" style={{ fontSize: "14px", letterSpacing: "0.3px" }}>
-									USA | INDIA | UAE | GLOBAL MARKETS
+									USA | INDIA | GLOBAL MARKETS
 								</h6>
 								<p className="mb-0" style={{ fontSize: "12.5px", color: "rgba(255, 255, 255, 0.8)", lineHeight: "1.4" }}>
 									Global enterprise delivery across North America, APAC, and Middle East.

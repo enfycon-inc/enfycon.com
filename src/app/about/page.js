@@ -19,7 +19,6 @@ import HeaderSpace from "@/components/shared/others/HeaderSpace";
 import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import CsrProjects from "@/components/sections/csr/CsrProjects";
 import { csrData } from "@/data/csrData";
-import TabbedLeadershipTeam from "@/components/sections/teams/TabbedLeadershipTeam";
 import { constructMetadata } from "@/libs/seo";
 import Services9 from "@/components/sections/services/Services9";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
@@ -67,10 +66,8 @@ export default function About() {
 						{/* <History1 /> */}
 						<Services9 id="history" />
 
-						{/* Leadership Team Section embedded in About page */}
-						<div id="leadership">
-							<TabbedLeadershipTeam />
-						</div>
+						{/* Leadership Team Section hidden per requirement */}
+
 
 						<Features3 id="feature3" />
 

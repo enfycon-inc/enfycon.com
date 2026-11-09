@@ -43,7 +43,7 @@ export function getDynamicKnowledge() {
     },
     {
       topic: "Global Locations",
-      content: "HQ: Flower Mound, Texas, USA. India ODC: Bhubaneswar, Odisha. Offices in Vizag, Hyderabad, Ohio, Delaware, and UAE. Turnkey 40,000 sq. ft. facility dedicated for GCC Enablement clients.",
+      content: "USA Office: Dublin, Ohio. India Office: Visakhapatnam (Vizag), Andhra Pradesh. Delivering technology and enterprise engineering solutions globally.",
     },
     {
       topic: "Contact Information",

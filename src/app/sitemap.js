@@ -118,7 +118,6 @@ export default async function sitemap() {
         "/privacy-policy",
         "/cookie-policy",
         "/terms-and-conditions",
-        "/team",
         ...(SHOW_GCC_SOLUTIONS ? ["/global-capability-center"] : []),
         "/media-kit",
         "/candidate-awareness-notice",
