@@ -20,7 +20,7 @@ const MobileNavbar = () => {
 	const companyNav = getNavByName("Company");
 	const careerNav = getNavByName("Career");
 	const blogsNav = getNavByName("Blogs");
-	const SHOW_CAREER_NAV = true; // Enabled for /career4 live Ceipal ATS portal
+	const SHOW_CAREER_NAV = false; // Enabled for /career4 live Ceipal ATS portal
 	return (
 		<div className="hamburger_menu">
 			<div className="mobile_menu mean-container">
