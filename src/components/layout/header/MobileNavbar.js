@@ -21,7 +21,6 @@ const MobileNavbar = () => {
 	const careerNav = getNavByName("Career");
 	const blogsNav = getNavByName("Blogs");
 	const SHOW_CAREER_NAV = SHOW_CAREERS; // Controlled via siteConfig.features.showCareers
-	const SHOW_CAREER_NAV = false; // Enabled for /career4 live Ceipal ATS portal
 	return (
 		<div className="hamburger_menu">
 			<div className="mobile_menu mean-container">

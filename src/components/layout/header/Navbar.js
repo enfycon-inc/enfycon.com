@@ -66,7 +66,6 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 	const careerNav = getActiveNavByName("Career");
 	const blogsNav = getActiveNavByName("Blogs");
 	const SHOW_CAREER_NAV = SHOW_CAREERS; // Controlled via siteConfig.features.showCareers
-	const SHOW_CAREER_NAV = false; // Enabled for /career4 live Ceipal ATS portals
 
 	const closeMenu = () => {
 		setIsMenuForcedClosed(true);
