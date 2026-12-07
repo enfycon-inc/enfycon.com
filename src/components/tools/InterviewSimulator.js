@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { triggerLeadModal } from '@/utils/leadModal';
+import { SHOW_CAREERS } from '@/config/siteConfig';
 import { 
   Mic, 
   Video, 
@@ -433,7 +434,7 @@ export default function InterviewSimulator() {
                       Use your performance report to fine-tune your actual interview strategy and stand out.
                     </p>
                     <button 
-                      onClick={() => window.location.href = '/career'}
+                      onClick={() => window.location.href = SHOW_CAREERS ? '/career' : '/contact-us'}
                       style={{ background: BRAND_COLOR, color: '#fff', padding: '12px 36px', borderRadius: '100px', fontWeight: 900, fontSize: '15px', border: 'none', cursor: 'pointer', boxShadow: '0 4px 12px rgba(247,37,133,0.3)' }}
                     >
                       Book a Consultation <ArrowRight size={16} style={{ marginLeft: '8px' }} />

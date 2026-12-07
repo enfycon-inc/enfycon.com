@@ -1,4 +1,5 @@
 import { getNormalizedCareerJobs } from "@/libs/jobNormalizer";
+import { SHOW_CAREERS } from "@/config/siteConfig";
 
 export const revalidate = 3600; // Hourly revalidation
 
@@ -9,6 +10,10 @@ function escapeCdata(str) {
 }
 
 export async function GET() {
+  if (!SHOW_CAREERS) {
+    return new Response("Not Found", { status: 404 });
+  }
+
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.enfycon.com").replace(/\/$/, "");
 
   let jobs = [];

@@ -3,7 +3,7 @@ import { serviceCategories } from "@/data/servicesData";
 import { productsData } from "@/data/productsData";
 import { industriesData } from "@/data/industriesData";
 import { getNormalizedCareerJobs } from "@/libs/jobNormalizer";
-import { SHOW_GCC_SOLUTIONS, SHOW_INDUSTRIES, isProductVisible } from "@/config/siteConfig";
+import { SHOW_GCC_SOLUTIONS, SHOW_INDUSTRIES, SHOW_CAREERS, isProductVisible } from "@/config/siteConfig";
 
 export const revalidate = 3600;
 
@@ -66,39 +66,41 @@ export default async function sitemap() {
 
     // 5. Dynamic Job Listing URLs — strictly active, verified requisitions
     let jobUrls = [];
-    try {
-        const jobsData = await getNormalizedCareerJobs();
-        const jobs = Array.isArray(jobsData?.jobs) ? jobsData.jobs : [];
-        const seenSlugs = new Set();
+    if (SHOW_CAREERS) {
+        try {
+            const jobsData = await getNormalizedCareerJobs();
+            const jobs = Array.isArray(jobsData?.jobs) ? jobsData.jobs : [];
+            const seenSlugs = new Set();
 
-        jobUrls = jobs
-            .filter(job => job && job.status === "active" && job.isEligibleForJobPosting && job.cleanJobCode)
-            .filter(job => {
-                if (seenSlugs.has(job.cleanJobCode)) return false;
-                seenSlugs.add(job.cleanJobCode);
-                return true;
-            })
-            .map((job) => {
-                const entry = {
-                    url: `${baseUrl}/career/${job.cleanJobCode}`,
-                    changeFrequency: "weekly",
-                    priority: 0.85,
-                };
-                // Only provide lastModified if verified timestamp exists; never invent Date.now()
-                const rawTimestamp = job.dateModified || job.datePosted;
-                if (rawTimestamp) {
-                    const parsed = new Date(rawTimestamp);
-                    if (!isNaN(parsed.getTime())) {
-                        entry.lastModified = parsed;
+            jobUrls = jobs
+                .filter(job => job && job.status === "active" && job.isEligibleForJobPosting && job.cleanJobCode)
+                .filter(job => {
+                    if (seenSlugs.has(job.cleanJobCode)) return false;
+                    seenSlugs.add(job.cleanJobCode);
+                    return true;
+                })
+                .map((job) => {
+                    const entry = {
+                        url: `${baseUrl}/career/${job.cleanJobCode}`,
+                        changeFrequency: "weekly",
+                        priority: 0.85,
+                    };
+                    // Only provide lastModified if verified timestamp exists; never invent Date.now()
+                    const rawTimestamp = job.dateModified || job.datePosted;
+                    if (rawTimestamp) {
+                        const parsed = new Date(rawTimestamp);
+                        if (!isNaN(parsed.getTime())) {
+                            entry.lastModified = parsed;
+                        }
                     }
-                }
-                return entry;
-            });
-        if (jobUrls.length > 0) {
-            console.log(`[Sitemap] Added ${jobUrls.length} verified active job URLs.`);
+                    return entry;
+                });
+            if (jobUrls.length > 0) {
+                console.log(`[Sitemap] Added ${jobUrls.length} verified active job URLs.`);
+            }
+        } catch (error) {
+            console.warn("[Sitemap] Could not fetch live job listings for sitemap:", error?.message || error);
         }
-    } catch (error) {
-        console.warn("[Sitemap] Could not fetch live job listings for sitemap:", error?.message || error);
     }
 
     // 6. Static Routes — strictly active, publicly visible pages
@@ -110,7 +112,7 @@ export default async function sitemap() {
         "/services",
         "/products",
         "/contact-us",
-        "/career",
+        ...(SHOW_CAREERS ? ["/career"] : []),
         "/csr",
         "/corporate-sustainability",
         "/our-culture",
@@ -142,7 +144,7 @@ export default async function sitemap() {
         "/about": 0.95,
         "/services": 0.94,
         "/products": 0.92,
-        "/career": 0.92,         // Career is a key conversion page — high priority
+        ...(SHOW_CAREERS ? { "/career": 0.92 } : {}), // Career is a key conversion page — high priority
         "/blogs": 0.89,
         "/contact-us": 0.88,
         ...(SHOW_GCC_SOLUTIONS ? { "/global-capability-center": 0.93 } : {}),
@@ -150,7 +152,7 @@ export default async function sitemap() {
     };
 
     const sitelinkFrequencies = {
-        "/career": "daily",      // Jobs change daily — crawl frequently
+        ...(SHOW_CAREERS ? { "/career": "daily" } : {}), // Jobs change daily — crawl frequently
         "": "daily",
         "/blogs": "weekly",
     };

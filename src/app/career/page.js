@@ -1,8 +1,10 @@
 import React from "react";
+import { notFound } from "next/navigation";
 import SchemaMarkup from "@/components/shared/SchemaMarkup";
 import { CAREER_PAGE_SCHEMA } from "@/data/schema";
 import { getNormalizedCareerJobs } from "@/libs/jobNormalizer";
 import CareerPageClient from "@/components/sections/careers/CareerPageClient";
+import { SHOW_CAREERS } from "@/config/siteConfig";
 
 export const revalidate = 3600; // Hourly server cache revalidation
 
@@ -22,6 +24,10 @@ export const metadata = {
 };
 
 export default async function CareerPage() {
+  if (!SHOW_CAREERS) {
+    notFound();
+  }
+
   const normalizedData = await getNormalizedCareerJobs();
   const jobs = normalizedData?.jobs || [];
   const locations = normalizedData?.locations || ["All Locations", "Remote"];

@@ -33,12 +33,14 @@ export const siteConfig = {
         showIndustries: false,
         showGccSolutions: false,
         showAllProducts: false, // Set to true to restore all 9 products across the site
+        showCareers: false, // Set to true to restore career page and navigation visibility
     },
 };
 
 export const SHOW_INDUSTRIES = siteConfig.features.showIndustries;
 export const SHOW_GCC_SOLUTIONS = siteConfig.features.showGccSolutions;
 export const SHOW_ALL_PRODUCTS = siteConfig.features.showAllProducts;
+export const SHOW_CAREERS = siteConfig.features.showCareers;
 
 // Active products to keep visible when showAllProducts is false
 export const ACTIVE_PRODUCT_NAMES = ["enfysync", "tenderlinked"];

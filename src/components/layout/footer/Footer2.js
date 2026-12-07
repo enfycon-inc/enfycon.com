@@ -2,7 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { footerData } from "@/data/footerData";
-import { SHOW_INDUSTRIES, isProductVisible } from "@/config/siteConfig";
+import { SHOW_INDUSTRIES, SHOW_CAREERS, isProductVisible } from "@/config/siteConfig";
 
 const industriesCol1 = [
 	{ label: "Banking & Financial Services (BFSI)", link: "/industries/banking-financial-services" },
@@ -186,7 +186,9 @@ const Footer2 = () => {
 							<div className="footer-widget widget-nav-menu">
 								<h5 className="title">Company</h5>
 								<ul className="list-unstyled mb-0">
-									{footerData.company.map((item, index) => (
+									{footerData.company
+										.filter((item) => SHOW_CAREERS || item.link !== "/career")
+										.map((item, index) => (
 										<li key={index} className="mb-2">
 											<Link href={item.link}>{item.label}</Link>
 										</li>

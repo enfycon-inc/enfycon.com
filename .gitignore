@@ -39,6 +39,10 @@ yarn-error.log*
 # Local draft routes (excluded from production & Vercel)
 src/app/home-2/
 
+# Local notes & scratch scripts (never deploy or commit secrets)
+/brain/
+/scratch/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

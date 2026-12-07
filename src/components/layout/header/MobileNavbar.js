@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import MobileMenuItem from "./MobileMenuItem";
 import { usePathname } from "next/navigation";
-import { SHOW_INDUSTRIES, SHOW_GCC_SOLUTIONS } from "@/config/siteConfig";
+import { SHOW_INDUSTRIES, SHOW_GCC_SOLUTIONS, SHOW_CAREERS } from "@/config/siteConfig";
 
 const MobileNavbar = () => {
 	const pathname = usePathname();
@@ -20,7 +20,7 @@ const MobileNavbar = () => {
 	const companyNav = getNavByName("Company");
 	const careerNav = getNavByName("Career");
 	const blogsNav = getNavByName("Blogs");
-	const SHOW_CAREER_NAV = true; // Enabled for /career4 live Ceipal ATS portal
+	const SHOW_CAREER_NAV = SHOW_CAREERS; // Controlled via siteConfig.features.showCareers
 	return (
 		<div className="hamburger_menu">
 			<div className="mobile_menu mean-container">

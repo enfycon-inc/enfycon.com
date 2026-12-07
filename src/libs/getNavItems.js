@@ -1,5 +1,5 @@
 import navItems from "../data/nav-items.json";
-import { SHOW_INDUSTRIES, SHOW_GCC_SOLUTIONS, isProductVisible } from "@/config/siteConfig";
+import { SHOW_INDUSTRIES, SHOW_GCC_SOLUTIONS, SHOW_CAREERS, isProductVisible } from "@/config/siteConfig";
 
 const getNavItems = () => {
     let items = navItems || [];
@@ -8,6 +8,9 @@ const getNavItems = () => {
     }
     if (!SHOW_GCC_SOLUTIONS) {
         items = items.filter((item) => item?.name !== "GCC Solutions");
+    }
+    if (!SHOW_CAREERS) {
+        items = items.filter((item) => item?.name !== "Career");
     }
     items = items.map((item) => {
         if (item?.name === "Products" && item?.submenu) {

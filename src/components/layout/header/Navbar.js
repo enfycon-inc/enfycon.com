@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import useActiveLink from "@/hooks/useActiveLink";
 import getNavItems from "@/libs/getNavItems";
 import Link from "next/link";
-import { SHOW_INDUSTRIES, SHOW_GCC_SOLUTIONS } from "@/config/siteConfig";
+import { SHOW_INDUSTRIES, SHOW_GCC_SOLUTIONS, SHOW_CAREERS } from "@/config/siteConfig";
 
 const PRODUCT_HIGHLIGHTS = {
 	"enfysync": {
@@ -65,7 +65,7 @@ const Navbar = ({ headerType, isStickyHeader }) => {
 	const companyNav = getActiveNavByName("Company");
 	const careerNav = getActiveNavByName("Career");
 	const blogsNav = getActiveNavByName("Blogs");
-	const SHOW_CAREER_NAV = false; // Enabled for /career4 live Ceipal ATS portal
+	const SHOW_CAREER_NAV = SHOW_CAREERS; // Controlled via siteConfig.features.showCareers
 
 	const closeMenu = () => {
 		setIsMenuForcedClosed(true);

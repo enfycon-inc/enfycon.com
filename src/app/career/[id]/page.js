@@ -8,6 +8,7 @@ import ClientWrapper from "@/components/shared/wrappers/ClientWrapper";
 import { getJobByIdOrCode } from "@/libs/ceipalV2Client";
 import { constructMetadata } from "@/libs/seo";
 import { generateJobSchema } from "@/data/schema";
+import { SHOW_CAREERS } from "@/config/siteConfig";
 import JobDetailClient from "./JobDetailClient";
 
 // React.cache memoizes job lookup per HTTP request lifecycle, deduplicating between generateMetadata and JobDetailPage
@@ -16,6 +17,14 @@ const getCachedJob = cache(async (id) => {
 });
 
 export async function generateMetadata({ params }) {
+  if (!SHOW_CAREERS) {
+    return constructMetadata({
+      title: "Page Not Found | enfycon",
+      description: "The requested page could not be found.",
+      noIndex: true,
+    });
+  }
+
   const resolvedParams = await params;
   const id = resolvedParams?.id;
   const job = await getCachedJob(id);
@@ -66,6 +75,10 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function JobDetailPage({ params }) {
+  if (!SHOW_CAREERS) {
+    notFound();
+  }
+
   const resolvedParams = await params;
   const id = resolvedParams?.id;
   const job = await getCachedJob(id);

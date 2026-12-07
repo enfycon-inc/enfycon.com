@@ -1,4 +1,6 @@
+import { notFound } from "next/navigation";
 import { constructMetadata } from "@/libs/seo";
+import { SHOW_CAREERS } from "@/config/siteConfig";
 
 export async function generateMetadata({ params }) {
   return constructMetadata({
@@ -9,6 +11,10 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function PrintJobPage({ params }) {
+  if (!SHOW_CAREERS) {
+    notFound();
+  }
+
   const resolvedParams = await params;
   const id = resolvedParams?.id;
   const job = await getJobByIdOrCode(id);
