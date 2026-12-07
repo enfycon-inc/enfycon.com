@@ -1,4 +1,4 @@
-import { Mona_Sans, Cormorant_Garamond, DM_Sans, Noto_Sans_Devanagari } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "react-range-slider-input/dist/style.css";
 import "swiper/css";
@@ -20,40 +20,67 @@ import "./tailwind.css";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from "@vercel/analytics/next"
 
-const bodyFont = Mona_Sans({
+const bodyFont = localFont({
+	src: [
+		{
+			path: "./fonts/mona-sans-latin.woff2",
+			weight: "400 700",
+			style: "normal",
+		},
+	],
 	variable: "--tj-ff-body",
-	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"],
-	style: ["normal"],
 	display: "swap",
 });
-const headingFont = Mona_Sans({
+const headingFont = localFont({
+	src: [
+		{
+			path: "./fonts/mona-sans-latin.woff2",
+			weight: "400 700",
+			style: "normal",
+		},
+	],
 	variable: "--tj-ff-heading",
-	subsets: ["latin"],
-	weight: ["400", "500", "600", "700"],
-	style: ["normal"],
 	display: "swap",
 });
 
-const cormorantGaramond = Cormorant_Garamond({
+const cormorantGaramond = localFont({
+	src: [
+		{
+			path: "./fonts/cormorant-garamond-latin.woff2",
+			weight: "300 700",
+			style: "normal",
+		},
+		{
+			path: "./fonts/cormorant-garamond-italic-latin.woff2",
+			weight: "300 700",
+			style: "italic",
+		},
+	],
 	variable: "--tj-ff-philosophy-heading",
-	subsets: ["latin"],
-	weight: ["300", "400", "500", "600", "700"],
-	style: ["normal", "italic"],
 	display: "swap",
 });
 
-const dmSans = DM_Sans({
+const dmSans = localFont({
+	src: [
+		{
+			path: "./fonts/dm-sans-latin.woff2",
+			weight: "300 700",
+			style: "normal",
+		},
+	],
 	variable: "--tj-ff-philosophy-body",
-	subsets: ["latin"],
-	weight: ["300", "400", "500", "700"],
 	display: "swap",
 });
 
-const notoDevaragari = Noto_Sans_Devanagari({
+const notoDevaragari = localFont({
+	src: [
+		{
+			path: "./fonts/noto-sans-devanagari.woff2",
+			weight: "300 700",
+			style: "normal",
+		},
+	],
 	variable: "--tj-ff-sanskrit",
-	subsets: ["devanagari"],
-	weight: ["300", "400", "500", "700"],
 	display: "swap",
 });
 
